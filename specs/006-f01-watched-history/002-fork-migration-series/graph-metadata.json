@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/002-fork-migration-series",
+  "spec_folder": "006-f01-watched-history/002-fork-migration-series",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "fork migration series",
+      "phase 2 fork migration series",
+      "fork migration series plan",
+      "fork migration series tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "fork migration series implementation summary"
+    ],
+    "key_topics": [
+      "fork",
+      "migration",
+      "series",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/006-f01-watched-history/001-research-watched-history/research/research.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs applies only files in `migrations/main` and books them in `schemamigrations`",
+    "created_at": "2026-12-29T18:16:04Z",
+    "last_save_at": "2026-12-30T07:00:35.913Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d06b4492a7d59fd65e7d3da53fc0daf29c0650de035ee748b29eecec24174d5a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0587d337f9fd3fc6944ed1126274e6374141248e17c98c17c415ebd31a94ad7d",
+      "plan.md": "3d5110371e83e9944dc449ba4069b73bc99e566f02558c822cedaec763257316",
+      "tasks.md": "b95554ed5947afd3e0741b3343200f92d7fb1a4e69ffbd9d263f7646a9ffb71c",
+      "implementation-summary.md": "65f79a725dff56c5e417f3be4e8ca43c0d601bcfc6512877c2317aa85f2623bc"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

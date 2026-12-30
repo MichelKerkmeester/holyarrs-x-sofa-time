@@ -1,0 +1,18 @@
+{
+  "specFolder": "004-holyarrs-git-skill/005-contribute-mode",
+  "description": "Phase 5: contribute-mode",
+  "keywords": [
+    "phase",
+    "contribute-mode"
+  ],
+  "lastUpdated": "2026-12-30T05:40:38.166Z",
+  "specId": "005",
+  "folderSlug": "contribute-mode",
+  "parentChain": [
+    "fork",
+    "004-holyarrs-git-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

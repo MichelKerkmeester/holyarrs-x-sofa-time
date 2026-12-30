@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/005-split-days-setting",
+  "description": "Phase 5: split-days-setting",
+  "keywords": [
+    "phase",
+    "split-days-setting"
+  ],
+  "lastUpdated": "2026-12-29T18:16:13.418Z",
+  "specId": "005",
+  "folderSlug": "split-days-setting",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

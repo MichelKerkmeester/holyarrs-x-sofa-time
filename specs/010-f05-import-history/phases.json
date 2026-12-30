@@ -1,0 +1,532 @@
+[
+  {
+    "slug": "preview-api",
+    "title": "Live preview API for Simkl and Trakt",
+    "goal": "A signed-in adult with ask rights reads live counts of watched movies, watched episodes, ratings, Watchlist titles and lists with Library matches, and the source account name, for Simkl or Trakt, while watch history off and blocked accounts are reported correctly and no table is created.",
+    "files": [
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/internal/requests/import_preview.go",
+      "app/backend/internal/requests/import_preview_test.go",
+      "app/backend/internal/accounts/scopes_import.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/simkl/preview",
+      "GET /api/v1/my/trakt/preview"
+    ],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "006/synced-join-and-dedupe",
+      "009/list-progress-and-kid",
+      "005/fork-feature-commands"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run TestImportPreview)",
+      "(go test ./app/backend/internal/accounts -run TestEveryGETHasAnExplicitScope)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(cd app/frontend && node scripts/server-words.mjs --check)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "guided-preview-shell",
+    "title": "Guided import page and preview counts",
+    "goal": "A signed-in adult opens Bring in your history at /settings/import-history, picks Simkl or Trakt, signs in with a short code, has Bring in what I watch elsewhere switched on with a message and sees what was found, while Kids, restricted accounts, plugins and watch history off get clear states.",
+    "files": [
+      "app/frontend/src/routes/settings/import-history/+page.svelte",
+      "app/frontend/src/lib/historyimport/index.ts",
+      "app/frontend/src/lib/historyimport/historyimport.ts",
+      "app/frontend/src/lib/historyimport/SourcePick.svelte",
+      "app/frontend/src/lib/historyimport/SignInStep.svelte",
+      "app/frontend/src/lib/historyimport/PreviewSummary.svelte",
+      "app/frontend/src/lib/historyimport/historyimport.test.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/historyimport.json",
+      "app/frontend/src/lib/core/settings.ts",
+      "app/frontend/src/structure-graph.ts",
+      "app/frontend/playwright.config.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "app/tests/import-history/import-history.spec.ts",
+      "app/backend/internal/core/parts/table_fork.go",
+      "design-system/pages/pages.json",
+      "design-system/pages/settings/import-history/README.md",
+      "design-system/pages/settings/import-history/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/lib/accounts/index.ts"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Choose Sofa Time, Simkl or Trakt",
+      "Sign in to Simkl",
+      "Check what was found"
+    ],
+    "depends_on": [
+      "010/preview-api",
+      "001/frontend-recipes",
+      "002/page-docs-settings"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/core/parts/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=import-history)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "import-run-ledger",
+    "title": "Import run ledger and cleanup",
+    "goal": "The fork migration series adds import_runs, import_run_parts, import_matches, import_missing and import_run_favourites with store functions, a run can be marked stopped, person deletion clears import runs, and delete-by-import leaves pre-existing rows intact.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_import_runs.sql",
+      "app/backend/internal/requests/store_import.go",
+      "app/backend/internal/requests/store_import_test.go",
+      "app/backend/tools/structurecheck/allow.go",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/accounts/delete_person_import_test.go"
+    ],
+    "tables": [
+      "import_runs",
+      "import_run_parts",
+      "import_matches",
+      "import_missing",
+      "import_run_favourites"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/fork-migration-series"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run TestImportRun)",
+      "(go test ./app/backend/internal/core/database/...)",
+      "(go test ./app/backend/internal/accounts/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "confirmed-import-job",
+    "title": "Confirmed import job and Undo",
+    "goal": "A confirmed Simkl or Trakt import runs in the background with progress per part, writes movies, episodes, ratings, Watchlist and lists through owner functions, saves the missing Watchlist titles, sends a message when done, and Undo removes only that run, is safe to call twice and starts no download.",
+    "files": [
+      "app/backend/internal/requests/import_job.go",
+      "app/backend/internal/requests/import_job_test.go",
+      "app/backend/internal/requests/import_register.go",
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/internal/requests/store_import.go",
+      "app/backend/internal/requests/import_preview.go",
+      "app/backend/internal/requests/import_preview_test.go",
+      "app/backend/internal/mediaservers/store_plays_import.go",
+      "app/backend/internal/mediaservers/store_plays_import_test.go",
+      "app/backend/internal/requests/store_lists_import.go",
+      "app/backend/internal/requests/store_lists_import_test.go",
+      "app/backend/internal/accounts/scopes_import.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/main.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/backend/internal/core/jobs/pools_import.go",
+      "app/backend/cmd/holyarrs/wire_history_import.go",
+      "app/backend/cmd/holyarrs/import_run_owner.go",
+      "app/backend/cmd/holyarrs/import_run_owner_test.go",
+      "app/backend/cmd/holyarrs/routes.go",
+      "app/backend/cmd/holyarrs/ratings_wiring.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/holyarrs-cli/group.go"
+    ],
+    "tables": [],
+    "routes": [
+      "POST /api/v1/my/import/runs",
+      "GET /api/v1/my/import/runs/{id}",
+      "POST /api/v1/my/import/runs/{id}/undo"
+    ],
+    "screens": [],
+    "depends_on": [
+      "010/preview-api",
+      "010/import-run-ledger",
+      "006/plays-and-hidden-tables",
+      "009/list-tables-store",
+      "012/ratings-table-store",
+      "006/synced-join-and-dedupe",
+      "009/list-crud-api",
+      "009/list-progress-and-kid",
+      "006/personal-plays-api",
+      "009/list-items-api",
+      "012/ratings-api"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run 'TestImportJob|TestImportUndo')",
+      "(go test ./app/backend/internal/mediaservers -run TestImportPlays)",
+      "(go test ./app/backend/internal/requests/...)",
+      "(go test ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go test ./app/backend/cmd/holyarrs -run TestEveryJobKindHasAPool)",
+      "(go test ./app/backend/cmd/holyarrs -run TestImportRunOwnership)",
+      "(cd app/frontend && node scripts/server-words.mjs --check)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "full-guided-page",
+    "title": "Full guided import page",
+    "goal": "The check step has a switch and count per part, a run shows one percent and a row per part and can be left, the done view shows what came across with Go to Up next and Undo, and the bell message opens the page.",
+    "files": [
+      "app/frontend/src/routes/settings/import-history/+page.svelte",
+      "app/frontend/src/lib/historyimport/index.ts",
+      "app/frontend/src/lib/historyimport/historyimport.ts",
+      "app/frontend/src/lib/historyimport/PreviewStep.svelte",
+      "app/frontend/src/lib/historyimport/RunProgress.svelte",
+      "app/frontend/src/lib/historyimport/DoneUndo.svelte",
+      "app/frontend/src/lib/historyimport/MatchPlaceholder.svelte",
+      "app/frontend/src/lib/historyimport/historyimport.test.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/historyimport.json",
+      "app/tests/import-history/import-history.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/settings/import-history/README.md",
+      "design-system/pages/settings/import-history/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/routes/(frame)/bell-words.ts",
+      "app/frontend/src/routes/(frame)/bell-feeds.svelte.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/frame.json",
+      "app/frontend/src/lib/historyimport/PreviewSummary.svelte"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Check what was found",
+      "The import runs",
+      "Your history is in"
+    ],
+    "depends_on": [
+      "010/guided-preview-shell",
+      "010/confirmed-import-job",
+      "008/watch-page-list-view"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=import-history)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "sofa-time-reader",
+    "title": "Sofa Time export reader",
+    "goal": "An uploaded Sofa Time export ZIP is read within strict limits into the shared preview with notes on what is left out, imports plays, scores, Watchlist, own lists, favourites and dropped shows with Undo, and its temporary file is removed when done.",
+    "files": [
+      "app/backend/internal/requests/sofa_time.go",
+      "app/backend/internal/requests/sofa_time_zip.go",
+      "app/backend/internal/requests/sofa_time_plist.go",
+      "app/backend/internal/requests/sofa_time_test.go",
+      "app/backend/internal/requests/sofa_time_zip_test.go",
+      "app/backend/internal/requests/sofa_time_fixture_test.go",
+      "app/backend/internal/requests/import_extras.go",
+      "app/backend/internal/requests/import_extras_test.go",
+      "app/backend/internal/requests/import_job.go",
+      "app/backend/internal/requests/import_preview.go",
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/internal/requests/store_import.go",
+      "app/backend/cmd/holyarrs/httpguard.go",
+      "app/backend/cmd/holyarrs/httpguard_import_test.go",
+      "app/backend/internal/accounts/scopes_import.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/holyarrs-cli/group.go"
+    ],
+    "tables": [],
+    "routes": [
+      "POST /api/v1/my/import/sofa-time"
+    ],
+    "screens": [],
+    "depends_on": [
+      "010/preview-api",
+      "010/import-run-ledger",
+      "010/confirmed-import-job",
+      "006/plays-and-hidden-tables",
+      "013/profile-tables-cleanup",
+      "008/dropped-and-rewatched-shows"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run 'TestSofaTime|TestSofaTimeZip|TestSofaTimeLarge|TestImportExtras')",
+      "(go test ./app/backend/cmd/holyarrs -run TestSofaTimeBodyLimit)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(cd app/frontend && node scripts/server-words.mjs --check)"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "sofa-time-file-picker",
+    "title": "Sofa Time file picker screen",
+    "goal": "The import page offers a Sofa Time card, uploads a chosen or dropped export ZIP from a sheet to the preview, says what in the file is left out or has no date, works while watch history is off, and shows clear errors for a file that cannot be used.",
+    "files": [
+      "app/frontend/src/lib/historyimport/FilePick.svelte",
+      "app/frontend/src/lib/historyimport/FileNotes.svelte",
+      "app/frontend/src/lib/historyimport/PreviewStep.svelte",
+      "app/frontend/src/lib/historyimport/SourcePick.svelte",
+      "app/frontend/src/lib/historyimport/historyimport.ts",
+      "app/frontend/src/lib/historyimport/index.ts",
+      "app/frontend/src/routes/settings/import-history/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/historyimport.json",
+      "app/frontend/src/lib/historyimport/historyimport.test.ts",
+      "app/tests/import-history/import-history.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/settings/import-history/README.md",
+      "design-system/pages/settings/import-history/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Or choose a Sofa Time file",
+      "Check what was found"
+    ],
+    "depends_on": [
+      "010/sofa-time-reader",
+      "010/full-guided-page"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=import-history)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "match-chooser",
+    "title": "Match chooser for ambiguous titles",
+    "goal": "A title without an id is looked up by name and year, one hit counts, a title with more than one hit appears in the chooser, a picked match writes the rows once, and an unpicked title stays out and can be picked later.",
+    "files": [
+      "app/backend/internal/requests/import_matches.go",
+      "app/backend/internal/requests/import_matches_test.go",
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/internal/requests/import_job.go",
+      "app/backend/internal/requests/store_import.go",
+      "app/backend/internal/accounts/scopes_import.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/historyimport/MatchChooser.svelte",
+      "app/frontend/src/lib/historyimport/MatchPlaceholder.svelte",
+      "app/frontend/src/lib/historyimport/historyimport.ts",
+      "app/frontend/src/lib/historyimport/index.ts",
+      "app/frontend/src/lib/historyimport/DoneUndo.svelte",
+      "app/frontend/src/routes/settings/import-history/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/historyimport.json",
+      "app/frontend/src/lib/historyimport/historyimport.test.ts",
+      "app/tests/import-history/import-history.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/settings/import-history/README.md",
+      "design-system/pages/settings/import-history/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/backend/internal/requests/store_lists_import.go",
+      "app/backend/internal/metadata/shows.go",
+      "app/backend/internal/metadata/tmdb_tv.go",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/holyarrs-cli/group.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/import/runs/{id}/matches",
+      "PUT /api/v1/my/import/matches/{match_id}"
+    ],
+    "screens": [
+      "Choose matches"
+    ],
+    "depends_on": [
+      "010/full-guided-page",
+      "010/confirmed-import-job"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run TestImportMatches)",
+      "(go test ./app/backend/internal/requests/...)",
+      "(go test ./app/backend/internal/metadata)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=import-history)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "(cd app/frontend && node scripts/server-words.mjs --check)",
+      "(go test -race ./app/backend/internal/requests -run 'TestImportMatches|TestImportUndo')"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "optional-download",
+    "title": "Optional download for missing titles",
+    "goal": "A run that was started with download_missing sends its missing Watchlist titles through the normal add or search path, or as a Request when the person may not add, while other runs, Kids and restricted accounts send nothing.",
+    "files": [
+      "app/backend/internal/requests/import_download.go",
+      "app/backend/internal/requests/import_download_test.go",
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/internal/requests/import_job.go",
+      "app/backend/internal/requests/import_matches.go",
+      "app/backend/cmd/holyarrs/wire_history_import.go",
+      "app/backend/internal/requests/outside_lists.go",
+      "app/backend/internal/requests/routes_outside_lists.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/sk-cli--holyarrs/references/commands.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "010/confirmed-import-job",
+      "010/match-chooser"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run TestImportDownload)",
+      "(go test ./app/backend/internal/requests/...)",
+      "(go test ./app/backend/cmd/holyarrs -run TestOpenAPIGenerated)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "run-control-and-missing",
+    "title": "Stop, find back and missing titles",
+    "goal": "A person can stop an import, finds the latest run back and chooses on the check step to download what is missing.",
+    "files": [
+      "app/backend/internal/requests/import_control.go",
+      "app/backend/internal/requests/import_control_test.go",
+      "app/backend/internal/requests/routes_my_import.go",
+      "app/backend/internal/requests/import_job.go",
+      "app/backend/internal/requests/store_import.go",
+      "app/backend/internal/accounts/scopes_import.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/historyimport/RunProgress.svelte",
+      "app/frontend/src/lib/historyimport/PreviewStep.svelte",
+      "app/frontend/src/lib/historyimport/DoneUndo.svelte",
+      "app/frontend/src/lib/historyimport/historyimport.ts",
+      "app/frontend/src/lib/historyimport/index.ts",
+      "app/frontend/src/routes/settings/import-history/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/historyimport.json",
+      "app/frontend/src/lib/historyimport/historyimport.test.ts",
+      "app/tests/import-history/import-history.spec.ts",
+      "design-system/pages/settings/import-history/README.md",
+      "design-system/pages/settings/import-history/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/holyarrs-cli/group.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/import/runs",
+      "POST /api/v1/my/import/runs/{id}/stop"
+    ],
+    "screens": [
+      "Check what was found",
+      "The import runs"
+    ],
+    "depends_on": [
+      "010/confirmed-import-job",
+      "010/full-guided-page",
+      "010/optional-download"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests -run TestImportControl)",
+      "(go test ./app/backend/internal/accounts -run 'TestEveryGETHasAnExplicitScope|TestEveryRouteMappedOrClosedForPlugins')",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=import-history)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "(cd app/frontend && node scripts/server-words.mjs --check)"
+    ],
+    "size": "medium"
+  }
+]

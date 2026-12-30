@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/007-change-watched-date",
+  "spec_folder": "007-f02-title-page-buttons/007-change-watched-date",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "change watched date",
+      "remove watched mark",
+      "title page add rewatch",
+      "phase 7 title page buttons",
+      "change watched date plan",
+      "remove watched mark plan",
+      "title page rewatch plan",
+      "change watched date tasks",
+      "remove watched mark tasks",
+      "title page rewatch tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "change",
+      "watched",
+      "date",
+      "remove",
+      "mark",
+      "title",
+      "page",
+      "rewatch",
+      "phase",
+      "buttons",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/context/decisions/review-notes.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Once a title is watched, the title page offers no way to change the date, mark it watched again or remove it from watched",
+    "created_at": "2026-12-29T18:16:38Z",
+    "last_save_at": "2026-12-30T07:00:44.250Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5a5c7695a8779bd55ad42a09bac3708415dbe1660a3d573f4f4bdbe2c630236e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "740984a991504493b15c63e7a5395aff553c26a827d430cb47815a3bb78a0a4a",
+      "plan.md": "7423f98b43e09415c45ca1cb9b3776b39fce594997cc499e861cbe6e06d6a59a",
+      "tasks.md": "671f7e3d85445b3ae12b77a2abd807a6df44d352515a2f24edf7eb3f13449e97",
+      "implementation-summary.md": "e9525a7e987397a0d1278070d30faeb006c36f899969c8010a9daf745c564de2"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

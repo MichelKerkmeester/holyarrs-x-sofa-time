@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/004-import-run-ledger",
+  "spec_folder": "010-f05-import-history/004-import-run-ledger",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "import run ledger",
+      "import run tables and store",
+      "phase 4 import run ledger",
+      "import run ledger plan",
+      "import run tables and store plan",
+      "phase 4 import run ledger plan",
+      "import run ledger tasks",
+      "import run tables and store tasks",
+      "phase 4 import run ledger tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "import",
+      "run",
+      "ledger",
+      "tables",
+      "store",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs has no table or store to record an import run, its per-part progress or its unresolved matches",
+    "created_at": "2026-12-29T18:16:25Z",
+    "last_save_at": "2026-12-30T07:00:57.996Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4426aec618e8554a15e426a90238a9b98fcadc42794442629574a8170beb2417",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d1bdf2a704b8416187fa1f7b82623cf5fe593f28213307b7db5e98848742f059",
+      "plan.md": "ee5b2cf4ada89deb9b7e3b6fc36b9a3f8513c402c6554de66055e471cbe00779",
+      "tasks.md": "a8221bb51b28d56029ad6f841cbf1ef25679df855cdf93e98aea895ce901f67f",
+      "implementation-summary.md": "e163efa270e0f318e8754b772168d7989d6d004a438031f8bd3151417773285f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

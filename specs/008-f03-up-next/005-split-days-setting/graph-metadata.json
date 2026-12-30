@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "008-f03-up-next/005-split-days-setting",
+  "spec_folder": "008-f03-up-next/005-split-days-setting",
+  "parent_id": "008-f03-up-next",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "split days setting",
+      "up next split days",
+      "phase 5 split days setting",
+      "split days setting plan",
+      "up next split days plan",
+      "phase 5 split days setting plan",
+      "split days setting tasks",
+      "up next split days tasks",
+      "phase 5 split days setting tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "split",
+      "days",
+      "setting",
+      "next",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The Up next answer carries a `days` value but no setting exists to change it, and no route reads or saves a split value",
+    "created_at": "2026-12-29T18:16:12Z",
+    "last_save_at": "2026-12-30T07:00:47.604Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:70c5681910b834282dd355b3534c952db31bdd65f23b845fd399ca41d29b3afc",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "dec4cff6e5ae26d21f46d636e601286b36187fb14222414fd9e23068f25bc04c",
+      "plan.md": "e4980466ea25982801b5e5a37c5f232c5667920dd9eb9338c1b28a2e37beba08",
+      "tasks.md": "2a0eb9f9ea2a42ac4c1f77a56bc68d44d14d1220c9a935da38bf0643a69cb856",
+      "implementation-summary.md": "1288dd1d0b85df2b9dae35acff81ae3d533827461890bbbe3ea04f90aff2a531"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/005-synced-join-and-dedupe",
+  "description": "Phase 5: synced-join-and-dedupe",
+  "keywords": [
+    "phase",
+    "synced-join-and-dedupe"
+  ],
+  "lastUpdated": "2026-12-29T18:16:06.943Z",
+  "specId": "005",
+  "folderSlug": "synced-join-and-dedupe",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

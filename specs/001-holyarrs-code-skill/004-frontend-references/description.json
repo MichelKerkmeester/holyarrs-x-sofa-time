@@ -1,0 +1,18 @@
+{
+  "specFolder": "001-holyarrs-code-skill/004-frontend-references",
+  "description": "Phase 4: frontend-references",
+  "keywords": [
+    "phase",
+    "frontend-references"
+  ],
+  "lastUpdated": "2026-12-29T17:44:53.589Z",
+  "specId": "004",
+  "folderSlug": "frontend-references",
+  "parentChain": [
+    "fork",
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

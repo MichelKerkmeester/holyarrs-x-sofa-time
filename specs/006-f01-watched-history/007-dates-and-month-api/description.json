@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/007-dates-and-month-api",
+  "description": "Phase 7: dates-and-month-api",
+  "keywords": [
+    "phase",
+    "dates-and-month-api"
+  ],
+  "lastUpdated": "2026-12-29T18:16:08.092Z",
+  "specId": "007",
+  "folderSlug": "dates-and-month-api",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

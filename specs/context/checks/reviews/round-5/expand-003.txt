@@ -1,0 +1,33 @@
+I refined all five build phases of `003-fork-agents-file`, and each passes `validate.sh --strict`. Nothing was built, and `specs` is git-ignored on this Mac, so `git status` won't show these edits.
+
+**Per phase**
+- **002, rule file and discovery:**
+  - Claude Code now reaches the fork rules through a one-line `CLAUDE.md`, `@AGENTS.override.md`, so it reads the same text as Codex.
+  - The script's stop cases, messages and safe writes are spelled out, the twelve section headings are fixed, and load checks that need no model were added.
+- **003, upstream rules:** Added the rules a builder would otherwise hit as failing checks: comment hygiene, the 800-line limit, the commands to regenerate after a route change, and where each part of a route's access rules is written.
+- **004, fork rules:** The checks block is now one command per line, run from `fork/holyarrs`. Commit trailers that tools add by themselves are banned by name. It also points to the shared decisions and the light, dark, phone and right-to-left rule.
+- **005, pointers:** The wording of both pointer lines is given, with commands that work from the start folder.
+- **006, path check:** It now also catches a renamed npm script, make target or folder. Before, checking only that `npm` exists would have passed. The failure tests now require the named item.
+
+**Mistakes repaired**
+- A headless Claude Code run did not load the `@../AGENTS.md` import, so those workers would have missed every fork rule. I tried this with marker files.
+- This copy of HolyArrs has no git remote, so `repin.sh status` will stop with "could not reach GitHub". The specs now expect that.
+- The failure tests in 006 could pass with broken path parsing.
+- The 006 list of required paths duplicated the paths already in the rule file, so it is much shorter.
+- 004 wrote "next 014" into a lasting rule, and 003 cited line ranges that left out the plugin rules.
+
+**Ideas for the owner**
+1. Add a fetch-only `upstream` remote, with pushing disabled, so repin works.
+2. Always start builders in `fork/holyarrs`: the lab's root `AGENTS.md` tells a worker the source is read only.
+3. Have `repin.sh` run the tool-file script and the path check itself after a move or undo.
+4. Add a hook in `fork/holyarrs` that refuses every push.
+5. Let `write-tool-rules.sh` also write the three files into git worktrees, which don't get them now.
+
+**For other topics**
+- `001-holyarrs-code-skill`: its repin references and recipes assume `repin.sh` can fetch, which needs that `upstream` remote.
+
+**Not checked**
+- That OpenCode puts the `instructions` file into a live session. I only read its program code and saw the config entry.
+- The global git hooks, which I could not read. They may affect commits in `fork/`.
+- Interactive Claude Code, and starting any tool from a subfolder.
+- No HolyArrs build or test was run, and the new scripts and their checks don't exist yet.

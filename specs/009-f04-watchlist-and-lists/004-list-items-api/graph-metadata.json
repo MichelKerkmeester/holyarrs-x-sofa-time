@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/004-list-items-api",
+  "spec_folder": "009-f04-watchlist-and-lists/004-list-items-api",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "list items and order api",
+      "personal list item routes",
+      "list order and for-title membership",
+      "list items and order api plan",
+      "personal list item routes technical design",
+      "list items and order api tasks",
+      "personal list item routes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "list items api implementation summary"
+    ],
+    "key_topics": [
+      "list",
+      "items",
+      "order",
+      "api",
+      "personal",
+      "item",
+      "routes",
+      "for-title",
+      "membership",
+      "plan",
+      "technical",
+      "design"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 003 a person can make a list, but no route can put a title on it, remove a title, change the order or tell a title page which lists already hold a title",
+    "created_at": "2026-12-29T18:16:18Z",
+    "last_save_at": "2026-12-30T07:00:52.664Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:62764434d7bf69df55d9f5625d4793b562df42cbf874d9f3932105773fd350a0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5adb5fd77904373a4e4db944b94804a119f4cce3106d958fd38a7613148b2836",
+      "plan.md": "d0797d1e7c4d2b92348d962a27f29cdb83639ce96f0e019fc9e6d44aa411115e",
+      "tasks.md": "6677b74981435782cd80e82423df5cf1620b16011d078907da3ad08b05541666",
+      "implementation-summary.md": "b94cb608d57051eceb5267c22f570e392c075944c06f6a93293dfae2f4c6d7a8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

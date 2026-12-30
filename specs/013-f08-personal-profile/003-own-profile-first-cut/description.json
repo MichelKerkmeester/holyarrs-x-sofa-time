@@ -1,0 +1,18 @@
+{
+  "specFolder": "013-f08-personal-profile/003-own-profile-first-cut",
+  "description": "Phase 3: own-profile-first-cut",
+  "keywords": [
+    "phase",
+    "own-profile-first-cut"
+  ],
+  "lastUpdated": "2026-12-29T18:23:59.133Z",
+  "specId": "003",
+  "folderSlug": "own-profile-first-cut",
+  "parentChain": [
+    "fork",
+    "013-f08-personal-profile"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

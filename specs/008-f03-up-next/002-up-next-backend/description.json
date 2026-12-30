@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/002-up-next-backend",
+  "description": "Phase 2: up-next-backend",
+  "keywords": [
+    "phase",
+    "up-next-backend"
+  ],
+  "lastUpdated": "2026-12-29T18:16:11.726Z",
+  "specId": "002",
+  "folderSlug": "up-next-backend",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

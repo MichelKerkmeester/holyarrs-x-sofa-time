@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/004-same-server-profiles",
+  "spec_folder": "015-f10-public-profiles/004-same-server-profiles",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "same server profiles",
+      "public profile page local",
+      "calendar follower privacy",
+      "same server profiles plan",
+      "same server profiles tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "same server profiles implementation summary"
+    ],
+    "key_topics": [
+      "same",
+      "server",
+      "profiles",
+      "public",
+      "profile",
+      "page",
+      "local",
+      "calendar",
+      "follower",
+      "privacy",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/015-f10-public-profiles/001-research-public-profiles/research/research.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has no route to list profiles on the same server or read another person's profile by handle, and no profile page under `/profiles`",
+    "created_at": "2026-12-29T18:31:05Z",
+    "last_save_at": "2026-12-30T07:01:18.292Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d23acce68e35c0ed60befed499787b690134fca9d97392a6c22f80a1e6123403",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c72c6ab424001027eaf590ea2e4af08fffbbb7a096ee1b10d7f63ce500ec82fc",
+      "plan.md": "f798d0138e8ecfeeb81fe3bcb2bfc320fb390d33e15e9d241321c1c13f120235",
+      "tasks.md": "c5575b0e2136c2a9ca25279ac3b2aac9e82ead5712dc5b3e31bddc2b7b4b4e3a",
+      "implementation-summary.md": "543129a9471ef89e95d512f486dd7f8c61a145dd7c21dfbdc9a61c44bef1a343"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/003-care-and-writes",
+  "spec_folder": "005-holyarrs-cli/003-care-and-writes",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "care and writes",
+      "phase 3 care and writes",
+      "care and writes plan",
+      "care and writes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "care and writes implementation summary"
+    ],
+    "key_topics": [
+      "care",
+      "writes",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "A program that sends changes must not delete a library, restore a backup or remove a person because an AI misread a sentence",
+    "created_at": "2026-12-30T05:28:50Z",
+    "last_save_at": "2026-12-30T07:00:32.836Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2225403931bb900f6b0658aba2c852fb9786493f4cb41d825498eabc7130eda7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "1989477442cb2306c8d2ecd71649c39a0b11757c5391ef2233d8802ac40364f7",
+      "plan.md": "3b93e4b0e090faa72215bae5858dc6b11c326ef9fa5c4bde6108d1ca975b8086",
+      "tasks.md": "fb0181627f176d683866e3d6ba6066981ad3c537bbfae74cac3c55c5668ff06e",
+      "implementation-summary.md": "988ca4b4164a0836b770b003c0e69d9b84d0063d051b28d282b17640b9b1efee"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

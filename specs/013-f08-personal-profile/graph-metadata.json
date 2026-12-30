@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile",
+  "spec_folder": "013-f08-personal-profile",
+  "parent_id": null,
+  "children_ids": [
+    "013-f08-personal-profile/001-research-personal-profile",
+    "013-f08-personal-profile/002-profile-tables-cleanup",
+    "013-f08-personal-profile/003-own-profile-first-cut",
+    "013-f08-personal-profile/004-favourites-api-store",
+    "013-f08-personal-profile/005-open-favourites-screen",
+    "013-f08-personal-profile/006-my-tv-shows",
+    "013-f08-personal-profile/007-profile-edit-view-api",
+    "013-f08-personal-profile/008-edit-profile-screen",
+    "013-f08-personal-profile/009-see-it-as-others",
+    "013-f08-personal-profile/010-level-and-badges",
+    "013-f08-personal-profile/011-manage-into-profile",
+    "013-f08-personal-profile/012-my-tv-shows-page",
+    "013-f08-personal-profile/013-badge-moments"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f08 personal profile phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f08",
+      "personal",
+      "profile",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-personal-profile/goal.md",
+      "002-profile-tables-cleanup/goal.md",
+      "003-own-profile-first-cut/goal.md",
+      "004-favourites-api-store/goal.md",
+      "005-open-favourites-screen/goal.md",
+      "006-my-tv-shows/goal.md",
+      "007-profile-edit-view-api/goal.md",
+      "008-edit-profile-screen/goal.md",
+      "009-see-it-as-others/goal.md",
+      "010-level-and-badges/goal.md",
+      "011-manage-into-profile/goal.md",
+      "012-my-tv-shows-page/goal.md",
+      "013-badge-moments/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "A person has account settings, but no page of their own with what they watch and like",
+    "created_at": "2026-12-29T17:12:18Z",
+    "last_save_at": "2026-12-30T07:01:32.781Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:95a32ed4266d60a2c5bddab643707d34aaf8e87c520c2fa9b50c54efcc241bcd",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b2934a718315bd1cef78f1ac7325b0aeb1f24f5e29dcb3bd8db09eae53d10be6"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

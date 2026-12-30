@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/003-plays-and-hidden-tables",
+  "spec_folder": "006-f01-watched-history/003-plays-and-hidden-tables",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "plays and hidden tables",
+      "phase 3 plays and hidden tables",
+      "plays and hidden tables plan",
+      "plays and hidden tables tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "plays and hidden tables implementation summary"
+    ],
+    "key_topics": [
+      "plays",
+      "hidden",
+      "tables",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/006-f01-watched-history/001-research-watched-history/research/research.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs keeps watched marks for the owner only in `watchedlocal`, keyed by title id, with no person, no rewatch rows and no way to hide a synced play",
+    "created_at": "2026-12-29T18:16:05Z",
+    "last_save_at": "2026-12-30T07:00:36.198Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b6fb7c37c3d5afd70f7eeeee99fc7e707c4932d780d4dc0dccd79f105b7834e6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8898c32cb40d498bb36a0b573da167ff2fac63d392ada6c0c02da95989f8bdae",
+      "plan.md": "fba718f909f08ffaf3f9e61a244dcda5f7d75650eeefbc3f4f5f35df1410c15b",
+      "tasks.md": "f343804fb848f013e0e22f5d24bb7923f0b9bbbedeb4ef527c4ade97b3945bdf",
+      "implementation-summary.md": "d368d7ed6879b6de9e212efe7a93b51d874151fe734ccd0f484fafd52d5de4fb"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

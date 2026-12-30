@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/014-part-gallery-pictures",
+  "description": "Phase 14: part-gallery-pictures",
+  "keywords": [
+    "phase",
+    "part-gallery-pictures"
+  ],
+  "lastUpdated": "2026-12-29T20:23:28.022Z",
+  "specId": "014",
+  "folderSlug": "part-gallery-pictures",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

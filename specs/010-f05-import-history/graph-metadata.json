@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history",
+  "spec_folder": "010-f05-import-history",
+  "parent_id": null,
+  "children_ids": [
+    "010-f05-import-history/001-research-import-history",
+    "010-f05-import-history/002-preview-api",
+    "010-f05-import-history/003-guided-preview-shell",
+    "010-f05-import-history/004-import-run-ledger",
+    "010-f05-import-history/005-confirmed-import-job",
+    "010-f05-import-history/006-full-guided-page",
+    "010-f05-import-history/007-sofa-time-reader",
+    "010-f05-import-history/008-sofa-time-file-picker",
+    "010-f05-import-history/009-match-chooser",
+    "010-f05-import-history/010-optional-download",
+    "010-f05-import-history/011-run-control-and-missing"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f05 import history phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f05",
+      "import",
+      "history",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-import-history/goal.md",
+      "002-preview-api/goal.md",
+      "003-guided-preview-shell/goal.md",
+      "004-import-run-ledger/goal.md",
+      "005-confirmed-import-job/goal.md",
+      "006-full-guided-page/goal.md",
+      "007-sofa-time-reader/goal.md",
+      "008-sofa-time-file-picker/goal.md",
+      "009-match-chooser/goal.md",
+      "010-optional-download/goal.md",
+      "011-run-control-and-missing/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "People who come from Sofa Time, Simkl or Trakt would lose their past viewing",
+    "created_at": "2026-12-29T17:12:10Z",
+    "last_save_at": "2026-12-30T07:01:30.194Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:38cea66ba901481dc445d2eb595246f178b1da38c0c6e678a14c1d6cd4f01a80",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e6de7f6cbb8a0a15171ca82fee1a17864b6ddbe1df72ed30a323701c4d1a8ceb"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

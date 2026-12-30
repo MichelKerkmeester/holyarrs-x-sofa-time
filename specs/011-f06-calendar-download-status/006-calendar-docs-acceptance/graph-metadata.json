@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/006-calendar-docs-acceptance",
+  "spec_folder": "011-f06-calendar-download-status/006-calendar-docs-acceptance",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "calendar docs acceptance",
+      "calendar user docs",
+      "calendar end to end checks",
+      "calendar docs acceptance plan",
+      "calendar user docs plan",
+      "calendar docs acceptance tasks",
+      "calendar end to end checks tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "calendar docs acceptance implementation summary"
+    ],
+    "key_topics": [
+      "calendar",
+      "docs",
+      "acceptance",
+      "user",
+      "end",
+      "checks",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "`docs/discover/calendar.md` still describes only Cards and List and three dot meanings, with no Month view, count, Download and Keep rules, waiting show Add or Ask, search schedule wording or movie gate words",
+    "created_at": "2026-12-29T18:23:43Z",
+    "last_save_at": "2026-12-30T07:01:03.772Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d4450cb66486c0983219a1b763e0d4e017b1843c47c11d944cd8ced7051728fb",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b7e6f8cb08ee4bd90de459c81d0d91c96b0722446de1e6dc07cf0f97f2c2dd98",
+      "plan.md": "c0e88ef8594dad58f1e6bdfc8aaf14e3ce2b455f1e4cf14359c1c88dec99d49c",
+      "tasks.md": "a5e4fa3b3b9d2b940c178f3d220e77c38a7bf70f9ac631a5d0406fb18b454aed",
+      "implementation-summary.md": "211c03994548cd9528569780c69c30653433d38ee0ef2504e613b308f068584f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

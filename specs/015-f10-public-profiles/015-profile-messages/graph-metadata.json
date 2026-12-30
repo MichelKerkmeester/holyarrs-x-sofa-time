@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/015-profile-messages",
+  "spec_folder": "015-f10-public-profiles/015-profile-messages",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "profile messages",
+      "phase 15 profile messages",
+      "follow request in the bell",
+      "recommendation in the bell",
+      "profile messages plan",
+      "phase 15 profile messages plan",
+      "profile messages tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "profile messages implementation summary"
+    ],
+    "key_topics": [
+      "profile",
+      "messages",
+      "phase",
+      "follow",
+      "request",
+      "bell",
+      "recommendation",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A follow request waits on a settings page that nobody opens without a reason",
+    "created_at": "2026-12-30T05:23:13Z",
+    "last_save_at": "2026-12-30T07:01:24.640Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:be0657c36cdbf40ba49dce8ba46889009b9782f0571705366de1238922497982",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ebaf39eaaee6029fc2c800fa071f7eeddb09c069a4c79d54c6aad6e1c7e7b884",
+      "plan.md": "b998067fd8a22c10f72b0a0fd40b21f3f7947445883df498a9bf9c3ac3b3b9ea",
+      "tasks.md": "d3a7967084bcfbfc0418e10b30424a59781e56de4fcc3fa62ef5132d945256a0",
+      "implementation-summary.md": "0479eff950e36c11f9d3cc72e039bbbc2068e28d8df1ffd15fa016565209c643"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

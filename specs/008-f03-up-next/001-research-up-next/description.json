@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/001-research-up-next",
+  "description": "Phase 1: research-up-next",
+  "keywords": [
+    "phase",
+    "research-up-next"
+  ],
+  "lastUpdated": "2026-12-29T17:12:06.393Z",
+  "specId": "001",
+  "folderSlug": "research-up-next",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

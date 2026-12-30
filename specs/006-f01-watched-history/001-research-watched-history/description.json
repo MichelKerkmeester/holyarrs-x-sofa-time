@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/001-research-watched-history",
+  "description": "Phase 1: research-watched-history",
+  "keywords": [
+    "phase",
+    "research-watched-history"
+  ],
+  "lastUpdated": "2026-12-29T17:12:01.350Z",
+  "specId": "001",
+  "folderSlug": "research-watched-history",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "x-ground-01",
+    "topics": [
+      3,
+      1,
+      4
+    ],
+    "severity": "major",
+    "kind": "contradiction",
+    "files": [
+      "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:84",
+      "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:87",
+      "specs/003-fork-agents-file/003-carry-over-upstream-rules/tasks.md:49",
+      "specs/context/decisions/shared-decisions.md:146",
+      "specs/context/decisions/shared-decisions.md:147",
+      "specs/001-holyarrs-code-skill/003-backend-references/spec.md:139"
+    ],
+    "problem": "Topic 003 writes a route rule into fork/AGENTS.md that sends a new route's part owner to a new or any table_*.go file with its own init(). Decision 85 allows only core/parts/table_fork.go with one init() per topic. core/parts has 22 non-test files and the cap is 25, so builders who follow the rule file break TestCorePackageSize after a few topics. The same text also leaves out the route-groups.txt line and the openapi.json summary and answers of decision 86.",
+    "evidence": [
+      "003: 'the part owner in a `table_*.go` file under `core/parts/`' and 'new routes go into new files with their own `init()`'",
+      "decision 85: 'All new routes of all topics go in one file, `core/parts/table_fork.go` ... No spec names another new `table_<name>.go` there.'",
+      "decision 86: 'Every phase that adds a route adds its line to `internal/ai/mcpkeys/testdata/route-groups.txt`'"
+    ],
+    "fix": "In 003/003 spec.md, plan.md, tasks.md and topic phases.json: say that the part owner goes in core/parts/table_fork.go (one init() per topic, table_fork_2.go when full), the scope in a new scopes_*.go file, and that each route adds its line to route-groups.txt and its summary and answers in openapi.json. Add table_fork.go and route-groups.txt to the Verify search of REQ-004 / T005. Add table_fork.go to the planned-path list of 003/006, because feature 1 creates it."
+  },
+  {
+    "id": "x-ground-02",
+    "topics": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "severity": "major",
+    "kind": "build order",
+    "files": [
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/spec.md:139",
+      "specs/002-holyarrs-design-system/005-capture-screenshots/spec.md:139",
+      "specs/002-holyarrs-design-system/004-manifest-and-part-pages/spec.md:138",
+      "specs/004-f01-watched-history/006-episode-tick/tasks.md:71",
+      "specs/005-f02-title-page-buttons/002-download-labels-check-releases/tasks.md:56",
+      "specs/006-f03-up-next/003-watch-page-list-view/tasks.md:60",
+      "specs/006-f03-up-next/003-watch-page-list-view/tasks.md:72"
+    ],
+    "problem": "check.mjs fails when a file behind components.json, a generated part page or a picture hash has changed. UI phases of the features require it to exit 0, but almost none names the commands that regenerate these files. No feature phase names capture-screenshots.mjs --apply or component-pages.mjs --apply, and only one task names build-manifest.mjs --apply. Editing a shared part, adding a caller of one or changing a module a page imports makes the check fail. pictures.json holds hashes and cannot be updated by hand.",
+    "evidence": [
+      "002/005 REQ-005: '`--check` exits 1 and names a target when a hash is stale or a file is missing'",
+      "002/004 REQ-004: '`--check` writes nothing and exits 1 on any stale field'",
+      "004/006 T019: '`(cd fork/holyarrs && node design-system/scripts/check.mjs)` exits 0' with no regeneration step"
+    ],
+    "fix": "Define one refresh step in 002/013 (guides/keeping-it-true.md and START.md): build-manifest.mjs --apply, component-pages.mjs --apply, component-links.mjs --apply, capture-screenshots.mjs --apply (with how to start the demo install). Then in every UI phase of topics 004 to 013, put that step before the check.mjs task and list components.json, the part READMEs, pictures.json and the screenshots folders as changed files."
+  },
+  {
+    "id": "x-ground-03",
+    "topics": [
+      2,
+      5,
+      6
+    ],
+    "severity": "major",
+    "kind": "build break",
+    "files": [
+      "specs/002-holyarrs-design-system/010-icons-guides-front-pages/spec.md:133",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/spec.md:139",
+      "specs/006-f03-up-next/003-watch-page-list-view/tasks.md:53",
+      "specs/006-f03-up-next/003-watch-page-list-view/tasks.md:72",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/tasks.md:44",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/tasks.md:52"
+    ],
+    "problem": "006/003 adds a `watch` icon and 005/008 adds a `bookmark` icon to Icon.svelte. Topic 002 adds check-icons.mjs to check.mjs, which fails on a name missing from design-system/assets/icons.md. Neither phase names icons.md, yet both require check.mjs to exit 0.",
+    "evidence": [
+      "002/013 REQ-004: '`check.mjs` ... adds `check-icons.mjs` last'",
+      "002/010 REQ-001: 'reports unknown, missing and extra names'",
+      "006/003 T011: 'Add the `watch` icon'",
+      "005/008 T003: 'add the `bookmark` icon'"
+    ],
+    "fix": "In 006/003 (spec.md file table, tasks.md T011) and 005/008 (spec.md file table, tasks.md T003) add design-system/assets/icons.md: add the new name inside the index markers, then run check-icons.mjs."
+  },
+  {
+    "id": "x-ground-04",
+    "topics": [
+      11
+    ],
+    "severity": "minor",
+    "kind": "wrong command",
+    "files": [
+      "specs/011-f08-personal-profile/phases.json:146",
+      "fork/holyarrs/app/backend/tools/structurecheck/snapshot_test.go:152"
+    ],
+    "problem": "A check of topic 011 runs TestRouteTableUnchanged in cmd/holyarrs. The test is in tools/structurecheck. The other names in the -run list match there, so the command passes and the route snapshot is never checked.",
+    "evidence": [
+      "phases.json: \"go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes|TestEveryRouteHasAPart|TestRouteTableUnchanged'\"",
+      "source: func TestRouteTableUnchanged in app/backend/tools/structurecheck/snapshot_test.go"
+    ],
+    "fix": "In 011 phases.json drop TestRouteTableUnchanged from that command and add go test -tags structure ./app/backend/tools/structurecheck -run TestRouteTableUnchanged."
+  },
+  {
+    "id": "x-ground-05",
+    "topics": [
+      1
+    ],
+    "severity": "minor",
+    "kind": "wrong check",
+    "files": [
+      "specs/001-holyarrs-code-skill/003-backend-references/spec.md:124",
+      "specs/001-holyarrs-code-skill/005-build-test-repin-references/spec.md:109",
+      "specs/001-holyarrs-code-skill/phases.json:34",
+      "specs/001-holyarrs-code-skill/phases.json:93"
+    ],
+    "problem": "003 expects eight files to match references/backend-*.md. 005 creates a ninth, backend-repin-and-release-move.md. Both depend only on 002, so 005 may be built first, and after 005 the checks of 003 never list eight again.",
+    "evidence": [
+      "003 REQ-001: '`ls fork/sk-code--holyarrs/references/backend-*.md` lists eight paths'",
+      "005 file table: '`fork/sk-code--holyarrs/references/backend-repin-and-release-move.md` | Create'"
+    ],
+    "fix": "In 003 (spec.md, plan.md, tasks.md, phases.json) name the eight files in each check instead of the backend-*.md glob."
+  },
+  {
+    "id": "x-ground-06",
+    "topics": [
+      3
+    ],
+    "severity": "minor",
+    "kind": "contradiction",
+    "files": [
+      "specs/003-fork-agents-file/004-add-fork-rules/spec.md:89",
+      "specs/003-fork-agents-file/004-add-fork-rules/plan.md:67",
+      "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:91"
+    ],
+    "problem": "The scope of 003/004 writes ./repin.sh into fork/AGENTS.md. Commands there run from fork/holyarrs, where no repin.sh exists. The plan of the same phase and phase 002 say bash ../repin.sh.",
+    "evidence": [
+      "004 spec: 'run `./repin.sh status`, move with `./repin.sh [tag]`'",
+      "004 plan: 'fork scripts read `bash ../repin.sh status`'"
+    ],
+    "fix": "In 003/004 spec.md (and tasks.md where repeated) write bash ../repin.sh status, bash ../repin.sh [tag] and bash ../repin.sh undo."
+  }
+]

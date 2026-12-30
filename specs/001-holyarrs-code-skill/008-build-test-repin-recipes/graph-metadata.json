@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/008-build-test-repin-recipes",
+  "spec_folder": "001-holyarrs-code-skill/008-build-test-repin-recipes",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "build test repin recipes",
+      "phase 8 build test repin recipes",
+      "holyarrs add strings recipe",
+      "holyarrs page and browser test recipe",
+      "holyarrs held back feature recipe",
+      "holyarrs release move recipe",
+      "build test repin recipes plan",
+      "holyarrs build test repin recipes plan",
+      "build test repin recipes tasks",
+      "holyarrs build test repin recipes tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "test",
+      "repin",
+      "recipes",
+      "phase",
+      "holyarrs",
+      "strings",
+      "recipe",
+      "page",
+      "browser",
+      "held",
+      "back",
+      "feature"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/context/decisions/shared-decisions.md",
+      "ROUTER.md"
+    ],
+    "entities": [],
+    "causal_summary": "The build and release references state the rules but a builder still has to assemble each recurring change by hand",
+    "created_at": "2026-12-29T17:44:57Z",
+    "last_save_at": "2026-12-30T07:00:18.191Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:95945a2cb97e162d7b6cb26f6af69d248936bf3fdd0d77b85d7ac58e9c8eab89",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "828916da6de13e560119c4d258ea1cf71e7610c379e3e9a80bd9ce540a592191",
+      "plan.md": "ec8f45f9b44a2defdab65f81fcc03ab4ca48177eb4380a79a95b5a1864536503",
+      "tasks.md": "fb9f206c5ba28d6b4229caa0f9d4787b80f67db70d2de27c393c4f0f72b3bc2d",
+      "implementation-summary.md": "02d1743da05a48327a51a9ca645944b97edea7a620a93e9650962c9dfcb32f84"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

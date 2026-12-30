@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "003-fork-agents-file/002-skeleton-and-discovery",
+  "spec_folder": "003-fork-agents-file/002-skeleton-and-discovery",
+  "parent_id": "003-fork-agents-file",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "fork AGENTS file",
+      "fork rule file discovery",
+      "phase 2 skeleton and discovery",
+      "fork AGENTS file plan",
+      "fork rule file discovery plan",
+      "skeleton and discovery plan",
+      "fork AGENTS file tasks",
+      "fork rule file discovery tasks",
+      "skeleton and discovery tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "fork",
+      "agents",
+      "file",
+      "rule",
+      "discovery",
+      "phase",
+      "skeleton",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/README.md",
+      "fork/repin.sh",
+      "specs/003-fork-agents-file/002-skeleton-and-discovery/implementation-summary.md"
+    ],
+    "entities": [],
+    "causal_summary": "Code, tools and specs stand in one repository (shared decision 139)",
+    "created_at": "2026-12-29T17:44:14Z",
+    "last_save_at": "2026-12-30T07:00:27.432Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:31bb3c34f72cf4c9f24079f5104406253cae8519b0f6c7ff3b421d20e7966707",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "01dfb59fc513947e400cf5d0ab06a8d0e75337c72b501ae9906bd41a5dcbec9a",
+      "plan.md": "98f0400ff5314723b4c759860c2b481de7970334eb47ee44333c4256ae348a29",
+      "tasks.md": "56a5a8c6ebad541f4eb8b2c93d34afc3549e54be8f2cb0269e48fabddefacc97",
+      "implementation-summary.md": "2026d198ff41e70af1498dee89dace218732555e36a61a0f94f63d93dbdf28c5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

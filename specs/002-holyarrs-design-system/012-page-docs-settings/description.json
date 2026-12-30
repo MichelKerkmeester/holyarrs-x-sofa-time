@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/012-page-docs-settings",
+  "description": "Phase 12: page-docs-settings",
+  "keywords": [
+    "phase",
+    "page-docs-settings"
+  ],
+  "lastUpdated": "2026-12-29T17:45:13.908Z",
+  "specId": "012",
+  "folderSlug": "page-docs-settings",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

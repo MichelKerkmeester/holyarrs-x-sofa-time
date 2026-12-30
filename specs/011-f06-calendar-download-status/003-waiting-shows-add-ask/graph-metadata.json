@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/003-waiting-shows-add-ask",
+  "spec_folder": "011-f06-calendar-download-status/003-waiting-shows-add-ask",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "waiting shows add ask",
+      "calendar waiting show path",
+      "phase 3 waiting shows add ask",
+      "waiting shows add ask plan",
+      "calendar waiting show path plan",
+      "phase 3 waiting shows add ask plan",
+      "waiting shows add ask tasks",
+      "calendar waiting show path tasks",
+      "phase 3 waiting shows add ask checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "waiting",
+      "shows",
+      "ask",
+      "calendar",
+      "show",
+      "path",
+      "phase",
+      "plan",
+      "tasks",
+      "checklist",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A show that a person follows but does not have in the Library arrives from `waitingEpisodes` with a zero `titleid`",
+    "created_at": "2026-12-29T18:23:39Z",
+    "last_save_at": "2026-12-30T07:01:01.881Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cc89ac7578cc5530f844c68f55424dd6e0adf5d6a133f112f36f05dc127b436f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a78ac545370986b02987eca85e6a398f2ede8f75d8cd1944aff26c4909ce7e37",
+      "plan.md": "d3decb8d53cca7e05a705ce30f6a26d240b2916d22f2493c44872a53b546b5c7",
+      "tasks.md": "cb7adacbe675d67cc102d5c4cc4faea7a00294f2e90118d7404c6e4ad21466f1",
+      "implementation-summary.md": "dc04d6d2a057dfb69ccd5f03b7d2844c4170b4ef98eaecc5cde455b3b98a36cf"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

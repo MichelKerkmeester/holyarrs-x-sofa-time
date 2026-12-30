@@ -1,0 +1,235 @@
+# Shared decisions for the ten features
+
+These hold for every feature spec. A spec that finds one of them wrong says so with file and line, and does not work around it.
+
+## 1. Our migrations run in their own series
+
+HolyArrs applies only migrations whose number is higher than the highest one in the database (`app/backend/internal/core/database/migrate.go`, function `plan`). It refuses two files with one number (function `loadMigrations`). Release 1.4.22 ends at 0291, and upstream added nine main migrations between 1.4.12 and 1.4.22.
+
+So our files cannot stand in `migrations/main`:
+
+- With the next free number, a newer release brings the same number. After renumbering, an existing database skips the upstream file or runs ours twice.
+- With a high number such as 9001, an existing database skips every later upstream migration.
+
+Decision: our tables get their own folder `migrations/fork/` with its own bookkeeping table, for example `fork_schema_migrations`. That series runs after the main series, on the same `holyarrs.db`, with the same backup and checks. Feature 1 builds this first, as its own phase. Every other feature with a table depends on that phase.
+
+## 2. One feature defines each table
+
+| Tables | Defined by | Read by |
+|---|---|---|
+| Fork migration series | Feature 1, first phase | 4, 5, 7, 8, 10 |
+| Own plays and hidden plays | Feature 1 | 2, 3, 4, 5, 8, 9, 10 |
+| Watchlist, lists, list items and list sharing | Feature 4 | 2, 5, 8, 10 |
+| Import runs, used for undo | Feature 5 | 1, 4, 7 |
+| Personal ratings | Feature 7 | 5, 8, 9, 10 |
+| Favourites and profile settings | Feature 8 | 2, 10 |
+| Stored month summaries | Feature 9 | 8, 10 |
+| Everything for public profiles and following | Feature 10 | none |
+
+A feature that needs a column in the table of another feature names it as a request to that feature.
+
+## 3. Rules that hold everywhere
+
+- A title is keyed by kind and TMDB id, so it can be tracked while it is not in the Library. Shows without a TMDB id need an answer in feature 1, and the others follow it.
+- Tracking never starts a download.
+- Every table with a person in it is cleared in `accounts/store_delete_person.go`.
+- Every route has a permission, a scope, a part owner and a Kid account rule. A route without a permission is for the owner only.
+- Every screen works in light and dark, on desktop and phone, and right to left.
+- New files are better than edits in upstream files, because each edited upstream file can conflict on a move to a newer release. Each spec lists the upstream files it must edit.
+- Our own words avoid the words HolyArrs bans in the app (`app/backend/cmd/holyarrs/words_test.go`), such as Activity, Discover, Collections and Series. The concept page uses some of them, so name the screen differently.
+
+## 4. Who builds the shared screens parts
+
+- **Marking parts:** feature 1 builds the tick, the date sheet, the question about earlier episodes and the Undo toast as parts that can be used again, and uses them on the show cards in the Library and on its own history page.
+- **Title page:** feature 2 owns every change to `TitlePage.svelte` and the buttons there. It uses the marking parts of feature 1 and builds no second version. Feature 1 does not touch the title page.
+- **Rewatch:** a second play of the same item is a new row in the own plays. Feature 1 offers it in its API from the first version.
+- **Lists button and heart:** feature 2 places them, with the routes of features 4 and 8.
+- **Menu:** features 3, 4, 8 and 9 each add one entry to the menu. They add it in their own phase and name the order: Up next, Lists, then the profile entries.
+
+## 5. Rows that came from an import
+
+The own plays, list items and ratings each have a nullable `import_run_id`. The feature that defines the table adds that column from the start, without a foreign key, because feature 5 comes later. Undo of an import deletes by that id.
+
+## 6. Decisions after the review of all specs
+
+These win over any spec, over `phases.json` and over a fix that a reviewer proposed.
+
+1. **Feature that defines, wins.** The spec that creates a table, route, function or screen part owns its exact form. Every other spec quotes that form.
+2. **Numbers of fork migrations.** Files are named `<next>_<name>.sql`. `<next>` is the first free number in `migrations/fork/` when the phase is built. No spec fixes a number, except `0001` for the first file. A check finds a file by its name, like `*_user_lists.sql`.
+3. **Import column.** It is called `import_run_id` everywhere, INTEGER, nullable, without a default and without a foreign key. NULL means added by hand. It exists on `user_plays`, `user_lists`, `user_list_items` and `user_ratings`. Undo deletes the items of the run first, then a list of the run only when it has no items left.
+4. **Import functions.** Phase `010/confirmed-import-job` adds the import and undo functions for plays and lists, in new files in the package that owns the table. For ratings it uses the functions of `012/ratings-table-store` as they are.
+5. **Import states.** The tables of `010/import-run-ledger` keep their state lists. A run makes one row for each of the four parts, and a part that was not chosen is `skipped`. There is no state `partly_done` and no state `off`. The page works out "partly done" from the parts. The preview answer is defined once, in `010/preview-api`, with `allowed` and an entry per part. The upload answer is the one of `010/sofa-time-reader`.
+6. **Play routes.** `POST /api/v1/my/plays` always answers 201 with `ids`, `title_id` and `watched_at`, from its first phase. One episode goes in `season` and `episode`. The list `episodes` comes in phase `006/dates-and-month-api`, and `006/episode-tick` sends one episode. DELETE answers 204 without a body. PUT answers `id` and `watched_at`.
+7. **Watch time.** `user_plays` has no `watch_ms`. Hours come from the running time in the Library or from TMDB and are marked as an estimate. The profile, the month and the year show them.
+8. **Own and synced plays together.** `006/synced-join-and-dedupe` owns `monthOwnPlays`, `monthEntry` and an exported read for many titles at once that other packages use. Display numbers come from the item numbers in `mediafiles`, because `mediaservers` may not import `shows`.
+9. **Marking parts.** `plays.ts`, `plays.svelte.ts` and `PlayTick.svelte` of feature 1 are the only client, state and tick. Feature 1 exports all of them from `lib/mediafiles/index.ts`. Feature 2 and others make no second version.
+10. **Files at their limit.** `accounts/scopes.go` and `core/parts/table.go` have exactly 800 lines and the check allows no more. New routes go in new files with their own `init()`, as `core/parts/table_my.go` already does.
+11. **Plugins.** The phase that adds a route also adds it to the closed list in `accounts/plugin_scopes.json`, and runs `TestEveryRouteMappedOrClosedForPlugins`.
+12. **Release gate in the Calendar.** The API sends no `gate_reason`. The words come from `gate_driver` and the date.
+13. **Code skill name.** The folder is `fork/sk-code--holyarrs` and the link `.skilled/skills/local-sk-code--holyarrs`. The `name` inside `SKILL.md` is `sk-code-holyarrs`, with single hyphens, as the skill of the Transcriber does. No phase runs the packaging check that compares the name with the folder. Checks use the scripts of the skill itself and not `compiled-route.cjs`.
+14. **Design system check.** The command is `node design-system/scripts/check.mjs` from the repository root. No npm script is added and no file of HolyArrs is edited. The division of parts over layers is the one of `002/part-docs-atoms` and `002/part-docs-organisms`.
+15. **One visibility setting.** Feature 8 starts with `profile_settings`. Phase `015/visibility-settings-api` takes those choices over into the parts of feature 10, never wider than they were. From then on the parts decide everywhere, also for `GET /api/v1/users/{id}/profile` and for hidden titles, and the old switches make way for a link to the new page.
+16. **Later features hook in themselves.** When a list is deleted, when somebody is blocked or when a title is hidden, the phase of feature 10 that needs it adds the call in the older code, in the same transaction. Older features build nothing for it in advance.
+17. **Audiences.** `this_server` means every signed-in person who is not a Kid, also somebody whose follow request waits or was declined. A list leaves the server only when both the lists part and that list are open to everyone. Making something less visible deletes or replaces what was already sent.
+18. **Not found.** Every lookup of a handle or a person gives the same 404 for unknown, private, blocked, removed and Kid.
+19. **Hosted copy.** `015/hosted-copy-and-outbox` owns the messages to the online service and the routes for preview, publish, delete and public lists, for lists and for profile parts. Publish takes `scope`, `list_id` and `preview_hash` and answers 202 with `state`, `outbox_id` and `preview_hash`. The later blocked phases copy that form.
+20. **Copy of a public list.** `POST /api/v1/my/lists/copy` is built in `015/public-lists-screen`, in the package that owns the lists. It copies only a list the person may see.
+21. **Picking people for a list.** `GET /api/v1/my/lists/people` gives id, shown name and picture of active adults. It is refused for Kids and never gives a sign-in name.
+22. **Existing pictures of people.** `GET /api/v1/users/{id}/avatar` stays as HolyArrs has it. No phase changes it.
+23. **Commands.** Checks run from the root of the clone with paths relative to it, and a path with brackets or parentheses is quoted. Pictures are the four PNG files per page that the design system names.
+24. **Places on the title page.** `007/download-labels-check-releases`, the first phase of feature 2, adds three named places to `TitlePage.svelte`: `firstScore`, `titleActions` and `titleExtras`, each an optional Snippet. The routes pass content into them, so `lib/discover` imports nothing from a later module. Features 7 and 10 use only these places, add no other one, and name that phase as a dependency.
+25. **Tick with other content.** `PlayTick.svelte` of feature 1 has optional `pending` and `ontick`. Without them it uses the store of feature 1. Feature 3 passes them and uses the calls in `plays.ts`, without its own client.
+26. **Titles outside the Library.** `TargetPlays.svelte` of `006/marks-outside-library` is placed on the title page by `007/mark-watched-sheet`, which therefore depends on that phase.
+27. **Menu under Your stuff.** As the pictures of the concept page show: Watch, Lists, Calendar, Profile. Requests stays where HolyArrs has it. There is no entry for the month: that page is Viewing activity and stands under Profile. Each phase that adds an entry updates `src/routes/(frame)/nav.test.ts`. The number in `appframe.spec.ts` is a count of waiting requests and does not change.
+28. **Message keys.** The prefix of a message file is spelled as the phase that creates the file spells it. The import page uses `historyimport.`. A key is added once, by the phase that first shows it.
+29. **The concept page wins over a simpler build.** A spec does not turn the behaviour of the concept page around because another way is easier to build.
+30. **Download of a movie is one tap.** The tap adds the movie at once with the saved choices, as the concept page says. Then the sheet opens with quality, Start looking and Undo. A change in the sheet saves on the title that now exists. Undo uses the existing route that removes a title, and only while no file and no download exists for it. There is no waiting time before the add.
+31. **Manage moves into Profile.** `013/manage-into-profile` builds it. Every entry that stands under Manage today stays reachable in at most one tap more. The phone tab and its sheet go only in that phase, after the entries are on the profile page.
+32. **Who sees Viewing activity.** The person only, until that person changes it. The page has the choice "Visible to" and Edit profile has the switch. Both change the same setting.
+33. **Exact days.** `014/month-read-api` reads the plays per day from `plex_playbacks` for the linked accounts of the person when playback monitoring is on, next to the own plays. Without monitoring it uses the last watched date, and the page says that rewatches and exact days may be missing. One play that stands in both counts once, with the rule of `006/synced-join-and-dedupe`.
+34. **Counting episodes.** New screens count aired episodes outside the specials. The marks on Library cards that HolyArrs shows today keep counting the episodes in the Library. No phase changes them until the owner decides. A new screen that shows such a count says "aired" where the two can differ.
+35. **History switch at import.** After a sign-in on the import page the switch "Bring in what I watch elsewhere" of that person goes on, as the concept page says, and the page tells it.
+36. **Question about earlier episodes.** It comes at every tick of a later episode, also from `PlayTick.svelte`. `006/mark-controls-and-sheets` wires it. `PlayTick` also has an optional `readonly`, from `006/episode-tick`. `updatePlay` stands in `plays.ts` of feature 1.
+37. **Own marks without watch history.** Up next shows the rows it gets, also while watch history is off. The empty screen comes only when there are no rows.
+38. **Profile page.** It holds a link to Still to rate with its number and a shelf with favourites, and every poster says whether the title is on the server.
+39. **Readers for lists.** `015/visibility-settings-api` adds one exported reader for the lists of a person, `requests.ListsOfPerson`, with its type, in a new file in the package that owns the lists. All phases of topic 015 use it.
+40. **Form of the places on the title page.** `firstScore` is `Snippet<['chips' | 'tiles' | 'list' | 'mono']>` and comes first in the score row, also when no other score exists. `titleActions` and `titleExtras` are plain Snippets. The first phase of feature 2 names where each one is drawn.
+
+## 7. Decisions after the review per topic
+
+These win over section 6 where the two differ.
+
+41. **The pictures count.** What a picture of the concept page shows is part of the order, also when no sentence names it. A phase that leaves something out says so with the reason, and only for something that HolyArrs cannot do.
+42. **No history gets lost.** Add a rewatch only adds a play. Change date on a synced play adds an own play and hides the synced one with `hidden_before` = now. Unticking a whole show or season with plays asks first, and one Undo brings back every play with its date.
+43. **Link at every moment.** A play, hide or list item gets `title_id` when it is saved, and also through a trigger after INSERT and after UPDATE on `titles`. Imports do the same.
+44. **Aired.** An episode counts as aired when its air day is known and not after today. Season and show marks, progress and "finished" use aired episodes only. A season is finished for the score question when every episode is watched and no episode is still to come.
+45. **One reader for everything a person watched.** `006/synced-join-and-dedupe` exports, next to the read for given titles, a reader that lists all watched titles of a person: own and synced, hidden rows applied, in and out of the Library, and the Kodi plays for the owner. Topics 008, 012, 013, 014 and 015 use it and merge nothing themselves.
+46. **Days follow the clock of the viewer.** Month reads take a time zone. No page groups by UTC day.
+47. **Backup.** The first run of our own migrations makes a backup when the database already held data, whatever the fork version is.
+48. **`PlayTick`** also has an optional `pressed`, and `ontick` gets the chosen episodes after the question about earlier ones. The caller then does the saving, the message and the Undo.
+49. **Watchlist.** It is made by itself at the first read of the lists of a person. A watched title is only hidden there and never deleted, so the title page deletes nothing. Its shown name is a message key.
+50. **Shared lists.** Picked people can see the list and add titles. Everything else stays with the owner. Kids cannot be picked.
+51. **Order with hidden rows.** Saving an order takes the ids the person can see. Hidden rows keep their place.
+52. **Import.** Episodes and movies are separate choices and counts. A run can be stopped. The person finds the latest run back. Titles without an id are looked up by name and year: one hit counts, more than one goes to the chooser. The run keeps its missing titles for Download what is missing. The watch history switch only concerns Simkl and Trakt, not a file. Ratings from Simkl are read when its API gives them.
+53. **Cover.** The cover is the backdrop of one of the person's favourites, kept as kind and TMDB id in `profile_settings`. There is no upload, no table `user_covers` and no crop screen. Every spec that names those drops them.
+54. **What others see.** Edit profile has five switches: Favourites, Shared lists, Totals and level, Viewing activity and Scores. `profile_settings` holds them, all off except Favourites and Shared lists as the picture shows. Topic 015 takes them over once, for everybody, in its own migration.
+55. **Going private and blocking.** Going private closes every part for good, ends all follows in both directions and is not undone by the takeover. The block check stands inside the shared functions that decide who sees a part, and works for every person who has a follow row, also a private one.
+56. **Imported plays** count in totals and on the profile. They never show as new activity. Titles that left the Library stay visible and are marked as not on the server.
+57. **Route for people on a title.** `GET /api/v1/title-people/{kind}/{tmdb_id}`. The old path makes the server stop at the start.
+58. **Both title addresses.** `/title/...` and `/library/{id}` draw the same page. Every part that a later feature adds is passed from both.
+59. **Recommend** goes only to people who follow each other. The received ones stand under Recommended to you on the Following page.
+60. **Hosted people.** Find people shows no Follow, list or copy action for a person on another server unless a phase builds that action for hosted people. A cache of remote profiles never uses `public_copy`.
+61. **Playback rows.** A row of `plex_playbacks` counts as watched when at least 80 percent was played, and rows of one person and item that together make one viewing count once. Shows group by `title_id`, else by the part of the stored title before the dot.
+62. **Month and year.** The month is worked out live. A stored month is used only when its sources are gone. Finished months are stored by a job, and again before playback is cleared or watch history goes off. A limited view never writes one. Wrapped exists for finished months and for the year.
+63. **Every new page** gets a row in the screen owners, and its phase runs `go test ./internal/core/parts`. A new job kind gets a pool. A new upload path gets a row in `ownLimit` in `cmd/holyarrs/httpguard.go`.
+64. **Own repository around the fork.** `001/scaffold-surface-detection` makes `fork/` a small local git repository without a remote, that ignores `holyarrs/`. The code skill, `fork/AGENTS.md`, `fork/README.md` and the check scripts are kept there. It is never pushed.
+65. **Checks of the code skill.** Only its own scripts. No phase runs `--fix` of a script in `.skilled`, no hub guard and no leaf manifest.
+66. **Rule files.** A tool must really load `fork/AGENTS.md`. The phase tests it by starting each tool in the repository root and asking which rule files it loaded.
+67. **Keep up to date in the Calendar.** Episodes, albums and movies each use their own route. The phase reads the route first.
+68. **Phone tab bar changes once.** The pictures show Explore, Watch, Lists, Calendar and Profile. `013/manage-into-profile` makes that change for all of them at once. Until then new pages stand in the menu sheet, and no other phase touches the bar. Home, Library, Search and Requests then leave the bar and stay one tap away on the profile page. This waits for a yes of the owner. Without it, Profile takes the place of Manage and the rest of the bar stays.
+69. **`ProfilePlays`** of `006/synced-join-and-dedupe` is the reader of decision 45: own, synced and Kodi plays, hidden rows applied, in and out of the Library, with the time zone and bounds the caller gives. Topics 008, 012, 013, 014 and 015 call it by that name.
+70. **Columns of `profile_settings`:** `user_id`, `show_favourites`, `show_lists`, `show_totals`, `show_activity`, `show_scores`, `cover_kind`, `cover_tmdb_id`, `updated_at`. There is no `visibility`. `013/profile-tables-cleanup` defines them. Favourites and lists are on by default, the rest is off.
+71. **"Visible to" on Viewing activity** is built in `014/your-month-screen` and changes `show_activity`. That phase depends on `013/profile-edit-view-api`. Topic 015 turns it into a link to its page.
+72. **Import parts are five:** episodes, movies, Watchlist, lists and ratings. A run makes one row for each. This replaces "four" in decision 5.
+73. **Two repositories** (replaced by decision 139)**.** The code skill stands in the repository of `fork/`, the app in the repository root. A rule to change them together means in the same piece of work, not in one commit.
+74. **Undo keeps the origin.** An Undo of an untick or of a changed score puts back the row as it was, with its `import_run_id`.
+75. **Release.** All specs stand on HolyArrs 1.4.26 (decision 130). Its newest migration is 0338. The test results in `baseline-1.4.22` are from the release before.
+76. **No recipe per feature** in the code skill. A feature adds what it teaches to the general recipes and references of topic 001. No spec names a file `feature-NN` there, and none runs `validate_skill_package.py`.
+77. **Undo with origin.** The save of a play or a score takes an optional `import_run_id`. The server accepts it only when that run belongs to the same person, else it answers 400. The answers give the id with each own play and score, and every Undo sends it back.
+78. **Groundwork first.** The first phases of every feature wait for `001/citation-checker-and-final-pass` and `002/maintenance-release-gate`.
+79. **Question about earlier episodes.** `006/mark-controls-and-sheets` owns it. `PlayTick` takes an optional `episodes` with air days, and reads them itself when they are absent. It also has an optional `inlineQuestion` for the title page.
+80. **`TargetPlays`** has a form with only the list of seasons. The title page uses that form beside its own Mark watched button.
+81. **One check for others.** Every value about a person that another person can see goes through `PartVisible`, the hidden titles and the delay of a day, on every route: totals, days, scores, lists, favourites, cover, title people, recommend and Calendar. A person who looks at the own profile as others do gets the answer of an adult on this server who does not follow. The sign-in name is never shown.
+82. **Takeover.** It takes every active adult, also one without a row in `profile_settings`: no row means Favourites and lists on, the rest off.
+83. **Cover after a lost favourite.** The settings answer gives no cover when that title is no longer a favourite, and saving then works.
+84. **What is sent without a press.** Only the publish route sends something new. Taking something away goes by itself: turning watch history off, hiding a title, narrowing an audience, blocking, going private and a person who is removed. Such a send may only leave things out or mark a title as not on the server. It never adds a title, a play or a score that was not published before. All other changes wait until the person presses Publish again.
+85. **One parts file for the fork.** A folder may hold 25 files that are no tests, and `core/parts` has 22. All new routes of all topics go in one file, `core/parts/table_fork.go`, with one `init()` per topic. `006/fork-migration-series` makes it empty, every phase with a route extends it. No spec names another new `table_<name>.go` there. When it nears 800 lines, a second one, `table_fork_2.go`, follows.
+86. **Key group per route.** Every phase that adds a route adds its line to `internal/ai/mcpkeys/testdata/route-groups.txt` and says which group and why. Reading is `see`, taking away is `delete`, and marking, rating and list work never falls into the group for settings by accident. It also writes the summary and the answers in `openapi.json`.
+87. **Kid and hidden part are two things.** The age limit (`view.Max`) decides what a Kid sees, also for a title without a known rating. A hidden part only hides the kinds of that part. No spec uses `view.Limited()` to mean Kid. Topics 008, 012 and 014 follow topic 006.
+88. **`ProfilePlay`** also has `Own` (made in HolyArrs), `Imported`, source numbers for `Season` and `Episode`, and `TitleID` 0 for a title outside the Library or removed. `ProfilePlays` takes an optional title key, so that a title page reads only that title. A nil time zone means UTC and never crashes.
+89. **Same tick twice.** The server guards it: a new own play of the same person and the same episode or movie within two minutes answers with the play that exists. "Watched again" with an own date is not held back.
+90. **New page, new pictures.** A phase that adds a route to the app adds its folder, pictures and `pages.json` entry as topic 002 describes. A phase that adds a part to `lib/ui` adds its layer line and preview.
+91. **Exports.** Topic 009 exports `ListDownload` and `ListCover` from `lib/requests/index.ts`. Others only import them.
+92. **Question with yes and no** uses `ask()`. `Confirm.svelte` asks for the password and is only for that.
+93. **Kids and shared lists.** A Kid neither shares a list nor sees one shared with them. This completes decision 50.
+94. **`upstream`.** The fork has the public repository as `upstream`, only for fetching. Pushing there is switched off. A work copy without it says so and stops.
+95. **The takeover never opens more.** `show_activity` showed only the days. It is not mapped to the part `watched`, which starts at only me. A person opens it with an own choice.
+96. **Refresh of the design system** is one step that `002/maintenance-release-gate` defines: manifest, part pages, links and pictures, each with `--apply`, then the list of icons by hand, then `check.mjs`. Every phase that changes the interface names that step once in its last tasks. A new icon also goes into `design-system/assets/icons.md`.
+97. **Title page of the Library.** `library/[id]/+page.svelte` has 782 of 800 lines. `012/score-tile-and-sheet` moves the call of `TitlePage` with its snippets to an own component beside it. Later phases extend that component, not the page.
+98. **One row per play.** `ProfilePlays` gives a row for each play after the merge, so watching something again counts.
+99. **Cover of a list for others.** The cover fields are empty when that title is not among the rows the other person gets.
+100. **Calendar names and the owner switch.** While public profiles are switched off, the Calendar shows the names of followers as HolyArrs does today, and no rule of topic 015 applies there. While they are switched on, a name shows only after that person opened it. The person who switches public profiles on reads that beside the switch. The refusal "owner switch off" of `PartVisible` does not count for `TitleFollowsVisible`.
+101. **Names of scope files.** New files in `accounts/` are called `scopes_<name>.go`.
+
+## 8. CHOICES OF THE OWNER, 2026-12-30
+
+These win over sections 6 and 7.
+
+102. **Phone tabs:** Home, Watch, Lists, Calendar, Profile. Explore, Library, Search and Requests stand on the profile page. This settles decision 68. `013/manage-into-profile` makes the change and no longer waits.
+103. **Aired episodes count everywhere,** also on Library cards. `007/aired-count-everywhere` makes the change. A show in the Library with fewer files than aired episodes is not shown as finished.
+104. **Names in the Calendar** stay hidden until shared while public profiles are on. Decision 100 stands.
+105. **Online service:** `015-f10-public-profiles/context/online-service.md` holds the research and a plan. The four phases of topic 015 stay blocked until the owner chooses from it.
+106. **Dropped shows.** `008/dropped-and-rewatched-shows` owns the table `dropped_titles` (`user_id`, `kind`, `tmdb_id`, `ref`, `dropped_at`, `import_run_id`), its routes and the action. A dropped title leaves Up next, "Not watched in a while" and the main groups of My TV shows, where it stands under Dropped. History, scores, lists and downloads stay. Marking an episode by hand brings it back. Playback on a linked server does not.
+107. **Watching again.** A finished show returns to Up next when the person watches an episode of it again: the next episode after the newest play, until the end or until the person drops it. The same phase owns this rule.
+108. **Day in the month.** A press on a day in `014/your-month-screen` shows what was watched that day.
+109. **Month and year picker** in the date sheet of `006/mark-controls-and-sheets`, for every place that uses the sheet.
+110. **Question for a score** comes right after the tick of a movie, or of the last aired episode of a finished season, also for people without a linked account. For playback on a linked server it still comes at the next visit. It never comes for a mark of many titles at once, nor during an import.
+111. **Request what is missing.** One press on a list requests every movie that is not on the server and may be requested. It first says how many, respects limits and rights, and shows the result per title. `009/watchlist-ui-and-download` or its neighbour owns it.
+112. **Messages in the bell** for a follow request, an accepted request and a recommended title: `015/profile-messages`. Each kind can be switched off. No message for a declined request, a block or an unfollow.
+113. **Kids may share Wrapped images.** The specs stay as they are on this point.
+114. **Sofa Time format** stands in `010-f05-import-history/context/sofa-time-format.md`. `010/sofa-time-reader` is no longer blocked. Parts of the import are now also favourites and dropped shows.
+115. **Levels and badges are wanted,** in the way Sofa Time does it: a level with a name and a picture sign, a bar with the percent, and a count of badges out of 60 on the profile. The level grows ever slower: about 5,200 episodes with 540 movies gives level 19 to 20. This replaces the 130 points per level of the mockup numbers, which were only an example. A badge shows the date it was reached. `013/badge-moments` owns the date and a short message when a new badge or level is reached. An import gives one summary, never sixty messages. Each person can switch levels and badges off for themselves. No ranking of people against each other, no loss of level, no streak that punishes a missed day.
+116. **HolyArrs CLI and its skill** (topic 005). The program `holyarrs-cli` and the skill `sk-cli--holyarrs` stand in `fork/`, beside the code skill. With them an AI can do everything in HolyArrs that its person and key may do. The program talks only to the HTTP API with a key, never to the database or files. It works on a released HolyArrs too, and learns the routes of the server it talks to, so new fork routes need no new command. Everyday work has its own short commands, every other route goes through one general command. The groups of `route-groups.txt` decide the care: `see` runs at once, `add` and `control` run when the person asked for that thing, `delete`, `settings`, `approve`, `plugins` and `admin` first show a plan and need a yes. The key stands in the keychain or in a private file, and never in output, logs or a command line. The skill for the NAS keeps the server, container and VPN work. This skill does the app.
+117. **The CLI is groundwork,** like the code skill and the design system. Topic 005 is built and checked before the first phase of any feature. This widens decision 78: the first phases of topics 006 to 015 also wait for the last phase of topic 005. No phase of topic 005 waits for a feature. From then on, every feature phase that adds or changes a route also brings the CLI and its skill up to date in the same piece of work: the place of the route, a short command when people will use it often, the reference and a test. A check fails when a route has no place.
+118. **Goals.** Every topic and every phase has a `goal.md` in the form of `sk-create-goal`. The goal of a topic binds its phases. A criterion of a phase is a command or a named result from its own spec.
+119. **Build loop.** One graph loop connects all build phases, in the form of `deep/loop`. A phase starts only when every phase it depends on is verified. At most 3 attempts per phase, then it stops and asks. It waits for a yes of the owner after the groundwork (topics 001 to 005) and after each feature. The blocked phases of the online service are not in it. It starts only when the owner says so.
+120. **Public, except private things.** This replaces the privacy part of decisions 64, 73 and 94, and every text that says the fork stays private.
+    - The specs, the context and the tools in `fork/` (code skill, CLI skill, rules, `repin.sh`) are part of the public repository that holds them. `fork/` is no repository of its own.
+    - the repository root is a public repository of its own, `holyarrs-x-sofa-time`, a fork of HolyArrs with its history and its AGPL-3.0 license. It is ignored by the repository around it, which links to it. `upstream` stays for fetching only. `origin` is our own public fork. Nothing is ever pushed to `upstream`, and no pull request or issue is opened there without a yes of the owner.
+    - Never public: keys, addresses of a home network, personal history, real names of people, `local/`, `specs/z_personal/`, screens of other apps in `context/library/` and `context/holyarrs` (pictures only, the notes may go), and the pictures in `context/library/other-apps`.
+    - Every push first runs a check on private details. The builder commits on the machine. Pushing needs the word of the owner.
+121. **Git skill** (topic `holyarrs-git-skill`): `fork/sk-git--holyarrs`, one skill with two modes. It is groundwork and comes before the CLI, because every later phase commits with it.
+    - **Mode `fork`** for our own public repository `holyarrs-x-sofa-time`: branches, small signed commits per phase, the check on private details before a push, the ruleset of that repository, a repin on a new release with the forced push that only the owner allows, workflows of HolyArrs that stay off, and the order of the two repositories (tools and specs, code).
+    - **Mode `contribute`** for HolyArrs itself, after its `.github/CONTRIBUTING.md`: an issue first, `Refs #n`, the OK of the maintainer before a feature or a big change, one small fix per pull request, a clean branch from `upstream/main` with nothing of our fork in it, its tests, its pull request template and its wording rules. It reads those files again each time and stops when they changed.
+    - An AI may prepare an issue, a branch and a pull request. Posting anything at HolyArrs needs a yes of the owner for that exact text. Only the person agrees to the licence agreement (CLA) and ticks that box. An AI never does.
+    - The skill picks the mode from the remote and the goal of the work, and asks when that is not clear. It never mixes them.
+    - It builds on the general `sk-git` skill of the tooling and repeats none of it.
+122. **No CLI phase waits for a feature.** `005/fork-feature-commands` becomes the recipe, the check and one worked example for how a feature brings its own commands. The commands themselves move to the features: watched marks to `006/personal-plays-api`, Up next to `008/up-next-backend`, lists to `009/list-items-api`, scores to `012/ratings-api`. Every phase with a route has one task for the CLI: the line in `route-places.txt`, a short command when it is used often, the reference and a test.
+123. **Plays without a date.** `user_plays.watched_at` is `''` when no date is known. Such a play counts as watched. It stands in no day, month or feed, is never the newest play, does not end a drop and does not start watching again. It sorts last in the history under "Date unknown". With a synced play of the same item it counts once. Undo writes it back as it was: the write takes `date_unknown: true`, and an absent date still means now.
+124. **`ProfilePlay`** also has `Replayed` (a synced row with two or more plays). `ontick` answers `true` after a save, everywhere.
+125. **When the score question comes:** a tick of a movie, or of the last aired episode of a season that is then complete. Not for a season tick, and not when an older episode fills the gap.
+126. **Finished and files.** A Library card shows the check only when everything aired is watched and is on the server. My TV shows, badges and Up next look only at what was watched.
+127. **Drops.** The title page also offers Drop show. A dropped movie leaves Movies to watch. A drop never takes away a badge. `mediaservers` exports `DroppedKeys(ctx, q, userID)`. Playback that another program reports through the watched route does not end a drop, only a press in the app does.
+128. **Import and lists.** A list whose name exists already is added beside it, with the source in brackets, never merged and never skipped. `listedAt` becomes `added_at`. Favourites of an import stand in `import_run_favourites`, so Undo removes only those.
+129. **Reading is free.** In the CLI every plain read runs at once, also in the groups `settings` and `admin`, and secrets in an answer are hidden. The care of decision 116 is for writes.
+130. **Release 1.4.26.** All specs stand on HolyArrs 1.4.26. Its newest migration is 0338. The question for the password now opens as a pop-up where the person presses.
+131. **Numbers.** On 2026-12-30 the topics got the order of the build: 001 to 005 are the groundwork, 006 to 015 the features 1 to 10. Reports in `context/checks/reviews/` and the research texts still use the old numbers: there 004 to 013 are the features, 014 is the CLI and 015 the Git skill.
+132. **Mockups before screens.** No screen is built before the owner approved its mockup.
+    - After the stop before a feature, the loop first makes the mockups of all phases of that round that change a screen: phone and desktop, light and dark, with the states that matter (empty, loading, error, filled, Kid when it differs). They use the design system, real parts of HolyArrs and made-up data. The pictures of the concept page and `context/holyarrs/` are the start. A phase without a screen says so and needs none.
+    - They stand in one live artifact, private to the owner, with a part per feature and phase. Every proposal has Approve and Decline, a field for notes, its version and its state. Answers are kept in the data of the artifact, so they stay after a reload and the AI can read them.
+    - A declined proposal comes back as a new version that says what changed. A note on an approved one is worked in before the build. A changed mockup needs a new answer.
+    - The answers are copied to `016-build-loop/001-graph/design/decisions.json`. The loop starts the screens of a feature only when every proposal of that round is approved in its newest version. Phases without a screen do not wait for it.
+    - The approved mockup counts as the picture of decision 41. The check after the build compares the screen with it, side by side, on the page of the stop.
+133. **Second import.** A list that an earlier import of the same source made is recognised and only gets what is missing. Decision 128 is for a name that the person used for an own list.
+134. **Badges after an Undo.** Undoing an import also takes back badges and levels that only that import gave. That is the one exception to "no loss of level".
+135. **Own tick during an import.** The question for a score never comes from the import. A tick of the person still asks.
+136. **CLI and changed answers.** A phase that only adds fields to an answer has one small task: the CLI shows the field where it helps, and its test knows it.
+137. **Switch for the score question.** Each person can turn off the question for a score that comes after a finish. The switch is on by default and stands with the personal settings of that person. Off means no question, neither after a tick nor at the next visit. Still to rate and the score tile stay. While it is off no key is stored as asked. `012/rating-prompt` builds it.
+138. **Watched movies in "what is missing".** The press asks first when the list holds movies that are watched and not on the server: it says how many, and offers "Only not watched" as the main choice and "Watched ones too" as the second. Cancel sends nothing. Without such movies there is no extra question. This widens decision 111. `009/watchlist-ui-and-download` builds it.
+139. **One repository, one branch.** Code, tools, specs and our mockups stand together in the public repository `holyarrs-x-sofa-time`, branch `sofa-time`. This replaces what decisions 73, 120 and 121 say about two repositories.
+    - The code of HolyArrs keeps its place at the root: `app/`, `docs/`, `deploy/`, `AGENTS.md` and the rest. Ours are `fork/` (our rules, `repin.sh`, `sk-code--holyarrs/`, `sk-cli--holyarrs/`, `sk-git--holyarrs/`, `holyarrs-cli/`), `design-system/` and `specs/`. There is no folder `fork/holyarrs` any more. Every command runs from the root of the repository.
+    - No file of HolyArrs is edited for this. Our ignore rules stand in `fork/.gitignore` and `specs/.gitignore`. Somebody whose own git settings ignore `/specs` adds `!/specs/` to `.git/info/exclude`.
+    - A move to a new release replays all our commits, the specs included. Our files stand in folders that HolyArrs does not have, so they do not collide.
+    - A contribution to HolyArrs starts from `upstream`, in a work folder of its own, and holds nothing of `fork/`, `specs/` or `design-system/`.
+    - `TestCommentHygiene` of HolyArrs reads every tracked `.go`, `.ts`, `.js`, `.mjs`, `.svelte`, `.py`, `.ps1`, `.sh` and `.yml` file, ours too. Such a file names no AI tool anywhere, and has no date, no `#123` and no em dash in a comment. A script that must name an AI tool is a `.cjs` file or reads the names from a data file.
+    - Never public, as before: pictures of the Mobbin library, `context/inspiration/`, pictures of other apps in `context/library/other-apps/`, home details and logs of the research tooling. Git ignores them.
+    - Research texts and reports keep the old paths. There `fork/holyarrs/` is the root of the repository.
+140. **What stands there from the first publication.** `fork/README.md`, `fork/repin.sh` (it works on the root of the repository and stands in `fork/`), `fork/.gitignore`, `specs/.gitignore` and `specs/`. The phases that name these files extend them.
+    - `.github/README.md` is ours too. GitHub shows it as the front page, so the README of HolyArrs stays as it is. It is the one file of ours in a folder of HolyArrs.
+    - `.skilled` is a link on the machine of a builder and never part of the repository. `/.skilled` stands in `.git/info/exclude`. The skills in `fork/` are the source. A check that needs `.skilled/` runs only on such a machine.
+    - `loop-state.jsonl`, `receipts/` and `.detached/` of the build loop hold paths of one machine, so git ignores them. `approvals.md` and `design/` are tracked.
+    - `ref/` and `reference/` are example copies of other repositories on the machine of a builder. They are never part of the repository, and `.git/info/exclude` lists them.
+141. **The NAS operator lives here too.** On 2026-12-30 the skill `sk-holyarrs-nas` moved from a repository of its own to `fork/sk-holyarrs-nas/`, with its `AGENTS.md`, guides, checks and changelog. It runs a Synology NAS and is no part of the features. Its folder `local/` and the spec folders in `specs/z_personal/` hold details of one home and are ignored by git. The Git skill refuses both in a push. The licence of the skill stays MIT.
+    - `.claude`, `.codex`, `.opencode`, `.pi`, `.skilled` and `.vibe` at the root can be links on the machine of a builder, listed in `.git/info/exclude`. Phase `003/skeleton-and-discovery` checks this before it puts a file of ours in such a folder.
+    - The public pages link the feature post in the HolyArrs community and the concept.
+142. **Folders of the plan.** On 2026-12-30 the topics moved from a track `fork` to `specs/` itself. `specs/context/` leads with `holyarrs/`. A file that serves one topic stands in the `context/` of that topic. `specs/z_personal/` is ignored by git as a whole. Reports in `context/checks/reviews/` and research texts can still describe the older places.

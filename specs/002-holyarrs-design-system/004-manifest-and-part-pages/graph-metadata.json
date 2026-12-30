@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/004-manifest-and-part-pages",
+  "spec_folder": "002-holyarrs-design-system/004-manifest-and-part-pages",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs component manifest",
+      "generate part pages",
+      "phase 4 manifest and part pages",
+      "holyarrs manifest plan",
+      "component pages generator plan",
+      "phase 4 manifest and part pages plan",
+      "manifest and part pages tasks",
+      "component manifest tasks",
+      "phase 4 manifest and part pages tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "component",
+      "manifest",
+      "part",
+      "pages",
+      "phase",
+      "plan",
+      "generator",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs has 91 shared Svelte parts and 43 shared helpers in `app/frontend/src/lib/ui`, but no manifest and no part pages",
+    "created_at": "2026-12-29T17:45:05Z",
+    "last_save_at": "2026-12-30T07:00:21.493Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cc706338d5db21250c7e6e80e057c7cb269ebdd86e46c8aa2a3517208be39923",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "88cbd43d5bf2f88d25cea73d3cc700e8c443cb991c78b2e0bc9da547b5844427",
+      "plan.md": "2f632ea2a52daee3ba15acc8aa4e5114cbb8aa62b15414a71793a22f771ab6bd",
+      "tasks.md": "c969a3a433643462f827a8701a79b15489403889f9fd16838ba90cbd82d36fd4",
+      "implementation-summary.md": "e100e035a03ab2e65c4141f7f99b65208172e4d043d23ec7f22fdef23512cb5a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

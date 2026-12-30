@@ -1,0 +1,18 @@
+{
+  "specFolder": "013-f08-personal-profile/008-edit-profile-screen",
+  "description": "Phase 8: edit-profile-screen",
+  "keywords": [
+    "phase",
+    "edit-profile-screen"
+  ],
+  "lastUpdated": "2026-12-29T18:24:07.304Z",
+  "specId": "008",
+  "folderSlug": "edit-profile-screen",
+  "parentChain": [
+    "fork",
+    "013-f08-personal-profile"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

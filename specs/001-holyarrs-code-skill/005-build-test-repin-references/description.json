@@ -1,0 +1,18 @@
+{
+  "specFolder": "001-holyarrs-code-skill/005-build-test-repin-references",
+  "description": "Phase 5: build-test-repin-references",
+  "keywords": [
+    "phase",
+    "build-test-repin-references"
+  ],
+  "lastUpdated": "2026-12-29T17:44:54.891Z",
+  "specId": "005",
+  "folderSlug": "build-test-repin-references",
+  "parentChain": [
+    "fork",
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

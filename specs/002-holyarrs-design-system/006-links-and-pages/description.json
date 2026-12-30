@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/006-links-and-pages",
+  "description": "Phase 6: links-and-pages",
+  "keywords": [
+    "phase",
+    "links-and-pages"
+  ],
+  "lastUpdated": "2026-12-29T17:45:08.161Z",
+  "specId": "006",
+  "folderSlug": "links-and-pages",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,18 @@
+{
+  "specFolder": "011-f06-calendar-download-status/004-month-view-count",
+  "description": "Phase 4: month-view-count",
+  "keywords": [
+    "phase",
+    "month-view-count"
+  ],
+  "lastUpdated": "2026-12-29T18:23:41.705Z",
+  "specId": "004",
+  "folderSlug": "month-view-count",
+  "parentChain": [
+    "fork",
+    "011-f06-calendar-download-status"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

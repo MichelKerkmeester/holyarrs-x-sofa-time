@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/006-full-guided-page",
+  "spec_folder": "010-f05-import-history/006-full-guided-page",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "full guided page",
+      "phase 6 full guided page",
+      "import history page progress",
+      "full guided page plan",
+      "import history page plan",
+      "full guided page tasks",
+      "import history page tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "full guided page implementation summary"
+    ],
+    "key_topics": [
+      "full",
+      "guided",
+      "page",
+      "phase",
+      "import",
+      "history",
+      "progress",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/010-f05-import-history/006-full-guided-page/tasks.md",
+      "specs/010-f05-import-history/003-guided-preview-shell/tasks.md",
+      "specs/010-f05-import-history/005-confirmed-import-job/tasks.md",
+      "specs/010-f05-import-history/002-preview-api/plan.md",
+      "specs/016-build-loop/001-graph/design/decisions.json",
+      "specs/010-f05-import-history/005-confirmed-import-job/plan.md"
+    ],
+    "entities": [],
+    "causal_summary": "After Phase 5 the backend can run a confirmed import, but the import page only covers the source pick, sign-in and a read-only preview",
+    "created_at": "2026-12-29T18:16:26Z",
+    "last_save_at": "2026-12-30T07:00:58.092Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a412f618177873244e4e0ab6066abd4dc5d8c49ba2c88f801ee5db4253a6e83a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5daa489bfce2037886b944d8c137bea4f9454bc86e3efaab59e2465a5aa7c589",
+      "plan.md": "45ceb2fd034979906705c4a5d11b87f318452bb0b84ef271e05dc1a68f9358f1",
+      "tasks.md": "d57229b50ff622c0970932450c61d1df2b6ad86f599945bac41b747f822c332d",
+      "implementation-summary.md": "a890487a56e21def92b199c2d6574f071e2aa3dd7f3db55157dfd10f961c1178"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

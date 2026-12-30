@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/008-edit-profile-screen",
+  "spec_folder": "013-f08-personal-profile/008-edit-profile-screen",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "edit profile screen",
+      "profile cover and visibility",
+      "phase 8 edit profile screen",
+      "edit profile screen plan",
+      "profile cover crop plan",
+      "phase 8 edit profile screen plan",
+      "edit profile screen tasks",
+      "profile edit form tasks",
+      "phase 8 edit profile screen tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "edit",
+      "profile",
+      "screen",
+      "cover",
+      "visibility",
+      "phase",
+      "plan",
+      "crop",
+      "tasks",
+      "form",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The profile cannot be changed from the profile, has no cover, and the person cannot choose what others see",
+    "created_at": "2026-12-29T18:24:06Z",
+    "last_save_at": "2026-12-30T07:01:10.732Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b5073ddc472bd733a30a56818c3653a6deafc248e8fe88284a23a7c891cf9f16",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7af5e6c94c7e5615aa1b9d81e385b6c74e4b396fe4a9418b5f1e3aded11d7f24",
+      "plan.md": "6acef27dbfbb9da25214f6b7fafd838817f0a52edec94cb236076c8ca1f1ce51",
+      "tasks.md": "4ec4b1caea21c1727e5c854d0c421f75c4acfe7b78036b89e5afc33a63616849",
+      "implementation-summary.md": "9f1815168aa4db5a6368130110eca1df9b28ad2f98ac3bafef236c04de0ab396"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

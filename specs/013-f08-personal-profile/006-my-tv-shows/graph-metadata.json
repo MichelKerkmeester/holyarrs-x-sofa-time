@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/006-my-tv-shows",
+  "spec_folder": "013-f08-personal-profile/006-my-tv-shows",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "my tv shows",
+      "profile shows grouping",
+      "watched shows in progress waiting finished",
+      "phase 6 my tv shows",
+      "my tv shows plan",
+      "profile shows grouping plan",
+      "phase 6 my tv shows plan",
+      "my tv shows tasks",
+      "profile shows grouping tasks",
+      "phase 6 my tv shows tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "shows",
+      "profile",
+      "grouping",
+      "watched",
+      "progress",
+      "waiting",
+      "finished",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The profile does not say which shows the person is watching, how far they are or what comes next",
+    "created_at": "2026-12-29T18:24:03Z",
+    "last_save_at": "2026-12-30T07:01:09.838Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:23e20d715b24e96ec09c4293cebe43dc3a5900f802e4ed62ec2ee2c2f5a44a54",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0c5d08a05d712bd877a8f642bc9f8014e928005dfa91939ee8c08367fa2f2a40",
+      "plan.md": "a5b6fe73784930cb77ab57e25d7aa62e7a10a1f14105b7f2a34782b8edfc28d3",
+      "tasks.md": "d596cc431f1bfa5c6007dfd1d3d772895d1d2f94c6d61633ed8023603da9699a",
+      "implementation-summary.md": "02a89b4fa2564165713aed6b2e42b531b3961e03ccea957b890cf8c10aee55d2"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

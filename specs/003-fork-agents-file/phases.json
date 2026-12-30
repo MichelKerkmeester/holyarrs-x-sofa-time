@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "skeleton-and-discovery",
+    "title": "Fork rule file and discovery",
+    "goal": "Claude Code, Codex, OpenCode, Pi and Vibe started in the repository root load AGENTS.md and fork/AGENTS.md through four tracked root files that HolyArrs does not have, and no file of HolyArrs changes.",
+    "files": [
+      "fork/AGENTS.md",
+      "fork/README.md",
+      "fork/write-tool-rules.cjs",
+      "CLAUDE.md",
+      "AGENTS.override.md",
+      "opencode.json",
+      ".vibe/hooks.toml"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/scaffold-surface-detection"
+    ],
+    "tests": [
+      "bash fork/repin.sh status",
+      "git status --porcelain",
+      "git diff --quiet 1.4.26 -- app docs deploy AGENTS.md",
+      "node fork/write-tool-rules.cjs --check",
+      "codex debug prompt-input x | grep -q 'HolyArrs fork rules'",
+      "claude -p '/context' | grep -q 'CLAUDE.md'",
+      "opencode debug config | grep -q 'fork/AGENTS.md'",
+      "node fork/write-tool-rules.cjs --hook | grep -q 'HolyArrs fork rules'",
+      "manual: in a temporary repository, the unsafe cases of write-tool-rules.cjs print STOP, --check finds a stale copy and a release with a CLAUDE.md gives COLLISION",
+      "manual: start claude, codex, opencode, pi and vibe and ask which rule files each loaded"
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "carry-over-upstream-rules",
+    "title": "Carry over upstream technical rules",
+    "goal": "fork/AGENTS.md carries the upstream technical rules with corrected paths, commands and scope notes, with part owners in core/parts/table_fork.go and a route-groups.txt line and openapi.json summary and answers for every new route.",
+    "files": [
+      "fork/AGENTS.md",
+      "CLAUDE.md",
+      "AGENTS.override.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "003/skeleton-and-discovery"
+    ],
+    "tests": [
+      "npm --prefix app/frontend ci",
+      "npm --prefix app/frontend run build",
+      "go vet ./...",
+      "go test -tags structure ./app/backend/tools/structurecheck",
+      "go test ./app/backend/cmd/holyarrs -run TestNoBannedWords",
+      "npm --prefix app/frontend run check",
+      "npm --prefix app/frontend run lint",
+      "npm --prefix app/frontend run test",
+      "node fork/write-tool-rules.cjs && node fork/write-tool-rules.cjs --check",
+      "git status --porcelain -- app docs deploy"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "add-fork-rules",
+    "title": "Fork-only rules and addenda",
+    "goal": "fork/AGENTS.md carries the fork-only rules for privacy, repin steps, the own migration series, spec folders, path quoting including folder paths with spaces, commits and the final checks block.",
+    "files": [
+      "fork/AGENTS.md",
+      "fork/README.md",
+      "CLAUDE.md",
+      "AGENTS.override.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "003/carry-over-upstream-rules"
+    ],
+    "tests": [
+      "node fork/write-tool-rules.cjs && node fork/write-tool-rules.cjs --check",
+      "bash fork/repin.sh status",
+      "git status --porcelain -- app docs deploy",
+      "! rg -n \"later pull request\" fork/README.md",
+      "rg -n \"AGENTS.md\" fork/README.md fork/AGENTS.md",
+      "test -e fork/repin.sh && test -e AGENTS.md && test -e 'app/frontend/src/routes/(frame)/settings-content.css'"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "activate-skill-pointers",
+    "title": "Activate skill and design pointers",
+    "goal": "fork/AGENTS.md points at the live code skill and design system folders built by topics 001 and 002 instead of conditional fallback wording.",
+    "files": [
+      "fork/AGENTS.md",
+      "CLAUDE.md",
+      "AGENTS.override.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "003/add-fork-rules"
+    ],
+    "tests": [
+      "test -f .skilled/skills/local-sk-code--holyarrs/SKILL.md",
+      "test -f fork/sk-code--holyarrs/SKILL.md",
+      "test -f design-system/START.md",
+      "node design-system/scripts/check.mjs",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .",
+      "node fork/write-tool-rules.cjs && node fork/write-tool-rules.cjs --check",
+      "rg -n \"local-sk-code--holyarrs|design-system/START.md\" fork/AGENTS.md",
+      "git status --porcelain -- app docs deploy"
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "check-agents-paths",
+    "title": "Consistency check and finish",
+    "goal": "A small script proves after every repin that every path, command and link named by fork/AGENTS.md still resolves and the code of HolyArrs has no open change.",
+    "files": [
+      "fork/check-agents-paths.sh",
+      "fork/AGENTS.md",
+      "fork/README.md",
+      "CLAUDE.md",
+      "AGENTS.override.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "003/activate-skill-pointers"
+    ],
+    "tests": [
+      "node fork/write-tool-rules.cjs && node fork/write-tool-rules.cjs --check",
+      "bash fork/check-agents-paths.sh",
+      "manual: temporary rules files with a missing path, command, npm script, make target and Go folder each exit 1 and name the item",
+      "bash fork/repin.sh status",
+      "git status --porcelain -- app docs deploy"
+    ],
+    "size": "small"
+  }
+]

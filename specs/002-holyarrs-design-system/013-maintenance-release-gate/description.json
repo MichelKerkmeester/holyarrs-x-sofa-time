@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/013-maintenance-release-gate",
+  "description": "Phase 13: maintenance-release-gate",
+  "keywords": [
+    "phase",
+    "maintenance-release-gate"
+  ],
+  "lastUpdated": "2026-12-29T17:45:14.819Z",
+  "specId": "013",
+  "folderSlug": "maintenance-release-gate",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

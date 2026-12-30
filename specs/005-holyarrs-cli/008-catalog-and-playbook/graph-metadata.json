@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/008-catalog-and-playbook",
+  "spec_folder": "005-holyarrs-cli/008-catalog-and-playbook",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "catalog and playbook",
+      "phase 8 catalog and playbook",
+      "catalog and playbook plan",
+      "catalog and playbook tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "catalog and playbook implementation summary"
+    ],
+    "key_topics": [
+      "catalog",
+      "playbook",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "ref/transcriber-cli/manual-testing-playbook/conversations/status.md"
+    ],
+    "entities": [],
+    "causal_summary": "The safety of the skill rests on what an AI does, which unit tests cannot show",
+    "created_at": "2026-12-30T05:29:01Z",
+    "last_save_at": "2026-12-30T07:00:35.482Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e69486296f65af167de8d9723b7f0dfe9d3d81c8db3a401d0511b2520258a21f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "26cd9764ba82b188a30392d8c161ab52eb505dae3e0439de0b6675119f5ec312",
+      "plan.md": "ab4cada6545edca63cd7261ff0d5af97b9e6a3a367ba168a711aa7236467cb61",
+      "tasks.md": "ce2ea51089aee0d428d4169d1d616092669858a82b0fd355d0c7ecde263b2d25",
+      "implementation-summary.md": "aa95e585d10602c4d863b20f5cff37e16ff238ddaf0de762a3101e4250e0fd09"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

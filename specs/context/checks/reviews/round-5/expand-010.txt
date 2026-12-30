@@ -1,0 +1,44 @@
+I refined all five build phases (002 to 006). Strict validation passes on each with 0 errors and 0 warnings. Nothing was built and no app tests ran.
+
+**One choice to confirm:** the question now comes only for something finished in the last 30 days. Without a limit, a person with years of history would be asked on every old title page. Older items stay in Still to rate.
+
+## Most important improvements per phase
+
+| Phase | Improvement |
+|---|---|
+| 002 Table and store | A bad import batch writes nothing, and the write paths are now named. |
+| 003 API | Kid filtering uses the existing `KidAllowed`, and saving rules for notes and two tabs are stated. |
+| 004 Tile and sheet | A save cannot wipe a note that has not loaded. Delete has Undo, a typed note is not lost by accident, and the scores work by keyboard. |
+| 005 Still to rate | A failed lookup no longer reads as "nothing to rate". One press never overwrites a score from another tab, a saved row leaves without recomputing the list, and all page texts are written out. |
+| 006 Question | The 30-day limit, never on top of another dialog, late or failed reads ask nothing, and screen reader naming. |
+
+I also made each poster and name in Still to rate a link to its title page.
+
+## Mistakes repaired
+- **Kids could lose their own scores.** `KnownRating` never asks TMDB. For a title outside the Library, an expired cache would have hidden the score and refused a new save.
+- **A browser test could not pass.** It expected a signed-out visitor to see a title page, but the app sends them to sign-in.
+- **An older Undo could overwrite a newer score**, also from the alerts list.
+- **Work was done twice.** Still to rate had its own 24-hour cache beside the Explore cache that already holds the same data.
+- **"Show more" broke on long lists.** It always asked from position 6.
+- **Ten buttons would not fit narrower windows.** They now show only where the list is at least 820px wide.
+
+## Ideas for the owner
+1. Ask people who only mark by hand too; today they need a linked account before the question ever appears.
+2. Add a way to Rating history on desktop; the pictures give only the phone a button.
+3. Ask right when the last episode or movie is ticked, not at the next visit to the title page.
+4. Add a per-person switch to turn the question off.
+5. After a phone save in Still to rate, offer the next title straight away.
+
+## For other topics
+- **`004/synced-join-and-dedupe`:** state that `ProfilePlay.Season` and `Episode` are source numbers, not display numbers. Still to rate compares them with TMDB episodes. Also state that a removed title gets `TitleID` 0.
+- **`011/own-profile-first-cut`:** the "Profile" breadcrumb on Still to rate leads to "not found" until that phase builds `/profile`.
+
+## What I did not check
+- I read the notes for your three folders but opened only a few of the reference screens.
+- I did not check the new texts against the banned-words test.
+- I did not check which test helper can give a person a linked account, which the question's browser test needs.
+- I did not check whether the Explore cache drops entries under a very large history.
+- Other topics I only searched for shared names, not read in full.
+- I changed the question's goal line in `phases.json` and the parent `spec.md`, but did not validate the parent folder.
+
+Git shows no changes for these edits because your global ignore file excludes `/specs`.

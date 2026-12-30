@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/010-marks-outside-library",
+  "description": "Phase 10: marks-outside-library",
+  "keywords": [
+    "phase",
+    "marks-outside-library"
+  ],
+  "lastUpdated": "2026-12-29T18:16:09.855Z",
+  "specId": "010",
+  "folderSlug": "marks-outside-library",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

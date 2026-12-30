@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/002-download-labels-check-releases",
+  "description": "Phase 2: download-labels-check-releases",
+  "keywords": [
+    "phase",
+    "download-labels-check-releases"
+  ],
+  "lastUpdated": "2026-12-29T18:16:35.649Z",
+  "specId": "002",
+  "folderSlug": "download-labels-check-releases",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill",
+  "spec_folder": "004-holyarrs-git-skill",
+  "parent_id": null,
+  "children_ids": [
+    "004-holyarrs-git-skill/001-research-holyarrs-git-skill",
+    "004-holyarrs-git-skill/002-skill-skeleton-and-modes",
+    "004-holyarrs-git-skill/003-private-details-check",
+    "004-holyarrs-git-skill/004-fork-mode",
+    "004-holyarrs-git-skill/005-contribute-mode",
+    "004-holyarrs-git-skill/006-playbook-and-final-pass"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs git skill phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "git",
+      "skill",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-holyarrs-git-skill/goal.md",
+      "002-skill-skeleton-and-modes/goal.md",
+      "003-private-details-check/goal.md",
+      "004-fork-mode/goal.md",
+      "005-contribute-mode/goal.md",
+      "006-playbook-and-final-pass/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "Our fork becomes public as one repository that holds code, tools and specs, and some fixes may go to HolyArrs",
+    "created_at": "2026-12-30T05:35:14Z",
+    "last_save_at": "2026-12-30T07:01:27.519Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:e58e377ef865a1ab459af0e679117c7175bf9b570a9b973d3cc8ddef4073e855",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ceee88c62347202ae4121eb510c79b68ae9fcc484f34bb69a87dc678e8040c79"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

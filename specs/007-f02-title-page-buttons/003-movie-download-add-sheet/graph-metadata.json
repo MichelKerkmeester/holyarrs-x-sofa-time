@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/003-movie-download-add-sheet",
+  "spec_folder": "007-f02-title-page-buttons/003-movie-download-add-sheet",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "movie download button",
+      "movie add sheet",
+      "download when released",
+      "looking for a release",
+      "on server save to device",
+      "movie download add sheet plan",
+      "movie download five states plan",
+      "one tap add movie undo plan",
+      "movie download add sheet tasks",
+      "movie download button checklist",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "movie",
+      "download",
+      "button",
+      "sheet",
+      "released",
+      "looking",
+      "release",
+      "server",
+      "save",
+      "device",
+      "plan",
+      "five"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The movie title page still shows the phase 2 two-state words on a round action, has no single component for Downloading progress, Looking for a release or On server with Save to device, and adds a movie through the full dialog with no one-tap add and no Undo after the add",
+    "created_at": "2026-12-29T18:16:35Z",
+    "last_save_at": "2026-12-30T07:00:41.598Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7411a79bd34c08dd5dbe5b7e13e201f07ef40aaa27510f51c42e6d31cca19141",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2361ccc261091a828efd53f18b0f351a593f6b90e957f890aa0bbe831e882215",
+      "plan.md": "60294eb399e5cbc21bac3fe996a382e2021475d26ef7ade1ef52abdbabf8c4b7",
+      "tasks.md": "714d77be797c7a835443b876599ef07a901fe4d99251c07f766650a09d365631",
+      "implementation-summary.md": "c3bd0c612a89d036eb857b41a7ba1a21319daf46c0955e5ecbfa780cf913c8a2"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

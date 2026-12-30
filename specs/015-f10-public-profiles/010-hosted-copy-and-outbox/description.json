@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/010-hosted-copy-and-outbox",
+  "description": "Phase 10: hosted-copy-and-outbox",
+  "keywords": [
+    "phase",
+    "hosted-copy-and-outbox"
+  ],
+  "lastUpdated": "2026-12-29T18:31:10.546Z",
+  "specId": "010",
+  "folderSlug": "hosted-copy-and-outbox",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

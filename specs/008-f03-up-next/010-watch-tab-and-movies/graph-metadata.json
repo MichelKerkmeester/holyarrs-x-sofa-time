@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "packet_id": "008-f03-up-next/010-watch-tab-and-movies",
+  "spec_folder": "008-f03-up-next/010-watch-tab-and-movies",
+  "parent_id": "008-f03-up-next",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "watch tab and movies",
+      "phase 10 watch tab and movies",
+      "watch tab and movies plan",
+      "watch tab and movies tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "watch tab and movies implementation summary"
+    ],
+    "key_topics": [
+      "watch",
+      "tab",
+      "movies",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "entities": [],
+    "causal_summary": "After phases 002 to 009 the Watch page shows no movie from the Watchlist, and its header cannot download the missing seasons, check releases, or set lists and favourite",
+    "created_at": "2026-12-29T20:23:28Z",
+    "last_save_at": "2026-12-30T07:00:50.050Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6e5e01b8db0475f654418f1588b5fb9eee4aeb37188175aba7a5bdd7b402fc68",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4ae0e0727fb2faa8b0c457161ab54b9d704208adff6d252df556cfd2f269eec9",
+      "plan.md": "338a79bbdc8b145c25ebf0c124d7f96ad182daf413e32c3c1132f6156afa5cb0",
+      "tasks.md": "94fdd4c0578b33204182e02ef5e5ce84c527fa801ae3c71a088f98ec3d0e44c6",
+      "implementation-summary.md": "9deb9b0005473dc470c64a5dc7959cc804b3f1280c6dccb6a132136d80342de6"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

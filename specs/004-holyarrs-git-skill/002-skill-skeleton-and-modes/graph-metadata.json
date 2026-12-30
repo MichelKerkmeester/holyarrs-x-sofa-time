@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/002-skill-skeleton-and-modes",
+  "spec_folder": "004-holyarrs-git-skill/002-skill-skeleton-and-modes",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill skeleton and modes",
+      "git skill phase 2",
+      "skill skeleton and modes plan",
+      "skill skeleton and modes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "skill skeleton and modes implementation summary"
+    ],
+    "key_topics": [
+      "skill",
+      "skeleton",
+      "modes",
+      "git",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/README.md",
+      "specs/.gitignore",
+      "ROUTER.md"
+    ],
+    "entities": [],
+    "causal_summary": "No skill says how work is committed and pushed, or keeps work for HolyArrs apart from work for our fork",
+    "created_at": "2026-12-30T05:40:31Z",
+    "last_save_at": "2026-12-30T07:00:30.219Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9378c4299d71e17ce78676f3dca0642b683e5fdb1858ce2198ce773e926bffa1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6d3a0701e0149c181e3a6545872187f6f101c5b04b25b7a81713e33c994e50c8",
+      "plan.md": "59f4d28545d7ab244767bb901b8829fd1b06e068f395f8b24960a84a35a24b80",
+      "tasks.md": "42089a7fc9cfbcb90bddf0b1ca3ee6ab4e741bd598d0ccdbf8b2f16a0b3f9641",
+      "implementation-summary.md": "e88a2d2cb4aeddd76d7382e76953bec643ee915f98027d24b73413d7370feac5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

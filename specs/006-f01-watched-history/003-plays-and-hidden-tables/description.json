@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/003-plays-and-hidden-tables",
+  "description": "Phase 3: plays-and-hidden-tables",
+  "keywords": [
+    "phase",
+    "plays-and-hidden-tables"
+  ],
+  "lastUpdated": "2026-12-29T18:16:05.780Z",
+  "specId": "003",
+  "folderSlug": "plays-and-hidden-tables",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,16 @@
+{
+  "shots/import-d1.jpg": "guided-preview-shell",
+  "shots/import-p1.jpg": "guided-preview-shell",
+  "shots/i-code-d.jpg": "guided-preview-shell",
+  "shots/i-code-p.jpg": "guided-preview-shell",
+  "shots/i-file-d.jpg": "sofa-time-file-picker",
+  "shots/i-file-p.jpg": "sofa-time-file-picker",
+  "shots/import-d2.jpg": "run-control-and-missing",
+  "shots/import-p2.jpg": "run-control-and-missing",
+  "shots/i-run-d.jpg": "run-control-and-missing",
+  "shots/i-run-p.jpg": "run-control-and-missing",
+  "shots/i-done-d.jpg": "full-guided-page",
+  "shots/i-done-p.jpg": "full-guided-page",
+  "shots/i-match-d.jpg": "match-chooser",
+  "shots/i-match-p.jpg": "match-chooser"
+}

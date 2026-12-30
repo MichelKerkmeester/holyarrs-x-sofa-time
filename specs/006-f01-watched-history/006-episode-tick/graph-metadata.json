@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/006-episode-tick",
+  "spec_folder": "006-f01-watched-history/006-episode-tick",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "episode tick",
+      "play tick show card",
+      "mark episode watched",
+      "phase 6 watched history",
+      "episode tick plan",
+      "play tick plan",
+      "phase 6 watched history plan",
+      "episode tick tasks",
+      "play tick tasks",
+      "phase 6 watched history tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "episode",
+      "tick",
+      "play",
+      "show",
+      "card",
+      "mark",
+      "watched",
+      "phase",
+      "history",
+      "plan",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "A show in the Library draws its episode cards in `SeasonFolds.svelte` on the title page (`app/frontend/src/lib/shows/SeasonFolds.svelte:96-106`) and in `EpisodeList.svelte` through `ShowPage.svelte` for a show without a TMDB id (`ShowPage.svelte:583`)",
+    "created_at": "2026-12-29T18:16:07Z",
+    "last_save_at": "2026-12-30T07:00:38.471Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f8de0b800317c1a60456d9d885e7ce9ef9a9f1e26ce541b96aa10e39cb5bc8fe",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7688b83df2d249af506d87f7e222846416b4f1feadcd95dfadabddf482ce961f",
+      "plan.md": "578f73347043517c852d30e6660835bd1cd38972d959994d120202d661264ced",
+      "tasks.md": "42f1cdd047e4cea111224b05a0f48b5a6fc331a71debf68f43abfcb75e7538a1",
+      "implementation-summary.md": "de1d058bf17d28243835624bc11396416a3458914c96caecd9702a81418782f9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

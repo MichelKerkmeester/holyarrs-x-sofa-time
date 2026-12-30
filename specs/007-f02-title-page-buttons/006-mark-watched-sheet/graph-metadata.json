@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/006-mark-watched-sheet",
+  "spec_folder": "007-f02-title-page-buttons/006-mark-watched-sheet",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "mark watched sheet",
+      "title page mark watched button",
+      "mark watched episode ticks",
+      "phase 6 title page buttons",
+      "mark watched sheet plan",
+      "title page mark watched plan",
+      "episode tick catch up plan",
+      "mark watched sheet tasks",
+      "title page mark watched tasks",
+      "mark watched episode ticks tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "mark",
+      "watched",
+      "sheet",
+      "title",
+      "page",
+      "button",
+      "episode",
+      "ticks",
+      "phase",
+      "buttons",
+      "plan",
+      "tick"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/context/decisions/review-notes.md"
+    ],
+    "entities": [],
+    "causal_summary": "The title page shows no Mark watched button",
+    "created_at": "2026-12-29T18:16:37Z",
+    "last_save_at": "2026-12-30T07:00:44.090Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ab491cadeff9ec4c09ea8f0089417ed26d3afadc372f5b16d1c103e3d3cf20e2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3424d3bd4c1a433d708dfdb82f0f21cf46546d7d1e010c2152563849b63d0120",
+      "plan.md": "9d963274ee2b73dcbc524720f0a8938b942089df20d3bde0528d287751a987d9",
+      "tasks.md": "6a835b71e15b83f0d8da72d0f72b09f79516a63aa42cf9ab784a3b5e337ff9d1",
+      "implementation-summary.md": "b7a0744729adc16b7f262111cb0e432a8d333e705fb8753a8ecb6216269fe26e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

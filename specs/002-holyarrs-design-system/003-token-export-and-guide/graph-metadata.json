@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/003-token-export-and-guide",
+  "spec_folder": "002-holyarrs-design-system/003-token-export-and-guide",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "export holyarrs tokens",
+      "holyarrs token guide",
+      "phase 3 token export and guide",
+      "token export plan",
+      "holyarrs tokens json schema",
+      "phase 3 token export and guide plan",
+      "token export tasks",
+      "holyarrs token guide tasks",
+      "phase 3 token export and guide tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "export",
+      "holyarrs",
+      "tokens",
+      "token",
+      "guide",
+      "phase",
+      "plan",
+      "json",
+      "schema",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs keeps every theme value in one 696-line `tokens.css` with light, system-dark, dark, alias and look selector blocks",
+    "created_at": "2026-12-29T17:45:04Z",
+    "last_save_at": "2026-12-30T07:00:21.068Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7de6283b5860d54ccab0f96548163c695b6f8ffc827525ecb0563f22003c7f14",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "207b3c0eaf05593dda043071b55bbe8b112ea0c87d97f2438446c2de40677fa0",
+      "plan.md": "f0d35ecc61de44afaeb9ac2bb5ed09596bbd35c68e104e0536753526b2a2a018",
+      "tasks.md": "b30663af6d02a644081a8036a1515f538bde29eba74f13dabf77e2027eeca4d9",
+      "implementation-summary.md": "4f2bb80059d1e28ceae888ad1266f38daaa15ebc5b7393467788c5e5716e50bc"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/011-page-docs-main",
+  "spec_folder": "002-holyarrs-design-system/011-page-docs-main",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "main page docs",
+      "holyarrs page documentation",
+      "page doc screenshots",
+      "main page docs plan",
+      "page docs main implementation",
+      "main page picture plan",
+      "main page docs tasks",
+      "page docs main checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "main",
+      "page",
+      "docs",
+      "holyarrs",
+      "documentation",
+      "doc",
+      "screenshots",
+      "plan",
+      "implementation",
+      "picture",
+      "tasks",
+      "checklist"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has 47 rendered pages outside Settings, and none has a written page document or a captured picture set in the design system",
+    "created_at": "2026-12-29T17:45:12Z",
+    "last_save_at": "2026-12-30T07:00:24.418Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:596cfda886cf3f0eea61e397663af4053232ec85b877ba1e60fcafdee6894010",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e4ede74caf2aee2435e4367bc1b5d9ac909db7e6efa2d1c9345fb2830ee51b97",
+      "plan.md": "bc313a32b7cb4b59cdf9de66064d9751f07b29457caedcc7571c9b2c2dc155f0",
+      "tasks.md": "0c6df4c5cc43e54a4e733385d8704598a6a21bbf861a3371d88eef6b85d6ad1d",
+      "implementation-summary.md": "704956e7507fd5da07fda0349356e81ef312362e7f71e561039c93ebd4ab86a5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

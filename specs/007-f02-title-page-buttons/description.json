@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons",
+  "description": "Title page buttons",
+  "keywords": [
+    "title",
+    "page",
+    "buttons"
+  ],
+  "lastUpdated": "2026-12-29T17:12:02.841Z",
+  "specId": "005",
+  "folderSlug": "f02-title-page-buttons",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

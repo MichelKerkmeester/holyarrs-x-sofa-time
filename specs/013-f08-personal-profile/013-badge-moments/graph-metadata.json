@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/013-badge-moments",
+  "spec_folder": "013-f08-personal-profile/013-badge-moments",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "badge moments",
+      "phase 13 badge moments",
+      "badge moments plan",
+      "badge moments tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "badge moments implementation summary"
+    ],
+    "key_topics": [
+      "badge",
+      "moments",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "Phase 010 works everything out again at each view",
+    "created_at": "2026-12-30T05:23:11Z",
+    "last_save_at": "2026-12-30T07:01:13.412Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:66293f7061f94da9d5a381082baa0883ed952508a2ad9065312a64ae992d9f13",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e4aea658ee9d85e266d542328b14b241eaad57b441bab9339759daaa3a43fe65",
+      "plan.md": "3c48b713a65801534a0c89e2adec85d1908029bd914134a6e6dfd7b9764a06d6",
+      "tasks.md": "a77b528d9bc1b9559f7d4097a245da39692a3e7b5551b869b31d943726475698",
+      "implementation-summary.md": "0fb93441e48582baedf2ff7ad55b9620ef96211e1e2286e50f8b968a701ceefa"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

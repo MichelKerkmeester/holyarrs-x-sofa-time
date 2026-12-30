@@ -1,0 +1,18 @@
+{
+  "specFolder": "005-holyarrs-cli/001-research-holyarrs-cli",
+  "description": "Phase 1: research-holyarrs-cli",
+  "keywords": [
+    "phase",
+    "research-holyarrs-cli"
+  ],
+  "lastUpdated": "2026-12-30T05:23:51.347Z",
+  "specId": "001",
+  "folderSlug": "research-holyarrs-cli",
+  "parentChain": [
+    "fork",
+    "005-holyarrs-cli"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,18 @@
+{
+  "specFolder": "010-f05-import-history/004-import-run-ledger",
+  "description": "Phase 4: import-run-ledger",
+  "keywords": [
+    "phase",
+    "import-run-ledger"
+  ],
+  "lastUpdated": "2026-12-29T18:16:26.130Z",
+  "specId": "004",
+  "folderSlug": "import-run-ledger",
+  "parentChain": [
+    "fork",
+    "010-f05-import-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

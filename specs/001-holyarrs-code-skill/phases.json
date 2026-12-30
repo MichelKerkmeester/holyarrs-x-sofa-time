@@ -1,0 +1,276 @@
+[
+  {
+    "slug": "scaffold-surface-detection",
+    "title": "Scaffold and surface detection",
+    "goal": "The private HOLYARRS skill root keeps its single-hyphen name, is tracked in the repository, and its own probes detect HolyArrs work. Hub route visibility is blocked on compiled-route support.",
+    "files": [
+      "fork/sk-code--holyarrs/SKILL.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/README.md",
+      "fork/sk-code--holyarrs/graph-metadata.json",
+      "fork/sk-code--holyarrs/scripts/detect-workspace-surface.cjs",
+      "fork/sk-code--holyarrs/scripts/check-file-labels.cjs",
+      "fork/sk-code--holyarrs/changelog/README.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.0.0.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+      "fork/sk-code--holyarrs/benchmark/README.md",
+      "fork/sk-code--holyarrs/benchmark/reports/README.md",
+      ".skilled/skills/local-sk-code--holyarrs (local link to fork/sk-code--holyarrs, never committed)"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "! test -e fork/.git && test -n \"$(git ls-files fork/sk-code--holyarrs/SKILL.md)\" && git check-ignore -q .skilled/skills/local-sk-code--holyarrs && git diff --quiet 1.4.26 -- app/backend app/frontend docs deploy AGENTS.md .gitignore && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs .",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs ."
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "backend-references",
+    "title": "Backend references",
+    "goal": "A builder can read cited backend rules for modules, stores, migrations, routes, jobs, accounts, outbound and structure checks.",
+    "files": [
+      "fork/sk-code--holyarrs/references/backend-modules-and-borders.md",
+      "fork/sk-code--holyarrs/references/backend-store-sql-and-transactions.md",
+      "fork/sk-code--holyarrs/references/backend-migrations-and-snapshots.md",
+      "fork/sk-code--holyarrs/references/backend-routes-permissions-scopes.md",
+      "fork/sk-code--holyarrs/references/backend-jobs-and-events.md",
+      "fork/sk-code--holyarrs/references/backend-accounts-and-kids.md",
+      "fork/sk-code--holyarrs/references/backend-outbound.md",
+      "fork/sk-code--holyarrs/references/backend-tests-and-structure-checks.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.1.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/scaffold-surface-detection"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"app/backend/internal|tools/structurecheck|0338\" .skilled/skills/local-sk-code--holyarrs/references/backend-{modules-and-borders,store-sql-and-transactions,migrations-and-snapshots,routes-permissions-scopes,jobs-and-events,accounts-and-kids,outbound,tests-and-structure-checks}.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/references/backend-{modules-and-borders,store-sql-and-transactions,migrations-and-snapshots,routes-permissions-scopes,jobs-and-events,accounts-and-kids,outbound,tests-and-structure-checks}.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "frontend-references",
+    "title": "Frontend references",
+    "goal": "A builder can read cited frontend rules for modules, state, routes, i18n, tokens, RTL, accessibility and tests.",
+    "files": [
+      "fork/sk-code--holyarrs/references/frontend/architecture-and-modules.md",
+      "fork/sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "fork/sk-code--holyarrs/references/frontend/traps-and-release-moves.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.2.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/scaffold-surface-detection"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"structure-graph|page-words|pack-lang|tokens.css\" .skilled/skills/local-sk-code--holyarrs/references/frontend/*.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/references/frontend/*.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "build-test-repin-references",
+    "title": "Build test and repin references",
+    "goal": "A builder can read cited rules for build, tests, browser tests, generated files, repairs and private-surface discovery.",
+    "files": [
+      "fork/sk-code--holyarrs/references/build-and-run.md",
+      "fork/sk-code--holyarrs/references/testing.md",
+      "fork/sk-code--holyarrs/references/structure-checks.md",
+      "fork/sk-code--holyarrs/references/browser-tests.md",
+      "fork/sk-code--holyarrs/references/generated-files.md",
+      "fork/sk-code--holyarrs/references/backend-repin-and-release-move.md",
+      "fork/sk-code--holyarrs/references/repin-and-release-moves.md",
+      "fork/sk-code--holyarrs/references/private-surface-setup.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.3.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/scaffold-surface-detection"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n -- \"-tags structure|make test|precompress|phone-audit|repin.sh\" .skilled/skills/local-sk-code--holyarrs/references/*.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/references/*.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "backend-and-shared-recipes",
+    "title": "Backend and shared recipes",
+    "goal": "A builder has copy-ready recipes for the recurring backend changes.",
+    "files": [
+      "fork/sk-code--holyarrs/recipes/add-a-table-and-migration.md",
+      "fork/sk-code--holyarrs/recipes/add-a-route-and-permission.md",
+      "fork/sk-code--holyarrs/recipes/add-a-job-kind.md",
+      "fork/sk-code--holyarrs/recipes/add-an-event.md",
+      "fork/sk-code--holyarrs/recipes/add-an-outbound-call.md",
+      "fork/sk-code--holyarrs/recipes/add-a-kid-check.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.4.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/backend-references"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"tableOwner|RoutePerms|store_delete_person|baseline-migrations\" .skilled/skills/local-sk-code--holyarrs/recipes/*.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/recipes/*.md",
+      "rg -q 'plugin_scopes.json' fork/sk-code--holyarrs/recipes/add-a-route-and-permission.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "frontend-recipes",
+    "title": "Frontend recipes",
+    "goal": "A builder has copy-ready recipes for the recurring frontend changes.",
+    "files": [
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-module.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-messages.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-state.md",
+      "fork/sk-code--holyarrs/recipes/frontend/change-token-or-rtl.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-ui-part.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-test.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.5.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/frontend-references"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"index.ts|messages/en|playwright|structure-graph\" .skilled/skills/local-sk-code--holyarrs/recipes/frontend/*.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/recipes/frontend/*.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "build-test-repin-recipes",
+    "title": "Build test and repin recipes",
+    "goal": "A builder has recipes for strings, pages with browser tests, held-back features and release moves.",
+    "files": [
+      "fork/sk-code--holyarrs/recipes/add-strings.md",
+      "fork/sk-code--holyarrs/recipes/add-a-page-and-test.md",
+      "fork/sk-code--holyarrs/recipes/add-a-held-back-feature.md",
+      "fork/sk-code--holyarrs/recipes/move-to-a-newer-release.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.6.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/build-test-repin-references"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"server-words|page-words|held_features|repin.sh\" .skilled/skills/local-sk-code--holyarrs/recipes/*.md",
+      "rg --files-without-match '\\[SOURCE: .+:[0-9]+(-[0-9]+)?\\]' fork/sk-code--holyarrs/recipes/*.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "checklists-templates-playbook",
+    "title": "Checklists templates and playbook",
+    "goal": "A builder can follow short checklists, copy tiny templates and run manual playbook scenarios.",
+    "files": [
+      "fork/sk-code--holyarrs/assets/checklists/backend-change-checklist.md",
+      "fork/sk-code--holyarrs/assets/checklists/frontend-change-checklist.md",
+      "fork/sk-code--holyarrs/assets/checklists/frontend-verify-checklist.md",
+      "fork/sk-code--holyarrs/assets/checklists/build-test-checklist.md",
+      "fork/sk-code--holyarrs/assets/checklists/new-feature-checklist.md",
+      "fork/sk-code--holyarrs/assets/checklists/repin-checklist.md",
+      "fork/sk-code--holyarrs/assets/templates/route-handler.md",
+      "fork/sk-code--holyarrs/assets/templates/store-function.md",
+      "fork/sk-code--holyarrs/assets/templates/migration.sql",
+      "fork/sk-code--holyarrs/assets/templates/module-test.md",
+      "fork/sk-code--holyarrs/assets/templates/frontend-route-page.md",
+      "fork/sk-code--holyarrs/assets/templates/frontend-test-plan.md",
+      "fork/sk-code--holyarrs/assets/templates/playwright-project-snippet.ts",
+      "fork/sk-code--holyarrs/manual-testing-playbook/frontend/routing-and-recipes.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/frontend/verification-and-phone.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/backend/backend-change-recipes.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/build-test-repin/routing.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/build-test-repin/build-and-test.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/build-test-repin/repin-conflict-abort.md",
+      "fork/sk-code--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/SKILL.md",
+      "fork/sk-code--holyarrs/changelog/v0.1.7.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/backend-and-shared-recipes",
+      "001/frontend-recipes",
+      "001/build-test-repin-recipes"
+    ],
+    "tests": [
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'",
+      "rg -n \"RoutePerms|RouteScopes|ReadRoutes|routeOwners|routePackages|tableOwner|store_delete_person|openapi.json|baseline-migrations\" .skilled/skills/local-sk-code--holyarrs/assets/checklists/*.md",
+      "rg -q -e '\\[SOURCE: app/' -e '\\[SOURCE: docs/' fork/sk-code--holyarrs/assets/checklists/*.md"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "citation-checker-and-final-pass",
+    "title": "Citation checker and final pass",
+    "goal": "The skill checker catches stale or missing citations and the skill's own final checks pass.",
+    "files": [
+      "fork/sk-code--holyarrs/scripts/check-citations.cjs",
+      "fork/sk-code--holyarrs/README.md",
+      "fork/sk-code--holyarrs/SKILL.md",
+      "fork/sk-code--holyarrs/ROUTER.md",
+      "fork/sk-code--holyarrs/graph-metadata.json",
+      "fork/sk-code--holyarrs/changelog/v0.1.8.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/checklists-templates-playbook"
+    ],
+    "tests": [
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs --self-test",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md && echo ok",
+      "SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs . | rg -q '^HOLYARRS$' && SKILLED_ROOT=\"$PWD\" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs . | rg -q 'HOLYARRS'"
+    ],
+    "size": "small"
+  }
+]

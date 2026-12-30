@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/004-personal-plays-api",
+  "description": "Phase 4: personal-plays-api",
+  "keywords": [
+    "phase",
+    "personal-plays-api"
+  ],
+  "lastUpdated": "2026-12-29T18:16:06.367Z",
+  "specId": "004",
+  "folderSlug": "personal-plays-api",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

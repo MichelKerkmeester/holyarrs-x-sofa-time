@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/004-frontend-references",
+  "spec_folder": "001-holyarrs-code-skill/004-frontend-references",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "frontend references",
+      "phase 4 frontend references",
+      "holyarrs frontend rules",
+      "holyarrs svelte i18n messages",
+      "frontend references plan",
+      "holyarrs frontend references plan",
+      "frontend references tasks",
+      "holyarrs frontend references tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "frontend",
+      "references",
+      "phase",
+      "holyarrs",
+      "rules",
+      "svelte",
+      "i18n",
+      "messages",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "ROUTER.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The skill scaffold has no frontend rules",
+    "created_at": "2026-12-29T17:44:52Z",
+    "last_save_at": "2026-12-30T07:00:15.324Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:35c0708c4e48a49ca0c25ad936c70aeb1243fbb733e9b01f57cd99aa938f8c6c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4050891f4170af67b3099053f9a47183661461b234f1b4fb1fba0c7263a4d59b",
+      "plan.md": "e11d7958efb1a4274c3fa3804b18cb594a4a482a2b9b189932063ca98811ebb2",
+      "tasks.md": "2f6b17a845c4de5c58864ea5d00dec8acca061cc0a8ea18fab6e9cd2f4216576",
+      "implementation-summary.md": "e4ce7e62ae99a33cee905457d115bf7af32105c3583189a8c134823fe1d89954"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

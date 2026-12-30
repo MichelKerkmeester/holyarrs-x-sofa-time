@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/008-lists-and-favourite-buttons",
+  "description": "Phase 8: lists-and-favourite-buttons",
+  "keywords": [
+    "phase",
+    "lists-and-favourite-buttons"
+  ],
+  "lastUpdated": "2026-12-29T18:16:39.245Z",
+  "specId": "008",
+  "folderSlug": "lists-and-favourite-buttons",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

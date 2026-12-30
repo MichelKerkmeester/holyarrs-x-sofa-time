@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/005-confirmed-import-job",
+  "spec_folder": "010-f05-import-history/005-confirmed-import-job",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "confirmed import job",
+      "phase 5 confirmed import job",
+      "import history background job",
+      "confirmed import job plan",
+      "import history job plan",
+      "confirmed import job tasks",
+      "import history job tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "confirmed import job implementation summary"
+    ],
+    "key_topics": [
+      "confirmed",
+      "import",
+      "job",
+      "phase",
+      "history",
+      "background",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/010-f05-import-history/005-confirmed-import-job/tasks.md",
+      "fork/repin.sh",
+      "specs/010-f05-import-history/004-import-run-ledger/tasks.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has no import route, import job or run ledger for watch history",
+    "created_at": "2026-12-29T18:16:26Z",
+    "last_save_at": "2026-12-30T07:00:57.963Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:996dc085a09a2a97e525a6e498a461dd74f0f38311a4dfd415eccae0f111ef01",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f144127d44362eda205bbbf21149d109604759e8e7c6f9eeb8f6b45a7423d3f7",
+      "plan.md": "64d15f9a6503b0ff7bf613e819c0c7f2bb26a51a4b48caf1a3b26db4f0cf7320",
+      "tasks.md": "6de57543abbb8585a96ed3dd4c50a83f13a74733a3d173aae3e73d6b006900ba",
+      "implementation-summary.md": "0628076e95d806eedd5f3e0e0f54e1515bbddc30b0f792c75152fab452a651ab"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

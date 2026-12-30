@@ -1,0 +1,17 @@
+{
+  "specFolder": "015-f10-public-profiles",
+  "description": "Public profiles",
+  "keywords": [
+    "public",
+    "profiles"
+  ],
+  "lastUpdated": "2026-12-29T17:12:24.284Z",
+  "specId": "013",
+  "folderSlug": "f10-public-profiles",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

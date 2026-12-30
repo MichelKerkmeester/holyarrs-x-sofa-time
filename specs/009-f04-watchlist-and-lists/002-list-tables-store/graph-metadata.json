@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/002-list-tables-store",
+  "spec_folder": "009-f04-watchlist-and-lists/002-list-tables-store",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "list tables and store",
+      "personal list schema and store",
+      "user_lists migration",
+      "list tables and store plan",
+      "personal list migration and store",
+      "list tables and store tasks",
+      "personal list migration tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "list tables store implementation summary"
+    ],
+    "key_topics": [
+      "list",
+      "tables",
+      "store",
+      "personal",
+      "schema",
+      "migration",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/006-f01-watched-history/003-plays-and-hidden-tables/plan.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has no tables for a Watchlist or personal lists, so no person can keep a list and no title can be stored on one",
+    "created_at": "2026-12-29T18:16:17Z",
+    "last_save_at": "2026-12-30T07:00:52.639Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:26e4dc9a068449cc9f07ada25da120a69ef5f434e9a18ad42933c3942e8086e6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ca5995955f7e13b7c5d8aca7ecbe022073e9d3bc132fe803df74a1f8ab16bdeb",
+      "plan.md": "42aa38cd2e73abbae5ae91417b5f6cc7c4e9688cca2e1bfb85d419f94c07871f",
+      "tasks.md": "3337dae4bf9416771ae721e0ea56f7f6d4054db0aea39b9c1232a762ca04345a",
+      "implementation-summary.md": "9c2405d044c262b5aba5162cf4dbfe408817a6301bba5cc759b34a0d2f129210"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

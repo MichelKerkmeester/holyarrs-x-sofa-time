@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system",
+  "description": "HolyArrs design system",
+  "keywords": [
+    "holyarrs",
+    "design",
+    "system"
+  ],
+  "lastUpdated": "2026-12-29T17:11:55.168Z",
+  "specId": "002",
+  "folderSlug": "holyarrs-design-system",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

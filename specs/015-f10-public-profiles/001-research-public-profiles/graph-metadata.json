@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/001-research-public-profiles",
+  "spec_folder": "015-f10-public-profiles/001-research-public-profiles",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research public profiles",
+      "phase 1 research public profiles",
+      "research public profiles plan",
+      "research public profiles tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research public profiles implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "public",
+      "profiles",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "specs/context/holyarrs/concept/feature-10.md",
+      "specs/001-holyarrs-code-skill/001-research-holyarrs-code-skill/research/lineages/backend/research.md",
+      "specs/001-holyarrs-code-skill/001-research-holyarrs-code-skill/research/lineages/frontend/research.md",
+      "specs/001-holyarrs-code-skill/001-research-holyarrs-code-skill/research/lineages/build-test-repin/research.md",
+      "specs/002-holyarrs-design-system/001-research-holyarrs-design-system/research/lineages/holyarrs-inventory/research.md",
+      "fork/holyarrs/app/backend/internal/discover/calendar.go",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "People cannot share what they watch, and any sharing brings privacy risks",
+    "created_at": "2026-12-29T17:12:24Z",
+    "last_save_at": "2026-12-30T07:01:17.602Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:e3e831f55ece77fa7e346efeccfbc7eea80ff8771c2ea3e26115d7f52cd0c410",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e1e5cb3edb31eed16a3f4751f169c7db28ff34c7d9987541d95ca33893a70b55",
+      "plan.md": "a5252718e39f04ef39ed7e177715ae008b98387b9e6aaa5347c9f84b652bc11d",
+      "tasks.md": "f0046d3b1539b4b79d3db78ca735a290b9c17952cce84ccc521122ffaedb09ba",
+      "implementation-summary.md": "be6cd05e3d5b19f001f40a527915d8a5b6caebbd8106d865fc4cba6fef0f2b14",
+      "research/research.md": "d1af7aa02080ee9c2f57e91d8fef349b98433057c353839ddf9eb697c322ebf9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

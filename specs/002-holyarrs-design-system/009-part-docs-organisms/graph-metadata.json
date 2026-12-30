@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/009-part-docs-organisms",
+  "spec_folder": "002-holyarrs-design-system/009-part-docs-organisms",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "part docs organisms",
+      "phase 9 part docs organisms",
+      "holyarrs organism and skeleton readmes",
+      "design system larger part docs",
+      "part docs organisms plan",
+      "holyarrs organism skeleton documentation plan",
+      "design system large part readme plan",
+      "part docs organisms tasks",
+      "holyarrs organism skeleton readme tasks",
+      "part docs large task checklist",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "part",
+      "docs",
+      "organisms",
+      "phase",
+      "holyarrs",
+      "organism",
+      "skeleton",
+      "readmes",
+      "design",
+      "system",
+      "larger",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "fork/repin.sh",
+      "specs/002-holyarrs-design-system/phases.json"
+    ],
+    "entities": [],
+    "causal_summary": "The web app has 81 root Svelte parts in `app/frontend/src/lib/ui` and 10 loading parts in `app/frontend/src/lib/ui/sk`",
+    "created_at": "2026-12-29T17:45:10Z",
+    "last_save_at": "2026-12-30T07:00:23.981Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:403db5be5045a123136811b41eabc0ee90a3f611f8a033640695ba1a7e3b7b05",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fe3c9085df56392c0e8279323b177b670ea0104cedef719d08e0cf6e5637330a",
+      "plan.md": "d0e8442a36513153e81aedfb19b4200a34eadd3be25fef39558c656b934ce5ab",
+      "tasks.md": "a788af617a982b5e5ff4330e99342805b8623a4cf761e4d46437719eb3cbf68f",
+      "implementation-summary.md": "8433d7a795e9384a3f02c56625a0e7e3c476f86fc4e3e53719a9a1bafd6e3edc"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

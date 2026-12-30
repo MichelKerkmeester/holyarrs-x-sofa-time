@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/001-research-personal-ratings",
+  "spec_folder": "012-f07-personal-ratings/001-research-personal-ratings",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research personal ratings",
+      "phase 1 research personal ratings",
+      "research personal ratings plan",
+      "research personal ratings tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research personal ratings implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "personal",
+      "ratings",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "specs/context/holyarrs/concept/feature-07.md",
+      "specs/002-holyarrs-design-system/001-research-holyarrs-design-system/research/lineages/holyarrs-inventory/research.md",
+      "fork/repin.sh",
+      "research/iterations/iteration-001.md",
+      "research/iterations/iteration-002.md",
+      "fork/holyarrs/go.mod"
+    ],
+    "entities": [],
+    "causal_summary": "A person cannot score what they watched in HolyArrs",
+    "created_at": "2026-12-29T17:12:16Z",
+    "last_save_at": "2026-12-30T07:01:04.599Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:ab515284fc41f76755fd5a895b944065659ba76fae4c99dfbde315e5869e09a4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9a54e6822d15b827e24496789fbd0992bfdc181dbb3a7e53238cc7170509f419",
+      "plan.md": "499756a1a96199dba2f5c6dbb688322c0bf969decd5c0a62237183d2e14243a1",
+      "tasks.md": "e00cfdaebce08214748c2529faa6798707987630224b4f0dc1077317b8132737",
+      "implementation-summary.md": "a4140acb8c2521e0a4909e8e1f0fb7f922a8c90875be70fb717f3061551ed697",
+      "research/research.md": "6929b1781013589ea61e7b1b1bcfbdee6a2211a13de39ce7b7a6f4a6b2ef74c7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

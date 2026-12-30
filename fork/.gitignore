@@ -1,0 +1,7 @@
+# Build output of our own tools
+/holyarrs-cli/bin/
+node_modules/
+__pycache__/
+
+# The real addresses, history and compose file of one home network. Never commit them
+/sk-holyarrs-nas/local/

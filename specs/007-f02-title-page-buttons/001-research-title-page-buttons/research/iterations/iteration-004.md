@@ -1,0 +1,112 @@
+# Iteration 4: What can break: Kid accounts, permissions, watch history off, deleted people and titles, episode order, large libraries and release moves
+
+## Focus
+Round 4 of 5: What can break: Kid accounts, permissions, switched-off watch history, deleted people or titles, episode order, large libraries, and moving the fork to a newer HolyArrs release?
+
+Selected interpretation: find every concrete failure mode in 1.4.22 that affects feature 2's planned title-page controls, data reads and routes, and that changes Phase 4-7 mechanics. No table is defined here; feature 1 owns per-person plays, feature 4 lists, feature 8 favourites.
+
+## Actions Taken
+- Re-read `deep-research-config.json`, the last rows of `deep-research-state.jsonl`, `deep-research-strategy.md`, `findings-registry.json`, `research.md`, `specs/context/decisions/shared-decisions.md`.
+- Read the 1.4.22 Kid gate, permission gate, watch-history switch, delete routes, add-title path, episode-order endpoints and size/structure checks.
+- Checked the existing extension-file patterns for `RoutePerms` and `routeOwners` instead of re-deriving the route rules.
+- Reused the repin, generated-file and test rules from `specs/001-holyarrs-code-skill/001-research-holyarrs-code-skill/research/lineages/build-test-repin/research.md`.
+
+## Findings
+1. **A Kid is stopped at title routes by `KidGate`, but `/api/v1/my/watched` is not filtered by age and a new own-watch route would admit Kids.** `KidGate` answers 404 to a Kid for any `/api/v1/titles/{id}` route of a title above their limit or with no rating, and for hidden Library parts. `[SOURCE: fork/holyarrs/app/backend/internal/mediafiles/kid.go:382-420]` The frontend title page also treats a Kid's 403 as blocked, and the Library route treats a Kid's 404 as not found. `[SOURCE: fork/holyarrs/app/frontend/src/lib/discover/TitlePage.svelte:89-90]` `[SOURCE: fork/holyarrs/app/frontend/src/routes/library/[id]/+page.svelte:161-165]` But `GET /api/v1/my/watched` is `NeedSignedIn`, calls `WatchedBy` with no `KidMax`/`KidSQL` filter, so a Kid linked to a media server receives Library title ids (and counts) for titles above their limit. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:112]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:31-35]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:180-190]` `Caller.Has` admits any signed-in caller, including a Kid, to `NeedSignedIn`/`NeedSelf`, and a Kid holds only ask-type permissions; a new own-watch route with either permission admits Kids unless it adds `KidMax`/`KidSQL` filtering or explicitly refuses Kids. `[SOURCE: fork/holyarrs/app/backend/internal/core/webserver/perms.go:73-84]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/users.go:109-117]` The UI already exposes `session.kid` and `session.can(...)` for hiding controls. `[SOURCE: fork/holyarrs/app/frontend/src/lib/core/session.svelte.ts:433-438]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/core/session.svelte.ts:475-477]`
+
+2. **The permission wall is sharp: a member's default is `ask` only, so Download, Check releases, Save to device and existing season/search routes 403 for members; Kids never get `save_files`.** `DefaultPerms` gives a member only `PermAsk`; `PermManageLibrary` gates `PUT /titles/{id}/seasons/{number}` and `POST /titles/{id}/search`, and `GET /titles/{id}/files/{fid}/save` needs `PermSaveFiles`, which `Caller.Has` refuses for a Kid even if stored. `[SOURCE: fork/holyarrs/app/backend/internal/core/webserver/perms.go:63-70]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:386]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:442]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:96]` `[SOURCE: fork/holyarrs/app/backend/internal/core/webserver/perms.go:83-84]` The save handler also returns 404 for any `MaxRating` set and the frontend builder returns '' for a Kid. `[SOURCE: fork/holyarrs/app/backend/internal/library/routes_file_save.go:86-93]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/save-to-device.ts:4-7]` `TitlePage` reads manager state only from `session.can('manage_library')`, and a Kid can never hold `manage_library` because `kidLimit` allows only ask-type permissions. `[SOURCE: fork/holyarrs/app/frontend/src/lib/discover/title-owned.svelte.ts:23]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/users.go:109-117]` `PUT /titles/{id}/watched` is `NeedOwner`; per-person mark routes need their own permission, scope, part owner and Kid rule. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:128]` `[SOURCE: specs/context/decisions/shared-decisions.md:34-35]`
+
+3. **Watch history off deletes read rows but leaves `watched_local`, and the owner-only write route still writes while off; feature 2 must gate both reads and writes on the switch.** `SetWatchHistory(false)` deletes `watch_state`, `trakt_watch_state` and `simkl_watch_state` and forgets read keys, but does not touch `watched_local`. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watch.go:30-62]` `WatchedBy` early-returns `Enabled: false` when `WatchHistoryOn` is false, and the frontend `watchedIndex` returns an empty index unless `enabled && linked`. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watch.go:25-28]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:31-34]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/watched.ts:19-22]` `putWatched` never checks `WatchHistoryOn`, so an owner mark can be written while history is off and reappears when it is turned on; feature 1's per-person table and feature 2's buttons must decide and test this behaviour. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/routes_watched_local.go:17-59]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watched_local.go:25-38]` `watchedNow` is refreshed only by the Library list and my-stuff callers and keeps its last answer on a failed fetch; switching history off elsewhere does not clear or re-fetch it on the title page until something calls `refreshWatched`. `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/watched.svelte.ts:5-19]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/LibraryList.svelte:344]`
+
+4. **A deleted title keeps its `titles` row, and re-adding the same TMDB id creates a new title id, so marks keyed by `title_id` stop matching.** `RemoveLocked` sets `titles.state = 'removed'` and never deletes the row, so `ON DELETE CASCADE` on `watched_local`/`watch_state` never fires. `[SOURCE: fork/holyarrs/app/backend/internal/library/delete.go:274-281]` `[SOURCE: fork/holyarrs/app/backend/internal/core/database/migrations/main/0220_watched_local.sql:3-12]` `TitleByTMDB` and `refuseMovie` ignore `state = 'removed'` titles, and `AddMovie` inserts a fresh `titles` row, so the old watch rows keep the old `title_id` while the new title has another. `[SOURCE: fork/holyarrs/app/backend/internal/library/library.go:168-176]` `[SOURCE: fork/holyarrs/app/backend/internal/library/library.go:247-288]` `[SOURCE: fork/holyarrs/app/backend/internal/library/library.go:405-411]` This is why feature 1 keys own plays by kind and TMDB id, not `title_id`; feature 2's watched read and title-page marks must match feature 1's keys and treat old `watched_local` rows as orphaned (never returned for a new title id). `[SOURCE: specs/context/decisions/shared-decisions.md:32]` `[SOURCE: specs/context/holyarrs/concept/feature-01.md:40]`
+
+5. **A deleted person's cleanup list does not yet know any fork tables; feature 1 must add `user_plays`/`user_unwatched`, and feature 2 must not add a table of its own or a list of people to clean.** `removePersonRow` deletes Trakt/Simkl watch rows, WeTrakr records, media favourites and other per-person rows, then disables the user row and appends an invisible id to the name; it has no `user_plays` or `user_unwatched` statements. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/store_delete_person.go:8-12]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/store_delete_person.go:25-72]` Shared decisions require every person table to be cleared there. `[SOURCE: specs/context/decisions/shared-decisions.md:34]` Feature 4's lists and feature 8's favourites also need their cleanup rows added by their owners. `[SOURCE: specs/context/decisions/shared-decisions.md:22-25]`
+
+6. **Episode order renumbers the episode rows the page shows, so ticks and plays must be keyed by TMDB season/episode or item, not by displayed numbers.** `EpisodeView.byOrder` replaces `Season`/`Episode` with `alt_season`/`alt_episode` when a show uses an absolute/daily/provider order, keeps the original numbers in `TMDBSeason`/`TMDBEpisode`, and marks episodes outside the order as `OutsideOrder`; specials keep season 0. `[SOURCE: fork/holyarrs/app/backend/internal/shows/routes_episodes.go:100-114]` `groupSeasons` and `AddVersionCounts` count seasons by the chosen order and drop episodes outside it, while specials stay in season 0. `[SOURCE: fork/holyarrs/app/backend/internal/shows/episode_order.go:13-25]` `[SOURCE: fork/holyarrs/app/backend/internal/shows/show_info.go:173-185]` The frontend show-level progress excludes specials while season progress includes season 0, and `SeasonFolds` sorts specials last. `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/watched.ts:28-52]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/shows/SeasonFolds.svelte:27-28]` Episode labels already switch between aired, daily and absolute forms; feature 2's next-up and catch-up prompts must use the same helpers and the TMDB keys so changing a show's order does not move ticks to the wrong episodes. `[SOURCE: fork/holyarrs/app/frontend/src/lib/shows/labels.ts:64-67]` The title page's existing `nextEpisode` is the next airing episode from metadata, not the next unwatched episode, so the "next up becomes S2 E5" screen must compute from plays, not that field. `[SOURCE: fork/holyarrs/app/frontend/src/lib/ui/title-info.ts:56]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/discover/TitlePage.svelte:490]`
+
+7. **Whole-library watched reads are already heavy and get worse with per-episode lists.** `WatchedBy` reads every row for each linked media-server account, every Trakt and Simkl row and every `watched_local` row, and calls `playedSince` (one SQL query) for each negative local mark in a loop. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:57-100]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watch.go:323-333]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watched_local.go:42-60]` `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watched_local.go:71-78]` The response is one object for the whole Library with a map per show and season, and the client recomputes totals over all seasons. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:15-29]` `[SOURCE: fork/holyarrs/app/frontend/src/lib/mediafiles/watched.ts:28-52]` Phase 4 must either add per-title reads or keep the episode encoding compact (bitsets/count arrays) and avoid adding an N+1 on titles; a per-show loop of season searches for a large show queues on the 2-worker I/O pool. `[SOURCE: fork/holyarrs/app/backend/internal/core/jobs/pools.go:31-31]` `[SOURCE: fork/holyarrs/app/backend/internal/shows/routes_search.go:78-96]`
+
+8. **The 800-line file cap is live: `TitlePage.svelte` has 6 lines of headroom, `scopes.go` and `parts/table.go` are exactly 800, and the existing convention is new `scopes_*.go`/`table_*.go` init files, not edits to the big tables.** `TestFileSizeCap` fails any `.go`, `.svelte` or `.ts` over 800 lines and the `oversized` allow-list is empty. `[SOURCE: fork/holyarrs/app/backend/tools/structurecheck/structure_test.go:315-327]` `[SOURCE: fork/holyarrs/app/backend/tools/structurecheck/allow.go:3-4]` The current files are `TitlePage.svelte` 794 lines, `accounts/scopes.go` 800 lines, `core/parts/table.go` 800 lines. `[SOURCE: fork/holyarrs/app/frontend/src/lib/discover/TitlePage.svelte:794]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:800]` `[SOURCE: fork/holyarrs/app/backend/internal/core/parts/table.go:800]` Existing route permissions and route owners are added by separate initializer files such as `scopes_disk_check.go` and `table_disk_check.go`, and `scopes_change_match.go`, so Phase 4/5 should add one new `scopes_*` file and one new `table_*` file and only put a handled `action` snippet in `TitlePage.svelte`. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes_disk_check.go:5-9]` `[SOURCE: fork/holyarrs/app/backend/internal/core/parts/table_disk_check.go:4-8]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes_change_match.go:5-6]` This corrects iteration 2's "add the exact pattern key in `accounts/scopes.go`" wording; the map is extended from a new file.
+
+9. **Any new GET/POST route still needs its scope and API-key decision; unlisted routes default to owner-only; `NeedSelf` bypasses the forced-2FA stop that other routes enforce.** A missing `RoutePerms` entry means `NeedOwner`, and a GET not in `ReadRoutes` or `RouteScopes` needs the admin key scope; non-GET routes get the write scope only when the route permission is not owner/users. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:774-777]` `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scope_routes.go:234-259]` `GET /api/v1/my/watched` is listed in `ReadRoutes`, so a read key can query it; new writes default to write scope. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scope_routes.go:300-330]` A route marked `NeedSelf` is exempt from the `MustTwoFactor` stop in the auth middleware, so choosing `NeedSelf` for a watch-write route would let a person who must still enable two-factor write plays. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes.go:778-781]` `[SOURCE: fork/holyarrs/app/backend/internal/core/webserver/perms.go:41-49]`
+
+10. **Moving to a newer HolyArrs release hits the fork's edited upstream files, the generated artifacts, and feature 1's migration series; the fork folder itself does not break the migration hash snapshot.** `fork/repin.sh` rebases branch `sofa-time` onto a new tag, aborts and restores the branch on any conflict and names both sides' files; `repin.sh undo` refuses if new commits landed. `[SOURCE: fork/repin.sh:24-44]` The migration snapshot walks only folders literally named `main` or `events`, so a new `migrations/fork` folder does not enter `baseline-migrations.txt`, but `SchemaVersions` and the embedded database open only `migrations/main` and `migrations/events`, so feature 1's fork-series hook in `store.go` must reapply cleanly and stay separate from `plan`'s `NewerDataError` compare. `[SOURCE: fork/holyarrs/app/backend/tools/structurecheck/snapshot_test.go:69-105]` `[SOURCE: fork/holyarrs/app/backend/internal/core/database/store.go:178-184]` `[SOURCE: fork/holyarrs/app/backend/internal/core/database/store.go:352-367]` `[SOURCE: fork/holyarrs/app/backend/internal/core/database/migrate.go:219-249]` On every repin, regenerate `route-table.txt` (`TestRouteTableUnchanged`) and `openapi.json`, rerun `apidoc`, and rerun `words_test` because labels with banned words fail the build. `[SOURCE: fork/holyarrs/app/backend/tools/structurecheck/snapshot_test.go:150-183]` `[SOURCE: fork/holyarrs/app/backend/cmd/holyarrs/words_test.go:12-15]` Feature 2's highest-conflict upstream files are `TitlePage.svelte`, `SeasonFolds.svelte`, `EpisodeList.svelte`, `title-owned.svelte.ts`, `watched.svelte.ts`, `watched.ts`, message JSON files and `app/frontend/playwright.config.ts` (the `kid` project is at line 158). `[SOURCE: fork/holyarrs/app/frontend/playwright.config.ts:158]`
+
+## Ruled Out
+- Treating `GET /api/v1/my/watched` as Kid-safe because the frontend hides title cards: the endpoint itself returns unfiltered library ids. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:180-190]`
+- Assuming a removed title can be restored by re-adding it with the same id: `AddMovie` inserts a new `titles` row. `[SOURCE: fork/holyarrs/app/backend/internal/library/library.go:405-411]`
+- Assuming `TitlePage.svelte` can absorb the new controls inline: it is at 794 of 800 lines. `[SOURCE: fork/holyarrs/app/backend/tools/structurecheck/structure_test.go:315-327]`
+- Adding keys to `accounts/scopes.go` or `core/parts/table.go`: both are at the 800-line cap; use a new `scopes_*`/`table_*` initializer file. `[SOURCE: fork/holyarrs/app/backend/internal/accounts/scopes_disk_check.go:5-9]` `[SOURCE: fork/holyarrs/app/backend/internal/core/parts/table_disk_check.go:4-8]`
+
+## Dead Ends
+- Hoping the existing `TitlePage` `nextEpisode` field can feed "next up": it is metadata next airing, not next unwatched. `[SOURCE: fork/holyarrs/app/frontend/src/lib/ui/title-info.ts:56]`
+- Assuming switched-off watch history clears `watched_local`: it only deletes `watch_state`, `trakt_watch_state` and `simkl_watch_state`. `[SOURCE: fork/holyarrs/app/backend/internal/mediaservers/store_watch.go:44-52]`
+
+## Edge Cases
+- Ambiguous input: the concept does not say whether a Kid may mark their own watched. Chosen for the phase plan: read-only for Kids until feature 1 defines its route and an explicit Kid rule; record it as a decision for feature 1/2.
+- Contradictory evidence: none new; iteration 2's delete non-cascade correction is extended here with re-add identity.
+- Missing dependencies: feature 1's per-person tables and `store_delete_person.go` cleanup, feature 4's list tables and feature 8's favourite table are still absent; noted as dependencies, not stubbed.
+- Partial success: none; all targeted files were readable.
+
+## SCOPE VIOLATIONS
+None. No file outside the research packet was written or modified.
+
+## Sources Consulted
+- `fork/holyarrs/app/backend/internal/mediafiles/kid.go:382-420`
+- `fork/holyarrs/app/backend/internal/mediafiles/routes_file_save.go` (not this path; the handler is `library/routes_file_save.go`)
+- `fork/holyarrs/app/backend/internal/library/routes_file_save.go:86-93`
+- `fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:15-35,57-100,180-190`
+- `fork/holyarrs/app/backend/internal/mediaservers/store_watch.go:25-62,323-333`
+- `fork/holyarrs/app/backend/internal/mediaservers/store_watched_local.go:25-60,71-78`
+- `fork/holyarrs/app/backend/internal/mediaservers/routes_watched_local.go:17-59`
+- `fork/holyarrs/app/backend/internal/accounts/scopes.go:96,112,128,386,442,774-781,800`
+- `fork/holyarrs/app/backend/internal/accounts/scope_routes.go:234-259,300-330`
+- `fork/holyarrs/app/backend/internal/accounts/users.go:91-118`
+- `fork/holyarrs/app/backend/internal/accounts/store_delete_person.go:8-12,25-72`
+- `fork/holyarrs/app/backend/internal/accounts/scopes_disk_check.go:5-9`
+- `fork/holyarrs/app/backend/internal/accounts/scopes_change_match.go:5-6`
+- `fork/holyarrs/app/backend/internal/core/parts/table.go:43-46,800`
+- `fork/holyarrs/app/backend/internal/core/parts/table_disk_check.go:4-8`
+- `fork/holyarrs/app/backend/internal/core/webserver/perms.go:41-49,63-84`
+- `fork/holyarrs/app/backend/internal/library/delete.go:274-281`
+- `fork/holyarrs/app/backend/internal/library/library.go:168-176,247-288,405-411`
+- `fork/holyarrs/app/backend/internal/shows/routes_episodes.go:100-114`
+- `fork/holyarrs/app/backend/internal/shows/episode_order.go:13-25`
+- `fork/holyarrs/app/backend/internal/shows/show_info.go:173-185`
+- `fork/holyarrs/app/backend/internal/shows/routes_search.go:78-96`
+- `fork/holyarrs/app/backend/internal/core/jobs/pools.go:31`
+- `fork/holyarrs/app/backend/internal/core/database/store.go:178-184,352-367`
+- `fork/holyarrs/app/backend/internal/core/database/migrate.go:219-249`
+- `fork/holyarrs/app/backend/internal/core/database/migrations/main/0220_watched_local.sql:3-12`
+- `fork/holyarrs/app/backend/tools/structurecheck/structure_test.go:315-327`
+- `fork/holyarrs/app/backend/tools/structurecheck/allow.go:3-4`
+- `fork/holyarrs/app/backend/tools/structurecheck/snapshot_test.go:69-105,150-183`
+- `fork/holyarrs/app/backend/cmd/holyarrs/words_test.go:12-15`
+- `fork/holyarrs/app/frontend/src/lib/core/session.svelte.ts:433-438,475-477`
+- `fork/holyarrs/app/frontend/src/lib/mediafiles/watched.ts:19-22,28-52`
+- `fork/holyarrs/app/frontend/src/lib/mediafiles/watched.svelte.ts:5-19`
+- `fork/holyarrs/app/frontend/src/lib/mediafiles/save-to-device.ts:4-7`
+- `fork/holyarrs/app/frontend/src/lib/mediafiles/LibraryList.svelte:344`
+- `fork/holyarrs/app/frontend/src/lib/discover/TitlePage.svelte:89-90,490,794`
+- `fork/holyarrs/app/frontend/src/lib/discover/title-owned.svelte.ts:23`
+- `fork/holyarrs/app/frontend/src/lib/shows/SeasonFolds.svelte:27-28`
+- `fork/holyarrs/app/frontend/src/lib/shows/labels.ts:64-67`
+- `fork/holyarrs/app/frontend/src/lib/ui/title-info.ts:56`
+- `fork/holyarrs/app/frontend/src/routes/library/[id]/+page.svelte:161-165`
+- `fork/holyarrs/app/frontend/playwright.config.ts:158`
+- `fork/repin.sh:24-44`
+- `specs/context/decisions/shared-decisions.md:32,34-35,22-25`
+- `specs/context/holyarrs/concept/feature-01.md:40`
+
+## Assessment
+- New information ratio: 0.75 (5 fully new, 5 partially new out of 10 findings)
+- Questions addressed: Q4 (what can break)
+- Questions answered: Q4
+
+## Reflection
+- What worked and why: opening the runtime gates (`KidGate`, permission middleware, route-scope resolver, 800-line structure test, extension init files) turned abstract "what can break" items into exact files, lines and corrected conventions; checking `AddMovie` and `delete.go` proved the re-add identity gap.
+- What did not work and why: no blockers. One path in `Sources Consulted` first looked under `mediafiles/routes_file_save.go`; the handler is in `library/routes_file_save.go`, corrected in the list.
+- What I would do differently: Round 5 should re-open every cited file once, fold these failure modes into the phase acceptance checks, and finalize the ordered build phases with corrections: extension-file route registration, no `TitlePage` growth, TMDB-keyed watched data, Kid age filter on watched reads, and watch-history switch gating.
+
+## Recommended Next Focus
+Round 5 of 5: re-open earlier claims against each cited file and finalize the ordered build phases with exact files, tests and acceptance checks, incorporating the failure modes found here.

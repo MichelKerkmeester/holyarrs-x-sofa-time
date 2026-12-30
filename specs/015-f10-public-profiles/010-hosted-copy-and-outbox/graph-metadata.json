@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/010-hosted-copy-and-outbox",
+  "spec_folder": "015-f10-public-profiles/010-hosted-copy-and-outbox",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "hosted copy and outbox",
+      "public list backend",
+      "outbound publish queue",
+      "phase 10 hosted copy and outbox",
+      "hosted copy and outbox plan",
+      "profiles outbound plan",
+      "public list backend plan",
+      "phase 10 hosted copy and outbox plan",
+      "hosted copy and outbox tasks",
+      "profiles outbox tasks",
+      "public list backend tasks",
+      "phase 10 hosted copy and outbox tasks"
+    ],
+    "key_topics": [
+      "hosted",
+      "copy",
+      "outbox",
+      "public",
+      "list",
+      "backend",
+      "outbound",
+      "publish",
+      "queue",
+      "phase",
+      "plan",
+      "profiles"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/015-f10-public-profiles/context/online-service.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has no saved copy of a public list and no outbox for outbound publish or delete calls",
+    "created_at": "2026-12-29T18:31:10Z",
+    "last_save_at": "2026-12-30T07:01:21.452Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:616adda64030579d6706254f4687c685d2011eeb5d2da45e3ad44d9d62317999",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0eeb9ec06326a1ff45a917cb1672ce23ef19a9961ab4e637bb84f8d6e2d4214f",
+      "plan.md": "61f761dfd3d170a1d779363f988a1ffbf353253d11080cb8ab1897cf5e8af060",
+      "tasks.md": "0429ba26f5c19357e8979d9b65e7fea3923ccd679292c05a28e54072bba7ca61",
+      "implementation-summary.md": "2d182735957e930c85cfaa33835f414fd9771ccd7391d89d01d33cf5cedc406c"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/003-visibility-settings-screen",
+  "spec_folder": "015-f10-public-profiles/003-visibility-settings-screen",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "visibility settings screen",
+      "profile visibility settings page",
+      "who can see you screen",
+      "visibility settings screen plan",
+      "visibility settings screen tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "visibility settings screen implementation summary"
+    ],
+    "key_topics": [
+      "visibility",
+      "settings",
+      "screen",
+      "profile",
+      "page",
+      "see",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/015-f10-public-profiles/001-research-public-profiles/research/research.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The visibility API from phase 002 has no screen, so a person cannot see that they start private, choose a made-up handle, open one part or one list to a chosen audience, or return to private",
+    "created_at": "2026-12-29T18:31:04Z",
+    "last_save_at": "2026-12-30T07:01:18.363Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1397fbe7b99337ac75747344eaac99541193e438e0b91aa4acb8d50c546c04ae",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "19d986320736abb9a4c08be5227a9b7d3f3b2369e11df405fac7fa4a4cac01c7",
+      "plan.md": "f183da55bfd48705adcae0b8c9b4236460a71651e840011c05c4962447790563",
+      "tasks.md": "d15143020620ef1745b90e9281458c9d1c6cee69f64e271719bd42442e95d517",
+      "implementation-summary.md": "f042ed2804af814353fdc769ee98caebb31b1c3c99bd944abacc84cf82967285"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

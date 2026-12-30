@@ -1,0 +1,18 @@
+{
+  "specFolder": "009-f04-watchlist-and-lists/004-list-items-api",
+  "description": "Phase 4: list-items-api",
+  "keywords": [
+    "phase",
+    "list-items-api"
+  ],
+  "lastUpdated": "2026-12-29T18:16:19.179Z",
+  "specId": "004",
+  "folderSlug": "list-items-api",
+  "parentChain": [
+    "fork",
+    "009-f04-watchlist-and-lists"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

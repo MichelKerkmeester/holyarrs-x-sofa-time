@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/004-season-cards-episode-rows",
+  "spec_folder": "007-f02-title-page-buttons/004-season-cards-episode-rows",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "season cards",
+      "season dots menu",
+      "download season",
+      "episode rows download",
+      "save season to device",
+      "season cards episode rows plan",
+      "season dots menu plan",
+      "episode download item_id plan",
+      "season cards episode rows tasks",
+      "season dots menu checklist",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "season",
+      "cards",
+      "dots",
+      "menu",
+      "download",
+      "episode",
+      "rows",
+      "save",
+      "device",
+      "plan",
+      "tasks",
+      "checklist"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The title page shows seasons as plain pills with a horizontal shelf of metadata episode cards, and it reads episode data from the metadata server only",
+    "created_at": "2026-12-29T18:16:36Z",
+    "last_save_at": "2026-12-30T07:00:41.940Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:dc35dd05675166bc73a4da6f24bc680cc1a3c870a8ac81c8e77592a1c99422f9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3dbd4e7613bcea5b5ecac88d6673be4ecc0ca95ae1d8441c5f5e6ac4336100ab",
+      "plan.md": "89388ba8c9cdeb7b955e259fa28bc2e19fd6a2dce95a90446f86f9d5a5af1701",
+      "tasks.md": "958c13c1360647b489d72862c3f28f1a752863d9be431abc0beceb286e2b986d",
+      "implementation-summary.md": "2df4f48bfdd7e39a04604b09c7bff0659589bfafc7ab6ddf7e64e73a3ec611e3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

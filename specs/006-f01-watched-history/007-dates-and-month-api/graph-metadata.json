@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/007-dates-and-month-api",
+  "spec_folder": "006-f01-watched-history/007-dates-and-month-api",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "play dates and month api",
+      "change play date",
+      "month watched history api",
+      "phase 7 watched history",
+      "play dates and month api plan",
+      "change play date plan",
+      "phase 7 watched history plan",
+      "play dates and month api tasks",
+      "change play date tasks",
+      "phase 7 watched history tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "play",
+      "dates",
+      "month",
+      "api",
+      "change",
+      "date",
+      "watched",
+      "history",
+      "phase",
+      "plan",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 6 a person can tick one episode today and read one title's state",
+    "created_at": "2026-12-29T18:16:07Z",
+    "last_save_at": "2026-12-30T07:00:38.729Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d8d8abcff20b128844f3f995e16382f348e641350ebd491678873e9638f35b9d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5b2631a27c1b04de41891d2a3feb0e737fefe096cf508803fe204790c899692b",
+      "plan.md": "5e91e2d9fefaafdbaecb14bc3e69b344c28cc82fe5090c87d14cef885a08a9e7",
+      "tasks.md": "8903aa1441b546800d7262209542ba4616607c244264e1d4dbedcf3d5c82b2d9",
+      "implementation-summary.md": "99da483b21fdb7e5862fc173ac0bf4e1758fbef0bcc75218aa5e218335f18bc8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

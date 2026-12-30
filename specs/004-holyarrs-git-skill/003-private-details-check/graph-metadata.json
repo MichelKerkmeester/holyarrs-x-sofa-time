@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/003-private-details-check",
+  "spec_folder": "004-holyarrs-git-skill/003-private-details-check",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "private details check",
+      "git skill phase 3",
+      "private details check plan",
+      "private details check tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "private details check implementation summary"
+    ],
+    "key_topics": [
+      "private",
+      "details",
+      "check",
+      "git",
+      "skill",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "entities": [],
+    "causal_summary": "Decisions 120 and 139 make code, tools and specs public in one repository and ask for a check before every push",
+    "created_at": "2026-12-30T05:40:33Z",
+    "last_save_at": "2026-12-30T07:00:30.090Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7eb06f1b507c8936a22838fb150f6941ff5ac596122fb8a6153a3237e377c603",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ef6acfce57eb61b7dcbc619e7a0b1ab8fdd774957c28d89c33dd8f00fd45aa42",
+      "plan.md": "92d49510706d10f3f503393a2b3721ae7a12a4c5026622c3919360aeda424e1f",
+      "tasks.md": "1941d9818f6c27c7fbae3648f46233acc3a736058784a965c5c17583c9dbfb86",
+      "implementation-summary.md": "96679cb2d0a4dfcd5509a7f388dc5cce31dbcd6335f7dfaf18096fcd79ce1669"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

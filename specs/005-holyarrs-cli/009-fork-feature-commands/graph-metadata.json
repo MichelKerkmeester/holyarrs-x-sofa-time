@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/009-fork-feature-commands",
+  "spec_folder": "005-holyarrs-cli/009-fork-feature-commands",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "fork feature commands",
+      "phase 9 fork feature commands",
+      "fork feature commands plan",
+      "fork feature commands tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "fork feature commands implementation summary"
+    ],
+    "key_topics": [
+      "fork",
+      "feature",
+      "commands",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "A feature of the fork adds routes",
+    "created_at": "2026-12-30T05:29:02Z",
+    "last_save_at": "2026-12-30T07:00:35.618Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1533caeb716978947620c21981e5a17148bcf4f364a5e94de6c5678cdb10ca60",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "71c7756490363959c5c1c89b2b7b4a41d02f42d3bbbcef89ed203c339b17ae3f",
+      "plan.md": "f8742c73e7386396046301adf47abf0366254b89ebd7d9b9e41daaf782e0a210",
+      "tasks.md": "faaa5e737e506a2564783be09718cc5b77736cc907129e2762edee461b6291f7",
+      "implementation-summary.md": "d8eab19c09f6cfb65a850e7c1a3a0c017229e2f2722e3ffa9518e4bc623d46cb"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

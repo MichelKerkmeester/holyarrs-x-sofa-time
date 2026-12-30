@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/002-scaffold-surface-detection",
+  "spec_folder": "001-holyarrs-code-skill/002-scaffold-surface-detection",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "scaffold surface detection",
+      "phase 2 scaffold surface detection",
+      "holyarrs code skill scaffold",
+      "holyarrs surface detection",
+      "create holyarrs skill root",
+      "scaffold surface detection plan",
+      "holyarrs code skill scaffold plan",
+      "scaffold surface detection tasks",
+      "holyarrs code skill scaffold tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "scaffold",
+      "surface",
+      "detection",
+      "phase",
+      "holyarrs",
+      "code",
+      "skill",
+      "root",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-code/sk-code-quality/scripts/lib/gate-files.cjs",
+      "specs/.gitignore",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "benchmark/reports/README.md",
+      "fork/README.md",
+      "ROUTER.md",
+      "specs/001-holyarrs-code-skill/phases.json",
+      "fork/repin.sh",
+      "reference/transcriber/sk-code--skilled-transcriber/ROUTER.md",
+      "reference/transcriber/sk-code--skilled-transcriber/graph-metadata.json",
+      "reference/transcriber/sk-code--skilled-transcriber/scripts/check-file-labels.cjs",
+      "specs/context/decisions/shared-decisions.md"
+    ],
+    "entities": [],
+    "causal_summary": "There is no private HolyArrs code skill today",
+    "created_at": "2026-12-29T17:44:50Z",
+    "last_save_at": "2026-12-30T07:00:15.255Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e48c042ce047a7164af6f12945e859d55240422e31cc586e5de0ee849e7a5ea0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "06c25492abcd4c09db01030cce1610d612692bcd32b7a367a4d27c044f9fcef3",
+      "plan.md": "96da093fe53d7dc1eedf22f80e8e75713c3606a32e921743d6a57b1c4d14b804",
+      "tasks.md": "254e993929fbb4005505ce2f15be96472092639e2a5df7d187c37eb6a0a58b35",
+      "implementation-summary.md": "fe584ce4f09f858df8cfa1a09e48eb96487a04b9b9f5014cadb466dbd530b6d4"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

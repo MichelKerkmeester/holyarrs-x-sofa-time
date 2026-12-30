@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/004-poster-grid-view",
+  "description": "Phase 4: poster-grid-view",
+  "keywords": [
+    "phase",
+    "poster-grid-view"
+  ],
+  "lastUpdated": "2026-12-29T18:16:12.845Z",
+  "specId": "004",
+  "folderSlug": "poster-grid-view",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

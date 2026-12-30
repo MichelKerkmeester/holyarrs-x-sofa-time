@@ -1,0 +1,397 @@
+[
+  {
+    "id": "G-001",
+    "topics": [
+      1
+    ],
+    "severity": "blocker",
+    "files": [
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/spec.md:86",
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/spec.md:128",
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/tasks.md:46",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py:385",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py:1721"
+    ],
+    "problem": "Topic 001 requires the skill folder, link and frontmatter name to use `sk-code--holyarrs`, but the strict validator rejects any name with consecutive hyphens and also requires the frontmatter name to equal the resolved folder name. Phase 002 therefore cannot pass REQ-002 and hands off no valid skill.",
+    "evidence": "Spec: 'The frontmatter name is `sk-code--holyarrs`, which matches the resolved physical folder'. Validator code: \"Name '{name}' cannot contain consecutive hyphens\" and `if folder_name != frontmatter_name: return False, \"Frontmatter name ... must match folder name\"`.",
+    "fix": "In topic 001 phase 002 change the skill folder, link target name, frontmatter name, skill_id and workflowMode from `sk-code--holyarrs` and `local-sk-code--holyarrs` to single-hyphen names such as `fork/sk-code-holyarrs` and `.skilled/skills/local-sk-code-holyarrs`, and update every topic 001 to 013 reference to the folder and link."
+  },
+  {
+    "id": "G-020",
+    "topics": [
+      1
+    ],
+    "severity": "blocker",
+    "files": [
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/spec.md:131",
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/plan.md:76",
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/tasks.md:68",
+      "specs/001-holyarrs-code-skill/003-backend-references/tasks.md:62",
+      ".skilled/bin/compiled-route.cjs:80",
+      ".skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs:104",
+      ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/harness/build-artifacts.cjs:44"
+    ],
+    "problem": "All route probe Verify lines in topic 001 expect `compiled-route.cjs --hub sk-code --prompt ...` to return targets that name HOLYARRS, but the current compiled route reads only the hub's compiled policy from `.opencode/skills/sk-code` and has no scan of private `local-*` skill metadata. In this lab it returns only the legacy sentinel with no targets, so phases 002 to 010 cannot pass their route probe checks.",
+    "evidence": "Spec REQ-005: '`node .skilled/bin/compiled-route.cjs --hub sk-code --prompt \"holyarrs build and repin\"` exits 0 and prints JSON whose surface targets list HOLYARRS before SKILLED.' Actual run prints `{\"servingAuthority\":\"legacy\",\"hubId\":\"sk-code\"}`. The engine loads `SKILL_ROOT = path.join(REPO_ROOT, '.opencode', 'skills', 'sk-code')` and reads only `mode-registry.json`, `hub-router.json`, `SKILL.md` and `ROUTER.md`; the fallback test rejects `.opencode/skills` absent in this checkout.",
+    "fix": "In topic 001 phase 002 and every later phase's route probe checks in `spec.md`, `plan.md`, `tasks.md` and `phases.json`, replace the `compiled-route.cjs` HOLYARRS assertion with the private skill's own `detect-workspace-surface.cjs` and `check-file-labels.cjs` probes already required by REQ-003 and REQ-004. If hub route visibility for private surfaces is still required, record it as blocked on compiled-route support instead of a passing Verify line."
+  },
+  {
+    "id": "G-002",
+    "topics": [
+      2
+    ],
+    "severity": "blocker",
+    "files": [
+      "fork/holyarrs/app/frontend/package.json:7",
+      "specs/context/decisions/review-notes.md:22",
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/plan.md:132",
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/plan.md:164",
+      "specs/002-holyarrs-design-system/008-part-docs-atoms/tasks.md:62",
+      "specs/002-holyarrs-design-system/009-part-docs-organisms/tasks.md:62",
+      "specs/002-holyarrs-design-system/010-icons-guides-front-pages/tasks.md:65",
+      "specs/002-holyarrs-design-system/011-page-docs-main/tasks.md:68",
+      "specs/002-holyarrs-design-system/012-page-docs-settings/tasks.md:71",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/tasks.md:71",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/plan.md:42",
+      "specs/002-holyarrs-design-system/phases.json:166"
+    ],
+    "problem": "Phases 008 to 013 and their phase tests require `npm --prefix app/frontend run design:check`, but `app/frontend/package.json` has no `design:check` script, phase 007 explicitly refuses to add it because review note 002 forbids editing `package.json`, and phase 013 also requires `\"design:check\"` to exist in `package.json`. Every one of these Verify lines fails and the final handoff cannot pass.",
+    "evidence": "Phase 007 plan: 'The phase therefore does not add the `npm --prefix app/frontend run design:check` alias ... The one command is `node design-system/scripts/check.mjs`.' Phase 013 plan: `rg -n '\"design:check\"' app/frontend/package.json` prints one line. Current package.json scripts end at `test:e2e:phone-audit` with no `design:check`.",
+    "fix": "Replace every `npm --prefix app/frontend run design:check` command in phases 008 to 013, their specs, plans, tasks and `phases.json` test lists with `(cd fork/holyarrs && node design-system/scripts/check.mjs)` or `node design-system/scripts/check.mjs`, and delete the phase 013 plan line requiring `design:check` in `package.json`; keep `app/frontend/package.json` untouched."
+  },
+  {
+    "id": "G-003",
+    "topics": [
+      2
+    ],
+    "severity": "major",
+    "files": [
+      "specs/context/decisions/review-notes.md:22",
+      "specs/002-holyarrs-design-system/002-scaffold-planned-list/spec.md:94",
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/spec.md:100",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/spec.md:41",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/spec.md:123",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/plan.md:128",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/tasks.md:58"
+    ],
+    "problem": "Phase 013 edits the upstream file `fork/holyarrs/docs/dev/releasing.md` and makes that step a requirement, while review note 002 says the design system edits no upstream file and specifically no change to `package.json` or `docs/dev`. The edit will also conflict on every repin.",
+    "evidence": "Review note 002: 'It edits no upstream file: no change to `package.json` or `docs/dev`.' Phase 013 plan: 'The only upstream file edited in this phase is `fork/holyarrs/docs/dev/releasing.md`.'",
+    "fix": "In `specs/002-holyarrs-design-system/013-maintenance-release-gate/` remove `docs/dev/releasing.md` from Files to Change, Scope, plan, tasks T004 and T017, REQ-006 and SC-005, and put the release baseline step only in `fork/holyarrs/design-system/guides/releases.md`."
+  },
+  {
+    "id": "G-004",
+    "topics": [
+      2
+    ],
+    "severity": "major",
+    "files": [
+      "specs/002-holyarrs-design-system/004-manifest-and-part-pages/plan.md:119",
+      "specs/002-holyarrs-design-system/004-manifest-and-part-pages/plan.md:120",
+      "specs/002-holyarrs-design-system/004-manifest-and-part-pages/plan.md:121",
+      "specs/002-holyarrs-design-system/004-manifest-and-part-pages/spec.md:183",
+      "specs/002-holyarrs-design-system/008-part-docs-atoms/spec.md:87",
+      "specs/002-holyarrs-design-system/008-part-docs-atoms/spec.md:88",
+      "specs/002-holyarrs-design-system/009-part-docs-organisms/spec.md:88"
+    ],
+    "problem": "The frozen layer table in phase 004 assigns 29 atoms, 36 molecules and 16 organisms, while phases 008 and 009 assign the same 91 parts as 26 atoms, 28 molecules, 27 organisms and 10 skeletons and name different parts in each folder. Phase 004 creates the folders from its table, so phases 008 and 009 would write READMEs into the wrong layer folders and `component-pages.mjs --check` would fail.",
+    "evidence": "Phase 004 table: `atoms (29)` includes FolderSeen, PersonCircle, RatingsStrip, StatusLabel, StatusPill and `molecules (36)` includes ActionButton and SettingsTile. Phase 008 list: 26 atoms include ActionButton and SettingsTile, and 28 molecules include FolderSeen, PersonCircle, RatingsStrip, StatusLabel and StatusPill. Phase 009 list: 27 organisms include ActionMenu, Confirm, FolderBrowse, FolderField, FolderPopup, HeroMotion, Menu, PluginCards, Popover, SaveBar and TagInput.",
+    "fix": "In `specs/002-holyarrs-design-system/004-manifest-and-part-pages/plan.md` and `spec.md` replace the frozen layer table and counts with the 26 atom, 28 molecule, 27 organism and 10 skeleton lists from phase 008 and phase 009, and update every count in phase 004 tasks and tests from 29/36/16 to 26/28/27."
+  },
+  {
+    "id": "G-005",
+    "topics": [
+      5,
+      7
+    ],
+    "severity": "major",
+    "files": [
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/tasks.md:70",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/plan.md:46",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/plan.md:179",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/spec.md:151",
+      "specs/005-f02-title-page-buttons/phases.json:331",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/tasks.md:63",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/plan.md:78"
+    ],
+    "problem": "Feature 2 phase 008 runs the `personal-lists` Playwright project and requires `app/tests/requests/personal-lists.spec.ts`, but feature 4 phase 006 creates that spec and project later in topic 007. The project does not exist when feature 2 phase 008 runs and its dependencies do not include that phase, so the Verify command fails.",
+    "evidence": "Feature 2 phase 008 T022: `(cd fork/holyarrs && npm --prefix app/frontend run e2e -- --project=personal-lists)` exits 0. Feature 4 phase 006 T018: 'Add the `personal-lists` Playwright project matching the new spec' and plan: `name: 'personal-lists', testMatch: '**/requests/personal-lists.spec.ts'`.",
+    "fix": "In feature 2 phase 008 remove the `personal-lists` dependencies and run/verify against the `titlebuttons` project created in phase 002, or move that test and command to feature 4 phase 006 after the project exists; update `tasks.md`, `plan.md`, `spec.md` SC-001 and `phases.json` accordingly."
+  },
+  {
+    "id": "G-006",
+    "topics": [
+      2
+    ],
+    "severity": "major",
+    "files": [
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/plan.md:98",
+      "specs/002-holyarrs-design-system/007-shape-words-and-driver/plan.md:103",
+      "specs/002-holyarrs-design-system/010-icons-guides-front-pages/spec.md:178",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/plan.md:112",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/plan.md:119",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/tasks.md:53"
+    ],
+    "problem": "The single driver loses the picture check and its icon wiring has two owners. Phase 007 defines step 4 `capture-screenshots.mjs --check`, but phase 013's final Driver Order omits that step; phase 007 says phase 010 adds `check-icons.mjs`, phase 010 says phase 013 does, and no phase 013 task adds `check-icons.mjs` to `check.mjs`.",
+    "evidence": "Phase 007 driver table line 98: `4 | pictures | design-system/scripts/capture-screenshots.mjs | --check`; line 103: 'Phase 010 adds `check-icons.mjs`.' Phase 010 spec: 'Does phase 010 edit the single driver `check.mjs` to call `check-icons.mjs`? Decision: no ... phase 013 wires the driver order.' Phase 013 plan Driver Order lists check-version through check-icons but no capture-screenshots, and T012 only mentions the version check.",
+    "fix": "In phase 013 `plan.md` restore the `capture-screenshots.mjs --check` step and add an explicit task in `tasks.md` that inserts `check-icons.mjs` into `check.mjs`; change phase 007 `plan.md:103` to say phase 013 adds both `check-icons.mjs` and the version step."
+  },
+  {
+    "id": "G-007",
+    "topics": [
+      3
+    ],
+    "severity": "major",
+    "files": [
+      "specs/003-fork-agents-file/002-skeleton-and-discovery/tasks.md:61",
+      "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:98",
+      "specs/003-fork-agents-file/003-carry-over-upstream-rules/tasks.md:63",
+      "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:100",
+      "specs/003-fork-agents-file/004-add-fork-rules/tasks.md:61",
+      "specs/003-fork-agents-file/004-add-fork-rules/spec.md:105",
+      "specs/003-fork-agents-file/005-activate-skill-pointers/spec.md:85"
+    ],
+    "problem": "Phases 002, 003 and 004 each repeat the same conditional task to edit `fork/sk-code--holyarrs/SKILL.md` and `fork/holyarrs/design-system/START.md`, but those files are not in any of the three Files to Change tables and are owned by topics 001 and 002. Phase 005 then says no file in the design system or code skill changes, so the same edit is scheduled three times and contradicts the later scope.",
+    "evidence": "Phase 002 T010, phase 003 T012 and phase 004 T010 all say: 'Update the code skill and design system pointers when those folders exist (`fork/sk-code--holyarrs/SKILL.md`, `fork/holyarrs/design-system/START.md`).' Phase 005 spec line 85: 'Confirm that no screen or app rule changes here, so no file in the design-system folder or the code skill changes.'",
+    "fix": "Remove T010 from `003-fork-agents-file/002-skeleton-and-discovery/tasks.md`, T012 from `003-carry-over-upstream-rules/tasks.md` and T010 from `004-add-fork-rules/tasks.md`. If a reciprocal pointer is still wanted, add one task in `005-activate-skill-pointers/tasks.md` and add both files to that phase's Files to Change and scope."
+  },
+  {
+    "id": "G-008",
+    "topics": [
+      8,
+      13
+    ],
+    "severity": "major",
+    "files": [
+      "specs/008-f05-import-history/006-full-guided-page/tasks.md:64",
+      "specs/013-f10-public-profiles/002-visibility-settings-api/spec.md:71",
+      "specs/013-f10-public-profiles/002-visibility-settings-api/tasks.md:58",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/spec.md:72",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/spec.md:148",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/tasks.md:60",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/tasks.md:75",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/tasks.md:76",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/plan.md:189",
+      "specs/013-f10-public-profiles/003-visibility-settings-screen/plan.md:190",
+      "specs/013-f10-public-profiles/004-same-server-profiles/spec.md:74",
+      "specs/013-f10-public-profiles/004-same-server-profiles/tasks.md:62",
+      "specs/013-f10-public-profiles/004-same-server-profiles/tasks.md:83",
+      "specs/013-f10-public-profiles/004-same-server-profiles/tasks.md:84",
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:228"
+    ],
+    "problem": "These Verify commands hard-code the absolute path `/Users/Shared/holyarrs-lab`, so they fail on any clone at another path. They also embed an absolute path into commands whose files are already relative to the clone root.",
+    "evidence": "Example task: `(cd /Users/Shared/holyarrs-lab && python3 .skilled/skills/sk-doc/sk-create-skill/scripts/validate_skill_package.py .skilled/skills/local-sk-code--holyarrs --strict)`. Example spec: `cd /Users/Shared/holyarrs-lab && (ls fork/holyarrs/...`.",
+    "fix": "In the listed lines replace `cd /Users/Shared/holyarrs-lab` or `cd /Users/Shared/holyarrs-lab/fork/holyarrs` with the clone-relative form `cd fork/holyarrs` or no `cd` at all, keeping commands relative to the lab root."
+  },
+  {
+    "id": "G-009",
+    "topics": [
+      7,
+      12,
+      13
+    ],
+    "severity": "major",
+    "files": [
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/tasks.md:55",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/tasks.md:56",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/tasks.md:59",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/tasks.md:65",
+      "specs/007-f04-watchlist-and-lists/007-add-titles-and-ticks/tasks.md:39",
+      "specs/007-f04-watchlist-and-lists/007-add-titles-and-ticks/tasks.md:53",
+      "specs/007-f04-watchlist-and-lists/007-add-titles-and-ticks/tasks.md:56",
+      "specs/007-f04-watchlist-and-lists/010-watchlist-ui-and-download/tasks.md:50",
+      "specs/012-f09-activity-and-wrapped/003-your-month-screen/tasks.md:51",
+      "specs/012-f09-activity-and-wrapped/003-your-month-screen/spec.md:77",
+      "specs/013-f10-public-profiles/007-follow-requests-and-privacy/tasks.md:63",
+      "specs/013-f10-public-profiles/011-public-lists-screen/tasks.md:53",
+      "specs/013-f10-public-profiles/012-profile-preview/tasks.md:62",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/tasks.md:62",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/tasks.md:63",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/tasks.md:64",
+      "specs/006-f03-up-next/003-watch-page-list-view/spec.md:78",
+      "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/spec.md:79"
+    ],
+    "problem": "These Verify commands and measured commands pass paths containing parentheses or bracketed dynamic segments without quotes, so the shell fails with a syntax error or `no matches found` before the command runs. Topic 003's own quoting rule requires these paths to be quoted.",
+    "evidence": "Example: `rg -n 'month' fork/holyarrs/app/frontend/src/routes/(frame)/nav.ts` and `rg -n \"PublicList|...\" fork/holyarrs/app/frontend/src/routes/profiles/[handle]/lists/[list_id]/+page.svelte`. In bash the first gives `syntax error near unexpected token '('`; zsh also expands `[id]` and `[handle]`.",
+    "fix": "In each listed line single-quote the file paths containing `(...)` or `[...]`, for example `'fork/holyarrs/app/frontend/src/routes/(frame)/nav.ts'` and `'fork/holyarrs/design-system/pages/lists/[id]/README.md'`."
+  },
+  {
+    "id": "G-010",
+    "topics": [
+      13
+    ],
+    "severity": "major",
+    "files": [
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/tasks.md:69",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:339",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/spec.md:176",
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/plan.md:61",
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/spec.md:128"
+    ],
+    "problem": "Phase 010 runs the citation checker after `cd fork/holyarrs` and passes `.` as the repo root. The checker resolves `SOURCE: fork/holyarrs/...` against the given root and expects the lab root, so from `fork/holyarrs` it looks for `fork/holyarrs/fork/holyarrs/...` and fails.",
+    "evidence": "Phase 010 T019: `cd fork/holyarrs && go vet ./... && node ../sk-code--holyarrs/scripts/check-citations.cjs .`. Topic 001 REQ-001: 'runs from the lab root with the repo root argument' and command `node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .`.",
+    "fix": "In the three phase 010 hosted-copy files run the checker from the lab root as `node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .` or pass `../..` instead of `.` when staying in `fork/holyarrs`."
+  },
+  {
+    "id": "G-011",
+    "topics": [
+      2,
+      11
+    ],
+    "severity": "major",
+    "files": [
+      "specs/011-f08-personal-profile/005-open-favourites-screen/spec.md:118",
+      "specs/011-f08-personal-profile/005-open-favourites-screen/tasks.md:56",
+      "specs/011-f08-personal-profile/006-my-tv-shows/spec.md:119",
+      "specs/011-f08-personal-profile/006-my-tv-shows/tasks.md:54",
+      "specs/002-holyarrs-design-system/005-capture-screenshots/spec.md:99",
+      "specs/002-holyarrs-design-system/005-capture-screenshots/spec.md:137",
+      "specs/002-holyarrs-design-system/005-capture-screenshots/plan.md:100"
+    ],
+    "problem": "Feature 8 phases 005 and 006 ask for `.jpg` screenshot files with concept-shot names and verify those names in `design-system/pictures.json`, while the design system requires every page to have four PNG files named `desktop-light.png`, `desktop-dark.png`, `phone-light.png` and `phone-dark.png` recorded under `pages/<folder>/screenshots/`. The capture script and `check.mjs` will reject these files and the `rg` Verify lines can never match `pictures.json`.",
+    "evidence": "Feature 8 spec: 'Desktop and phone shots `p-fav-d.jpg` and `p-fav-p.jpg`' and 'Add `my-shows-d.jpg` and `profile-p2.jpg`'; task verifies `rg -q 'p-fav-d.jpg' design-system/pictures.json`. Design system REQ-004: 'Every route has four real PNG pictures named `desktop-light.png`, `desktop-dark.png`, `phone-light.png` and `phone-dark.png`' and plan: `file` is `pages/<folder>/screenshots/desktop-light.png`.",
+    "fix": "In feature 8 phase 005 and 006 specs and tasks replace the jpg concept names with the four required PNG names under `pages/profile/favourites/screenshots/` and `pages/profile/screenshots/`, and update the `pictures.json` Verify checks to look for `pages/profile/favourites/screenshots/desktop-light.png` and `pages/profile/screenshots/desktop-light.png`."
+  },
+  {
+    "id": "G-012",
+    "topics": [
+      2
+    ],
+    "severity": "major",
+    "files": [
+      "specs/002-holyarrs-design-system/002-scaffold-planned-list/tasks.md:47",
+      "specs/002-holyarrs-design-system/002-scaffold-planned-list/plan.md:116",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/plan.md:93"
+    ],
+    "problem": "Phase 002 task T003 verifies `planned.md` with the lowercase header `| id | name | status | conceptRef | notes |`, while the plan and phase 013 define the generated table columns as `Id`, `Name`, `Status`, `Concept ref` and `Notes`. A builder following the plan fails the task Verify line.",
+    "evidence": "Task T003: `rg -n '\\| id \\| name \\| status \\| conceptRef \\| notes \\|' design-system/planned.md` prints one table header. Plan: '`design-system/planned.md` has the table columns `Id`, `Name`, `Status`, `Concept ref` and `Notes`' and phase 013: 'Columns: `Id` string, `Name` string, `Status` string, `Concept ref` string, `Notes` string.'",
+    "fix": "Change the `rg` pattern in `specs/002-holyarrs-design-system/002-scaffold-planned-list/tasks.md:47` to `'\\| Id \\| Name \\| Status \\| Concept ref \\| Notes \\|'` to match the table defined in the plan."
+  },
+  {
+    "id": "G-013",
+    "topics": [
+      1
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/001-holyarrs-code-skill/005-build-test-repin-references/tasks.md:67",
+      "specs/001-holyarrs-code-skill/003-backend-references/spec.md:110",
+      "specs/001-holyarrs-code-skill/005-build-test-repin-references/spec.md:109"
+    ],
+    "problem": "Phase 005 T017 expects `rg -l 'fork/holyarrs' fork/sk-code--holyarrs/references/*.md | wc -l` to print 8, but phase 003 already created eight `backend-*.md` files in the same root `references/` folder, so the glob matches 16 files after phase 005 adds its eight.",
+    "evidence": "Task T017: `rg -l 'fork/holyarrs' fork/sk-code--holyarrs/references/*.md | wc -l` prints `8`. Phase 003 Files to Change lists eight root files `fork/sk-code--holyarrs/references/backend-*.md`; phase 005 adds eight more root files.",
+    "fix": "In `specs/001-holyarrs-code-skill/005-build-test-repin-references/tasks.md:67` either expect `16` or list only the eight phase 005 files (`build-and-run.md`, `testing.md`, `structure-checks.md`, `browser-tests.md`, `generated-files.md`, `backend-repin-and-release-move.md`, `repin-and-release-moves.md`, `private-surface-setup.md`) in the `rg` command."
+  },
+  {
+    "id": "G-014",
+    "topics": [
+      1
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/tasks.md:46",
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/plan.md:63",
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/spec.md:130"
+    ],
+    "problem": "Task T005 says to add fifteen required topics, while the plan lists sixteen terms and REQ-003 requires all sixteen. Building from the task can omit the sixteenth term and fail the checker requirement.",
+    "evidence": "Task T005: 'Add the fifteen required topics'. Plan: 'It requires the sixteen topic terms ... `routePackages` and `openapi.json`'. Spec REQ-003: 'The checker requires all sixteen topics named in the plan'.",
+    "fix": "Change `tasks.md:46` to say sixteen required topics and list the same sixteen terms as `plan.md:63`."
+  },
+  {
+    "id": "G-015",
+    "topics": [
+      2
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/002-holyarrs-design-system/011-page-docs-main/spec.md:121",
+      "specs/002-holyarrs-design-system/002-scaffold-planned-list/spec.md:116",
+      "specs/002-holyarrs-design-system/006-links-and-pages/spec.md:142"
+    ],
+    "problem": "Phase 011 REQ-001 counts main page READMEs with `find design-system/pages -name 'README.md' ...`, which also counts the existing `design-system/pages/README.md` created in phase 002. The command prints 48, not the required 47.",
+    "evidence": "REQ-001 command: `find design-system/pages -name 'README.md' -not -path '*/settings/*' -not -path '*/code/*' -not -path '*/screenshots/*' | wc -l` prints `47`. Phase 002 creates `fork/holyarrs/design-system/pages/README.md`; phase 006's own correct count uses `-mindepth 2`.",
+    "fix": "In `specs/002-holyarrs-design-system/011-page-docs-main/spec.md:121` add `-mindepth 2` after `find design-system/pages` or add `-not -path 'design-system/pages/README.md'` so only the 47 page folders are counted."
+  },
+  {
+    "id": "G-016",
+    "topics": [
+      2
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/002-holyarrs-design-system/phases.json:185",
+      "specs/002-holyarrs-design-system/phases.json:186",
+      "specs/002-holyarrs-design-system/phases.json:208",
+      "specs/002-holyarrs-design-system/phases.json:209",
+      "specs/002-holyarrs-design-system/008-part-docs-atoms/plan.md:97",
+      "specs/002-holyarrs-design-system/009-part-docs-organisms/plan.md:97",
+      "specs/002-holyarrs-design-system/010-icons-guides-front-pages/tasks.md:49"
+    ],
+    "problem": "The test lists for phases 008 and 009 include `test_check_icons.mjs` and `check-icons.mjs`, but phase 010 creates both files. Running those phases' declared tests before phase 010 fails, and the specs only note a deferral instead of removing or scheduling the commands.",
+    "evidence": "Phase 008 plan: 'The phase test list in `phases.json` also names `... test_check_icons.mjs` and `... check-icons.mjs`. Phase 010 writes both files.' Phase 010 T005 creates `test_check_icons.mjs`; phase 010 T004 creates `check-icons.mjs`.",
+    "fix": "In `specs/002-holyarrs-design-system/phases.json` remove the two icon test entries from the `part-docs-atoms` and `part-docs-organisms` test lists, or move the creation of `check-icons.mjs` and its test from phase 010 into phase 008 before those lists run."
+  },
+  {
+    "id": "G-017",
+    "topics": [
+      2,
+      5,
+      9,
+      13
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/009-f06-calendar-download-status/002-calendar-status-actions/spec.md:44",
+      "specs/009-f06-calendar-download-status/002-calendar-status-actions/plan.md:145",
+      "specs/009-f06-calendar-download-status/003-waiting-shows-add-ask/spec.md:45",
+      "specs/009-f06-calendar-download-status/004-month-view-count/spec.md:46",
+      "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/spec.md:46",
+      "specs/005-f02-title-page-buttons/009-phone-bar-and-polish/spec.md:44",
+      "specs/013-f10-public-profiles/009-recommend-title/spec.md:49",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/spec.md:45",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/spec.md:172",
+      "specs/002-holyarrs-design-system/013-maintenance-release-gate/tasks.md:95"
+    ],
+    "problem": "Several dependencies point to phase folders that do not exist because the phase number or slug is wrong: `001-holyarrs-code-skill/006-frontend-recipes` is `007-frontend-recipes`, `005-f02-title-page-buttons/005-download-labels-check-releases` is `002-download-labels-check-releases`, `005-f02-title-page-buttons/005-phone-bar-and-polish` is `009-phone-bar-and-polish`, and `002-holyarrs-design-system/006-shape-words-and-driver` is `007-shape-words-and-driver`.",
+    "evidence": "Example: 009 dependency '`specs/001-holyarrs-code-skill/006-frontend-recipes/` for the Calendar feature recipe'. Topic 001 phase map: '7 | 007-frontend-recipes/'. Example: 013 '`specs/002-holyarrs-design-system/006-shape-words-and-driver/` for `check.mjs`', while the phase map lists 007-shape-words-and-driver.",
+    "fix": "Update the listed references to `001-holyarrs-code-skill/007-frontend-recipes/`, `005-f02-title-page-buttons/002-download-labels-check-releases/`, `005-f02-title-page-buttons/009-phone-bar-and-polish/` and `002-holyarrs-design-system/007-shape-words-and-driver/`."
+  },
+  {
+    "id": "G-018",
+    "topics": [
+      2
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/002-holyarrs-design-system/011-page-docs-main/spec.md:165",
+      "specs/002-holyarrs-design-system/006-links-and-pages/spec.md:107",
+      "specs/002-holyarrs-design-system/006-links-and-pages/spec.md:187",
+      "specs/002-holyarrs-design-system/011-page-docs-main/plan.md:139"
+    ],
+    "problem": "Phase 011's open-question decision says the redirect-only `/plugins/[...rest]` route 'remains listed in `pages.json`', but phase 006 says all redirect-only `+page.ts` routes stay out of `pages.json`, the manifest has exactly the 89 `+page.svelte` routes, and `/plugins/[...rest]` has only `+page.ts`. The decision would break the route count and `check-pages.mjs`.",
+    "evidence": "Phase 011: 'It remains listed in `pages.json` where the route check needs it.' Phase 006: 'Redirect-only `+page.ts` routes such as `/plugins/[...rest]` - they have no `+page.svelte` screen and stay out of `pages.json`' and 'Decision: the 89 routes with a `+page.svelte` file.' Both phase 006 and 011 plans say it gets no page README.",
+    "fix": "In `specs/002-holyarrs-design-system/011-page-docs-main/spec.md:165` change the decision to say `/plugins/[...rest]` stays out of both the 47 page READMEs and `pages.json` and is documented only in `guides/routes.md`."
+  },
+  {
+    "id": "G-019",
+    "topics": [
+      1,
+      10,
+      11
+    ],
+    "severity": "minor",
+    "files": [
+      "specs/001-holyarrs-code-skill/002-scaffold-surface-detection/tasks.md:64",
+      "specs/001-holyarrs-code-skill/005-build-test-repin-references/tasks.md:64",
+      "specs/001-holyarrs-code-skill/006-backend-and-shared-recipes/tasks.md:62",
+      "specs/001-holyarrs-code-skill/007-frontend-recipes/tasks.md:65",
+      "specs/001-holyarrs-code-skill/010-citation-checker-and-final-pass/tasks.md:63",
+      "specs/010-f07-personal-ratings/004-score-tile-and-sheet/tasks.md:54",
+      "specs/011-f08-personal-profile/003-own-profile-first-cut/tasks.md:81",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/validate_skill_package.py:198",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py:2040"
+    ],
+    "problem": "Many Verify lines expect `validate_skill_package.py --strict` to print `Result: PASS` or `RESULT: PASSED`, but on success it only prints `- package_skill.py --check --strict: PASS (exit 0)`; the `Result: PASS` line comes from the captured `package_skill.py` output and is only shown for failures. `RESULT: PASSED` is the output format of `validate.sh`, not of the skill validator.",
+    "evidence": "Phase 002 T016: validator 'prints `Result: PASS`'. Phase 005 T014: validator 'prints `RESULT: PASSED`'. `validate_skill_package.py` print_report prints `- {name}: PASS (exit 0)` and only prints the captured output tail on failure; `package_skill.py` prints `Result: PASS` only inside that captured output.",
+    "fix": "Change the expected output in these Verify lines to exit 0 and the validator's `- package_skill.py --check --strict: PASS (exit 0)` line, or drop the output text check and require exit 0 only; reserve `RESULT: PASSED` for `validate.sh`."
+  }
+]

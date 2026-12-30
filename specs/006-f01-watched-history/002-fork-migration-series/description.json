@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/002-fork-migration-series",
+  "description": "Phase 2: fork-migration-series",
+  "keywords": [
+    "phase",
+    "fork-migration-series"
+  ],
+  "lastUpdated": "2026-12-29T18:16:05.224Z",
+  "specId": "002",
+  "folderSlug": "fork-migration-series",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped/007-year-and-past-cards",
+  "spec_folder": "014-f09-activity-and-wrapped/007-year-and-past-cards",
+  "parent_id": "014-f09-activity-and-wrapped",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "year and past cards",
+      "phase 7 year and past cards",
+      "year and past cards plan",
+      "year and past cards tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "year and past cards implementation summary"
+    ],
+    "key_topics": [
+      "year",
+      "past",
+      "cards",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 006 a person can open one month at a time",
+    "created_at": "2026-12-29T20:23:34Z",
+    "last_save_at": "2026-12-30T07:01:16.751Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d4eec9a34b632c9038a9253890bf8ced0ca5032f6b5b48cbb9c6f78b32ef5fb7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f5262078fe5fb9ad3767d9ad9e6f08e0d0cec087d558a8ecbafafd15ec5f0271",
+      "plan.md": "9a3e2cd2e16d55d927186568f42d759166a58695fcbd4c9ba302ce41f483b028",
+      "tasks.md": "8532b50be994e86531cd135fc9ecdecf26759a0519933ecdd006c23bb474c0fa",
+      "implementation-summary.md": "459cf8b74a90f477270053034afa6f4be45c977b48f5bb42fa95cd4a71765286"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

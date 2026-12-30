@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/005-contribute-mode",
+  "spec_folder": "004-holyarrs-git-skill/005-contribute-mode",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "contribute mode",
+      "git skill phase 5",
+      "contribute mode plan",
+      "contribute mode tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "contribute mode implementation summary"
+    ],
+    "key_topics": [
+      "contribute",
+      "mode",
+      "git",
+      "skill",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "ref/AGENTS.md",
+      "ref/.github/CONTRIBUTING.md"
+    ],
+    "entities": [],
+    "causal_summary": "A fix on `sofa-time` carries our tables, paths and words",
+    "created_at": "2026-12-30T05:40:37Z",
+    "last_save_at": "2026-12-30T07:00:30.426Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:03afe3394536dfbb02531094ae4311826d51b5cc10cb6e5db14a08ed8986b8b1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5321869fd79cf7fa7f3f1f36442158ba0da10fc504472da779559fcc8cb65270",
+      "plan.md": "142c07c6d6fdc681dbc7e48a1588dd4b9e2a74f7fbc9175ca1f66659c03d1e48",
+      "tasks.md": "47974ffd99672d2bc7388f2eb15f57418de9909b05edbef1442be14a53974f35",
+      "implementation-summary.md": "5df5ff3a1134e3356c75a74c57de3e75a28190f07256b0accabd77931a741023"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

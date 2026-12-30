@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/008-sofa-time-file-picker",
+  "spec_folder": "010-f05-import-history/008-sofa-time-file-picker",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "sofa time file picker",
+      "upload sofa time export",
+      "import history from a sofa time file",
+      "sofa time file picker plan",
+      "sofa time upload plan",
+      "sofa time file picker tasks",
+      "sofa time upload tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "sofa time file picker implementation summary"
+    ],
+    "key_topics": [
+      "sofa",
+      "time",
+      "file",
+      "picker",
+      "upload",
+      "export",
+      "import",
+      "history",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/010-f05-import-history/context/sofa-time-format.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The import page can sign in to Simkl or Trakt, but a person whose history lives in Sofa Time has no way to hand over an export",
+    "created_at": "2026-12-29T18:16:28Z",
+    "last_save_at": "2026-12-30T07:00:59.169Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:96172c11de31cfecb80f3e6b6239b3e4fb7e8c3b6b7f0a9ccf9e20ee27c568b2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3198b4915f606656ea602fb18c1a48c719b382b3dba791b6a8c5819e88cd67dd",
+      "plan.md": "20cfc971a8098fc685c6a0602515daa8ffc67381d43bfa849f9168bacac0c089",
+      "tasks.md": "9af08d6156a11c5068a2008f6b3f03506adfcc13c9722b7287f8587057aedd07",
+      "implementation-summary.md": "a6542220115b5110152608da10c40735b749f5c68e9f8bf7eb5484b0606ba6d3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "packet_id": "008-f03-up-next/001-research-up-next",
+  "spec_folder": "008-f03-up-next/001-research-up-next",
+  "parent_id": "008-f03-up-next",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research up next",
+      "phase 1 research up next",
+      "research up next plan",
+      "research up next tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research up next implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "next",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "specs/context/holyarrs/concept/feature-03.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs knows what a person watched, but no page says which episode comes next",
+    "created_at": "2026-12-29T17:12:05Z",
+    "last_save_at": "2026-12-30T07:00:47.156Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:df63240e91a112bc8fbefa25703504297cc162870d75028bd03cf57a8aa498da",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ccdd66d100b106bf3fa69de2fb2cf6280e9ea983660a1ab694dc6d9924d1dee7",
+      "plan.md": "86d38c9754034038f3a5d23fe21410f9d1858024d9b51e84245287f072c41034",
+      "tasks.md": "7f83f779d4f567d46fd2de27bf95b4f7ab2e2cc62019cf0b0fa8fc0adcb873c3",
+      "implementation-summary.md": "57b8afb1fdbb9828bf7bf9447dbb8c1c9358d8b976346a866d3739ca9226d0d7",
+      "research/research.md": "5de729c598c63db89fd2f6f794de8f5e9f633761603bf973e0b9a0b61573ea1c"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

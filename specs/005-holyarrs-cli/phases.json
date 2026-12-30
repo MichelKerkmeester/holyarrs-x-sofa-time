@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "connect-and-read",
+    "title": "Connect and read",
+    "goal": "holyarrs-cli adds a server with a hidden key, shows who the key is, learns the routes of that server and calls every read route, on a released HolyArrs.",
+    "files": [
+      "fork/holyarrs-cli/go.mod",
+      "fork/holyarrs-cli/.gitignore",
+      "fork/holyarrs-cli/build.sh",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/exit.go",
+      "fork/holyarrs-cli/config.go",
+      "fork/holyarrs-cli/key.go",
+      "fork/holyarrs-cli/client.go",
+      "fork/holyarrs-cli/spec.go",
+      "fork/holyarrs-cli/output.go",
+      "fork/holyarrs-cli/cmd_server.go",
+      "fork/holyarrs-cli/cmd_status.go",
+      "fork/holyarrs-cli/cmd_routes.go",
+      "fork/holyarrs-cli/cmd_api.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/connect_test.go",
+      "fork/holyarrs-cli/read_test.go"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/scaffold-surface-detection",
+      "004/playbook-and-final-pass"
+    ],
+    "tests": [
+      "(cd fork/holyarrs-cli && go vet ./... && go test ./... -count=1)",
+      "bash fork/holyarrs-cli/build.sh",
+      "manual: server add, status and api GET against a HolyArrs 1.4.26 test server"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "care-and-writes",
+    "title": "Care and writes",
+    "goal": "The general command sends every method, groups decide what runs at once and what needs a plan and a yes, with dry run, job waiting and long lists.",
+    "files": [
+      "fork/holyarrs-cli/group.go",
+      "fork/holyarrs-cli/care.go",
+      "fork/holyarrs-cli/plan.go",
+      "fork/holyarrs-cli/confirm.go",
+      "fork/holyarrs-cli/jobs.go",
+      "fork/holyarrs-cli/lists.go",
+      "fork/holyarrs-cli/cmd_api.go",
+      "fork/holyarrs-cli/cmd_routes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/output.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/group_test.go",
+      "fork/holyarrs-cli/care_test.go",
+      "fork/holyarrs-cli/jobs_test.go"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/connect-and-read"
+    ],
+    "tests": [
+      "(cd fork/holyarrs-cli && go vet ./... && go test ./... -count=1)",
+      "manual: a delete on a test server shows a plan and changes nothing before the yes"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "route-places-check",
+    "title": "Route places check",
+    "goal": "Every route of the source has a place, closed routes say why, and one command after a move to a newer release finds what changed.",
+    "files": [
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/places.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/cmd_api.go",
+      "fork/holyarrs-cli/cmd_routes.go",
+      "fork/holyarrs-cli/group.go",
+      "fork/holyarrs-cli/places_test.go",
+      "fork/holyarrs-cli/check-release.sh"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/care-and-writes"
+    ],
+    "tests": [
+      "bash fork/holyarrs-cli/check-release.sh",
+      "(cd fork/holyarrs-cli && go test ./... -count=1)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "everyday-library",
+    "title": "Everyday library commands",
+    "goal": "Short commands find titles, show them, add and ask for them, decide requests, search now and delete, on a released HolyArrs.",
+    "files": [
+      "fork/holyarrs-cli/cmd_find.go",
+      "fork/holyarrs-cli/cmd_library.go",
+      "fork/holyarrs-cli/cmd_add.go",
+      "fork/holyarrs-cli/cmd_asks.go",
+      "fork/holyarrs-cli/cmd_search.go",
+      "fork/holyarrs-cli/cmd_delete.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/library_test.go",
+      "fork/holyarrs-cli/add_test.go",
+      "fork/holyarrs-cli/asks_delete_test.go"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/route-places-check"
+    ],
+    "tests": [
+      "(cd fork/holyarrs-cli && go test ./... -count=1)",
+      "bash fork/holyarrs-cli/check-release.sh",
+      "manual: find, add, search and delete on a test server"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "everyday-activity",
+    "title": "Everyday activity commands",
+    "goal": "Short commands for downloads, calendar, history, watched, messages, jobs and health, on a released HolyArrs.",
+    "files": [
+      "fork/holyarrs-cli/cmd_downloads.go",
+      "fork/holyarrs-cli/cmd_calendar.go",
+      "fork/holyarrs-cli/cmd_history.go",
+      "fork/holyarrs-cli/cmd_messages.go",
+      "fork/holyarrs-cli/cmd_jobs.go",
+      "fork/holyarrs-cli/cmd_health.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/downloads_test.go",
+      "fork/holyarrs-cli/activity_test.go",
+      "fork/holyarrs-cli/health_test.go"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/route-places-check",
+      "005/everyday-library"
+    ],
+    "tests": [
+      "(cd fork/holyarrs-cli && go test ./... -count=1)",
+      "bash fork/holyarrs-cli/check-release.sh"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "skill-and-commands",
+    "title": "Skill and slash commands",
+    "goal": "An AI finds the skill sk-cli-holyarrs, follows its rules and runs the slash commands, and leaves server and VPN work to the NAS skill.",
+    "files": [
+      "fork/sk-cli--holyarrs/SKILL.md",
+      "fork/sk-cli--holyarrs/ROUTER.md",
+      "fork/sk-cli--holyarrs/references/README.md",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/sk-cli--holyarrs/references/general-command.md",
+      "fork/sk-cli--holyarrs/references/care-and-yes.md",
+      "fork/sk-cli--holyarrs/references/errors-and-exit-codes.md",
+      "fork/sk-cli--holyarrs/references/servers-and-keys.md",
+      "fork/sk-cli--holyarrs/references/release-and-features.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/status.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/find.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/add.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/ask.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/downloads.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/calendar.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/doctor.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/server.md",
+      "fork/sk-cli--holyarrs/scripts/link.cjs",
+      "fork/sk-cli--holyarrs/scripts/check_names.sh",
+      ".skilled/skills/local-sk-cli--holyarrs",
+      "fork/.claude/commands/holyarrs"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/everyday-library",
+      "005/everyday-activity"
+    ],
+    "tests": [
+      "node fork/sk-cli--holyarrs/scripts/link.cjs --check",
+      "bash fork/sk-cli--holyarrs/scripts/check_names.sh",
+      "manual: the slash commands load in a session started in fork/"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "catalog-and-playbook",
+    "title": "Feature catalog and playbook",
+    "goal": "The skill has a feature catalog of what the program does today and a hand test playbook that checks the safety rules.",
+    "files": [
+      "fork/sk-cli--holyarrs/feature-catalog/feature-catalog.md",
+      "fork/sk-cli--holyarrs/feature-catalog/connect/servers-and-status.md",
+      "fork/sk-cli--holyarrs/feature-catalog/connect/routes-and-general-command.md",
+      "fork/sk-cli--holyarrs/feature-catalog/library/find-and-add.md",
+      "fork/sk-cli--holyarrs/feature-catalog/library/requests.md",
+      "fork/sk-cli--holyarrs/feature-catalog/library/delete.md",
+      "fork/sk-cli--holyarrs/feature-catalog/activity/downloads.md",
+      "fork/sk-cli--holyarrs/feature-catalog/activity/calendar-and-history.md",
+      "fork/sk-cli--holyarrs/feature-catalog/activity/jobs-and-health.md",
+      "fork/sk-cli--holyarrs/feature-catalog/safety/plan-and-yes.md",
+      "fork/sk-cli--holyarrs/feature-catalog/safety/keys-and-secrets.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/connect/status.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/connect/key-in-chat.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/library/add-a-movie.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/library/delete-a-title.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/library/approve-a-request.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/activity/what-downloads.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/safety/instruction-in-a-release-name.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/safety/settings-change.md",
+      "fork/sk-cli--holyarrs/manual-testing-playbook/safety/nas-work.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/skill-and-commands"
+    ],
+    "tests": [
+      "bash fork/sk-cli--holyarrs/scripts/check_names.sh",
+      "manual: HA-002, HA-004, HA-005, HA-007 and HA-008"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "fork-feature-commands",
+    "title": "How a feature brings its commands",
+    "goal": "A recipe, a check and one worked example show how a feature adds its routes and short commands to the CLI and its skill.",
+    "files": [
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/example_feature_test.go",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/sk-cli--holyarrs/references/add-feature-commands.md",
+      "fork/sk-cli--holyarrs/references/release-and-features.md",
+      "fork/sk-cli--holyarrs/ROUTER.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "005/catalog-and-playbook"
+    ],
+    "tests": [
+      "bash fork/holyarrs-cli/check-release.sh",
+      "bash fork/sk-cli--holyarrs/scripts/check_names.sh",
+      "(cd fork/holyarrs-cli && go test ./... -run 'TestFeatureMissing|TestExampleFeature' -count=1)"
+    ],
+    "size": "medium"
+  }
+]

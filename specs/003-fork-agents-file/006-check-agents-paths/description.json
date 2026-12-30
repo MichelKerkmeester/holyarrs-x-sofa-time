@@ -1,0 +1,18 @@
+{
+  "specFolder": "003-fork-agents-file/006-check-agents-paths",
+  "description": "Phase 6: check-agents-paths",
+  "keywords": [
+    "phase",
+    "check-agents-paths"
+  ],
+  "lastUpdated": "2026-12-29T17:44:19.346Z",
+  "specId": "006",
+  "folderSlug": "check-agents-paths",
+  "parentChain": [
+    "fork",
+    "003-fork-agents-file"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

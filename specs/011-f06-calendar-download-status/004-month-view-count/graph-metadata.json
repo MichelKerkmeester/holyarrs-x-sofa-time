@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/004-month-view-count",
+  "spec_folder": "011-f06-calendar-download-status/004-month-view-count",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "month view count",
+      "calendar month grid and agenda",
+      "phase 4 month view count",
+      "month view count plan",
+      "calendar month grid agenda plan",
+      "phase 4 month view count plan",
+      "month view count tasks",
+      "calendar month grid tasks",
+      "phase 4 month view count checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "month",
+      "view",
+      "count",
+      "calendar",
+      "grid",
+      "agenda",
+      "phase",
+      "plan",
+      "tasks",
+      "checklist",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The Calendar has only Cards and List views",
+    "created_at": "2026-12-29T18:23:40Z",
+    "last_save_at": "2026-12-30T07:01:03.846Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:568f3aaa0427f68d9c33817e0957d4b42ba4a846b6eaffdcf7184501ba713eba",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3230ac7c73c4bdf6c0441fa509087b2ed03cf5dd526e68d6ba8ebef2a24fcbf4",
+      "plan.md": "3c2d54d2259c4f4e81479240d57ff5c68a77b1603355840d43df6c317d4ae466",
+      "tasks.md": "6d96680cc057f819b5de7411cb14ba486c930092c03e674ba44bb271a1d722fd",
+      "implementation-summary.md": "408b5bf5af187a1e5117927dbe780a4d992062768bc88fa3b9f16f0629616988"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

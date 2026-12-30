@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/008-following-feed",
+  "spec_folder": "015-f10-public-profiles/008-following-feed",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "following feed",
+      "title people row",
+      "followed lists",
+      "phase 8 following feed",
+      "following feed plan",
+      "title people implementation",
+      "followed lists plan",
+      "phase 8 following feed plan",
+      "following feed tasks",
+      "title people tasks",
+      "followed lists tasks",
+      "phase 8 following feed tasks"
+    ],
+    "key_topics": [
+      "following",
+      "feed",
+      "title",
+      "people",
+      "row",
+      "followed",
+      "lists",
+      "phase",
+      "plan",
+      "implementation",
+      "tasks",
+      "holyarrs"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has follows for titles, TMDB shows and albums only (`app/backend/internal/core/database/migrations/main/0053follows.sql`, `follows` table)",
+    "created_at": "2026-12-29T18:31:08Z",
+    "last_save_at": "2026-12-30T07:01:21.329Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:0238fd408e4d50c24e9a6ca4f6ab2b861c132ff5fe43e54468628b08a21508e6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8a6f36b8aa8250d40f80126b202a9f413c00e7c51d7c5eb98967177f091ea556",
+      "plan.md": "e6708a2d1c9d9ea25068e68f001aa3e479c7871eff089ce972fd0a757cf08cfd",
+      "tasks.md": "cb5fb199c26f502c262146ed6e0a3472442fccfa0d5654b594f60bd11aa1be2a",
+      "implementation-summary.md": "041fd71642deb10577e84a03bc3f7ad40341cec1f2447b9044c5e6ed0fad8b6d"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

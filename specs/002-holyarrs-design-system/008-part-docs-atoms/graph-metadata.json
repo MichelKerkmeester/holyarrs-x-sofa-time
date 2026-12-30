@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/008-part-docs-atoms",
+  "spec_folder": "002-holyarrs-design-system/008-part-docs-atoms",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "part docs atoms",
+      "phase 8 part docs atoms",
+      "holyarrs atom and molecule readmes",
+      "design system part docs",
+      "part docs atoms plan",
+      "holyarrs atom molecule documentation plan",
+      "design system part readme plan",
+      "part docs atoms tasks",
+      "holyarrs atom molecule readme tasks",
+      "part docs task checklist",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "part",
+      "docs",
+      "atoms",
+      "phase",
+      "holyarrs",
+      "atom",
+      "molecule",
+      "readmes",
+      "design",
+      "system",
+      "plan",
+      "documentation"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "fork/repin.sh",
+      "specs/002-holyarrs-design-system/phases.json"
+    ],
+    "entities": [],
+    "causal_summary": "The web app has 81 root Svelte parts in `app/frontend/src/lib/ui` and 10 loading parts in `app/frontend/src/lib/ui/sk`",
+    "created_at": "2026-12-29T17:45:09Z",
+    "last_save_at": "2026-12-30T07:00:22.355Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c38827777caf6e6dfd7de0cf0bcdaaf11bab40111b47fb9aeeb4dbb1c4b80366",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c1340b6099d543df31e03aa9050563f898fc99817f64520bc02132d5de0f8cc3",
+      "plan.md": "62f3567b7a7cd5304c1181beb479d6a02b4b352c286eb383a4253d365c6b5d76",
+      "tasks.md": "e5556991aa40db60047a73f9ec26668fdc72b6392fcd446c444c1f36dd218a56",
+      "implementation-summary.md": "f21c76c2e08c09f7d55f5682210e70c4f8c47be357c846ad32238f538e2284fa"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

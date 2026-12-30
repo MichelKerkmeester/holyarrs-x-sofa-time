@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/007-frontend-recipes",
+  "spec_folder": "001-holyarrs-code-skill/007-frontend-recipes",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs frontend recipes",
+      "holyarrs add a page module messages",
+      "holyarrs svelte state and ui part recipe",
+      "holyarrs frontend recipes plan",
+      "holyarrs add a page module messages plan",
+      "holyarrs frontend recipes tasks",
+      "holyarrs add a page module messages tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "frontend recipes implementation summary"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "frontend",
+      "recipes",
+      "page",
+      "module",
+      "messages",
+      "svelte",
+      "state",
+      "part",
+      "recipe",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/review-notes.md",
+      "ROUTER.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The frontend references explain the layering, i18n, test and style rules but a builder still works out every new page, module, message file, state store, shared part and test by hand",
+    "created_at": "2026-12-29T17:44:56Z",
+    "last_save_at": "2026-12-30T07:00:17.778Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e8c627c0c381d2a6a2c96ac41e15cd56c2ea954d7db97564deca5c282f5e1aa5",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "51814dad5a2050fa14b7d7e2f9b25341e41cc7a01ca4a1fe2e8ffd3f6e349e87",
+      "plan.md": "b2663ca6782fa92062cbcfd967656a7216eb7d127e994875ab7e02e6b5a645ab",
+      "tasks.md": "7dcde6b78c92c63d12828771be59a709af3f9d67d3029f2ccef47df246b329ac",
+      "implementation-summary.md": "9191022e97652c7208414c7a11cfc3e75bb838812f32628a19dab70c80fe9cc7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

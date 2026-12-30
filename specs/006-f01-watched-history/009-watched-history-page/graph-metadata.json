@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/009-watched-history-page",
+  "spec_folder": "006-f01-watched-history/009-watched-history-page",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "watched history page",
+      "settings watched history",
+      "edit watched entry",
+      "phase 9 watched history page",
+      "watched history page plan",
+      "settings watched history plan",
+      "phase 9 watched history page plan",
+      "watched history page tasks",
+      "settings watched history tasks",
+      "phase 9 watched history page tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "watched",
+      "history",
+      "page",
+      "settings",
+      "edit",
+      "entry",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/context/decisions/review-notes.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Personal plays exist in `userplays` and synced plays merge into title state, but there is no screen that lists them by day",
+    "created_at": "2026-12-29T18:16:08Z",
+    "last_save_at": "2026-12-30T07:00:39.073Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:0b61fd1adb71d38d0fbec8539a2dec54c074cf211b851fe8b1fdddabb9d8bd9b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "35dc915e17f7bd5d033fa8e128ef45de5a39b262eae8974ef3efa22b85e0ff97",
+      "plan.md": "7aa9ec90d78c56d6a0c1e395a3a3f1519ca12e7fda7bc97a3cd4c1ab3253e790",
+      "tasks.md": "aece7d9ade9f6d18aeb5178b97130259b9a2f85b0a0ead98b9f9708a41b2f4df",
+      "implementation-summary.md": "517d12489be0a40d6da4783b30e999e6ea2262ca66adea2647a1adfd22838b47"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

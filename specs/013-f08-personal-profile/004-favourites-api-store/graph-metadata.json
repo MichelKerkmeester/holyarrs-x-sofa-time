@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/004-favourites-api-store",
+  "spec_folder": "013-f08-personal-profile/004-favourites-api-store",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "favourites api store",
+      "phase 4 favourites api store",
+      "holyarrs my favourites routes and store",
+      "favourites api store plan",
+      "holyarrs my favourites routes plan",
+      "favourites api store tasks",
+      "holyarrs my favourites routes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "favourites api store implementation summary"
+    ],
+    "key_topics": [
+      "favourites",
+      "api",
+      "store",
+      "phase",
+      "holyarrs",
+      "routes",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/013-f08-personal-profile/001-research-personal-profile/research/research.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs has no way for a person to keep their own favourites",
+    "created_at": "2026-12-29T18:23:59Z",
+    "last_save_at": "2026-12-30T07:01:09.574Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2138bd9b56a4e0bc639bb5c2d96f33af96e69182595acf7bba503c1c33cc1f2e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a703abc247a57e448bc296dd735430a0aa987baade5399a0095499c9ac6e4d58",
+      "plan.md": "5fab55f17c5f3c19a83920252dc22763ed96467e213de92d45555afb8484e04a",
+      "tasks.md": "9628c83c2cc05043f4ce8c268b55ff63cfa024e187c2a487902f65118fcfd215",
+      "implementation-summary.md": "54056de62c8c41c1f7203ba3c8d07006b4de1012578240115deebcbaf8212be7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

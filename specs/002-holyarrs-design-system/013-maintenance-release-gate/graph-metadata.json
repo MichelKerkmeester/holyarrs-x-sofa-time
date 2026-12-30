@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/013-maintenance-release-gate",
+  "spec_folder": "002-holyarrs-design-system/013-maintenance-release-gate",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "maintenance release gate",
+      "holyarrs design system release checks",
+      "design system planned gate",
+      "maintenance release gate plan",
+      "design system release checks plan",
+      "planned list gate plan",
+      "maintenance release gate tasks",
+      "design system release checks checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "maintenance",
+      "release",
+      "gate",
+      "holyarrs",
+      "design",
+      "system",
+      "checks",
+      "planned",
+      "plan",
+      "list",
+      "tasks",
+      "checklist"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The design system folder has no check that its documented baseline matches the current HolyArrs release, no report of what a newer release changed, and no gate that keeps planned concept parts out of existing manifests",
+    "created_at": "2026-12-29T17:45:14Z",
+    "last_save_at": "2026-12-30T07:00:24.940Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:76201c6129064ef3f7f49de1c8be1b256028bd09f0a76afa057878497939a08f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "561920d46e2835e776bf0ffe45e40fd10775c5bad87811aeecfd71b4d428d30d",
+      "plan.md": "a52be089bfc1b4cd487577bbcbbd267a0afb4bae0debd67bf5d81bba11961aeb",
+      "tasks.md": "7c954834b0f91d63e2426110a2391b546b37dfca38cd40cc7ac5eaa239fd003c",
+      "implementation-summary.md": "2f0461659c2cd4e3522aefa47ece6d9938a4a09b91c32bc56032ce2e97546111"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/003-ratings-api",
+  "spec_folder": "012-f07-personal-ratings/003-ratings-api",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "own ratings API",
+      "my ratings routes",
+      "rated titles endpoint",
+      "own ratings API plan",
+      "my ratings routes plan",
+      "own ratings API tasks",
+      "my ratings routes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "ratings api implementation summary"
+    ],
+    "key_topics": [
+      "own",
+      "ratings",
+      "api",
+      "routes",
+      "rated",
+      "titles",
+      "endpoint",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The `userratings` table and store exist after phase 002, but no HTTP route reads or changes it",
+    "created_at": "2026-12-29T18:23:47Z",
+    "last_save_at": "2026-12-30T07:01:04.839Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:acac85c12f2b6ddbb6ab71c10c7fbbbe44e86c551fd246df9d31008b82693fac",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5ba73493978ae8d3b953c4f5cde04b15560d5587da5b711b7087446eb26543a4",
+      "plan.md": "e413dd1764ec758dc96b186362a82f965510d57f7885ebb19389045a8482cab6",
+      "tasks.md": "cfad0e5245ede332ed283dcf93320defb142554d4d3e756af0b2dd0f7409c0ad",
+      "implementation-summary.md": "7749cbe714040624a9ddcdeb43c500d93c82988d2d71fb321845015e1b54c7ac"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "specFolder": "001-holyarrs-code-skill/001-research-holyarrs-code-skill",
+  "description": "Phase 1: research-holyarrs-code-skill",
+  "keywords": [
+    "phase",
+    "research-holyarrs-code-skill"
+  ],
+  "lastUpdated": "2026-12-29T17:08:39.168Z",
+  "specId": "001",
+  "folderSlug": "research-holyarrs-code-skill",
+  "parentChain": [
+    "fork",
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

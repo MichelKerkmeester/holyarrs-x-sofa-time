@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/007-skill-and-commands",
+  "spec_folder": "005-holyarrs-cli/007-skill-and-commands",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill and commands",
+      "phase 7 skill and commands",
+      "skill and commands plan",
+      "skill and commands tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "skill and commands implementation summary"
+    ],
+    "key_topics": [
+      "skill",
+      "commands",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "ref/transcriber-commands/doctor.md"
+    ],
+    "entities": [],
+    "causal_summary": "Without a skill the AI would guess commands, ask for keys in chat or pass `--yes` by itself",
+    "created_at": "2026-12-30T05:28:59Z",
+    "last_save_at": "2026-12-30T07:00:35.589Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f3874ea2a3477b330bbb0ba84de28b0c6964a360cb8c285684d0055a9298a4cc",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e278a06e918936980c9911831b01e5287a4fb3d0f4323a5f4fc6a6949e29f2c0",
+      "plan.md": "a979373b51514a49d3d672745cd206a5e69e9875fe2af38f4582c3704f368894",
+      "tasks.md": "3ea52dbb2cd74ca4ac3e3127a73f880c580ef67c3a0e4a68a15e59848f68e704",
+      "implementation-summary.md": "c2a80e562802755a5672d96e0d6536ce34237ec9e2bd42d37d83da1bf89cfc76"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

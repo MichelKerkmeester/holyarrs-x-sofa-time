@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/002-scaffold-planned-list",
+  "spec_folder": "002-holyarrs-design-system/002-scaffold-planned-list",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "scaffold holyarrs design system",
+      "design system planned parts list",
+      "phase 2 scaffold planned list",
+      "scaffold holyarrs design system plan",
+      "planned parts list schema",
+      "phase 2 scaffold planned list plan",
+      "scaffold holyarrs design system tasks",
+      "planned list scaffold tasks",
+      "phase 2 scaffold planned list tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "scaffold",
+      "holyarrs",
+      "design",
+      "system",
+      "planned",
+      "parts",
+      "list",
+      "phase",
+      "plan",
+      "schema",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "scripts/README.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has tokens, shared parts and the `/dev/ui` page, but no design documentation folder",
+    "created_at": "2026-12-29T17:45:03Z",
+    "last_save_at": "2026-12-30T07:00:19.233Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e0bd04a8ab9bf50b9d49f96e36cf86b865b967ea752aea61b3c8c5103d25fc8e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "01f80b2060e590a2812bb0df08522e3014a00283e7554f260e9a29266cfdde01",
+      "plan.md": "1b9ce51006fade503e7910e94d6431990149169d474177e012e8ed336ac0f508",
+      "tasks.md": "8d52deb10d18664693dfff99dbdb06da73eb09c2a739e7ce4d1937e3e1f52757",
+      "implementation-summary.md": "a4471d841d1bbc3cb633b068a6ddcc8947d09d916b045bc772e77faf1480a39f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

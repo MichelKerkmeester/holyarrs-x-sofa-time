@@ -1,0 +1,18 @@
+{
+  "specFolder": "014-f09-activity-and-wrapped/006-stored-month-summaries",
+  "description": "Phase 6: stored-month-summaries",
+  "keywords": [
+    "phase",
+    "stored-month-summaries"
+  ],
+  "lastUpdated": "2026-12-29T18:16:34.226Z",
+  "specId": "006",
+  "folderSlug": "stored-month-summaries",
+  "parentChain": [
+    "fork",
+    "014-f09-activity-and-wrapped"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

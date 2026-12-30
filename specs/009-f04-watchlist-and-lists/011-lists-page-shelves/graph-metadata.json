@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/011-lists-page-shelves",
+  "spec_folder": "009-f04-watchlist-and-lists/011-lists-page-shelves",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "lists page shelves",
+      "watchlist shelves",
+      "featured list card",
+      "phase 11 lists page shelves",
+      "lists page shelves plan",
+      "watchlist shelves plan",
+      "lists page shelves tasks",
+      "watchlist shelves tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "lists",
+      "page",
+      "shelves",
+      "watchlist",
+      "featured",
+      "list",
+      "card",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 010 `/lists` shows each list, the Watchlist too, as one plain row",
+    "created_at": "2026-12-29T20:23:30Z",
+    "last_save_at": "2026-12-30T07:00:55.333Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:097039ea194b2e98c971c6f7c5edd124234b9e879ee4d6963ab2eab2748f7f53",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3f2d1623a1c9f2bfb5931f6674f5c2a66d47764c5fc5b06fb877409067fccb36",
+      "plan.md": "275919889ddc77b48d0cf7508da894ff2d6a6f5b6079be3288789f2193c803b1",
+      "tasks.md": "a24d8270b42a35f77244807cac18836ec07311382577860da07b3d2b9ed30694",
+      "implementation-summary.md": "6083c906cf3b7aa3375b7f7b2ea020be1fdbb0d2d9aeb86621517c1219a5251c"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

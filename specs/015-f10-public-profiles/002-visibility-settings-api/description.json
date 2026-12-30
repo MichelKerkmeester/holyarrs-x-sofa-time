@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/002-visibility-settings-api",
+  "description": "Phase 2: visibility-settings-api",
+  "keywords": [
+    "phase",
+    "visibility-settings-api"
+  ],
+  "lastUpdated": "2026-12-29T18:31:04.501Z",
+  "specId": "002",
+  "folderSlug": "visibility-settings-api",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

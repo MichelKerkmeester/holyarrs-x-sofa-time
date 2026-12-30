@@ -1,0 +1,510 @@
+[
+  {
+    "slug": "up-next-backend",
+    "title": "Up next backend",
+    "goal": "A signed-in person gets GET /api/v1/my/up-next with their shows in progress, the next aired episode, watched and left counts, last watch date and server state, with Kids filtered and an empty answer when watch history is off.",
+    "files": [
+      "app/backend/internal/library/upnext.go",
+      "app/backend/internal/library/upnext_test.go",
+      "app/backend/internal/mediaservers/store_upnext.go",
+      "app/backend/internal/mediaservers/store_upnext_test.go",
+      "app/backend/internal/mediaservers/routes_upnext.go",
+      "app/backend/internal/mediaservers/routes_upnext_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/cmd/holyarrs/routes.go",
+      "app/backend/internal/accounts/scopes_upnext.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "app/backend/tools/structurecheck/testdata/json-keys.txt",
+      "docs/dev/api-routes.md",
+      "fork/sk-code--holyarrs/references/backend-routes-permissions-scopes.md",
+      "fork/sk-code--holyarrs/references/backend-tests-and-structure-checks.md",
+      "fork/sk-code--holyarrs/recipes/add-a-route-and-permission.md",
+      "fork/sk-code--holyarrs/recipes/add-a-kid-check.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/cmd_upnext.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/upnext_test.go",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/sk-cli--holyarrs/commands/holyarrs/upnext.md",
+      "fork/sk-cli--holyarrs/feature-catalog/mine/watched-and-up-next.md"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/up-next"
+    ],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "006/fork-migration-series",
+      "005/fork-feature-commands"
+    ],
+    "tests": [
+      "(go build ./...)",
+      "(go vet ./...)",
+      "(go test ./app/backend/internal/library/... ./app/backend/internal/mediaservers/... ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run TestOpenAPIGenerated)",
+      "(go test ./app/backend/tools/apidoc/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(make test)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "watch-page-list-view",
+    "title": "Watch list page",
+    "goal": "A signed-in person opens /watch from Watch under Your stuff and sees a list of shows in progress with the next episode, episodes left, progress, server state, a sort pick and a Download button for missing episodes where they may search.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/UpNextRow.svelte",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/frame.json",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "app/frontend/src/routes/(frame)/nav.ts",
+      "app/frontend/src/routes/(frame)/nav.test.ts",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/frontend/playwright.config.ts",
+      "app/tests/upnext/watch-list.spec.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/README.md",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "design-system/pages/watch/code/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-a-page.md",
+      "fork/sk-code--holyarrs/recipes/frontend/add-messages.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/lib/ui/Icon.svelte",
+      "design-system/assets/icons.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/watch-list-d.jpg",
+      "shots/watch-p1.jpg"
+    ],
+    "depends_on": [
+      "008/up-next-backend"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(go test ./app/backend/internal/core/parts/...)",
+      "(go test ./app/backend/internal/accounts -run TestMyViews)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "poster-grid-view",
+    "title": "Poster grid view",
+    "goal": "The Watch page offers a poster grid with the next episode, episodes left, progress and server state on each card, a short card form on phones, and the view choice saved to the account.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/mediafiles/PosterCell.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "app/tests/upnext/watch-grid.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-ui-part.md",
+      "fork/sk-code--holyarrs/references/frontend/state-and-runes.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/watch-d.jpg",
+      "shots/watch-p2.jpg"
+    ],
+    "depends_on": [
+      "008/watch-page-list-view"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(go test ./app/backend/internal/accounts -run TestMyViews)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "split-days-setting",
+    "title": "Split days setting",
+    "goal": "The owner can read and change the Up next split days setting, with a default of 30 days and a range check, and the Up next answer reports the saved days.",
+    "files": [
+      "app/backend/internal/mediaservers/store_upnext.go",
+      "app/backend/internal/mediaservers/store_upnext_test.go",
+      "app/backend/internal/mediaservers/routes_upnext.go",
+      "app/backend/internal/mediaservers/routes_upnext_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/internal/accounts/scopes_upnext.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "app/backend/tools/structurecheck/testdata/json-keys.txt",
+      "docs/dev/api-routes.md",
+      "fork/sk-code--holyarrs/references/backend-routes-permissions-scopes.md",
+      "fork/sk-code--holyarrs/recipes/add-a-route-and-permission.md",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/upnext_setting_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/settings/up-next",
+      "PUT /api/v1/settings/up-next"
+    ],
+    "screens": [],
+    "depends_on": [
+      "008/up-next-backend"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/... ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run TestOpenAPIGenerated)",
+      "(go test ./app/backend/tools/apidoc/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "watch-page-groups",
+    "title": "Watch page groups",
+    "goal": "The desktop Watch page shows the most recent show as a header and groups its grid by the saved split days, and /watch/up-next lists all shows with sort, filter, search, both groups and the owner split days control.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextHero.svelte",
+      "app/frontend/src/lib/mediafiles/SplitDaysControl.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/tests/upnext/watch-groups.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-state.md",
+      "fork/sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/routes/watch/up-next/+page.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextFilter.svelte",
+      "app/frontend/src/lib/mediafiles/PosterCell.svelte",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/watch/up-next/",
+      "design-system/pages/pages.json"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/upnext-d.jpg",
+      "shots/watch-p3.jpg"
+    ],
+    "depends_on": [
+      "008/split-days-setting",
+      "008/watch-page-list-view",
+      "008/poster-grid-view"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(go test ./app/backend/internal/core/parts)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "download-ask-and-panel",
+    "title": "Download actions and panel",
+    "goal": "Missing episodes offer Download to people who may search and Ask to those who may not, a bulk banner on the Up next page downloads all missing next episodes, and a Downloading panel sits beside the Watch list.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextRow.svelte",
+      "app/frontend/src/lib/mediafiles/PosterCell.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextHero.svelte",
+      "app/frontend/src/lib/mediafiles/DownloadingPanel.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/tests/upnext/watch-download.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-ui-part.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "app/frontend/src/routes/watch/up-next/+page.svelte"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "008/watch-page-groups"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "up-next-own-marks",
+    "title": "Own marks in Up next",
+    "goal": "Up next reads everything the person watched through the one reader of feature 1, so own marks count toward the next episode, totals and last watch date even when watch history is off.",
+    "files": [
+      "app/backend/internal/mediaservers/store_upnext.go",
+      "app/backend/internal/mediaservers/store_upnext_test.go",
+      "app/backend/internal/mediaservers/routes_upnext.go",
+      "app/backend/internal/mediaservers/routes_upnext_test.go",
+      "fork/sk-code--holyarrs/references/backend-store-sql-and-transactions.md",
+      "fork/sk-code--holyarrs/references/backend-modules-and-borders.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "008/up-next-backend",
+      "008/split-days-setting",
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(make test)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "tick-moves-row",
+    "title": "Tick moves the row",
+    "goal": "A tick on a row, desktop card or header marks the next episode, moves the show on to the following one and to the top, offers Undo, and restores the previous state when a mark fails.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextRow.svelte",
+      "app/frontend/src/lib/mediafiles/PosterCell.svelte",
+      "app/frontend/src/lib/mediafiles/watch-tick.ts",
+      "app/frontend/src/lib/mediafiles/watch-tick.test.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/tests/upnext/watch-tick.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-state.md",
+      "fork/sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "app/frontend/src/routes/watch/up-next/+page.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextHero.svelte"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/watch-after-d.jpg",
+      "shots/watch-after-p.jpg"
+    ],
+    "depends_on": [
+      "008/download-ask-and-panel",
+      "008/up-next-own-marks",
+      "006/personal-plays-api",
+      "006/episode-tick",
+      "006/mark-controls-and-sheets"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "watch-tab-and-movies",
+    "title": "Movies to watch and header buttons",
+    "goal": "The Watch page shows the movies on the Watchlist, its header has download, check releases, lists and favourite buttons, the phone page has the TV shows and Movies sections, and the Up next search matches list names. The phone tab bar stays as it is.",
+    "files": [
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/routes/watch/up-next/+page.svelte",
+      "app/frontend/src/lib/requests/MoviesToWatch.svelte",
+      "app/frontend/src/lib/requests/watch-movies.ts",
+      "app/frontend/src/lib/requests/watch-movies.test.ts",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/lib/discover/UpNextHeroActions.svelte",
+      "app/frontend/src/lib/discover/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/tests/upnext/watch-tab-movies.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "fork/sk-code--holyarrs/recipes/frontend/add-ui-part.md",
+      "fork/sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "app/frontend/src/lib/mediafiles/UpNextFilter.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/watch-d.jpg",
+      "shots/watch-p1.jpg",
+      "shots/watch-p2.jpg"
+    ],
+    "depends_on": [
+      "008/tick-moves-row",
+      "009/watchlist-read-and-state",
+      "009/watchlist-ui-and-download",
+      "009/lists-and-list-page",
+      "007/download-labels-check-releases",
+      "007/movie-download-add-sheet",
+      "007/lists-and-favourite-buttons",
+      "008/dropped-and-rewatched-shows"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "rg -q '^name: sk-code-holyarrs$' fork/sk-code--holyarrs/SKILL.md && rg -q '\\(\\./ROUTER\\.md\\)' fork/sk-code--holyarrs/SKILL.md",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "dropped-and-rewatched-shows",
+    "title": "Dropped shows and watching again",
+    "goal": "A person can drop a show and bring it back, and a finished show returns to Up next when it is watched again.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_dropped_titles.sql",
+      "app/backend/internal/mediaservers/store_dropped.go",
+      "app/backend/internal/mediaservers/routes_dropped.go",
+      "app/backend/internal/mediaservers/routes_dropped_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/internal/mediaservers/store_upnext.go",
+      "app/backend/internal/mediaservers/store_upnext_test.go",
+      "app/backend/internal/library/upnext.go",
+      "app/backend/internal/library/upnext_again.go",
+      "app/backend/internal/library/upnext_again_test.go",
+      "app/backend/internal/accounts/scopes_dropped.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/tools/structurecheck/allow.go",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "app/backend/tools/structurecheck/testdata/json-keys.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/mediafiles/dropped.ts",
+      "app/frontend/src/lib/mediafiles/dropped.test.ts",
+      "app/frontend/src/lib/mediafiles/DropMenu.svelte",
+      "app/frontend/src/lib/mediafiles/DroppedShows.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextRow.svelte",
+      "app/frontend/src/lib/mediafiles/PosterCell.svelte",
+      "app/frontend/src/lib/mediafiles/UpNextHero.svelte",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/routes/watch/up-next/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "app/tests/upnext/watch-dropped.spec.ts",
+      "design-system/pages/watch/README.md",
+      "design-system/pages/watch/screenshots/",
+      "design-system/pictures.json",
+      "fork/sk-code--holyarrs/references/backend-store-sql-and-transactions.md",
+      "fork/sk-code--holyarrs/recipes/add-a-route-and-permission.md",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/group.go",
+      "fork/sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/dropped_test.go",
+      "app/backend/internal/mediaservers/routes_watched_local.go"
+    ],
+    "tables": [
+      "dropped_titles"
+    ],
+    "routes": [
+      "GET /api/v1/my/dropped",
+      "PUT /api/v1/my/dropped/{kind}/{key}",
+      "DELETE /api/v1/my/dropped/{kind}/{key}"
+    ],
+    "screens": [],
+    "depends_on": [
+      "008/up-next-own-marks",
+      "008/tick-moves-row",
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/... ./app/backend/internal/library/... ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/ai/mcpkeys)",
+      "(go test ./app/backend/cmd/holyarrs -run TestOpenAPIGenerated)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(make test)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "large"
+  }
+]

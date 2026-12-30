@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons",
+  "spec_folder": "007-f02-title-page-buttons",
+  "parent_id": null,
+  "children_ids": [
+    "007-f02-title-page-buttons/001-research-title-page-buttons",
+    "007-f02-title-page-buttons/002-download-labels-check-releases",
+    "007-f02-title-page-buttons/003-movie-download-add-sheet",
+    "007-f02-title-page-buttons/004-season-cards-episode-rows",
+    "007-f02-title-page-buttons/005-watched-progress-episode-ticks",
+    "007-f02-title-page-buttons/006-mark-watched-sheet",
+    "007-f02-title-page-buttons/007-change-watched-date",
+    "007-f02-title-page-buttons/008-lists-and-favourite-buttons",
+    "007-f02-title-page-buttons/009-phone-bar-and-polish",
+    "007-f02-title-page-buttons/010-aired-count-everywhere",
+    "007-f02-title-page-buttons/011-aired-count-home-calendar"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f02 title page buttons phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f02",
+      "title",
+      "page",
+      "buttons",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-title-page-buttons/goal.md",
+      "002-download-labels-check-releases/goal.md",
+      "003-movie-download-add-sheet/goal.md",
+      "004-season-cards-episode-rows/goal.md",
+      "005-watched-progress-episode-ticks/goal.md",
+      "006-mark-watched-sheet/goal.md",
+      "007-change-watched-date/goal.md",
+      "008-lists-and-favourite-buttons/goal.md",
+      "009-phone-bar-and-polish/goal.md",
+      "010-aired-count-everywhere/goal.md",
+      "011-aired-count-home-calendar/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "The title page is about files",
+    "created_at": "2026-12-29T17:12:02Z",
+    "last_save_at": "2026-12-30T07:01:30.116Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:a3de36985983b9051145c3126f1bbb11c92918c45f61f966010bd297acd4860b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "29658e467107dee183151afb6954758e29a642aa84a39b29bcb2107ba28670ff"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

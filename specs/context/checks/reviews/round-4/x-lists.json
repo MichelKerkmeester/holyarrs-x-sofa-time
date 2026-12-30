@@ -1,0 +1,260 @@
+[
+ {
+  "id": "x-lists-01",
+  "topics": [
+   7,
+   13
+  ],
+  "severity": "major",
+  "kind": "privacy: missing cleanup hook",
+  "files": [
+   "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:258",
+   "specs/013-f10-public-profiles/002-visibility-settings-api/spec.md:115",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:154",
+   "specs/007-f04-watchlist-and-lists/002-list-tables-store/plan.md:76"
+  ],
+  "problem": "Import Undo deletes lists through requests.DeleteListsByImport (008), which takes no ListDeleted hook. 013/002 puts the hook on the handlers that delete lists and names only routes_my_lists.go as the file to change. user_lists.id is a plain INTEGER PRIMARY KEY, so an id can be reused. A new list can then inherit the public audience of an undone imported list. Neither phase names the other.",
+  "evidence": "013/002: 'Every function there that deletes a user_lists row calls it'; files: 'routes_my_lists.go | Call the list-deleted hook'. 008/005: 'DeleteListsByImport(ctx, userID, importID) ... deletes user_lists rows'.",
+  "fix": "Shared decision 6.16: in 013/002 spec.md, plan.md, tasks.md and phases.json add requests/store_lists_import.go and the Undo handler in import_job.go to the files to change, call ListDeleted for each list the Undo removes in the same transaction, add 008/confirmed-import-job to depends_on and test an undone list id being reused."
+ },
+ {
+  "id": "x-lists-02",
+  "topics": [
+   7,
+   13
+  ],
+  "severity": "major",
+  "kind": "readers disagree: hidden watched titles shown to others",
+  "files": [
+   "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:83",
+   "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:274",
+   "specs/007-f04-watchlist-and-lists/009-watchlist-read-and-state/spec.md:133"
+  ],
+  "problem": "The owner's Watchlist hides watched titles, but ListsOfPerson returns every stored item. Public list pages, the preview, publish and copy therefore show titles the owner no longer sees, and so reveal what they watched.",
+  "evidence": "013/002: 'own lists ordered by sort, id, with items ordered by position, id' using only the list tables; 013/010: 'Hidden titles are left out' (user-hidden only). 007/009 REQ-001: 'Watchlist reads hide watched items for the viewer and delete nothing'.",
+  "fix": "Shared decision 7.49 and 7.45: in 013/002 have ListsOfPerson leave watched items out of the watchlist kind for its owner (same rule as 007/009, using the feature 1 reader), and add a test. 013/010, 011 and 012 then need no change."
+ },
+ {
+  "id": "x-lists-03",
+  "topics": [
+   13,
+   7
+  ],
+  "severity": "major",
+  "kind": "reader drops titles outside the Library",
+  "files": [
+   "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:83",
+   "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:71",
+   "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/spec.md:162"
+  ],
+  "problem": "ListsOfPerson gives Name and PosterPath only for a live Library title, else empty. The public list page draws rows from these fields and no phase in 013/002, 010 or 011 fills them another way. A list item outside the Library shows with no name and no poster, while feature 4 resolves those from metadata.",
+  "evidence": "013/002: 'Name and PosterPath from the live Library title when matched, else empty'. 013/011 reads 'items:[{kind,tmdb_id,ref,name,poster_path,position}]'. 007/006 REQ-006 resolves off-server items through the metadata or show lookup route.",
+  "fix": "Shared decision 3.1 (a title is tracked outside the Library): in 013/011 plan.md resolve empty name and poster with resolveListDisplay of 007/006 (or fill them in the 013/010 answer from the metadata cache), and add a test with an off-server item. Add 007/lists-and-list-page to depends_on of public-lists-screen if the client helper is used."
+ },
+ {
+  "id": "x-lists-04",
+  "topics": [
+   7
+  ],
+  "severity": "major",
+  "kind": "Watchlist: shared Watchlist disappears",
+  "files": [
+   "specs/007-f04-watchlist-and-lists/008-sharing-order-covers/spec.md:224",
+   "specs/007-f04-watchlist-and-lists/011-lists-page-shelves/spec.md:135",
+   "specs/007-f04-watchlist-and-lists/011-lists-page-shelves/spec.md:138",
+   "specs/007-f04-watchlist-and-lists/011-lists-page-shelves/plan.md:62"
+  ],
+  "problem": "Another person's Watchlist can be shared with picked people. Phase 011 draws shelves only for the own Watchlist and featured and side cards only for personal lists. A Watchlist shared with you is then nowhere on /lists, although phase 006 showed it as a row.",
+  "evidence": "008: 'Is the Watchlist shareable like a personal list? Decision: yes'. 011 REQ-001: 'own Watchlist (kind watchlist, owner_id 0)'; REQ-004: 'the personal list with the newest updated_at ... The other personal lists are side cards'.",
+  "fix": "Shared decision 7.50 (picked people can see the list): in 007/011 spec.md and plan.md add shared Watchlists (kind watchlist, owner_id above 0) to the side cards and Covers tiles, named with the message key and the owner name, with a test."
+ },
+ {
+  "id": "x-lists-05",
+  "topics": [
+   8,
+   7
+  ],
+  "severity": "major",
+  "kind": "import downloads watched titles that the Watchlist hides",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/spec.md:163",
+   "specs/008-f05-import-history/005-confirmed-import-job/spec.md:202",
+   "specs/008-f05-import-history/010-optional-download/spec.md:84",
+   "specs/007-f04-watchlist-and-lists/010-watchlist-ui-and-download/plan.md:67"
+  ],
+  "problem": "Import saves every Watchlist title with no Library title as missing, also one that is watched (the same import may have just written the play). Download what is missing then downloads it. Feature 4 counts missing as not watched and not on the server.",
+  "evidence": "008/005: 'A title can be both watched and on the source Watchlist ... import the Watchlist as the source has it'; 008/010: 'reads the rows of import_missing with an empty action and writes an action for each'. 007/010: 'missingItems(items) (not watched and not_on_server)'.",
+  "fix": "Shared decision 7.49: in 008/005 save import_missing only for Watchlist titles that are not watched (rule of 007/009, via the feature 1 reader), in 008/002 count parts.watchlist.missing the same way, and test it in 008/010."
+ },
+ {
+  "id": "x-lists-06",
+  "topics": [
+   10,
+   8
+  ],
+  "severity": "major",
+  "kind": "Undo loses import_run_id (ratings)",
+  "files": [
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/spec.md:196",
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/spec.md:106",
+   "specs/010-f07-personal-ratings/002-ratings-table-store/plan.md:137",
+   "specs/context/decisions/shared-decisions.md:135"
+  ],
+  "problem": "Undo of a changed or deleted imported score saves it through the normal save, which clears import_run_id. The spec accepts this. Import Undo then leaves the score and it counts as hand made.",
+  "evidence": "010/004: 'Undo of a changed imported score saves it again as a hand entry ... Accepted'. Decision 74: 'An Undo of an untick or of a changed score puts back the row as it was, with its import_run_id.'",
+  "fix": "Shared decision 7.74: in 010/002 and 010/003 add a way to restore a row with its import_run_id (server side, from the replaced row, not a free client id), use it for Undo in 010/004, 005 and 006, and drop the accepted risk."
+ },
+ {
+  "id": "x-lists-07",
+  "topics": [
+   7,
+   4,
+   8
+  ],
+  "severity": "major",
+  "kind": "Undo loses import_run_id (plays)",
+  "files": [
+   "specs/007-f04-watchlist-and-lists/007-add-titles-and-ticks/spec.md:182",
+   "specs/004-f01-watched-history/008-mark-controls-and-sheets/plan.md:59",
+   "specs/context/decisions/shared-decisions.md:135"
+  ],
+  "problem": "Unticking an imported play and pressing Undo adds a new play without import_run_id. 007/007 accepts this, and restoreWatched of feature 1 has nowhere to carry the id.",
+  "evidence": "007/007: 'A play that came from an import loses its import_run_id when Undo adds it again ... Accepted and recorded'. 004/008: 'restoreWatched ... adds the plays again with their dates'. Decision 74 says the row comes back with its import_run_id.",
+  "fix": "Shared decision 7.74: the defining phases of feature 1 (004/004 play routes and 004/008 restoreWatched) must restore the row with its import_run_id; 007/007 then drops the accepted risk. Cover the same Undo in 004/006 and 005/007."
+ },
+ {
+  "id": "x-lists-08",
+  "topics": [
+   12,
+   10
+  ],
+  "severity": "major",
+  "kind": "count capped by the ratings page limit",
+  "files": [
+   "specs/012-f09-activity-and-wrapped/007-year-and-past-cards/plan.md:63",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:180"
+  ],
+  "problem": "The Profile tile counts scores as ratings.length of GET /my/ratings. That route returns at most 100 rows by default, so the count stops at 100.",
+  "evidence": "012/007: \"api.get('/my/ratings') (ratings.length)\". 010/005 REQ-008: 'accept optional limit and offset ... default to 100, cap at 200 and return total'.",
+  "fix": "Defining phase 010/005 wins: in 012/007 plan.md and tasks.md read total from GET /my/ratings?limit=1, as 011/010 does, and test more than 100 scores."
+ },
+ {
+  "id": "x-lists-09",
+  "topics": [
+   12,
+   10
+  ],
+  "severity": "major",
+  "kind": "second Rating history",
+  "files": [
+   "specs/012-f09-activity-and-wrapped/007-year-and-past-cards/plan.md:65",
+   "specs/012-f09-activity-and-wrapped/007-year-and-past-cards/spec.md:95",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:69",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:105"
+  ],
+  "problem": "010/005 already builds RatingHistory.svelte in lib/requests (paged, rows open RatingSheet to change or delete). 012/007 builds a second RatingHistory.svelte in lib/profile plus /profile/rating-history, says no phase had one, reads only the first 100 rows and cannot edit.",
+  "evidence": "010/005: 'RatingHistory.svelte: A sheet titled Rating history over GET /api/v1/my/ratings with 20 rows and Show more'. 012/007: 'Rating history had no page in any phase. Decision: it is built here'.",
+  "fix": "Shared decision 6.1: in 012/007 use the RatingHistory of 010/005 (export it from lib/requests/index.ts in 010/005 and open it from the tile, or wrap it in the page), delete the second component, fix the open question and add 010/still-to-rate as the source. If the page stays, it pages with limit, offset and total."
+ },
+ {
+  "id": "x-lists-10",
+  "topics": [
+   13,
+   7
+  ],
+  "severity": "minor",
+  "kind": "Watchlist shown with its stored name",
+  "files": [
+   "specs/007-f04-watchlist-and-lists/003-list-crud-api/spec.md:173",
+   "specs/007-f04-watchlist-and-lists/006-lists-and-list-page/spec.md:162",
+   "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:83",
+   "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:71"
+  ],
+  "problem": "The stored name Watchlist is only a filler. 007/006 uses the message key only for the own Watchlist. The 013 list answers carry name and no kind, so public and followed Watchlists show the stored text, and a copy becomes a personal list with that fixed name.",
+  "evidence": "007/003: 'Screens show a message key and never this text'. 007/006: 'The own Watchlist (kind watchlist and owner_id 0) shows the name from a message key'. 013/011 reads '{list:{handle,list_id,name,cover_kind,...}}'.",
+  "fix": "Shared decision 7.49: 007/006 and 008 use the key for every kind watchlist list; 013/010, 008 and 014 add kind to list answers and their screens use the key; the 013/011 copy route names a copied Watchlist from a name the browser sends or a documented fallback."
+ },
+ {
+  "id": "x-lists-11",
+  "topics": [
+   8,
+   7
+  ],
+  "severity": "minor",
+  "kind": "function that does not exist",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:151",
+   "specs/007-f04-watchlist-and-lists/002-list-tables-store/plan.md:129"
+  ],
+  "problem": "008/005 matches titles 'as RelinkListItems of feature 4'. Feature 4 defines no such function; linking is done by triggers and by a lookup at save.",
+  "evidence": "008/005: 'matched by kind, TMDB id and ref as RelinkListItems of feature 4 matches'. 007/002: 'Saving an item sets title_id when a matching title exists. The triggers only cover later title changes.'",
+  "fix": "In 008/005 plan.md name the real rule: the match of 007/002 (kind plus tmdb in source_ids, or ref) applied at insert, and mediafiles.OtherTitleWithID as in 007/004."
+ },
+ {
+  "id": "x-lists-12",
+  "topics": [
+   8,
+   7
+  ],
+  "severity": "minor",
+  "kind": "missing phase dependency",
+  "files": [
+   "specs/008-f05-import-history/phases.json:120",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:151",
+   "specs/007-f04-watchlist-and-lists/003-list-crud-api/plan.md:67"
+  ],
+  "problem": "The import makes the Watchlist when it is missing. The helper for that, ensureWatchlist, comes in 007/list-crud-api, but confirmed-import-job depends only on 007/list-tables-store.",
+  "evidence": "008/005: 'It makes the Watchlist first when the person has none'. 007/003: 'ensureWatchlist(ctx, store, userID)' is added there.",
+  "fix": "Add 007/list-crud-api to depends_on of confirmed-import-job and to the dependency lists of 008/005, and call ensureWatchlist."
+ },
+ {
+  "id": "x-lists-13",
+  "topics": [
+   11,
+   10
+  ],
+  "severity": "minor",
+  "kind": "wrong phase named for total",
+  "files": [
+   "specs/011-f08-personal-profile/010-level-and-badges/spec.md:47",
+   "specs/011-f08-personal-profile/010-level-and-badges/plan.md:67",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:180",
+   "specs/011-f08-personal-profile/phases.json:388"
+  ],
+  "problem": "011/010 takes total of GET /my/ratings from 010/ratings-api. That phase returns no total; 010/still-to-rate adds it. It is reached only through another phase.",
+  "evidence": "011/010: '003-ratings-api/ for GET /api/v1/my/ratings and its total'. 010/005: 'Both the still list and GET /api/v1/my/ratings accept optional limit and offset ... return total'.",
+  "fix": "In 011/010 spec.md, plan.md and phases.json name 010/still-to-rate for total."
+ },
+ {
+  "id": "x-lists-14",
+  "topics": [
+   5,
+   7
+  ],
+  "severity": "minor",
+  "kind": "stale copy of the for-title answer",
+  "files": [
+   "specs/005-f02-title-page-buttons/008-lists-and-favourite-buttons/spec.md:193",
+   "specs/005-f02-title-page-buttons/009-phone-bar-and-polish/plan.md:172",
+   "specs/007-f04-watchlist-and-lists/004-list-items-api/plan.md:93"
+  ],
+  "problem": "Feature 2 assumes for-title returns no kind and reads all lists to find the Watchlist. The defining phase returns kind.",
+  "evidence": "005/008: 'How is the Watchlist identified if for-title does not return a kind?'; 005/009: 'Per membership list_id, name, present, item_id'. 007/004: '{list_id, name, kind, present, item_id}'.",
+  "fix": "Shared decision 6.1: quote the 007/004 form in 005/008 and 005/009 and use kind from for-title."
+ },
+ {
+  "id": "x-lists-15",
+  "topics": [
+   10
+  ],
+  "severity": "minor",
+  "kind": "wrong migration check",
+  "files": [
+   "specs/010-f07-personal-ratings/002-ratings-table-store/spec.md:136",
+   "specs/context/decisions/shared-decisions.md:136"
+  ],
+  "problem": "REQ-008 says main stays at 0305 but expects tail -1 to print 0291. The source's newest file is 0305, so the check fails.",
+  "evidence": "'migrations/main stays unchanged at 0305' and 'prints 0291_iptorrents_cookie_site.sql'; ls migrations/main ends with 0305_downloader_plugin.sql.",
+  "fix": "Shared decision 7.75: expect 0305_downloader_plugin.sql in 010/002 (spec.md, and plan.md or tasks.md if they repeat it)."
+ }
+]

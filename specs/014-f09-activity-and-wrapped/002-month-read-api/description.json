@@ -1,0 +1,18 @@
+{
+  "specFolder": "014-f09-activity-and-wrapped/002-month-read-api",
+  "description": "Phase 2: month-read-api",
+  "keywords": [
+    "phase",
+    "month-read-api"
+  ],
+  "lastUpdated": "2026-12-29T18:16:31.775Z",
+  "specId": "002",
+  "folderSlug": "month-read-api",
+  "parentChain": [
+    "fork",
+    "014-f09-activity-and-wrapped"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

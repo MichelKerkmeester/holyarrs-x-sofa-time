@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/007-profile-edit-view-api",
+  "spec_folder": "013-f08-personal-profile/007-profile-edit-view-api",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "profile edit view api",
+      "profile settings and cover routes",
+      "other person profile route",
+      "phase 7 profile edit view api",
+      "profile edit view api plan",
+      "profile settings and cover routes plan",
+      "other person profile route plan",
+      "profile edit view api tasks",
+      "profile settings and cover routes tasks",
+      "other person profile route tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "profile",
+      "edit",
+      "view",
+      "api",
+      "settings",
+      "cover",
+      "routes",
+      "person",
+      "route",
+      "phase",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "entities": [],
+    "causal_summary": "Nothing saves what others may see, nothing picks a cover, and no route shows one person's profile to another",
+    "created_at": "2026-12-29T18:24:04Z",
+    "last_save_at": "2026-12-30T07:01:10.529Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fd75a1a887e58053372c852990a27c0fe59ae4cb116d731cd34b1898245d48b0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2b1cf01fcb8464dd8b8dbccc0edb02fdaeec1fec7b7bf9c482e4e12342dd5617",
+      "plan.md": "64341e2956fd3672c2223443806ccb73e15607d256efe415079180012a0e01a4",
+      "tasks.md": "1e29bfab63281627cb67c1c37a30a5a687b31fcaaa0e57f203ac4ddeef89ab91",
+      "implementation-summary.md": "581a1c79919e93226ecb9294c8bd2feb360f9ed64b8aa6a8f0688e4c6d05d778"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/002-profile-tables-cleanup",
+  "spec_folder": "013-f08-personal-profile/002-profile-tables-cleanup",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "profile tables cleanup",
+      "phase 2 profile tables cleanup",
+      "add favourites profile settings tables",
+      "profile tables cleanup plan",
+      "favourites profile settings migration plan",
+      "profile tables cleanup tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "profile tables cleanup implementation summary"
+    ],
+    "key_topics": [
+      "profile",
+      "tables",
+      "cleanup",
+      "phase",
+      "favourites",
+      "settings",
+      "plan",
+      "migration",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/013-f08-personal-profile/001-research-personal-profile/research/research.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs has no table for a person's favourites or profile settings",
+    "created_at": "2026-12-29T18:23:56Z",
+    "last_save_at": "2026-12-30T07:01:07.541Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:18bc8b82ff113883d8f56b020877200b7bd762e98a23d2505f64d32bbb6abe58",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c25d456e076c0d4bdbef095d4223e87da519bce968f8c6d1d5d382c202c4d591",
+      "plan.md": "866a802d9c2a0f605d695c13f5d85336a045c744584aab1637a606fd854053d4",
+      "tasks.md": "e8ed5e9982ecf74f5f1f6955508cdb5702d30b17cc50e6202aeacdc8cd247c1b",
+      "implementation-summary.md": "6333d46aaf42e9d5601aa7cf36a3160ed121d847beb810bf15d3a0c73f8aeab8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/010-optional-download",
+  "spec_folder": "010-f05-import-history/010-optional-download",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "optional download",
+      "download missing imported titles",
+      "request missing imported titles",
+      "optional download plan",
+      "download missing imported titles plan",
+      "optional download tasks",
+      "download missing imported titles tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "optional download implementation summary"
+    ],
+    "key_topics": [
+      "optional",
+      "download",
+      "missing",
+      "imported",
+      "titles",
+      "request",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "entities": [],
+    "causal_summary": "Many Watchlist titles of a person are not on the server",
+    "created_at": "2026-12-29T18:16:29Z",
+    "last_save_at": "2026-12-30T07:01:00.665Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:3058001a4116698e69aaab70f01668f97a305d0e467a7923422e9ae460e542db",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8dc2f3ece16514fafe0f9933690f58d2e8a9e4b1fd9b763a3af4df31925a926f",
+      "plan.md": "d2c5471c66bc02178640cbf2e459a50bdf8c8fefcdfa8f0b1050e7cd90dd73b9",
+      "tasks.md": "ca283c6f7e34c3ff84f5a2ac049209bfdb032ecedc1d64e739e4bf60ac38b4ba",
+      "implementation-summary.md": "5b0b40a0dcf38341cd715346005fdf88eb9213d4aa9ec4c1a3ef0b077137d411"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

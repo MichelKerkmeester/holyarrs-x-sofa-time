@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/007-sofa-time-reader",
+  "spec_folder": "010-f05-import-history/007-sofa-time-reader",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "sofa time reader",
+      "phase 7 sofa time reader",
+      "sofa time export upload",
+      "sofa time reader plan",
+      "sofa time export upload plan",
+      "sofa time reader tasks",
+      "sofa time export upload tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "sofa time reader implementation summary"
+    ],
+    "key_topics": [
+      "sofa",
+      "time",
+      "reader",
+      "phase",
+      "export",
+      "upload",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/010-f05-import-history/007-sofa-time-reader/tasks.md",
+      "specs/010-f05-import-history/context/sofa-time-format.md"
+    ],
+    "entities": [],
+    "causal_summary": "People who used Sofa Time have no account to sign in to inside HolyArrs",
+    "created_at": "2026-12-29T18:16:27Z",
+    "last_save_at": "2026-12-30T07:00:58.883Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a797795f1876ae362e5299b130d7cf108a186ee008ae6256f7335d7f6cd2df03",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "867a09a5a7b7b98a515304bdaa774dc73397eb600bf099b221e0e9c10e00cf17",
+      "plan.md": "7ec2af258157a366c496b7cb4564da3150c9cbb058024ef848f11381c7226f91",
+      "tasks.md": "2f427753cb9fe4f3872d3f221ef88c2d0b28f928c1579863b75e7b17c90485af",
+      "implementation-summary.md": "2e9ac27a5333a7e6c7e74cb91d61b89ca44b719763425ed0468600c05abb38e1"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

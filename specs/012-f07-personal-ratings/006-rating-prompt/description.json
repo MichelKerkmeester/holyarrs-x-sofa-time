@@ -1,0 +1,18 @@
+{
+  "specFolder": "012-f07-personal-ratings/006-rating-prompt",
+  "description": "Phase 6: rating-prompt",
+  "keywords": [
+    "phase",
+    "rating-prompt"
+  ],
+  "lastUpdated": "2026-12-29T18:23:53.692Z",
+  "specId": "006",
+  "folderSlug": "rating-prompt",
+  "parentChain": [
+    "fork",
+    "012-f07-personal-ratings"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

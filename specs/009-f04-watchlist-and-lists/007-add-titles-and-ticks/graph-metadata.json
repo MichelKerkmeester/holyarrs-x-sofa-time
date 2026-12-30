@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/007-add-titles-and-ticks",
+  "spec_folder": "009-f04-watchlist-and-lists/007-add-titles-and-ticks",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "add titles and ticks",
+      "list add titles page",
+      "tick list row",
+      "phase 7 watchlist lists",
+      "add titles and ticks plan",
+      "list add titles page plan",
+      "tick list row plan",
+      "phase 7 watchlist lists plan",
+      "add titles and ticks tasks",
+      "list add titles page tasks",
+      "tick list row tasks",
+      "phase 7 watchlist lists tasks"
+    ],
+    "key_topics": [
+      "titles",
+      "ticks",
+      "list",
+      "page",
+      "tick",
+      "row",
+      "phase",
+      "watchlist",
+      "lists",
+      "plan",
+      "tasks",
+      "shows"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The list page from phase 6 shows existing item rows but has no Add titles control and `ListRow.svelte` has no tick",
+    "created_at": "2026-12-29T18:16:20Z",
+    "last_save_at": "2026-12-30T07:00:53.932Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4fbf6cc45edf6a065105dd926a83cafb0c60f6295e51211e8b6dff1b3397201d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a803560d3a7a296a28ef2e21784874af4883910b5898301750c3d79f93ee9104",
+      "plan.md": "287673a9695973d66165a3b2acbae63754b9cf0b9e1d028493a0d8e5d76beb4f",
+      "tasks.md": "e9b2200693bd7e37607a4f70aeffd33f41955b91c64a8a571e429ed7b7da9a15",
+      "implementation-summary.md": "e86321c5b7368e6c2a9145434dde2194add94873642f0d028cef3877816a2661"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

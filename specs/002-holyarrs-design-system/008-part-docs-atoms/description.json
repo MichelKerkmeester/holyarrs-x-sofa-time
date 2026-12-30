@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/008-part-docs-atoms",
+  "description": "Phase 8: part-docs-atoms",
+  "keywords": [
+    "phase",
+    "part-docs-atoms"
+  ],
+  "lastUpdated": "2026-12-29T17:45:10.244Z",
+  "specId": "008",
+  "folderSlug": "part-docs-atoms",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

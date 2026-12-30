@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/011-manage-into-profile",
+  "spec_folder": "013-f08-personal-profile/011-manage-into-profile",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "manage into profile",
+      "move manage into profile",
+      "phone manage sheet to profile",
+      "phase 11 manage into profile",
+      "manage into profile plan",
+      "move manage sheet into profile",
+      "profile manage block plan",
+      "manage into profile tasks",
+      "move manage into profile tasks",
+      "profile manage tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "manage",
+      "profile",
+      "move",
+      "phone",
+      "sheet",
+      "phase",
+      "plan",
+      "block",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "On a phone, the Manage or More tab is the only way to reach most places in HolyArrs, recent alerts and the account actions, and it opens a sheet that repeats the whole menu",
+    "created_at": "2026-12-29T19:57:52Z",
+    "last_save_at": "2026-12-30T07:01:12.524Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:72b9e7340fc1b879479eb6da461d43b5627c5bc108fc0c764875442427450c26",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "852c9a7e2424beb9d6b31197dd0ace926664e3651ec8a1ca8db11ca19e4273af",
+      "plan.md": "3b93bf86bdb0d2d60089333e864e71f467b6f65e155fdefb46e288d5e5bbf7b4",
+      "tasks.md": "04c30e8e69d9056abb25385be93dbb7f8f93b34651b09de5d7dee32e64371484",
+      "implementation-summary.md": "811c1bdc2a5c949bdf2e8a823c2c1fbb42676f8b9582013dc46d77031a1bbd7c"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

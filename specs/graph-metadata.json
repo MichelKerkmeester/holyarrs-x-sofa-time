@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "packet_id": "fork",
+  "spec_folder": "fork",
+  "parent_id": null,
+  "children_ids": [
+    "001-holyarrs-code-skill",
+    "002-holyarrs-design-system",
+    "003-fork-agents-file",
+    "004-holyarrs-git-skill",
+    "005-holyarrs-cli",
+    "006-f01-watched-history",
+    "007-f02-title-page-buttons",
+    "008-f03-up-next",
+    "009-f04-watchlist-and-lists",
+    "010-f05-import-history",
+    "011-f06-calendar-download-status",
+    "012-f07-personal-ratings",
+    "013-f08-personal-profile",
+    "014-f09-activity-and-wrapped",
+    "015-f10-public-profiles",
+    "016-build-loop"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "holyarrs",
+      "fork",
+      "watch tracking"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [],
+    "entities": [],
+    "causal_summary": "Track metadata for the private HolyArrs fork.",
+    "created_at": "2026-12-28T11:40:00.000Z",
+    "last_save_at": "2026-12-28T11:40:00.000Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [],
+    "source_fingerprint": null,
+    "source_doc_hashes": {},
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

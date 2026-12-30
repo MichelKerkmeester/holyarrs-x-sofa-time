@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/011-run-control-and-missing",
+  "spec_folder": "010-f05-import-history/011-run-control-and-missing",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "run control and missing",
+      "phase 11 run control and missing",
+      "run control and missing plan",
+      "run control and missing tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "run control and missing implementation summary"
+    ],
+    "key_topics": [
+      "run",
+      "control",
+      "missing",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A person who starts an import cannot stop it, and a person who leaves the page finds the run again only with the address that holds its number",
+    "created_at": "2026-12-29T20:23:31Z",
+    "last_save_at": "2026-12-30T07:01:00.682Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:44000b13f109804e2de8b926191eb9409f8e0c731250d40ee88e1223ad998579",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c6f10652acca8272a72516eefbb60a8641fd3a58cf4f6b6abd38ae3d4392a54e",
+      "plan.md": "4f37f49a0776020f8cec954989d316d835a95a33b9d085aa003b288a49065c51",
+      "tasks.md": "ce1e6dd9e9f030a6ace7ad6ffcaf707a29642658d2dbeabbee02b9b3b0569753",
+      "implementation-summary.md": "d14b721dd367aaa7671069695cf3727dedd93dde9e29906752383ed8ee742d55"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

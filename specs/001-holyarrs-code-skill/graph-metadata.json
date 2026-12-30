@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill",
+  "spec_folder": "001-holyarrs-code-skill",
+  "parent_id": null,
+  "children_ids": [
+    "001-holyarrs-code-skill/001-research-holyarrs-code-skill",
+    "001-holyarrs-code-skill/002-scaffold-surface-detection",
+    "001-holyarrs-code-skill/003-backend-references",
+    "001-holyarrs-code-skill/004-frontend-references",
+    "001-holyarrs-code-skill/005-build-test-repin-references",
+    "001-holyarrs-code-skill/006-backend-and-shared-recipes",
+    "001-holyarrs-code-skill/007-frontend-recipes",
+    "001-holyarrs-code-skill/008-build-test-repin-recipes",
+    "001-holyarrs-code-skill/009-checklists-templates-playbook",
+    "001-holyarrs-code-skill/010-citation-checker-and-final-pass"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs code skill phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "code",
+      "skill",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-holyarrs-code-skill/goal.md",
+      "002-scaffold-surface-detection/goal.md",
+      "003-backend-references/goal.md",
+      "004-frontend-references/goal.md",
+      "005-build-test-repin-references/goal.md",
+      "006-backend-and-shared-recipes/goal.md",
+      "007-frontend-recipes/goal.md",
+      "008-build-test-repin-recipes/goal.md",
+      "009-checklists-templates-playbook/goal.md",
+      "010-citation-checker-and-final-pass/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "Work on the fork has no code skill, so every session reads HolyArrs from scratch and can miss its module, migration and wording rules",
+    "created_at": "2026-12-29T17:08:38Z",
+    "last_save_at": "2026-12-30T07:01:27.470Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:c642127351607963b8f68a295eb24961215e305a7ed17607d5122fa32696f783",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7ad3b189a1d698072722f23b17ec3bbf722bbf2547b0b547afc4f2a5aa8a9b55"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

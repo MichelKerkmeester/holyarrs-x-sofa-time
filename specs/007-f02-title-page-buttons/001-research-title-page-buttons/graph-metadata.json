@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/001-research-title-page-buttons",
+  "spec_folder": "007-f02-title-page-buttons/001-research-title-page-buttons",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research title page buttons",
+      "phase 1 research title page buttons",
+      "research title page buttons plan",
+      "research title page buttons tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research title page buttons implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "title",
+      "page",
+      "buttons",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "specs/context/holyarrs/concept/feature-02.md",
+      "fork/holyarrs/go.mod",
+      "fork/holyarrs/app/frontend/playwright.config.ts"
+    ],
+    "entities": [],
+    "causal_summary": "The title page is about files",
+    "created_at": "2026-12-29T17:12:03Z",
+    "last_save_at": "2026-12-30T07:00:41.573Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:9b2160667432c7d30bbb16ef2e1c85795869eb55d4c7114dfdf1105bf0543e6c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "03d5d73b40372d446ff587ab1ae8c63f7083d3847a531bf23d567d152bcdadea",
+      "plan.md": "6030e1df658c6abedceee880c43907bd4eb0ce7d901133658924ab67eb5d51fb",
+      "tasks.md": "6d04ce1615b45bd7df8ca94c3984d28383ee0199ad1127884aea7b9a6897d3d0",
+      "implementation-summary.md": "7d56573f5e79348a80718e0d7c6371213c8e56d1309d4a84a013b722e525b0e3",
+      "research/research.md": "2c53e6fdde3b1cd5a0ab7fd513a5ebe41e49e34e948a9307d3255ed91b37cad3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

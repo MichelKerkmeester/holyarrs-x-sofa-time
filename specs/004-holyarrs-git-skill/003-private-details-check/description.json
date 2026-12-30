@@ -1,0 +1,18 @@
+{
+  "specFolder": "004-holyarrs-git-skill/003-private-details-check",
+  "description": "Phase 3: private-details-check",
+  "keywords": [
+    "phase",
+    "private-details-check"
+  ],
+  "lastUpdated": "2026-12-30T05:40:34.565Z",
+  "specId": "003",
+  "folderSlug": "private-details-check",
+  "parentChain": [
+    "fork",
+    "004-holyarrs-git-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

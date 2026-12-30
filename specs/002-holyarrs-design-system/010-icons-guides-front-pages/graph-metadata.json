@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/010-icons-guides-front-pages",
+  "spec_folder": "002-holyarrs-design-system/010-icons-guides-front-pages",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "icons guides front pages",
+      "phase 10 icons guides front pages",
+      "holyarrs icon check and design guides",
+      "design system front pages",
+      "icons guides front pages plan",
+      "holyarrs icon check plan",
+      "design system guides and front pages plan",
+      "icons guides front pages tasks",
+      "holyarrs icon check tasks",
+      "design system guides tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "icons",
+      "guides",
+      "front",
+      "pages",
+      "phase",
+      "holyarrs",
+      "icon",
+      "check",
+      "design",
+      "system",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs keeps 93 icon paths inline in `app/frontend/src/lib/ui/Icon.svelte` and uses them across the web app as literal props and object values",
+    "created_at": "2026-12-29T17:45:11Z",
+    "last_save_at": "2026-12-30T07:00:24.374Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:73c4e5da64aa49e10e94939e112c2cd58060ac71470165769e27b929d587e2a6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b772239a725e7d4b58495c1e47f95a28b03aca147c4dae27c9312849ffb351f2",
+      "plan.md": "665b0a940f664cfae931b647d62b0a231c3e452bb6840eb6c2611774a6844eff",
+      "tasks.md": "52f8cb00a138e04a96d1aa83201fba52c507619867ddd0f4aa0a4ef480c980f9",
+      "implementation-summary.md": "aabecade9cf089644baf7451c0a6f2d6e93c8c0f78a611fcac914393641e52eb"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

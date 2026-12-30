@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/009-checklists-templates-playbook",
+  "spec_folder": "001-holyarrs-code-skill/009-checklists-templates-playbook",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "checklists templates playbook",
+      "phase 9 checklists templates playbook",
+      "holyarrs change checklist",
+      "holyarrs manual testing playbook",
+      "holyarrs change templates",
+      "checklists templates playbook plan",
+      "holyarrs checklists templates playbook plan",
+      "checklists templates playbook tasks",
+      "holyarrs checklists templates playbook tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "checklists",
+      "templates",
+      "playbook",
+      "phase",
+      "holyarrs",
+      "change",
+      "checklist",
+      "manual",
+      "testing",
+      "plan",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "specs/context/decisions/shared-decisions.md",
+      "ROUTER.md",
+      "fork/repin.sh",
+      "reference/transcriber/sk-code--skilled-transcriber/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [],
+    "causal_summary": "The references and recipes give detailed rules but a builder has no short checklist to tick during a change, no tiny template to copy and no manual playbook to prove the skill and the fork checks by hand",
+    "created_at": "2026-12-29T17:44:58Z",
+    "last_save_at": "2026-12-30T07:00:18.205Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e9fdead2994e217413353067635ac4221e4aaf4adf9093554b83da90c770293c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8ffb99d7b20923adaaff666dbd4882f4931ce5db640d40c43be9e3cf2efa7d04",
+      "plan.md": "18ae23c9efb45cea9f57b1cfc82bc5b63c5709ee16ca86e5144fa8ba4ec99a9b",
+      "tasks.md": "bdfcab2b0b5d2683efd012d2f90586a7383e1da26cc0ce3854de58f68a479484",
+      "implementation-summary.md": "b62158ed556d1cf0261b5df86478fe17c141272d2d3e444a18589eb7db0f31bb"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/004-route-places-check",
+  "spec_folder": "005-holyarrs-cli/004-route-places-check",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "route places check",
+      "phase 4 route places check",
+      "route places check plan",
+      "route places check tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "route places check implementation summary"
+    ],
+    "key_topics": [
+      "route",
+      "places",
+      "check",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "254 routes cannot work with an API key",
+    "created_at": "2026-12-30T05:28:52Z",
+    "last_save_at": "2026-12-30T07:00:32.910Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b8e06e2ef6afd98fbd6f7b34728c2474dfa533d6f3912e944ebc037cab097472",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5988da315381b33db999f966815c800eef5f4f031f926fd19ad09a2189431a4a",
+      "plan.md": "c4adbc6334598259f7a0ec666fe04d13911a98b7c0907d9ba9bedb0d8536d142",
+      "tasks.md": "c4a1cd82cb6c6327a022a57a82e7986f65cbfa8b2e8188a58ba2d9276303a1d7",
+      "implementation-summary.md": "09b0a752c66839a769611e1c130bd87343dc99635ab3f2e19153a8d03e83150f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}
