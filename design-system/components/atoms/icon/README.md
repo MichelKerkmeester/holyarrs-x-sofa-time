@@ -54,7 +54,6 @@ No key handling lives in the icon. A `label` gives the svg the role `img` and re
 | `size` | `number` | No | `20` |
 | `label` | `string` | No | none |
 | `on` | `boolean` | No | `false` |
-| `solid` | `boolean` | No | `false` |
 <!-- component-pages:properties:end -->
 
 ## Tokens

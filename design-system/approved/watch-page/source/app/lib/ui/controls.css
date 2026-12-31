@@ -1,0 +1,78 @@
+/* The values every control reads: buttons, icon buttons, menus, tabs, the switch and status pills.
+   A control never asks where it stands. A row over a picture carries data-on="art",
+   which swaps these values for glass, and a sheet or a menu opened from such a row
+   gets the values of the page back. */
+:root {
+	/* The sizes of Untitled UI, with their inset a step wider, because our ends are round:
+	   height, side, space between icon and words, icon, words. */
+	--ctl-xl: 3rem;       --ctl-xl-pad: 1.375rem; --ctl-xl-gap: .5rem;   --ctl-xl-icon: 1.25rem; --ctl-xl-type: 1rem;
+	--ctl-lg: var(--tap); --ctl-lg-pad: 1.25rem;  --ctl-lg-gap: .5rem;   --ctl-lg-icon: 1.25rem; --ctl-lg-type: 1rem;
+	--ctl-md: 2.25rem;    --ctl-md-pad: 1rem;     --ctl-md-gap: .375rem; --ctl-md-icon: 1.25rem; --ctl-md-type: .875rem;
+	--ctl-sm: 2rem;       --ctl-sm-pad: .875rem;  --ctl-sm-gap: .375rem; --ctl-sm-icon: 1rem;    --ctl-sm-type: .875rem;
+	/* A soft light along the top of a filled button and a short shade under it. */
+	--ctl-edge: inset 0 1px 1px rgb(255 255 255 / 14%), 0 1px .125rem rgb(0 0 0 / 18%);
+}
+:root, [data-theme], dialog, [data-on='page'] {
+	--ctl-h: initial; --ctl-pad: initial; --ctl-gap: initial; --ctl-icon: initial; --ctl-type: initial;
+	--ctl-quiet: transparent;
+	/* A raised control: white with a fine line on a light page, a lighter field on a dark one. */
+	--ctl-fill: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 9%, transparent));
+	--ctl-fill-hover: light-dark(var(--surface-2), color-mix(in srgb, var(--text) 15%, transparent));
+	--ctl-line: light-dark(color-mix(in srgb, var(--text) 13%, transparent), color-mix(in srgb, var(--text) 5%, transparent));
+	--ctl-drop: 0 1px .125rem light-dark(rgb(0 0 0 / 6%), transparent);
+	/* A sunk field: see-through, so it makes the same step on the page and on a card. */
+	--ctl-track: light-dark(color-mix(in srgb, var(--text) 6%, transparent), color-mix(in srgb, var(--text) 8%, transparent));
+	--ctl-thumb: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 18%, transparent));
+	--ctl-ink: var(--text); --ctl-ink-soft: var(--text-muted);
+	--ctl-bright: var(--inverse); --ctl-bright-hover: color-mix(in srgb, var(--inverse) 86%, var(--bg)); --ctl-bright-ink: var(--inverse-text, var(--bg));
+	/* Watch it now: the green of a title on the server, as a soft field. */
+	--ctl-watch: var(--ok-soft); --ctl-watch-hover: var(--ok-soft-hover); --ctl-watch-ink: var(--ok-text);
+	--ctl-blur: none;
+}
+[data-on='art'] {
+	--ctl-fill: var(--on-art-fill); --ctl-fill-hover: var(--on-art-fill-hover);
+	--ctl-line: transparent; --ctl-drop: 0 0 transparent;
+	--ctl-track: var(--on-art-fill); --ctl-thumb: var(--on-art-fill-hover);
+	--ctl-ink: var(--on-art); --ctl-ink-soft: var(--on-art-soft);
+	--ctl-bright: var(--on-art); --ctl-bright-hover: var(--on-art-fill-strong); --ctl-bright-ink: var(--on-art-ink);
+	/* The picture shows through a little, and the words stay readable on any scene. */
+	--ctl-watch: color-mix(in srgb, color-mix(in srgb, var(--ok-on-art) 26%, var(--on-art-ink)) 88%, transparent);
+	--ctl-watch-hover: color-mix(in srgb, color-mix(in srgb, var(--ok-on-art) 38%, var(--on-art-ink)) 92%, transparent);
+	--ctl-watch-ink: color-mix(in srgb, var(--ok-on-art) 70%, var(--on-art));
+	--ctl-blur: blur(1.25rem) saturate(160%);
+}
+/* One hue, four values. A soft button and a status pill read only these. */
+[data-hue] { --tone: var(--text-faint); --tone-soft: var(--ctl-track); --tone-soft-hover: var(--ctl-fill-hover); --tone-text: var(--text); }
+[data-hue='get'] { --tone: var(--accent); --tone-soft: var(--accent-soft); --tone-soft-hover: var(--accent-soft-hover); --tone-text: var(--accent-soft-text); }
+[data-hue='ok'] { --tone: var(--ok); --tone-soft: var(--ok-soft); --tone-soft-hover: var(--ok-soft-hover); --tone-text: var(--ok-text); }
+[data-hue='info'] { --tone: var(--info); --tone-soft: var(--info-soft); --tone-soft-hover: var(--info-soft-hover); --tone-text: var(--info-text); }
+[data-hue='wait'] { --tone: var(--wait); --tone-soft: var(--wait-soft); --tone-soft-hover: var(--wait-soft-hover); --tone-text: var(--wait-text); }
+[data-hue='soon'] { --tone: var(--soon); --tone-soft: var(--soon-soft); --tone-soft-hover: var(--soon-soft-hover); --tone-text: var(--soon-text); }
+[data-hue='fail'] { --tone: var(--fail); --tone-soft: var(--fail-soft); --tone-soft-hover: var(--fail-soft-hover); --tone-text: var(--fail-text); }
+/* An icon with its word under it, see-through until the mouse, a finger or the keyboard is on it.
+   Every icon control takes this form inside a group with labels. */
+.ui-stack {
+	position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: .25rem; flex: none;
+	min-width: 4rem; min-height: 3.25rem; padding: .375rem .375rem .3125rem; border: 0; border-radius: var(--r-card); background: none;
+	color: var(--ctl-ink); font: 600 .75rem/1.25 var(--font-ui); text-align: center; text-decoration: none; cursor: pointer;
+	transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.ui-stack > svg { width: 1.375rem; height: 1.375rem; }
+.ui-stack > .word { max-width: 100%; color: var(--ctl-ink-soft); overflow-wrap: break-word; transition: color var(--dur-fast) var(--ease-out); }
+@media (hover: hover) { .ui-stack:hover { background: var(--ctl-track); } .ui-stack:hover > .word { color: var(--ctl-ink); } }
+.ui-stack:is(:active, [aria-expanded='true']) { background: var(--ctl-track); }
+.ui-stack[aria-pressed='true'] > .word { color: var(--ctl-ink); }
+.ui-stack:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ctl-ink); }
+.ui-stack:is(:disabled, [aria-disabled='true']:not([aria-pressed='true']), [aria-busy='true']) { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.ui-stack[aria-busy='true'] { cursor: progress; }
+/* Sort and view on one line: no field of their own, a hairline between them. */
+.ui-bar { display: inline-flex; align-items: center; --ctl-line: transparent; --ctl-drop: 0 0 transparent; }
+.ui-bar { --ctl-fill: transparent; --ctl-fill-hover: var(--ctl-track); }
+.ui-bar > * + *::before { content: ''; width: 1px; height: 1rem; margin-inline: .375rem; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.ui-bar > * + * { display: inline-flex; align-items: center; }
+/* Words and icons line up with the edge of the content, not with their empty sides. */
+@media (max-width: 767px) { .ui-bar { margin-inline: calc(var(--ctl-md-pad) * -1) 0; } }
+/* A phone shares the row evenly, so the words stand under each other's middle at any count. */
+@media (max-width: 767px) { :is(.ui-stack, .ui-pop:has(> .ui-stack)) { flex: 1 1 0; min-width: 0; } }
+/* A solid play shape runs into its right side, so the words keep a little more distance to look the same. */
+:is(.ui-btn, .ui-act).watch > svg { margin-inline-end: .125rem; }

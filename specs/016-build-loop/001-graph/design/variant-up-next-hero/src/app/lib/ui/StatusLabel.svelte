@@ -10,6 +10,6 @@
 <span class="label {tone}" data-hue={hue} data-tone={tone} data-testid="status-label"><StatusDot {tone} />{@render children()}</span>
 
 <style>
-	.label { display: inline-flex; align-items: center; gap: .4375rem; background: var(--tone-soft); color: var(--tone-text); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
-	.label > :global(.dot) { width: .4375rem; height: .4375rem; background: var(--tone); }
+	.label { display: inline-flex; align-items: center; gap: .375rem; background: var(--tone-soft); color: var(--tone-text); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); padding-inline-start: .5rem; border-radius: var(--pill-r); font: var(--pill-font); }
+	.label > :global(.dot) { width: .5rem; height: .5rem; background: var(--tone); }
 </style>

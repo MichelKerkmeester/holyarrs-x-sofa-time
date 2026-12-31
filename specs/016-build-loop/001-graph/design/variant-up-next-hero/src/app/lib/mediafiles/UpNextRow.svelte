@@ -138,11 +138,11 @@
 	.name:hover { text-decoration: underline; }
 	.code { color: var(--text-muted); font: var(--t-subhead); }
 	.again { color: var(--text-muted); font: var(--t-footnote); }
-	.progress { grid-area: progress; display: flex; align-items: center; gap: .625rem; width: 13.5rem; }
+	.progress { grid-area: progress; display: flex; align-items: center; gap: .75rem; width: 13.5rem; }
 	/* A fixed width, so every bar in the list starts at the same place. */
 	.count { min-width: 5.25rem; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.progress :global(.ui-progress) { flex: 1; min-width: 0; }
-	.end { grid-area: end; min-width: 12.5rem; display: flex; align-items: center; justify-content: flex-end; gap: .625rem; }
+	.end { grid-area: end; min-width: 12.5rem; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
 	/* Below 768 px the row stacks the word or button and the tick under the bar. */
 	@media (max-width: 767px) {
 		.row {

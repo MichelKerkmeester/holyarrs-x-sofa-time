@@ -58,9 +58,11 @@ function prepare(mockup, src) {
 	// An icon has empty space inside its own box, so without the correction the gap looks wide and the sides uneven.
 	// The released app keeps its own look.
 	const css = join(copy, 'src/app.css');
-	const rule = `body { text-wrap-style: balance; } textarea, pre, [contenteditable] { text-wrap-style: auto; }
+	// Redrawn buttons bring their own spacing.
+	const own = existsSync(join(src, 'app/lib/ui/controls.css'));
+	const rule = `body { text-wrap-style: balance; } textarea, pre, [contenteditable] { text-wrap-style: auto; }${own ? '' : `
 .ui-btn.ui-btn.ui-btn:has(> svg) { column-gap: 6px; }
-.ui-btn > svg:first-child { margin-inline-start: -2px; } .ui-btn > svg:last-child { margin-inline-end: -2px; }`;
+.ui-btn > svg:first-child { margin-inline-start: -2px; } .ui-btn > svg:last-child { margin-inline-end: -2px; }`}`;
 	if (existsSync(join(src, 'app')) && !readFileSync(css, 'utf8').includes('text-wrap-style')) writeFileSync(css, `${readFileSync(css, 'utf8')}\n${rule}\n`);
 	const pack = spawnSync(process.execPath, ['scripts/pack-lang.mjs'], { cwd: copy, encoding: 'utf8' });
 	if (pack.status !== 0) fail(`language files: ${pack.stderr || pack.stdout}`);
@@ -268,11 +270,14 @@ const misfits = (page) =>
 			if (lines.length < 2 || lines.at(-1).top - lines[0].top < 6 || lines[0].left < icon.left) continue;
 			if (Math.abs(middle(icon) - middle(lines[0])) > 3) out.add(`icon beside "${node.textContent.trim().slice(0, 40)}" is not level with its first line`);
 		}
-		for (const b of document.querySelectorAll('.ui-btn:has(> svg)')) {
+		for (const b of document.querySelectorAll(':is(.ui-btn, .ui-act:not(.round)):has(> svg)')) {
 			const s = getComputedStyle(b);
 			const words = b.innerText.trim();
 			const sides = [parseFloat(s.paddingLeft), parseFloat(s.paddingRight)];
-			if (words && b.offsetWidth > 48 && (Math.min(...sides) < 12 || Math.abs(sides[0] - sides[1]) > 2)) out.add(`button "${words.slice(0, 40)}" has sides of ${sides.join(' and ')} px, the shared button has 14 or more`);
+			const icon = b.querySelector(':scope > svg'), text = icon.nextElementSibling;
+			const gap = text ? text.getBoundingClientRect().left - icon.getBoundingClientRect().right : 8;
+			if (words && !b.closest('[data-released]') && s.direction === 'ltr' && gap < (parseFloat(s.fontSize) >= 16 ? 8 : 6) - .5) out.add(`button "${words.slice(0, 40)}" has ${gap} px between icon and words, Untitled UI has 6 and 8 beside words of 16 px`);
+			if (words && b.matches('.ui-btn') && b.offsetWidth > 48 && (Math.min(...sides) < 12 || Math.abs(sides[0] - sides[1]) > 2)) out.add(`button "${words.slice(0, 40)}" has sides of ${sides.join(' and ')} px, the shared button has 14 or more`);
 		}
 		return [...out];
 	});

@@ -168,7 +168,7 @@
 		border-radius: var(--r-card);
 		background: var(--surface-1);
 	}
-	.p-head { display: flex; align-items: baseline; gap: .625rem; }
+	.p-head { display: flex; align-items: baseline; gap: .5rem; }
 	.p-title { font: var(--t-headline); font-weight: 600; }
 	.n { color: var(--text-muted); font: var(--t-footnote); }
 	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
@@ -195,7 +195,7 @@
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: calc((100% - .625rem) / 2);
-		gap: .625rem;
+		gap: .75rem;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		padding-bottom: .25rem;

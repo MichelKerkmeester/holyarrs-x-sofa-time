@@ -108,6 +108,7 @@ The full list of files stands in each build phase.
 | 2 | 002-review-holyarrs-fork-skills/ | A review in five rounds of the four skills and the design system | Complete |
 | 3 | 003-repair-review-findings/ | Repair of the findings, and a skill check that keeps them away | Complete |
 | 4 | 004-component-variants/ | Five forms for each new component, and the choice of the owner | In Progress |
+| 5 | 005-design-system-library/ | The approved parts, tokens and pictures in the design system, before a live page uses them | In Progress |
 
 ### Phase Transition Rules
 
@@ -123,6 +124,7 @@ The full list of files stands in each build phase.
 | 001-graph | 002-review-holyarrs-fork-skills | The groundwork is recorded | `001-graph/scripts/verify-phase.py` |
 | 002-review-holyarrs-fork-skills | 003-repair-review-findings | The report names every finding with its file and line | `review/review-report.md` section 3 |
 | 003-repair-review-findings | 004-component-variants | The skill check is green | `fork/check-skills.sh` |
+| 004-component-variants | 005-design-system-library | The owner approved the part | `004-component-variants/tasks.md` |
 <!-- /ANCHOR:phase-map -->
 
 ---

@@ -266,10 +266,10 @@
 }
 
 /* The palette of the controls. Each colour has one meaning, everywhere:
-     red (accent)  gets something        green (ok)    done, or on the server
+     red (accent)  gets something        green (ok)    done, on the server, or watch it now
      blue (info)   running now           amber (wait)  waits for something
      violet (soon) not out yet           rose (fail)   went wrong, or takes something away
-     white over a picture (inverse on a page)  watch it now
+     white over a picture (inverse on a page)  the picked one
    The hues share one lightness and one strength, so they sit together quietly and none shouts.
    Each has three forms: -fill under white words, -soft as a quiet field, -text for words on that field. */
 :root, [data-theme] {

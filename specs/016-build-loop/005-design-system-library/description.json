@@ -1,0 +1,22 @@
+{
+  "specFolder": "016-build-loop/005-design-system-library",
+  "description": "Build the approved parts in the design system, before any live page uses them",
+  "keywords": [
+    "approved",
+    "parts",
+    "design",
+    "system",
+    "live",
+    "page",
+    "them"
+  ],
+  "lastUpdated": "2026-12-31T16:46:10.000Z",
+  "specId": "005",
+  "folderSlug": "design-system-library",
+  "parentChain": [
+    "016-build-loop"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -69,9 +69,9 @@
 {/if}
 
 <style>
-	.title-tabs { display: flex; gap: .125rem; width: fit-content; max-width: 100%; padding: .25rem; border-radius: var(--r-ctl); background: var(--ctl-track); scroll-margin-top: calc(var(--topbar, 3.5rem) + 1rem); overflow-x: auto; scrollbar-width: none; }
+	.title-tabs { display: flex; gap: .25rem; width: fit-content; max-width: 100%; padding: .25rem; border-radius: var(--r-ctl); background: var(--ctl-track); scroll-margin-top: calc(var(--topbar, 3.5rem) + 1rem); overflow-x: auto; scrollbar-width: none; }
 	.title-tabs::-webkit-scrollbar { display: none; }
-	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: .375rem; height: var(--ctl-md); padding: 0 var(--s-4); border: 0; border-radius: calc(var(--r-ctl) - 4px); background: none; color: var(--ctl-ink-soft); font: 600 .875rem/1 var(--font-ui); letter-spacing: -0.01em; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: .375rem; height: var(--ctl-md); padding: 0 .875rem; border: 0; border-radius: calc(var(--r-ctl) - 4px); background: none; color: var(--ctl-ink-soft); font: 600 .875rem/1 var(--font-ui); letter-spacing: -0.01em; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
 	@media (hover: hover) { button:not(.on):hover { background: var(--ctl-track); } }
 	button:hover, button.on { color: var(--ctl-ink); }
 	button.on { background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); }

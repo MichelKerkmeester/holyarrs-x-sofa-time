@@ -36,13 +36,28 @@ Paths of Untitled UI start in `components/`. Paths of HeroUI start in `packages/
 
 A row over a picture sets `data-on="art"`. The control values turn to glass there, so no part needs a second form.
 
+## Sizes
+
+The sizes come from Untitled UI, in rem. They stand in one table at the top of `controls.css`, and every control reads them there.
+
+| Size | Height | Side | Gap | Icon | Words |
+|------|--------|------|-----|------|-------|
+| `xl` | 3rem | 1.375rem | .5rem | 1.25rem | 1rem |
+| `lg` | 2.75rem | 1.25rem | .5rem | 1.25rem | 1rem |
+| `md` | 2.25rem | 1rem | .375rem | 1.25rem | .875rem |
+| `sm` | 2rem | .875rem | .375rem | 1rem | .875rem |
+
+The side is .125rem wider than theirs, because our ends are round.
+
+Menus, tabs, the switch and status pills take their insets and gaps from the same source. The picture tool names a button whose icon stands too close to its words.
+
 ## Colour meanings
 
 | Hue | Token | Meaning | Not for |
 |-----|-------|---------|---------|
 | Red | `--accent` | Gets something | Failures or deleting |
-| White, black on a light page | `--inverse` | Watch it now | Download |
-| Green | `--ok` | Done or on the server | Something still running |
+| White, black on a light page | `--inverse` | The picked one of a few, such as the view | Download, watch it now |
+| Green | `--ok` | Done, on the server or watch it now | Something still running |
 | Blue | `--info` | Running now | Links |
 | Amber | `--wait` | Waits for something | Failures |
 | Violet | `--soon` | Not out yet | Decoration |
@@ -55,6 +70,8 @@ The hues share one lightness and one strength in OKLCH, so no hue shouts over an
 - Amber is the exception. It is a light gold with dark words, because a dark amber turns brown.
 
 Download is solid red (`variant="primary"`) in every place. Its icon shows in the large card only, a list has the word alone.
+
+Watch it now is soft green with a solid play icon (`variant="watch"`), in the look of the label On server.
 
 ## Icons with a word
 
@@ -71,7 +88,13 @@ Download is solid red (`variant="primary"`) in every place. Its icon shows in th
 
 Every icon is from Phosphor, in the app and in the designs. [The icon list](../assets/icons.md) maps each name and says how to add one.
 
-All of them are outlines in the bold weight. A thing that is switched on keeps its outline and gets a tint inside. Only the star of a rating is solid.
+A thing that is not set is an outline in the bold weight. A thing that is set has the fill weight, such as a favourite, a list or a watched title.
+
+The star of a rating and the button that plays a title are filled too.
+
+Watched is a check in a circle, so it can fill. It stays white when it is set. Download is a cloud with an arrow.
+
+In a round button, Watched starts as a plain check. It turns into the filled check in a circle when it is set. So a circle never stands inside a circle.
 
 ## Add or redraw a part
 
@@ -86,7 +109,7 @@ All of them are outlines in the bold weight. A thing that is switched on keeps i
 
 ## What to check when the parts move into the app
 
-- `ActionButton` with `primary` is red now. Callers that get nothing need `bright` or `pill`, such as Trailer, In library, Open artist and Filmography.
+- `ActionButton` with `primary` is red now. Callers that get nothing need `watch` or `pill`, such as Trailer, In library, Open artist and Filmography.
 - The classic and tint themes hold their own rules for `.ui-btn` and `.ui-act`.
 - A theme that sets `--fail` or `--ok` keeps its own colour, and the soft forms follow it.
 - `PillButton`, `Chip` and `FilterChips` still have the old form. Redraw them before the pages that use them.

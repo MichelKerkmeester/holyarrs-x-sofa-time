@@ -8,8 +8,8 @@
 
 	type Hue = 'get' | 'ok' | 'info' | 'wait' | 'soon' | 'fail';
 	type Props = Omit<HTMLButtonAttributes, 'children'> & {
-		/** primary (red) gets something, bright leads where a title can be watched now, soft is a quiet field in its hue. */
-		variant?: 'primary' | 'bright' | 'soft' | 'secondary' | 'plain' | 'destructive';
+		/** primary (red) gets something, watch (soft green, solid icon) leads where a title can be watched now, soft is a quiet field in its hue. */
+		variant?: 'primary' | 'watch' | 'soft' | 'secondary' | 'plain' | 'destructive';
 		/** The meaning of a soft button: get, ok, info, wait, soon or fail. */
 		hue?: Hue;
 		size?: 'xl' | 'lg' | 'md' | 'sm';
@@ -32,17 +32,17 @@
 
 {#if href && !disabled}
 	<a class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {href} {target} {rel} aria-label={rest['aria-label']} use:press={'button'} aria-busy={busy || undefined}>
-		{#if icon}<Icon name={icon} size={iconSize} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if icon}<Icon name={icon} size={iconSize} on={variant === 'watch'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</a>
 {:else}
 	<button class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {type} use:press={'button'} {...rest} disabled={disabled || working} aria-busy={working || undefined}>
-		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} on={variant === 'watch'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</button>
 {/if}
 
 <style>
 	.ui-btn {
-		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ctl-gap, var(--gap));
 		min-height: var(--ctl-h, var(--h)); padding: 0 var(--ctl-pad, var(--pad));
 		border: 1px solid transparent; border-radius: var(--r-ctl);
 		font: var(--t-headline); font-size: var(--ctl-type, var(--type)); letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; flex-shrink: 0;
@@ -51,20 +51,20 @@
 	}
 	.ui-btn > span { min-width: 0; overflow: clip visible; text-overflow: ellipsis; }
 	/* An icon has empty space inside its own box, so it sits a little closer to the side than the words do. */
-	.ui-btn > :global(svg) { flex: none; }
+	.ui-btn > :global(svg) { flex: none; width: var(--ctl-icon, var(--icon)); height: var(--ctl-icon, var(--icon)); }
 	.ui-btn > :global(svg:first-child) { margin-inline-start: -.125rem; }
 	.ui-btn > :global(svg:last-child) { margin-inline-end: -.125rem; }
 	/* Long labels wrap on phones instead of overflowing. */
 	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: .375rem; } }
-	.xl { --h: var(--ctl-xl); --pad: 1.5rem; --type: 1rem; }
-	.lg { --h: var(--ctl-lg); --pad: 1.25rem; --type: .9375rem; }
-	.md { --h: var(--ctl-md); --pad: 1rem; --type: .875rem; }
-	.sm { --h: var(--ctl-sm); --pad: .75rem; --type: .8125rem; }
+	.xl { --h: var(--ctl-xl); --pad: var(--ctl-xl-pad); --gap: var(--ctl-xl-gap); --icon: var(--ctl-xl-icon); --type: var(--ctl-xl-type); }
+	.lg { --h: var(--ctl-lg); --pad: var(--ctl-lg-pad); --gap: var(--ctl-lg-gap); --icon: var(--ctl-lg-icon); --type: var(--ctl-lg-type); }
+	.md { --h: var(--ctl-md); --pad: var(--ctl-md-pad); --gap: var(--ctl-md-gap); --icon: var(--ctl-md-icon); --type: var(--ctl-md-type); }
+	.sm { --h: var(--ctl-sm); --pad: var(--ctl-sm-pad); --gap: var(--ctl-sm-gap); --icon: var(--ctl-sm-icon); --type: var(--ctl-sm-type); }
 	.full { width: 100%; }
 	.primary { background: var(--accent-fill); color: var(--text-on-red); box-shadow: var(--ctl-edge); }
 	.primary:hover:not(:disabled) { background: var(--accent-fill-hover); }
-	.bright { background: var(--ctl-bright); color: var(--ctl-bright-ink); }
-	.bright:hover:not(:disabled) { background: var(--ctl-bright-hover); }
+	.watch { background: var(--ctl-watch); color: var(--ctl-watch-ink); -webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur); }
+	.watch:hover:not(:disabled) { background: var(--ctl-watch-hover); }
 	.secondary { background: var(--ctl-fill); border-color: var(--ctl-line); color: var(--ctl-ink); box-shadow: var(--ctl-drop); -webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur); }
 	.secondary:hover:not(:disabled) { background: var(--ctl-fill-hover); }
 	:is(.soft, .destructive) { background: var(--tone-soft); color: var(--tone-text); }
@@ -76,7 +76,7 @@
 	.ui-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.spin { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
 	@keyframes spin { to { transform: rotate(1turn); } }
-	@media (max-width: 767px) { .sm { --h: 2.25rem; --pad: .875rem; } }
+	@media (max-width: 767px) { .sm { --h: 2.25rem; } }
 	/* 44px is the minimum comfortable touch target. A small button keeps its size and only its touch area grows. */
 	@media (pointer: coarse) {
 		.ui-btn:not(.sm) { min-height: max(var(--tap), var(--ctl-h, 0px)); }

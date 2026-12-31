@@ -165,7 +165,7 @@
 			{/if}
 			<!-- While picking, the pick dot takes this corner. -->
 			{#if score && !selecting}
-				<span class="badge score" aria-hidden="true"><Icon name="star" size={11} solid /><b>{score}</b></span>
+				<span class="badge score" aria-hidden="true"><Icon name="star" size={11} on /><b>{score}</b></span>
 			{/if}
 			<WatchedMark mark={watched} />
 		</a>

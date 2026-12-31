@@ -134,7 +134,7 @@ Untitled UI gives the spacing, the fine borders and the order between buttons. H
 
 - Improve the shared part first, then draw the page from it. A page never recolours a part.
 - Give each colour one meaning, with a solid and a soft form in light and dark.
-- Use red for getting something and white for watching now.
+- Use red for getting something and soft green for watching now.
 - Write the form in Svelte with our tokens. No React code comes into the app.
 
 The [library parts guide](library-parts.md) maps each part to its source and gives the steps for the next one.

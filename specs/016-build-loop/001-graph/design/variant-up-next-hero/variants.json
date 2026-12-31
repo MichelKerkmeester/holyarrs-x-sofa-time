@@ -91,7 +91,7 @@
   "ready": {
    "state": "ready",
    "name": "New, when the episode is on your server",
-   "idea": "Watching leads now, so that button is white and Download moves to the icons with a word."
+   "idea": "Watching leads now, so that button is soft green, like the label On server, with a solid play icon. Download moves to the icons with a word."
   },
   "icons": {
    "state": "icons",

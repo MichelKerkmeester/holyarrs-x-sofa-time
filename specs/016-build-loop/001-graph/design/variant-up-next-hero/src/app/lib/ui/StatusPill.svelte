@@ -45,8 +45,8 @@
 {/if}
 
 <style>
-	.ui-pill { display: inline-flex; align-items: center; gap: .375rem; background: var(--tone-soft); color: var(--tone-text); white-space: nowrap;  max-width: 100%; min-width: 0; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); font-variant-numeric: tabular-nums; }
+	.ui-pill { display: inline-flex; align-items: center; gap: .375rem; background: var(--tone-soft); color: var(--tone-text); white-space: nowrap;  max-width: 100%; min-width: 0; height: var(--pill-h); padding: var(--pill-pad); padding-inline-start: .5rem; border-radius: var(--pill-r); font: var(--pill-font); font-variant-numeric: tabular-nums; }
 	/* long labels truncate instead of widening the pill; the full line height keeps accents and marks whole */
 	.t { min-width: 0; line-height: var(--pill-h); overflow: hidden; text-overflow: ellipsis; }
-	i { width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--tone); flex: none; }
+	i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--tone); flex: none; }
 </style>

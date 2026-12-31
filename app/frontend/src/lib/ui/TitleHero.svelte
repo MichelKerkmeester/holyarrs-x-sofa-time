@@ -291,7 +291,7 @@
 		{#snippet meta()}
 			{#if showFacts && facts.length}<p>{facts.join(' · ')}</p>{/if}
 			{#if showFacts && certification}<span class="b cert" title={t('ui.titleHero.ageRating')}>{certification}</span>{/if}
-			{#if ratings && scoreText}<span class="b score" title={t('ui.titleHero.scoreOutOf10')}><Icon name="star" size={12} solid />{scoreText}</span>{/if}
+			{#if ratings && scoreText}<span class="b score" title={t('ui.titleHero.scoreOutOf10')}><Icon name="star" size={12} on />{scoreText}</span>{/if}
 			{#if ratings}<RatingsStrip scores={shown.scores} />{/if}
 			{#each showFacts ? wiki.badges.slice(0, 2) : [] as b (b)}<span class="b award" title={awardsTip(wiki.awards)} data-testid="award-badge"><Icon name="trophy" size={12} />{awardWord(b)}</span>{/each}
 			{#each badges as b (b)}<span class="b">{serverWords(b)}</span>{/each}

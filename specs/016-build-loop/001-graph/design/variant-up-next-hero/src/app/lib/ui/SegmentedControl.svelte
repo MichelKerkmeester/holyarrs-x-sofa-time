@@ -128,12 +128,12 @@
 {#if announce}<span class="sr-only" aria-live="polite">{said}</span>{/if}
 
 <style>
-	.ui-seg { --seg-pad: .1875rem; position: relative; flex: none; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--seg-pad); border-radius: var(--r-ctl); background: var(--ctl-track); isolation: isolate; max-width: 100%; }
+	.ui-seg { --seg-pad: .25rem; position: relative; flex: none; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--seg-pad); border-radius: var(--r-ctl); background: var(--ctl-track); isolation: isolate; max-width: 100%; }
 	.thumb { position: absolute; z-index: -1; top: var(--seg-pad); bottom: var(--seg-pad); inset-inline-start: var(--seg-pad); width: calc((100% - var(--seg-pad) * 2) / var(--n)); border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); transform: translateX(calc(100% * var(--i) * var(--dir, 1))); transition: transform var(--dur) var(--ease-spring); }
 	.measured:not(.ready) .thumb { transition: none; }
 	.measured.ready .thumb { transition: transform var(--dur) var(--ease-spring), width var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring); }
-	button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 1.875rem; padding: .25rem .875rem; border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); color: var(--ctl-ink-soft); font: var(--t-subhead); font-weight: 600; font-size: .875rem; line-height: 1.2; text-align: center; white-space: normal; transition: color var(--dur-fast) var(--ease-out); }
-	.sm button { min-height: 1.75rem; padding: .1875rem .75rem; font-size: .8125rem; }
+	button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 1.75rem; padding: .25rem .875rem; border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); color: var(--ctl-ink-soft); font: var(--t-subhead); font-weight: 600; font-size: .875rem; line-height: 1.2; text-align: center; white-space: normal; transition: color var(--dur-fast) var(--ease-out); }
+	.sm button { min-height: 1.5rem; padding: .1875rem .75rem; font-size: .8125rem; }
 	/* Each segment is as wide as its words; when space runs out the words wrap to a second line, never cut off with dots. */
 	button { min-width: min-content; }
 	.none .thumb { opacity: 0; }

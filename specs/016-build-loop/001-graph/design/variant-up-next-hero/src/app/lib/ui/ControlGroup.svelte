@@ -46,16 +46,16 @@
 
 <style>
 	.ui-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); --ctl-quiet: var(--ctl-fill); }
-	.sm { --ctl-h: var(--ctl-sm); --ctl-pad: var(--s-3); --ctl-type: .8125rem; }
-	.md { --ctl-h: var(--ctl-md); --ctl-pad: var(--s-4); --ctl-type: .875rem; }
-	.lg { --ctl-h: var(--ctl-lg); --ctl-pad: var(--s-5); --ctl-type: .9375rem; }
-	.xl { --ctl-h: var(--ctl-xl); --ctl-pad: var(--s-6); --ctl-type: 1rem; gap: var(--s-3); }
+	.sm { --ctl-h: var(--ctl-sm); --ctl-pad: var(--ctl-sm-pad); --ctl-gap: var(--ctl-sm-gap); --ctl-icon: var(--ctl-sm-icon); --ctl-type: var(--ctl-sm-type); }
+	.md { --ctl-h: var(--ctl-md); --ctl-pad: var(--ctl-md-pad); --ctl-gap: var(--ctl-md-gap); --ctl-icon: var(--ctl-md-icon); --ctl-type: var(--ctl-md-type); }
+	.lg { --ctl-h: var(--ctl-lg); --ctl-pad: var(--ctl-lg-pad); --ctl-gap: var(--ctl-lg-gap); --ctl-icon: var(--ctl-lg-icon); --ctl-type: var(--ctl-lg-type); }
+	.xl { --ctl-h: var(--ctl-xl); --ctl-pad: var(--ctl-xl-pad); --ctl-gap: var(--ctl-xl-gap); --ctl-icon: var(--ctl-xl-icon); --ctl-type: var(--ctl-xl-type); gap: var(--s-3); }
 	.ui-group :global(.ui-pop > .trigger) { color: var(--ctl-ink); }
 	/* The empty sides of an icon field are the space between the icons, so the row adds almost none. */
 	.labels { gap: .125rem; }
 	.center { justify-content: center; }
 	.end { justify-content: flex-end; }
-	:is(.lg, .xl) :global(:is(.ui-btn, .ui-ibtn, .ui-act, .trigger) > svg) { width: 1.25rem; height: 1.25rem; }
+	.ui-group :global(:is(.ui-ibtn, .trigger) > svg) { width: var(--ctl-icon); height: var(--ctl-icon); }
 	@media (max-width: 767px) {
 		.ui-group { gap: .375rem; }
 		.labels { gap: .125rem; }

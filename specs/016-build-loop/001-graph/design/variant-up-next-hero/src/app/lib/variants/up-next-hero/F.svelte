@@ -53,7 +53,7 @@
 		</div>
 		<div class="controls">
 			<ControlGroup on="art" size="xl" align={phone ? 'center' : 'start'} lead labels>
-				{#if ready && manage}<WatchLinks titleId={show.title_id} bright />{/if}
+				{#if ready && manage}<WatchLinks titleId={show.title_id} watch />{/if}
 				{@render props.actions?.(show)}
 				{#if !ready && manage}<WatchLinks titleId={show.title_id} />{/if}
 				{#if props.ontick}

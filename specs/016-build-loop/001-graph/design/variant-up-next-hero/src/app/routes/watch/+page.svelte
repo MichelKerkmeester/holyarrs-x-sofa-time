@@ -555,7 +555,7 @@
 		.cinema { margin-block-start: calc(var(--s-4) * -1); }
 		.cinema :global(.ui-head) { inset-block-start: var(--s-4); }
 	}
-	.section-head { display: flex; align-items: center; justify-content: space-between; gap: .625rem; margin: 1.125rem 0 var(--s-5); }
+	.section-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.125rem 0 var(--s-5); }
 	/* A new section starts well clear of the one above it. */
 	.section-head.next { margin-block-start: var(--s-12); }
 	/* The space under a heading is always 1.25rem, counted from its words. Taller buttons beside it do not add to it. */
@@ -566,7 +566,7 @@
 	.watch-main { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side.hidden { display: none; }
-	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .625rem 1rem; }
+	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
 	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.section-title, .up-next { line-height: 1.2; }
 	.up-link { color: var(--text); text-decoration: none; }

@@ -28,7 +28,7 @@
 </div>
 
 <style>
-	.ui-progress { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+	.ui-progress { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 	.track { position: relative; flex: 1; height: .5rem; border-radius: calc(4px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 13%, transparent); overflow: hidden; }
 	.sm .track { height: .25rem; border-radius: calc(2px * var(--radius-scale, 1)); }
 	/* Right-to-left: the fill grows from the right. */

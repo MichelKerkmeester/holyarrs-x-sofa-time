@@ -174,9 +174,9 @@
 		use:press={variant === 'icon' ? 'round' : 'button'}
 	>
 		{#if trigger}{@render trigger()}{:else}
-			{#if icon}<Icon name={icon} size={stack ? 22 : variant === 'icon' ? 20 : 17} />{/if}
+			{#if icon}<Icon name={icon} size={stack ? 22 : 20} />{/if}
 			{#if stack}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
-			{#if variant !== 'icon'}<span>{text ?? label}</span><Icon name="chevronDown" size={14} />{/if}
+			{#if variant !== 'icon'}<span>{text ?? label}</span><Icon name="chevronDown" size={16} />{/if}
 		{/if}
 	</button>
 	{#if open}
@@ -201,11 +201,11 @@
 
 <style>
 	.ui-pop { position: relative; display: inline-flex; }
-	.trigger { display: inline-flex; align-items: center; gap: .375rem; color: var(--ctl-ink); }
+	.trigger { display: inline-flex; align-items: center; gap: var(--ctl-gap, var(--ctl-md-gap)); color: var(--ctl-ink); }
 	.trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.icon { width: var(--ctl-h, var(--ctl-md)); height: var(--ctl-h, var(--ctl-md)); justify-content: center; border: 1px solid transparent; border-radius: 50%; background: var(--ctl-quiet); color: var(--ctl-ink-soft); -webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur); }
 	.icon:hover, .icon[aria-expanded='true'] { background: var(--ctl-track); color: var(--ctl-ink); }
-	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 .75rem 0 .875rem; border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, .875rem); letter-spacing: -0.01em; }
+	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 .75rem 0 var(--ctl-pad, var(--ctl-md-pad)); border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, var(--ctl-md-type)); letter-spacing: -0.01em; }
 	.button > :global(svg:last-child) { color: var(--ctl-ink-soft); }
 	.button:hover, .button[aria-expanded='true'] { background: var(--ctl-fill-hover); }
 	.row { width: 100%; min-height: 2.75rem; padding: .375rem .5rem; border-radius: var(--r-btn); text-align: start; }

@@ -20,19 +20,19 @@
 		href?: string;
 		/** Red: fetches something. */
 		primary?: boolean;
-		/** White over a picture: leads where a title can be watched now. */
-		bright?: boolean;
+		/** Soft green with a solid icon: leads where a title can be watched now. */
+		watch?: boolean;
 		pill?: boolean;
 		pressed?: boolean;
 		busy?: boolean;
 		// A link to another app (a media server) opens in a new tab.
 		target?: '_blank';
 	};
-	let { icon, glyph, tipAt = 'below', label, caption, short, href, target, primary = false, bright = false, pill = false, pressed, busy = false, type = 'button', class: cls = '', ...rest }: Props = $props();
+	let { icon, glyph, tipAt = 'below', label, caption, short, href, target, primary = false, watch = false, pill = false, pressed, busy = false, type = 'button', class: cls = '', ...rest }: Props = $props();
 	// Icon-only round button unless it is primary or a pill.
 	const labels = hasLabels();
-	const stack = $derived(labels && !primary && !bright);
-	const round = $derived(!primary && !bright && !pill && !stack);
+	const stack = $derived(labels && !primary && !watch);
+	const round = $derived(!primary && !watch && !pill && !stack);
 	// Alone it stands over the picture of a title. A group says where its buttons stand.
 	const on = inGroup() ? undefined : 'art';
 	const word = $derived(stack ? (short ?? label) : (caption ?? label));
@@ -43,17 +43,17 @@
 
 <!-- Shared body for the link and button forms. -->
 {#snippet inner()}
-	{#if glyph}{@render glyph()}{:else}<Icon name={icon} size={stack ? 22 : round ? 20 : 18} />{/if}
+	{#if glyph}{@render glyph()}{:else}<Icon name={icon} size={stack ? 22 : 20} on={watch || pressed} />{/if}
 	{#if round}<span class="tip" class:above-start={tipAt === 'above-start'} aria-hidden="true">{word}</span>{:else}<span class={stack ? 'word' : 'cap'}>{word}</span>{/if}
 {/snippet}
 
 {#if href}
-	<a class="{shape} {cls}" class:primary class:bright class:round data-on={on} {href} {target} rel={target ? 'noopener noreferrer' : undefined} aria-label={aria} data-testid={rest['data-testid' as keyof typeof rest] as string | undefined} use:press={round ? 'round' : 'button'}>{@render inner()}</a>
+	<a class="{shape} {cls}" class:primary class:watch class:round data-on={on} {href} {target} rel={target ? 'noopener noreferrer' : undefined} aria-label={aria} data-testid={rest['data-testid' as keyof typeof rest] as string | undefined} use:press={round ? 'round' : 'button'}>{@render inner()}</a>
 {:else}
 	<button
 		class="{shape} {cls}"
 		class:primary
-		class:bright
+		class:watch
 		data-on={on}
 		class:round
 		{type}
@@ -69,20 +69,21 @@
 
 <style>
 	.ui-act {
-		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .375rem; flex: none; height: var(--ctl-h, var(--ctl-lg)); min-width: var(--ctl-h, var(--ctl-lg)); padding: 0 var(--ctl-pad, 1.25rem);
+		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ctl-gap, var(--ctl-lg-gap)); flex: none; height: var(--ctl-h, var(--ctl-lg)); min-width: var(--ctl-h, var(--ctl-lg)); padding: 0 var(--ctl-pad, var(--ctl-lg-pad));
 		border-radius: var(--r-ctl); border: 1px solid var(--ctl-line); background: var(--ctl-fill); color: var(--ctl-ink);
 		-webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur);
-		font: 600 var(--ctl-type, .9375rem)/1.35 var(--font-ui); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer;
+		font: 600 var(--ctl-type, var(--ctl-lg-type))/1.35 var(--font-ui); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer;
 		transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 	}
 	.ui-act:hover { background: var(--ctl-fill-hover); }
+	.ui-act > :global(svg) { flex: none; width: var(--ctl-icon, var(--ctl-lg-icon)); height: var(--ctl-icon, var(--ctl-lg-icon)); }
 	.ui-act:not(.round) > :global(svg) { margin-inline-start: -.125rem; }
 	/* Words stand in a pill, a lone icon in a circle of the same height. */
 	.round { width: var(--ctl-h, var(--ctl-lg)); padding: 0; border-radius: 50%; }
 	.primary { background: var(--accent-fill); border-color: transparent; color: var(--text-on-red); box-shadow: var(--ctl-edge); -webkit-backdrop-filter: none; backdrop-filter: none; }
 	.primary:hover { background: var(--accent-fill-hover); }
-	.bright { background: var(--ctl-bright); border-color: transparent; color: var(--ctl-bright-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
-	.bright:hover { background: var(--ctl-bright-hover); }
+	.watch { background: var(--ctl-watch); border-color: transparent; color: var(--ctl-watch-ink); }
+	.watch:hover { background: var(--ctl-watch-hover); }
 	.round[aria-pressed='true'] { background: var(--ctl-bright); border-color: transparent; color: var(--ctl-bright-ink); }
 	.round[aria-pressed='true']:hover { background: var(--ctl-bright-hover); }
 	/* Cut at the side only: letters with marks on top stand taller than this line. */

@@ -833,12 +833,6 @@
           "type": "boolean",
           "optional": true,
           "default": "false"
-        },
-        {
-          "name": "solid",
-          "type": "boolean",
-          "optional": true,
-          "default": "false"
         }
       ],
       "axes": [],
@@ -846,8 +840,8 @@
       "parts": [],
       "model": [],
       "tokens": [],
-      "lines": 150,
-      "hash": "sha256:4debf84ae76d412bb06455c8c11d5f80a2a27d192d60cbb7c33be886a4232a57"
+      "lines": 152,
+      "hash": "sha256:b7347b387e32aebed0782603ea145a28ffa825ff6b8191cba84da67b00e668b3"
     },
     {
       "name": "IconButton",
@@ -6243,7 +6237,7 @@
         "--text-muted"
       ],
       "lines": 341,
-      "hash": "sha256:e85e2b3f28fac5ea1111c620332c1a98aabd4a53d8a760c02f6e02d94a5f15f5"
+      "hash": "sha256:239c9fb081149f2ff0d5b8b66ae9f95788ab77a584986f288e7bfb3fa47444a1"
     },
     {
       "name": "TitleInfoMenu",

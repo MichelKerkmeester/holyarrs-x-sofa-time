@@ -24,9 +24,9 @@ contextType: "general"
 | **Created** | 2026-12-31 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 4 of 4 |
+| **Phase** | 4 of 5 |
 | **Predecessor** | 003-repair-review-findings |
-| **Successor** | None |
+| **Successor** | 005-design-system-library |
 | **Handoff Criteria** | The owner chose a form for every component |
 <!-- /ANCHOR:metadata -->
 

@@ -89,7 +89,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: .625rem;
+		gap: .75rem;
 		width: 100%;
 		min-height: 2.75rem;
 		padding: .625rem 1rem;

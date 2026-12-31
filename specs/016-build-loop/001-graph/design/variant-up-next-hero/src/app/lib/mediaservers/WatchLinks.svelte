@@ -8,7 +8,7 @@
 	import { api } from '#lib/core/api.ts';
 	import type { WatchLink } from './types.ts';
 
-	let { titleId, bright = false }: { titleId: number; /** The title can be watched now, so the first button leads. */ bright?: boolean } = $props();
+	let { titleId, watch = false }: { titleId: number; /** The title can be watched now, so the first button leads. */ watch?: boolean } = $props();
 
 	let links = $state<WatchLink[]>([]);
 
@@ -32,5 +32,5 @@
 </script>
 
 {#each links as l, i (l.url)}
-	<ActionButton icon="play" pill bright={bright && i === 0} href={l.url} target="_blank" label={t('mediaservers.openIn', { name: nameOf(l) })} short={nameOf(l)} data-testid="watch-link" />
+	<ActionButton icon="play" pill watch={watch && i === 0} href={l.url} target="_blank" label={t('mediaservers.openIn', { name: nameOf(l) })} short={nameOf(l)} data-testid="watch-link" />
 {/each}

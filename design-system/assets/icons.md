@@ -17,7 +17,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `home` | `house` | no |  |
 | `library` | `books` | no |  |
 | `search` | `magnifying-glass` | no |  |
-| `download` | `download-simple` | no |  |
+| `download` | `cloud-arrow-down` | no |  |
 | `calendar` | `calendar-blank` | no |  |
 | `calendarPlus` | `calendar-plus` | no | Calendar with a plus. |
 | `calendarCheck` | `calendar-check` | no | Calendar with a tick. |
@@ -32,6 +32,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `tag` | `tag` | no |  |
 | `trash` | `trash` | no |  |
 | `check` | `check` | no |  |
+| `checkCircle` | `check-circle` | no | Can be on. Watched or not. |
 | `x` | `x` | no |  |
 | `sliders` | `sliders-horizontal` | no |  |
 | `refresh` | `arrow-clockwise` | no |  |
@@ -71,7 +72,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `chevronUp` | `caret-up` | no |  |
 | `chevronUpDown` | `caret-up-down` | no | Two chevrons. Does not flip. |
 | `more` | `dots-three` | no |  |
-| `play` | `play` | no |  |
+| `play` | `play` | no | Can be on. |
 | `pause` | `pause` | no |  |
 | `inbox` | `tray` | no |  |
 | `requests` | `list-checks` | no |  |
@@ -83,8 +84,8 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `list` | `list-bullets` | no |  |
 | `compact` | `rows` | no |  |
 | `large` | `columns` | no |  |
-| `star` | `star` | no | Can be on or solid. |
-| `heart` | `heart` | no | Can be on or solid. |
+| `star` | `star` | no | Can be on. |
+| `heart` | `heart` | no | Can be on. |
 | `coffee` | `coffee` | no |  |
 | `coin` | `currency-btc` | no |  |
 | `mail` | `envelope-simple` | no |  |
@@ -102,7 +103,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `soundOff` | `speaker-x` | no | Pair with `sound`. |
 | `replay` | `arrow-counter-clockwise` | no |  |
 | `expand` | `arrows-out-simple` | no |  |
-| `bookmark` | `bookmark-simple` | no | Can be on or solid. |
+| `bookmark` | `bookmark-simple` | no | Can be on. |
 | `watch` | `monitor-play` | no |  |
 | `trophy` | `trophy` | no |  |
 | `file` | `file` | no |  |
@@ -121,12 +122,12 @@ The check `node design-system/scripts/check-icons.mjs` reads the names from the 
 
 Four names flip in right-to-left text. They are `chevronLeft`, `chevronRight`, `arrow` and `back`. The `flip` class mirrors them with `scaleX(-1)` under `[dir='rtl']`. No other name flips.
 
-Every icon is an outline, so icons in one row look equally heavy.
+Every icon is a bold outline until it is set, so icons in one row look equally heavy.
 
-- `on` keeps the outline and tints the inside. Use it for a thing that is switched on, such as a favourite.
-- `solid` fills the whole shape and is only for the star of a rating.
+- A thing that is not set is a bold outline, such as a title that is no favourite.
+- `on` draws the fill weight. Use it for a thing that is set, the star of a rating and the button that plays a title.
 
-Both work for `heart`, `star` and `bookmark`.
+It works for `heart`, `star`, `bookmark`, `checkCircle` and `play`.
 
 A `label` prop gives the svg the role `img` and reads the label aloud. Without a `label` the svg stays hidden from screen readers, so an icon beside a word needs no label.
 

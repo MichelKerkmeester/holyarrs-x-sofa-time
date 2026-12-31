@@ -13,30 +13,28 @@
 		short?: string;
 		variant?: 'plain' | 'tinted' | 'filled' | 'glass';
 		size?: 'sm' | 'md' | 'lg';
-		/** The colour of the pressed state. */
-		tone?: 'ok';
-		href?: string;
+			href?: string;
 		badge?: number;
 		tooltip?: boolean;
 		tipSide?: 'below' | 'below-end' | 'above' | 'right';
 		node?: HTMLElement;
 	};
-	let { icon, label, short, variant = 'plain', size = 'md', tone, href, badge = 0, tooltip = true, tipSide = 'below', type = 'button', class: cls = '', node = $bindable(), ...rest }: Props = $props();
+	let { icon, label, short, variant = 'plain', size = 'md', href, badge = 0, tooltip = true, tipSide = 'below', type = 'button', class: cls = '', node = $bindable(), ...rest }: Props = $props();
 	// Glyph size follows the button size.
 	const labels = hasLabels();
 	const shape = $derived(labels ? 'ui-stack' : `ui-ibtn ${variant} ${size} tip-${tipSide}`);
 	const tip = $derived(tooltip && !labels ? label : undefined);
-	const px = $derived(labels ? 22 : size === 'lg' ? 22 : size === 'sm' ? 16 : 19);
+	const px = $derived(labels ? 22 : size === 'sm' ? 16 : 20);
 </script>
 
 {#if href}
-	<a bind:this={node} class="{shape} {tone} {cls}" {href} aria-label={label} data-tip={tip} use:press={'round'} {...rest as Record<string, unknown>}>
-		<Icon name={icon} size={px} />{#if labels}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
+	<a bind:this={node} class="{shape} {cls}" {href} aria-label={label} data-tip={tip} use:press={'round'} {...rest as Record<string, unknown>}>
+		<Icon name={icon} size={px} on={rest['aria-pressed'] === true || rest['aria-pressed'] === 'true'} />{#if labels}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
 		{#if badge > 0}<b class="count" aria-hidden="true">{badge > 99 ? '99+' : badge}</b>{/if}
 	</a>
 {:else}
-	<button bind:this={node} class="{shape} {tone} {cls}" {type} aria-label={label} data-tip={tip} use:press={'round'} {...rest}>
-		<Icon name={icon} size={px} />{#if labels}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
+	<button bind:this={node} class="{shape} {cls}" {type} aria-label={label} data-tip={tip} use:press={'round'} {...rest}>
+		<Icon name={icon} size={px} on={rest['aria-pressed'] === true || rest['aria-pressed'] === 'true'} />{#if labels}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
 		{#if badge > 0}<b class="count" aria-hidden="true">{badge > 99 ? '99+' : badge}</b>{/if}
 	</button>
 {/if}
@@ -57,7 +55,6 @@
 	.ui-ibtn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.ui-ibtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.ui-ibtn[aria-pressed='true'], .ui-ibtn[aria-expanded='true'] { background: var(--ctl-fill-hover); color: var(--ctl-ink); }
-	.ui-ibtn.ok[aria-pressed='true'] { background: var(--ok-fill); border-color: transparent; color: var(--on-art); box-shadow: var(--ctl-edge); }
 	.ui-ibtn[aria-busy='true'] { opacity: var(--disabled-opacity); cursor: progress; }
 	.count { position: absolute; top: -.1875rem; right: -.25rem; display: grid; place-items: center; background: var(--accent-fill); color: var(--text-on-red); box-shadow: 0 0 0 2px var(--bg); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	/* Tooltip is drawn in CSS so it needs no extra element. */

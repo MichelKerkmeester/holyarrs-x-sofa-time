@@ -5,6 +5,7 @@
 	// episodes to ontick. The caller saves, shows the message and offers Undo.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import { hasLabels } from '#lib/ui/ControlGroup.svelte';
 	import MarkPlayedSheet from './MarkPlayedSheet.svelte';
 	import { earlierUnwatched, loadSeasonEpisodes, loadTitlePlays, type PlayEpisode, type PlayTarget, type SeasonEpisode } from './plays.ts';
 
@@ -34,6 +35,9 @@
 		ontick?: (episodes: PlayEpisode[]) => void | boolean | Promise<boolean | void>;
 	} = $props();
 
+	// A round button is a circle already, so it holds a plain check until the episode is marked.
+	const labels = hasLabels();
+	const marked = $derived(pressed || pending);
 	let busy = $state(false);
 	let asking = $state<PlayEpisode[] | null>(null);
 
@@ -87,18 +91,17 @@
 </script>
 
 <IconButton
-	icon="check"
+	icon={marked || labels ? 'checkCircle' : 'check'}
 	variant="tinted"
 	size="sm"
-	tone="ok"
 	class="tick"
 	{label}
 	short={t('mediafiles.plays.short')}
 	tooltip={false}
-	title={pressed ? t('mediafiles.plays.unmark') : t('mediafiles.plays.mark')}
+	title={marked ? t('mediafiles.plays.unmark') : t('mediafiles.plays.mark')}
 	data-testid="play-tick"
-	aria-pressed={pressed}
-	aria-busy={pending || busy || undefined}
+	aria-pressed={marked}
+	aria-busy={busy || undefined}
 	aria-disabled={pending || undefined}
 	onclick={press}
 />

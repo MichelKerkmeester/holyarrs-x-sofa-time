@@ -58,7 +58,7 @@
 		border-radius: var(--r-card);
 		background: var(--surface-1);
 	}
-	.p-head { display: flex; align-items: baseline; gap: .625rem; }
+	.p-head { display: flex; align-items: baseline; gap: .5rem; }
 	.p-title { font: var(--t-headline); font-weight: 600; }
 	.n { color: var(--text-muted); font: var(--t-footnote); }
 	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
@@ -66,7 +66,7 @@
 	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
 	.p-name { font: var(--t-subhead); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.p-season { color: var(--text-muted); font: var(--t-footnote); }
-	.p-bar { display: flex; align-items: center; gap: .5rem; }
+	.p-bar { display: flex; align-items: center; gap: .75rem; }
 	.p-bar :global(.ui-progress) { flex: 1; min-width: 0; }
 	.p-pct { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.p-open { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }

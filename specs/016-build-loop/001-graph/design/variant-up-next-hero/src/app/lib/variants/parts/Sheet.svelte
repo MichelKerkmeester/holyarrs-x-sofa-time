@@ -31,8 +31,8 @@
 	const items: MenuItem[] = [{ label: 'Check releases', icon: 'search' }, { label: 'Add to a list', icon: 'plus' }, { label: 'Favourite', icon: 'heart' }, { kind: 'separator' }, { label: 'Drop show', icon: 'eyeOff', destructive: true }];
 	// Each colour of the palette: its solid field and ink, its soft field and words.
 	const colours = [
-		['Red', 'gets something', 'accent-fill', 'text-on-red', 'accent-soft', 'accent-soft-text'], ['White or black', 'watch it now', 'inverse', 'inverse-text', 'ctl-track', 'text'],
-		['Green', 'done, on the server', 'ok-fill', 'on-art', 'ok-soft', 'ok-text'], ['Blue', 'running now', 'info-fill', 'on-art', 'info-soft', 'info-text'],
+		['Red', 'gets something', 'accent-fill', 'text-on-red', 'accent-soft', 'accent-soft-text'], ['White or black', 'picked', 'inverse', 'inverse-text', 'ctl-track', 'text'],
+		['Green', 'on the server, watch it', 'ok-fill', 'on-art', 'ok-soft', 'ok-text'], ['Blue', 'running now', 'info-fill', 'on-art', 'info-soft', 'info-text'],
 		['Amber', 'waits', 'wait-fill', 'wait-ink', 'wait-soft', 'wait-text'], ['Violet', 'not out yet', 'soon-fill', 'on-art', 'soon-soft', 'soon-text'],
 		['Rose', 'failed, takes away', 'fail-fill', 'on-art', 'fail-soft', 'fail-text']
 	];
@@ -52,9 +52,9 @@
 				<Pop label="More" icon="more" />
 			</ControlGroup>
 			<ControlGroup on="art" size="xl">
-				<Act icon="play" bright label="Watch now" />
+				<Act icon="play" watch label="Watch now" />
 				<Button icon="download">Download</Button>
-				<Act icon="check" label="Watched" pressed />
+				<Act icon="checkCircle" label="Watched" pressed />
 			</ControlGroup>
 		{:else}
 			<div class="row">
@@ -76,7 +76,8 @@
 			<Button variant="primary" icon="download">Download</Button>
 			<Act icon="play" pill label="Open in Plex" short="Plex" />
 			<Act icon="heart" label="Add to favourites" short="Favourite" data-hover />
-			<Icon icon="check" label="Watched" tone="ok" aria-pressed="true" />
+			<Icon icon="checkCircle" label="Watched" aria-pressed="true" />
+			<Act icon="heart" label="Favourite" pressed />
 			<Act icon="plus" label="Watchlist" aria-busy="true" />
 			<Pop label="More" icon="more" />
 		</ControlGroup>
@@ -96,7 +97,7 @@
 	<h3>Buttons</h3>
 	<div class="row">
 		<Button variant="primary" icon="download">Download</Button>
-		{#if now}<Button variant="bright" icon="play">Watch now</Button>{/if}
+		{#if now}<Button variant="watch" icon="play">Watch now</Button>{/if}
 		<Button icon="search">Check releases</Button>
 		<Button variant="plain">Cancel</Button>
 	</div>
@@ -115,8 +116,8 @@
 	{/if}
 	<h3>Icon buttons and menus</h3>
 	<div class="row">
-		<Icon icon="check" label="Mark as watched" variant="tinted" tone="ok" />
-		<Icon icon="check" label="Watched" variant="tinted" tone="ok" aria-pressed="true" />
+		<Icon icon="check" label="Mark as watched" variant="tinted" />
+		<Icon icon="checkCircle" label="Watched" variant="tinted" aria-pressed="true" />
 		<Icon icon="heart" label="Favourite" variant="tinted" />
 		<Icon icon="plus" label="Add" variant="filled" />
 		<Icon icon="more" label="More" />

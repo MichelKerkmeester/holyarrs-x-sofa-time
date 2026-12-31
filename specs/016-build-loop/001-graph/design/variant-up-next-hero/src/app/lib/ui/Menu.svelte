@@ -116,7 +116,7 @@
 					<div class="heading" role="presentation">{item.label}</div>
 				{:else if item.href && !item.disabled}
 					<a class="item" class:danger={item.destructive} role="menuitem" tabindex="-1" href={item.href} onclick={() => pick(item, close)}>
-						<span class="ic">{#if item.icon}<Icon name={item.icon} size={17} />{/if}</span><span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}
+						<span class="ic">{#if item.icon}<Icon name={item.icon} size={16} />{/if}</span><span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}
 					</a>
 				{:else}
 					<button
@@ -130,7 +130,7 @@
 						tabindex="-1"
 						onclick={() => pick(item, close)}
 					>
-						<span class="ic">{#if item.checked}<Icon name="check" size={17} />{:else if item.icon}<Icon name={item.icon} size={17} />{/if}</span><span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}{#if item.switch !== undefined}<span class="sw" class:on={item.switch} aria-hidden="true"><i></i></span>{/if}
+						<span class="ic">{#if item.checked}<Icon name="check" size={16} />{:else if item.icon}<Icon name={item.icon} size={16} />{/if}</span><span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}{#if item.switch !== undefined}<span class="sw" class:on={item.switch} aria-hidden="true"><i></i></span>{/if}
 					</button>
 				{/if}
 			{/each}
@@ -149,20 +149,20 @@
 	.sw.on i { inset-inline-start: 1.1875rem; }
 	.ui-menu { display: flex; flex-direction: column; outline: none; }
 	/* One inset (the panel's own padding) for rows, headings and dividers, so text, highlight and lines share one edge. */
-	.item { display: flex; align-items: center; gap: .625rem; width: 100%; min-height: 2.375rem; padding-inline: .625rem; border-radius: calc(var(--menu-r) - var(--menu-pad)); color: var(--text); font: 500 .875rem/1.25 var(--font-ui); text-align: start; }
+	.item { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 2.25rem; padding-inline: .625rem; border-radius: calc(var(--menu-r) - var(--menu-pad)); color: var(--text); font: 500 .875rem/1.25 var(--font-ui); text-align: start; }
 	.item:hover, .item:focus-visible { background: var(--ctl-track); outline: none; box-shadow: none; }
 	.item:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.item[aria-disabled='true'] { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.danger { color: var(--fail-text); }
 	.danger:hover, .danger:focus-visible { background: var(--fail-soft); }
-	.ic { width: 1.125rem; display: grid; place-items: center; color: var(--text-muted); flex: none; }
-	.ic :global(svg) { width: 1.125rem; height: 1.125rem; }
+	.ic { width: 1rem; display: grid; place-items: center; color: var(--text-muted); flex: none; }
+	.ic :global(svg) { width: 1rem; height: 1rem; }
 	.danger .ic { color: inherit; }
 	/* Long labels wrap onto a second line instead of being cut. */
 	.grow { flex: 1; min-width: 0; padding-block: .25rem; overflow-wrap: break-word; }
-	.sep { height: 1px; margin: .375rem .625rem; border-radius: 1px; background: var(--line); }
+	.sep { height: 1px; margin: .25rem .625rem; border-radius: 1px; background: var(--line); }
 	/* Lines up with item labels past the icon column (10 + 18 + 10). */
-	.heading { padding-block: .5rem .25rem; padding-inline: 2.375rem .625rem; color: var(--text-muted); font: 600 .6875rem/1.3 var(--font-ui); }
+	.heading { padding-block: .5rem .25rem; padding-inline: 2.125rem .625rem; color: var(--text-muted); font: 600 .6875rem/1.3 var(--font-ui); }
 	.heading:first-child { padding-top: .25rem; }
 	kbd { color: var(--text-muted); font: var(--t-footnote); }
 	/* Minimum touch target size. */
