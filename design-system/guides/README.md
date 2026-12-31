@@ -5,7 +5,6 @@ This folder holds the how-to guides.
 ## How-to guides
 
 - [Visual language](visual-language.md) explains modes, colour roles, type, motion, theme files and flags.
-- [Library parts](library-parts.md) maps each redrawn part to Untitled UI and HeroUI and says how to add the next one.
 - [Controls](controls.md) explains buttons, picks, fields, focus, questions and toasts.
 - [Sizes and zoom](sizes-and-zoom.md) explains type, space, shape, layout and the phone width.
 - [Themes](themes.md) explains what a theme changes, the token source, file limits and stored keys.

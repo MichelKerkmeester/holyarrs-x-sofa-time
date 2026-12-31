@@ -137,6 +137,6 @@ Untitled UI gives the spacing, the fine borders and the order between buttons. H
 - Use red for getting something and soft green for watching now.
 - Write the form in Svelte with our tokens. No React code comes into the app.
 
-The [library parts guide](library-parts.md) maps each part to its source and gives the steps for the next one.
+The [parts guide](../../approved-designs/parts-guide.md) maps each part to its source and gives the steps for the next one.
 
 When a new part lands, its page and picture change in the same commit. Its line then leaves this section.

@@ -50,8 +50,9 @@ The approved Watch page is kept as it was presented, with its pictures, its sour
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `design-system/approved/` | Created | The approved design, 1:1 |
-| `design-system/library/` | Created | One folder per approved part |
+| `approved-designs/` | Created | The approved screens, 1:1 |
+| `approved-designs/source/` | Created | The source behind them, with checksums |
+| `approved-designs/components/` | Created | One folder per approved part |
 <!-- /ANCHOR:what-built -->
 
 ---

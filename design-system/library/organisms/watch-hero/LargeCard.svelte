@@ -1,1 +1,0 @@
-../../../approved/watch-page/source/app/lib/variants/up-next-hero/F.svelte

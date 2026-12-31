@@ -28,23 +28,23 @@ contextType: "general"
 
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
-- [x] T001 Keep the approved Watch page 1:1 (`design-system/approved/watch-page/`). Verify: `shasum -a 256 -c SHA256SUMS` in that folder names no failure.
+- [x] T001 Keep the approved Watch page 1:1 (pictures in `approved-designs/screens/watch-page/`, source in `approved-designs/source/watch-page/`). Verify: `shasum -a 256 -c SHA256SUMS` in that folder names no failure.
 <!-- /ANCHOR:phase-1 -->
 
 ---
 
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
-- [x] T002 Give each approved part a folder with a README, pictures and a link to its code (`design-system/library/`). Verify: `find design-system/library -name README.md | wc -l` prints 23.
-- [x] T003 Name the library in the design system (`design-system/README.md`, `design-system/guides/library-parts.md`). Verify: `node design-system/scripts/check-readme-shape.mjs` names no fault.
-- [ ] T004 Add a folder after each next yes of the owner (`design-system/library/`). Verify: each form marked as chosen in `../001-graph/design/status.md` has a folder.
+- [x] T002 Give each approved part a folder with a README, pictures and a link to its code (`approved-designs/components/`). Verify: `find approved-designs/components -name README.md | wc -l` prints 23.
+- [x] T003 Name the library in the design system (`design-system/README.md`, `approved-designs/parts-guide.md`). Verify: `node design-system/scripts/check-readme-shape.mjs` names no fault.
+- [ ] T004 Add a folder after each next yes of the owner (`approved-designs/components/`). Verify: each form marked as chosen in `../001-graph/design/status.md` has a folder.
 <!-- /ANCHOR:phase-2 -->
 
 ---
 
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
-- [ ] T005 Prove that no live page uses the library (`app/frontend/src/`). Verify: `git grep -n design-system/library -- app/frontend/src` finds nothing.
+- [ ] T005 Prove that no live page uses the library (`app/frontend/src/`). Verify: `git grep -n approved-designs/components -- app/frontend/src` finds nothing.
 <!-- /ANCHOR:phase-3 -->
 
 ---

@@ -93,7 +93,7 @@ With one base rule, 6 of 131 texts of more than one line break better, and none 
 | `app/frontend/px-to-rem.ts` | Create | The build gives every size in rem |
 | `design-system/scripts/px-to-rem.mjs` | Create | Rewrites and checks our own files |
 | `app/frontend/src/` | Modify | Loose drawings replaced by the shared icon part |
-| `design-system/guides/library-parts.md` | Create | Map from library part to our part, with the meaning of each colour |
+| `approved-designs/parts-guide.md` | Create | Map from library part to our part, with the meaning of each colour |
 <!-- /ANCHOR:scope -->
 
 ---

@@ -62,7 +62,7 @@ Every size is in rem, except line widths and corners. The build does it for the 
 | `app/frontend/px-to-rem.ts` | Created | The build gives every size in rem |
 | `design-system/scripts/px-to-rem.mjs` | Created | Rewrites and checks our own files |
 | `design-system/assets/icons.md` | Modified | The Phosphor name of each icon |
-| `design-system/guides/library-parts.md` | Created | Where each redrawn part comes from |
+| `approved-designs/parts-guide.md` | Created | Where each redrawn part comes from |
 <!-- /ANCHOR:what-built -->
 
 ---

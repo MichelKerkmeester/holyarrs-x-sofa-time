@@ -40,7 +40,7 @@ This is **Phase 5** of the build loop.
 - The approvals of `../004-component-variants/`
 
 **Deliverables**:
-- `design-system/library/` with one folder per approved part
+- `approved-designs/components/` with one folder per approved part
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -81,8 +81,8 @@ Three components of the Watch page have a chosen form, 55 wait for their round
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `design-system/library/` | Create | One folder per approved part |
-| `design-system/README.md`, `design-system/guides/library-parts.md` | Modify | Name the library and when a part joins |
+| `approved-designs/components/` | Create | One folder per approved part |
+| `design-system/README.md`, `approved-designs/parts-guide.md` | Modify | Name the library and when a part joins |
 <!-- /ANCHOR:scope -->
 
 ---

@@ -24,7 +24,7 @@ contextType: "general"
 | **Testing** | The shape check of the design system documents |
 
 ### Overview
-Each approved part gets a folder in `design-system/library/`, in the layout of the folders for the released parts. The code stays in `design-system/approved/`, and the folder links to it. The next folder comes after the next yes of the owner.
+Each approved part gets a folder in `approved-designs/components/`, in the layout of the folders for the released parts. The code stays in `approved-designs/source/`, and the folder links to it. The next folder comes after the next yes of the owner.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -83,7 +83,7 @@ The approvals of phase 4 and the demo server of the mockups.
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-Delete `design-system/library/`. No live page depends on it.
+Delete `approved-designs/components/`. No live page depends on it.
 <!-- /ANCHOR:rollback -->
 
 ---
