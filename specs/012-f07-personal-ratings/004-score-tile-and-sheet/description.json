@@ -1,0 +1,18 @@
+{
+  "specFolder": "012-f07-personal-ratings/004-score-tile-and-sheet",
+  "description": "Phase 4: score-tile-and-sheet",
+  "keywords": [
+    "phase",
+    "score-tile-and-sheet"
+  ],
+  "lastUpdated": "2026-12-29T18:23:50.602Z",
+  "specId": "004",
+  "folderSlug": "score-tile-and-sheet",
+  "parentChain": [
+    "fork",
+    "012-f07-personal-ratings"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

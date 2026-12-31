@@ -1,0 +1,8 @@
+{
+	"variants.dayPlays.title": "Day sheet forms",
+	"variants.dayPlays.empty": "An empty day",
+	"variants.dayPlays.loading": "Loading",
+	"variants.dayPlays.failed": "Failed to load",
+	"variants.dayPlays.longName": "A long name",
+	"variants.dayPlays.stored": "A stored month"
+}

@@ -1,0 +1,42 @@
+{
+	"id": "profile-edit",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Preview on top",
+			"idea": "The page opens with your profile as others see it, cover, picture and name together, and the fields under it change that picture live. Best when the cover and the face are what you came to shape.",
+			"from": "Hypelist, Editing my profile, and SoundCloud, Uploading a header image",
+			"parts": ["Avatar", "Button", "Field", "Sheet", "AvatarCrop", "Skeleton", "LoadError", "SaveBar"]
+		},
+		{
+			"k": "B",
+			"name": "Preview beside form",
+			"idea": "On a wide screen the form sits in a narrow column and a large live preview fills the rest of the page, so you watch your profile while you edit. Best on desktop, where the old page left half of it empty.",
+			"from": "Disney+, Updating profile, and SoundCloud, Uploading a header image",
+			"parts": ["Avatar", "Button", "Field", "Sheet", "AvatarCrop", "Skeleton", "LoadError", "SaveBar"]
+		},
+		{
+			"k": "C",
+			"name": "The cover leads",
+			"idea": "The cover stands large with its choices right under it, and picking one swaps the cover above it live. Best when the cover is the main choice of the visit.",
+			"from": "Hypelist, Adding a cover, and Twitch, Editing a profile",
+			"parts": ["Avatar", "Button", "Field", "Sheet", "AvatarCrop", "Skeleton", "LoadError", "SaveBar"]
+		},
+		{
+			"k": "D",
+			"name": "Cards in a grid",
+			"idea": "Every part sits in its own labeled card in a balanced grid, with the picture and the cover shown large, and a Kid keeps three cards in one calm column. Best for someone who likes each thing in its own box.",
+			"from": "Disney+, Updating profile, and Deezer, My profile",
+			"parts": ["Avatar", "Button", "Field", "Sheet", "AvatarCrop", "Skeleton", "LoadError", "SaveBar"]
+		},
+		{
+			"k": "E",
+			"name": "Plain statements",
+			"idea": "The five switches read as plain sentences on the page, each with its switch at the far end, and the one switch that saves on its own keeps its own card apart. Best when the words about who sees what are what you came to read.",
+			"from": "Plex, Editing profile privacy, and Spotify, Sharing listening activity",
+			"parts": ["Avatar", "Button", "Field", "Sheet", "AvatarCrop", "Skeleton", "LoadError", "SaveBar"]
+		}
+	],
+	"pick": "A",
+	"why": "It puts the profile itself first on every width, fills the wide screen with it instead of leaving half empty, and keeps one calm column for the fields and the five sentences."
+}

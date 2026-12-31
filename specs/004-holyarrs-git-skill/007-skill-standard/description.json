@@ -1,0 +1,19 @@
+{
+  "specFolder": "004-holyarrs-git-skill/007-skill-standard",
+  "description": "Phase 7: Git skill meets the skill standard",
+  "keywords": [
+    "phase",
+    "skill-standard",
+    "feature-catalog",
+    "manual-testing-playbook"
+  ],
+  "lastUpdated": "2026-12-30T05:40:39.900Z",
+  "specId": "007",
+  "folderSlug": "skill-standard",
+  "parentChain": [
+    "004-holyarrs-git-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

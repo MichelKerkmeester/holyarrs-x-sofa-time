@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/007-shape-words-and-driver",
+  "spec_folder": "002-holyarrs-design-system/007-shape-words-and-driver",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "shape words and driver",
+      "holyarrs design check",
+      "design system readme shape rules",
+      "phase 7 shape words and driver",
+      "shape words and driver plan",
+      "holyarrs readme shape checker",
+      "design system check driver",
+      "phase 7 shape words and driver plan",
+      "shape words and driver tasks",
+      "holyarrs design check checklist",
+      "phase 7 shape words and driver tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "shape",
+      "words",
+      "driver",
+      "holyarrs",
+      "design",
+      "check",
+      "system",
+      "readme",
+      "rules",
+      "phase",
+      "plan",
+      "checker"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Design system Markdown can grow into long paragraphs, deep headings, broken links and words the app bans",
+    "created_at": "2026-12-29T17:45:08Z",
+    "last_save_at": "2026-12-30T07:00:21.997Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cd7f919049c8804821a747e411e9ab1774d94f550987734c47172dbe253ffee2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2ae341b40b3836cc507daf7b5a7437e570486df497e43a573c27b06b1fd7d8f8",
+      "plan.md": "5aefaa8a3af130ad4b5aa82c4e3c58f89023222eb7f57218ab4d24527d221932",
+      "tasks.md": "963723043bee23413184da9eec910d411c047dabbea8e4e7fe33d26f180aba5c",
+      "implementation-summary.md": "4cea7534e4bc773d2940fa3c35c6085191354367f0ceb7ed9579110d28c1a068"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

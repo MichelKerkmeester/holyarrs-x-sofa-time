@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/005-watched-progress-episode-ticks",
+  "description": "Phase 5: watched-progress-episode-ticks",
+  "keywords": [
+    "phase",
+    "watched-progress-episode-ticks"
+  ],
+  "lastUpdated": "2026-12-29T18:16:37.451Z",
+  "specId": "005",
+  "folderSlug": "watched-progress-episode-ticks",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

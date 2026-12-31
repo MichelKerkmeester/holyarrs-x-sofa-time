@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped/003-your-month-screen",
+  "spec_folder": "014-f09-activity-and-wrapped/003-your-month-screen",
+  "parent_id": "014-f09-activity-and-wrapped",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "your month screen",
+      "personal month grid page",
+      "month view desktop and phone",
+      "phase 3 your month screen",
+      "your month screen plan",
+      "month grid component plan",
+      "month page states and checks plan",
+      "your month screen tasks",
+      "month grid page tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "month",
+      "screen",
+      "personal",
+      "grid",
+      "page",
+      "view",
+      "desktop",
+      "phone",
+      "phase",
+      "plan",
+      "component",
+      "states"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A signed-in person cannot see their own month of plays in HolyArrs 1.4.26",
+    "created_at": "2026-12-29T18:16:31Z",
+    "last_save_at": "2026-12-30T07:01:15.418Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a6ae21c895267bdf9d875b83c1ebe554833527e5af7fc0f1fdcd9554b3b6ef76",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e240d83cd2e21ddbd4ea42a6dc5ae65380c8897404e9efdc6ab4a9bfd1065dea",
+      "plan.md": "732d8ecc75423e1520acdb80d232fa81518032afa1b1d70d855b8ba00e93e5cd",
+      "tasks.md": "32ee3c063b1fb722837428fd4db739a927a7db4d05273ede1acf755233c438f3",
+      "implementation-summary.md": "d03cc79b0e95ecbf8333c68c81525456ea7ea3f322e9b41c524777c20781052d"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

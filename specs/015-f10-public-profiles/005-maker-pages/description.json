@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/005-maker-pages",
+  "description": "Phase 5: maker-pages",
+  "keywords": [
+    "phase",
+    "maker-pages"
+  ],
+  "lastUpdated": "2026-12-29T18:31:06.924Z",
+  "specId": "005",
+  "folderSlug": "maker-pages",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

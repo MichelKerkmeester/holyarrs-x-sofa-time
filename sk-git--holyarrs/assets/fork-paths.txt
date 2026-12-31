@@ -1,0 +1,16 @@
+# Folders and root files of our fork. They never go into a contribution.
+# A line that ends in a slash refuses every path under it.
+# Any other line refuses that exact path.
+# Paths our fork added under upstream folders are not listed here.
+# check-contribution.sh reads them from the diff against sofa-time.
+fork/
+sk-cli--holyarrs/
+sk-code--holyarrs/
+sk-git--holyarrs/
+sk-holyarrs-nas/
+specs/
+design-system/
+.vibe/
+AGENTS.override.md
+CLAUDE.md
+opencode.json

@@ -1,0 +1,17 @@
+{
+  "specFolder": "013-f08-personal-profile",
+  "description": "Personal profile",
+  "keywords": [
+    "personal",
+    "profile"
+  ],
+  "lastUpdated": "2026-12-29T17:12:18.604Z",
+  "specId": "011",
+  "folderSlug": "f08-personal-profile",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

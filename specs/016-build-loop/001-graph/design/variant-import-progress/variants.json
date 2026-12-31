@@ -1,0 +1,42 @@
+{
+	"id": "import-progress",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Named steps",
+			"idea": "The parts line up as named steps of one journey, each with its own words, so the person sees what is done, what moves now and what is still to come, best when the whole road matters more than any one number.",
+			"from": "SoundCloud, mastering a track",
+			"parts": ["Button", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "A bar per part",
+			"idea": "Every part keeps its own bar next to its words, so a finished part, a moving part and a waiting part show side by side, best when the parts are very uneven in size.",
+			"from": "Disney+, downloading a series",
+			"parts": ["Button", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "C",
+			"name": "Words first",
+			"idea": "One large sentence names what is moving now and the other parts wait below as quiet chips, best when the person would rather read a sentence than watch bars.",
+			"from": "Hypelist, importing a website",
+			"parts": ["Button", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "One status card",
+			"idea": "The whole run sits in one calm card with the parts as rows of words and a sign at the end of each row, best in a settings page where every other section is a card too.",
+			"from": "Netflix, submitting an access request",
+			"parts": ["Button", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "E",
+			"name": "Progress ring",
+			"idea": "One ring fills with the share of the whole run while the parts sit below as tiles, each with its own sign of life, best when one glance should catch how far the whole job has got.",
+			"from": "SoundCloud, downloading a playlist",
+			"parts": ["Button", "Icon"]
+		}
+	],
+	"pick": "D",
+	"why": "It feels the most at home on the settings page and stays calm in every state, while each part keeps its own words and sign and the way out stays quiet."
+}

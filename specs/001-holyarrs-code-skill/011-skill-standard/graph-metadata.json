@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/011-skill-standard",
+  "spec_folder": "001-holyarrs-code-skill/011-skill-standard",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "code skill meets the skill standard",
+      "holyarrs code skill phase 11",
+      "code skill meets the skill standard plan",
+      "code skill meets the skill standard tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "code skill meets the skill standard implementation summary"
+    ],
+    "key_topics": [
+      "code",
+      "skill",
+      "meets",
+      "standard",
+      "holyarrs",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/check-skills.sh",
+      "sk-code--holyarrs/SKILL.md",
+      "sk-code--holyarrs/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [],
+    "causal_summary": "`sk-code--holyarrs` was built with its own checks only",
+    "created_at": "2026-12-30T05:40:39Z",
+    "last_save_at": "2026-12-30T19:56:16.035Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f194d5372ba9be4b58f24b6f59da40827c6bc499b16f9c38c794c1adb9c56721",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7ee30d600547c8fe7df5ee8b097cbd53c8289e4f858304e090b2ec877684c824",
+      "plan.md": "305bdf4cdd410031e1832e84707376774071eea8835b748b39207755b54b8784",
+      "tasks.md": "f405fc4ebe8b3572220aff1d5c228aeaef81f363f90af13e379952c85821a659",
+      "implementation-summary.md": "3f925a1363c132adcc55f98e7304484e7b4b641e1d1556c3c64178e36e1ba87b"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

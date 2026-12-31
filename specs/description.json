@@ -1,0 +1,16 @@
+{
+  "specFolder": "fork",
+  "description": "Private track for our changes to HolyArrs itself, starting with watch tracking. Ignored by git.",
+  "keywords": [
+    "holyarrs",
+    "fork",
+    "watch tracking"
+  ],
+  "lastUpdated": "2026-12-28T11:40:00.000Z",
+  "specId": "fork",
+  "folderSlug": "fork",
+  "parentChain": [],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "track"
+}

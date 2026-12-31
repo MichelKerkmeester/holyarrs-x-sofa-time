@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings",
+  "spec_folder": "012-f07-personal-ratings",
+  "parent_id": null,
+  "children_ids": [
+    "012-f07-personal-ratings/001-research-personal-ratings",
+    "012-f07-personal-ratings/002-ratings-table-store",
+    "012-f07-personal-ratings/003-ratings-api",
+    "012-f07-personal-ratings/004-score-tile-and-sheet",
+    "012-f07-personal-ratings/005-still-to-rate",
+    "012-f07-personal-ratings/006-rating-prompt"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f07 personal ratings phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f07",
+      "personal",
+      "ratings",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-personal-ratings/goal.md",
+      "002-ratings-table-store/goal.md",
+      "003-ratings-api/goal.md",
+      "004-score-tile-and-sheet/goal.md",
+      "005-still-to-rate/goal.md",
+      "006-rating-prompt/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "A person cannot score what they watched in HolyArrs",
+    "created_at": "2026-12-29T17:12:15Z",
+    "last_save_at": "2026-12-30T07:01:30.227Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:c67f0f7f78beac83b818e7a4515babca483b14b3c7b7650c2d6ede1123eda889",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "67ce8240f841c725607e4d836a4cddff0813a6d1eeb8b516a658dc2822fc7ddf"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

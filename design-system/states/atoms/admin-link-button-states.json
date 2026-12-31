@@ -1,0 +1,852 @@
+{
+  "part": "AdminLinkButton",
+  "file": "states/atoms/admin-link-button-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "pressed",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 130,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 302,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 388,
+                "w": 180,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 482,
+                "w": 144,
+                "h": 62
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, secondary",
+          "kind": "states",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 586,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 350,
+                "y": 586,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 536,
+                "y": 586,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 722,
+                "y": 586,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 714,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 808,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 902,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 996,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1090,
+                "w": 180,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1184,
+                "w": 155,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, secondary",
+          "kind": "states",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1294,
+                "w": 166,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 350,
+                "y": 1294,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1430,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1516,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1602,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1688,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1774,
+                "w": 180,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1868,
+                "w": 144,
+                "h": 62
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, secondary",
+          "kind": "states",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1972,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 350,
+                "y": 1972,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 536,
+                "y": 1972,
+                "w": 166,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 722,
+                "y": 1972,
+                "w": 166,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2100,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2194,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2288,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2382,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2476,
+                "w": 180,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2570,
+                "w": 155,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, secondary",
+          "kind": "states",
+          "props": {
+            "href": "/settings",
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2680,
+                "w": 166,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "href": "/settings",
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 350,
+                "y": 2680,
+                "w": 166,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -33,9 +33,9 @@ button.sx-row:focus-visible, a.sx-row:focus-visible { outline: none; box-shadow:
 .sx-wi.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok-text); }
 .sx-ri { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: calc(10px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text-muted); }
 .sx-ri.w { background: color-mix(in srgb, var(--wait) 14%, transparent); color: var(--wait); }
-.sx-ri svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sx-ri svg { width: 18px; height: 18px; }
 .sx-cv { flex: none; display: inline-grid; color: var(--text-muted); transition: transform var(--dur-fast, .15s) var(--ease-out, ease-out); }
-.sx-cv svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sx-cv svg { width: 16px; height: 16px; }
 .sx-cv.up { transform: rotate(90deg); }
 .sx-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px 14px 20px; min-height: 66px; box-sizing: border-box; }
 .sx-sum .sx-tx b { font: 700 18px/1.2 var(--font-ui); }

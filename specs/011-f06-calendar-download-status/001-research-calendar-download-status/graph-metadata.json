@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/001-research-calendar-download-status",
+  "spec_folder": "011-f06-calendar-download-status/001-research-calendar-download-status",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research calendar download status",
+      "phase 1 research calendar download status",
+      "research calendar download status plan",
+      "research calendar download status tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research calendar download status implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "calendar",
+      "download",
+      "status",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "fork/repin.sh",
+      "specs/context/holyarrs/concept/feature-06.md"
+    ],
+    "entities": [],
+    "causal_summary": "The calendar shows when something airs, but not clearly whether it is ready to watch",
+    "created_at": "2026-12-29T17:12:13Z",
+    "last_save_at": "2026-12-30T07:01:01.326Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:7e4ea6641cc7bde3acc56da4ca76b8c18d589ae234c0a6824913ed0631fe8029",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2d7a55862fab0d3311428c6fa103aed2b34ac7a1e0d27c46f1789fee696be0c5",
+      "plan.md": "e9a3a8509b097857c4b52bf7a35f782708616b9d99a83d911c25b61c187f0c56",
+      "tasks.md": "4f7b007f9cf2c69a1cfb9654a3d1467ac1d6949d6d399c011e70f6e444a6ca52",
+      "implementation-summary.md": "fa83ca61678d2ebc246f2cb27f6eb8f6a5573cce2a3ef45d6d5236dd2b3a7bc6",
+      "research/research.md": "4ea54a38a5fd3f5af4713a2d6bf6bb2baf5dc19b3a6231312dded6026ece95c8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

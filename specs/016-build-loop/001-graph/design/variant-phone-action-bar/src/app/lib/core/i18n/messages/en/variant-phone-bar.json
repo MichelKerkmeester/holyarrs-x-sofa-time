@@ -1,0 +1,11 @@
+{
+	"variant.phoneBar.pageTitle": "Phone action bar forms",
+	"variant.phoneBar.inList": "In a list, three titles",
+	"variant.phoneBar.alone": "Alone",
+	"variant.phoneBar.stateDone": "Done",
+	"variant.phoneBar.stateBusy": "Busy",
+	"variant.phoneBar.stateFailed": "Failed",
+	"variant.phoneBar.stateLongName": "Long name",
+	"variant.phoneBar.stateNoAction": "No first action, the tab bar stays",
+	"variant.phoneBar.stateNoLists": "Lists unavailable"
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/006-backend-and-shared-recipes",
+  "spec_folder": "001-holyarrs-code-skill/006-backend-and-shared-recipes",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs backend recipes",
+      "holyarrs add a table route migration",
+      "holyarrs backend job event outbound kid recipe",
+      "holyarrs backend recipes plan",
+      "holyarrs add a table route migration plan",
+      "holyarrs backend recipes tasks",
+      "holyarrs add a table route migration tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "backend and shared recipes implementation summary"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "backend",
+      "recipes",
+      "table",
+      "route",
+      "migration",
+      "job",
+      "event",
+      "outbound",
+      "kid",
+      "recipe",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "ROUTER.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The earlier backend references explain the rules but a builder still hand-assembles each change",
+    "created_at": "2026-12-29T17:44:55Z",
+    "last_save_at": "2026-12-30T07:00:15.262Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a23ca3f953b8d72c3fc07843d1b011f79c1eb4c30b8d770705aa0cc2a1152b95",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b5cc80de939f28748a3929e3712360fe6742b7244ed1e2bbc1ebbbe5b6cbfc9e",
+      "plan.md": "01e920aa3b2c6d619f9cc76e8a2da7c68da7339169e6fca9f469393fb1c93f60",
+      "tasks.md": "05cd792405fc605718f0e88606d8daca3b6bc0edf838e852757be10c74b5dde6",
+      "implementation-summary.md": "1f2eb3627638d20c8e940aaaf8dfb662bc4c11cae3d9eead5b409672426c92e8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

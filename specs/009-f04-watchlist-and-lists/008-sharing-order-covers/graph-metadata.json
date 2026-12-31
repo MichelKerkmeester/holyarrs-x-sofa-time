@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/008-sharing-order-covers",
+  "spec_folder": "009-f04-watchlist-and-lists/008-sharing-order-covers",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "sharing order and covers",
+      "personal lists sharing",
+      "list covers view",
+      "phase 8 sharing order covers",
+      "sharing order and covers plan",
+      "personal lists sharing plan",
+      "list covers view plan",
+      "phase 8 sharing order covers plan",
+      "sharing order covers tasks",
+      "personal lists tasks",
+      "phase 8 sharing order covers tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "sharing",
+      "order",
+      "covers",
+      "personal",
+      "lists",
+      "list",
+      "view",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/009-f04-watchlist-and-lists/001-research-watchlist-and-lists/research/research.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The Lists page from phase 7 shows personal lists only as rows and has no saved view choice, no sharing sheet, no drag order and no cover choice",
+    "created_at": "2026-12-29T18:16:21Z",
+    "last_save_at": "2026-12-30T07:00:55.347Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:615325c6e8588375f9b2b55380d278cabc928a594c16fd72cddf1e5b537b1c68",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5f13118e10f30cbe09e49be2d3f86e3f1bc6bc2550abecaff46a6cf393fa6d6c",
+      "plan.md": "b0be4d2075589a33806f89e8ce2044b880f7894b2519b2d430d3a140a231c12e",
+      "tasks.md": "5d52fdd172350db83d5dfbc865e57a41a875d58eb2e8958196b2ab10b2e462f1",
+      "implementation-summary.md": "efeb5ab4e35d87f9da209940469c51a9fb22ecc7b671e32bd2a85cf1c2d9c946"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

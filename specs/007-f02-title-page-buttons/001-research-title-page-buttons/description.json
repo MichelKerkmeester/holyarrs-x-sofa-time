@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/001-research-title-page-buttons",
+  "description": "Phase 1: research-title-page-buttons",
+  "keywords": [
+    "phase",
+    "research-title-page-buttons"
+  ],
+  "lastUpdated": "2026-12-29T17:12:03.980Z",
+  "specId": "001",
+  "folderSlug": "research-title-page-buttons",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

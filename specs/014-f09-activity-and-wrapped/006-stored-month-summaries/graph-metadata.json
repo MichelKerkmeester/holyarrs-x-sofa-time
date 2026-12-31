@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped/006-stored-month-summaries",
+  "spec_folder": "014-f09-activity-and-wrapped/006-stored-month-summaries",
+  "parent_id": "014-f09-activity-and-wrapped",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "stored month summaries",
+      "wrapped card after history cleared",
+      "user_month_summaries table",
+      "phase 6 stored month summaries",
+      "stored month summaries plan",
+      "user_month_summaries migration store",
+      "wrapped card after history cleared plan",
+      "phase 6 stored month summaries plan",
+      "stored month summaries tasks",
+      "user_month_summaries migration checklist",
+      "phase 6 stored month summaries tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "stored",
+      "month",
+      "summaries",
+      "wrapped",
+      "card",
+      "history",
+      "cleared",
+      "table",
+      "phase",
+      "plan",
+      "migration",
+      "store"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "Clearing playback history, turning watch history or monitoring off, or removing a server erases plays behind a finished month",
+    "created_at": "2026-12-29T18:16:33Z",
+    "last_save_at": "2026-12-30T07:01:16.345Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9351691b52a8ac8f01b06643e296dbb3ef20e396af55828d6e0c4d2a434d7bc5",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "56e6da4fec2c801f02406ac4ed4c12122bded7416a8cc3e4f96ae5e890c9d1f0",
+      "plan.md": "b8c88e077db49f028ed5cd7869890636a35ec6ba4f78f319b123a2305354d398",
+      "tasks.md": "c7398b0ad031be71c26d223cd2ea2bbec32eb24e4c5571c9879e5832ac495a49",
+      "implementation-summary.md": "072f46b40da08d5f999db4e05aa72d97d3621c367eed38c6d69dc7412c8b6eb8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

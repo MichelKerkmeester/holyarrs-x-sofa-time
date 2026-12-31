@@ -94,7 +94,7 @@
 {/snippet}
 <div class="sf-anchor">
 		<button type="button" class="sf-btn" bind:this={btn} aria-haspopup={phone ? 'dialog' : 'menu'} aria-expanded={open} aria-label={filterCount ? t('requests.filter.labelOn', { n: filterCount }) : t('requests.filter.label')} onclick={sfToggle}>
-			<svg class="sf-funnel" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+			<span class="sf-funnel"><Icon name="filter" size={16} /></span>
 			<span class="sf-v">{t('requests.filter.label')}</span>
 			{#if filterCount}<span class="sf-badge" aria-hidden="true">{filterCount}</span>{/if}
 		</button>

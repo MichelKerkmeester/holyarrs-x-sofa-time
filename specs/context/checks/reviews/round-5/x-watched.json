@@ -1,0 +1,78 @@
+[
+ {
+  "id": "x-watched-01",
+  "topics": [
+   5,
+   10,
+   13
+  ],
+  "severity": "major",
+  "kind": "build break",
+  "files": [
+   "fork/holyarrs/app/frontend/src/routes/library/[id]/+page.svelte:318",
+   "fork/holyarrs/app/backend/tools/structurecheck/structure_test.go:324",
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:88",
+   "specs/010-f07-personal-ratings/006-rating-prompt/spec.md:124",
+   "specs/013-f10-public-profiles/006-hide-title/spec.md:146",
+   "specs/013-f10-public-profiles/008-following-feed/spec.md:152",
+   "specs/013-f10-public-profiles/009-recommend-title/spec.md:150",
+   "specs/013-f10-public-profiles/012-profile-preview/spec.md:151",
+   "specs/013-f10-public-profiles/014-follow-details/spec.md:126"
+  ],
+  "problem": "Seven phases add imports and snippets to the /library/{id} route page. It has 782 lines and the structure check allows 800. No phase plans room or a split. The 18 free lines are likely used up partway through these phases (estimate, not built), and TestFileSizeCap then fails. The specs watch the cap for TitlePage.svelte, not for this shared route file.",
+  "evidence": [
+   "structure_test.go: `if n := countLines(...); n > 800`",
+   "wc -l library/[id]/+page.svelte: 782",
+   "010/004: \"`routes/library/[id]/+page.svelte` pass a `firstScore` snippet\"",
+   "013/006: \"Pass the same title snippets as the title page route\""
+  ],
+  "fix": "In 010/004-score-tile-and-sheet (first to edit the file) move the TitlePage call of library/[id] into a small new route-local component that holds the snippets, and add it to that phase's files. 010/006 and 013/006, 008, 009, 012 and 014 then add their snippets there, not in +page.svelte."
+ },
+ {
+  "id": "x-watched-02",
+  "topics": [
+   4,
+   10,
+   11,
+   12
+  ],
+  "severity": "minor",
+  "kind": "underspecified contract",
+  "files": [
+   "specs/004-f01-watched-history/005-synced-join-and-dedupe/spec.md:91",
+   "specs/004-f01-watched-history/005-synced-join-and-dedupe/spec.md:160",
+   "specs/004-f01-watched-history/005-synced-join-and-dedupe/spec.md:202",
+   "specs/011-f08-personal-profile/003-own-profile-first-cut/plan.md:155",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:82",
+   "specs/012-f09-activity-and-wrapped/002-month-read-api/plan.md:92"
+  ],
+  "problem": "The defining phase never says that ProfilePlays returns one row per play. It says it lists every watched title, and its neighbour merge reads give one row per key. Users count rows as plays, so a one-row-per-key build would silently lose all rewatches. No test case of 004/005 covers two plays of one item.",
+  "evidence": [
+   "004/005: \"It lists every watched title without input keys\"",
+   "011/003: \"`rewatches` counts rows beyond the first of each movie key or episode\"",
+   "010/005: \"a movie with two or more plays\"",
+   "012/002: \"every kept entry is one play, also a rewatch\""
+  ],
+  "fix": "In 004/005-synced-join-and-dedupe (spec.md REQ-015 and plan.md) say that ProfilePlays returns one row per play after dedupe, and add a TestPlayMerge case with two own plays of one movie more than 24 hours apart that returns two rows."
+ },
+ {
+  "id": "x-watched-03",
+  "topics": [
+   4,
+   7
+  ],
+  "severity": "minor",
+  "kind": "contradiction with a shared decision",
+  "files": [
+   "specs/context/decisions/shared-decisions.md:150",
+   "specs/004-f01-watched-history/004-personal-plays-api/plan.md:112",
+   "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:74"
+  ],
+  "problem": "Decision 89 guards every new own play of the same episode within two minutes. 004/004 builds the guard for the single form only. 004/007 adds the episodes list, used by season marks, and says it writes every item. Two equal season marks, for example from two devices, would double every play.",
+  "evidence": [
+   "Decision 89: \"a new own play of the same person and the same episode or movie within two minutes answers with the play that exists\"",
+   "004/007: \"or every item of `episodes`, then writes all own rows in one transaction\""
+  ],
+  "fix": "In 004/007-dates-and-month-api say that without watched_at each item of episodes follows the guard of 004/004 and ids carries the existing id for it, with a test that posts one list twice. Note that an Undo of the second post then removes the plays of the first."
+ }
+]

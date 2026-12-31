@@ -1,0 +1,42 @@
+{
+	"id": "show-card",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Backdrop row",
+			"idea": "A wide backdrop picture instead of a tall poster. The progress bar sits on the image, the name, the count and the next episode below. Best when the show has a strong backdrop and the card has room to breathe.",
+			"from": "HBO Max continue watching row, phone and desktop",
+			"parts": ["ProgressBar", "Button", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "B",
+			"name": "Text on picture",
+			"idea": "The wide picture fills the whole card and a dark fade at its bottom carries the name, the count, the bar and the next episode. The download button sits in the top corner on the picture. Best when the picture is strong and every fact should stand on it.",
+			"from": "Hulu My stuff card, phone, status and menu on the picture with the bar on its edge",
+			"parts": ["ProgressBar", "IconButton", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "C",
+			"name": "Text row",
+			"idea": "No picture at all. The name and the count stand on one line, the next episode and the server state on the next, all at one left edge, so the row reads as a show and not as a settings table. Best when many shows must fit on one screen and pictures would slow the scan.",
+			"from": "YouTube TV library list, phone",
+			"parts": ["IconButton", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "Status strip",
+			"idea": "A quiet dark strip across the poster bottom names the group in words, no colour shouts. Best when the group (in progress, waiting, finished) is the first thing a person looks for.",
+			"from": "Peacock my stuff new episode strip, phone",
+			"parts": ["Button", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "E",
+			"name": "Split card",
+			"idea": "A small poster beside all the facts: name, count, progress bar, next episode, server state. Best when a person wants every fact at a glance without opening the show.",
+			"from": "Hulu my stuff card, phone and desktop",
+			"parts": ["ProgressBar", "Button", "Icon", "ArtPlaceholder"]
+		}
+	],
+	"pick": "D",
+	"why": "The status strip makes the group clear at a glance, keeps the poster as the hero, and works at every width from phone grid to desktop row."
+}

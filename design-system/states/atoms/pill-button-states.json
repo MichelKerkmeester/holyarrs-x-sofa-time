@@ -1,0 +1,384 @@
+{
+  "part": "PillButton",
+  "file": "states/atoms/pill-button-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "primary": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "primary": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 117,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 130,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, default",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 240,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {},
+              "rect": {
+                "x": 301,
+                "y": 240,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 438,
+                "y": 240,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "disabled": true
+              },
+              "rect": {
+                "x": 575,
+                "y": 240,
+                "w": 117,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "primary": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "primary": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 368,
+                "w": 117,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 458,
+                "w": 105,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, default",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 572,
+                "w": 117,
+                "h": 72
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 301,
+                "y": 572,
+                "w": 117,
+                "h": 72
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "disabled": true
+              },
+              "rect": {
+                "x": 438,
+                "y": 572,
+                "w": 117,
+                "h": 72
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "primary": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "primary": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 704,
+                "w": 117,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 790,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, default",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 900,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {},
+              "rect": {
+                "x": 301,
+                "y": 900,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 438,
+                "y": 900,
+                "w": 117,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "disabled": true
+              },
+              "rect": {
+                "x": 575,
+                "y": 900,
+                "w": 117,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "primary": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "primary": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1028,
+                "w": 117,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1118,
+                "w": 105,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, default",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 1232,
+                "w": 117,
+                "h": 72
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 301,
+                "y": 1232,
+                "w": 117,
+                "h": 72
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "disabled": true
+              },
+              "rect": {
+                "x": 438,
+                "y": 1232,
+                "w": 117,
+                "h": 72
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

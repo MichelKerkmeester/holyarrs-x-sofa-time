@@ -1,0 +1,49 @@
+#!/bin/bash
+# Stand-in gh for the tests of this skill. It records every call as one
+# line in $GH_CALLS_LOG: READ or WRITE, then the arguments. It answers
+# from $GH_ANSWERS_DIR: the file name is the arguments with each space
+# and each / replaced by an underscore. No answer file means exit 1.
+# A call is READ when it only reads: gh api with no method or with the
+# method GET, gh workflow list and gh workflow view. Anything else is
+# WRITE, so a test fails when a script tries to write.
+
+set -u
+
+log=${GH_CALLS_LOG:-/dev/null}
+dir=${GH_ANSWERS_DIR:-}
+
+method=GET
+prev=
+for a in "$@"; do
+  case "$prev" in
+    -X|--method) method=$a ;;
+  esac
+  case "$a" in
+    -X=*|--method=*) method=${a#*=} ;;
+  esac
+  prev=$a
+done
+
+kind=WRITE
+case "${1:-}" in
+  api)
+    if [ "$method" = "GET" ]; then
+      kind=READ
+    fi
+    ;;
+  workflow)
+    case "${2:-}" in
+      list|view) kind=READ ;;
+    esac
+    ;;
+esac
+printf '%s %s\n' "$kind" "$*" >> "$log"
+
+[ -n "$dir" ] || exit 1
+key=$(printf '%s' "$*" | tr ' /' '__')
+if [ -f "$dir/$key" ]; then
+  cat "$dir/$key"
+  exit 0
+fi
+printf 'stand-in gh: no answer for %s\n' "$*" >&2
+exit 1

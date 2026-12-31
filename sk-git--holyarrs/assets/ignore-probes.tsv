@@ -1,0 +1,13 @@
+keep	specs/README.md
+keep	fork/AGENTS.md
+keep	sk-git--holyarrs/SKILL.md
+keep	specs/.gitignore
+ignore	specs/z_personal/notes.md
+ignore	specs/context/inspiration/screen.webp
+ignore	specs/context/library/app/screen.webp
+ignore	specs/draft.out
+ignore	fork/build/draft.out
+ignore	sk-git--holyarrs/tests/run.log
+keep	sk-holyarrs-nas/SKILL.md
+ignore	sk-holyarrs-nas/local/notes.md
+ignore	local/work.md

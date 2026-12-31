@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "003-fork-agents-file/005-activate-skill-pointers",
+  "spec_folder": "003-fork-agents-file/005-activate-skill-pointers",
+  "parent_id": "003-fork-agents-file",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "activate skill and design pointers",
+      "where is the HolyArrs code skill",
+      "fork AGENTS design system pointer",
+      "activate skill and design pointers plan",
+      "fork AGENTS pointer update plan",
+      "activate skill and design pointers tasks",
+      "fork AGENTS pointer update tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "activate skill pointers implementation summary"
+    ],
+    "key_topics": [
+      "activate",
+      "skill",
+      "design",
+      "pointers",
+      "holyarrs",
+      "code",
+      "fork",
+      "agents",
+      "system",
+      "pointer",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Phase 4 writes the code skill and design-system pointers with conditional wording because both folders did not exist yet",
+    "created_at": "2026-12-29T17:44:17Z",
+    "last_save_at": "2026-12-30T07:00:27.778Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8bc2a1b11009db1550c10b0c0407c7d76b07ee8608aa6df87df587f62776a440",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4c0a52f4a03cdf542ca548043e64ec545b289e22a5c83afe80249c75d66769db",
+      "plan.md": "a16181848e97139c7cef2d896dd7499ee567871cce3f0afd0cd9cafceda1c6ef",
+      "tasks.md": "fa2cefc78ec5f8fa58a09c04e9bc3744388cdfea3293ea4c7bd613459809b560",
+      "implementation-summary.md": "ccd2ac355c4c8971c9f6bc78744a4bc1933f7f8848c835a98872e3bb9aea10fe"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

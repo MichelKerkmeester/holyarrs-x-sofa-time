@@ -1,0 +1,37 @@
+I refined all six build phases (002 to 007), and `validate.sh --strict` passes on each with 0 errors and 0 warnings. Nothing was built and no tests ran. All phases stay Draft with boxes unticked, and `phases.json` needed no change.
+
+## Per phase
+- **002, month read API:** one function, `readMonths`, now works out months for the screen, the stored months and the year. Also added: what counts as a play, limits on metadata lookups, `tz=Local` refused, and future months answered empty.
+- **003, Viewing activity screen:** added a table of states, the exact English texts and screen reader day labels. The month stays in the address. Desktop `/profile` makes no month request, and the page never says "only you" while the setting is unknown.
+- **004, Wrapped card:** defined the five pages, what is left out when a fact is missing, tap and arrow-key movement including right to left, and the texts.
+- **005, save and share:** the image is built when the card opens, so Share works on the press. Added the image layout, right to left drawing and an "Image saved" message.
+- **006, stored months:** stored months now use the same calculation as the screen, and cover all five ways history gets erased.
+- **007, row and year:** the year's top show and genre come from all its plays. In January the finished year stands third in the row. Added row and tile states and exact counting rules.
+
+## Mistakes repaired
+- **006 would have lost what it was meant to keep:** it added up stored months without the server playback rows, so exact days and rewatches would vanish after clearing.
+- **006 missed one erase path:** the server edit form can also turn playback monitoring off.
+- **007 could name the wrong top show for a year:** adding up each month's winner misses a show that is second every month.
+- **005 Share would likely fail in Safari:** it rendered the image after the press, and Safari wants the share to start at once.
+- **005 pictures could block the whole image:** they are now loaded through the app's own picture route, not from TMDB.
+- **004 could put the sign-in name on a shared image:** it now uses the display name, else "My month".
+- **003 could undo another tab's settings:** it now reads them again just before saving.
+- **Undated synced plays** could have landed in a nonsense month.
+
+## Ideas for the owner
+1. Tapping a day in the grid shows what was watched that day.
+2. Decide whether Kids may share Wrapped images; the concept text suggests off by default, and the specs currently allow it.
+3. Tell the person once when a new Wrapped is ready.
+4. Store each month's show and genre counts, so a year stays exact after history is cleared.
+5. Split 007 into the past-cards row with the year, and the six tiles.
+
+## For other topics
+- **`004/synced-join-and-dedupe`:** an `Own` field on `ProfilePlay` would save 002 a second read.
+- **`011/profile-tables-cleanup`:** 006 needs role, age limit and hidden parts to skip limited people. Check that `ProfileFactsOf` gives all three.
+- **`011/own-profile-first-cut`:** `h.ProfileTitle` must be safe to call several at once and must stop when its context ends.
+
+## Not checked
+- How Safari and an installed iPhone web app really handle Share and Save.
+- The fields of `ProfileFactsOf`, and how episode names in playback titles match the Library.
+- I opened the four concept pictures and about a dozen inspiration screens; for the rest I relied on the folder notes.
+- `graph-metadata.json` in the six phases has a new modification time. I did not edit those files; the validator or a hook probably refreshed them. `specs/` is ignored by git here, so there is no diff to confirm what changed.

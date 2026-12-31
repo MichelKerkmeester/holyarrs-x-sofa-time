@@ -1,0 +1,42 @@
+{
+	"id": "up-next-row",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Cinema strip",
+			"idea": "A scene fills each row, with the poster in front and progress across the bottom. When there’s no scene, the poster fills the space.",
+			"from": "Hulu Continue Watching and the Watch page’s featured show",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "B",
+			"name": "Book jacket",
+			"idea": "The poster fills one edge of a short card. A grey line beside the aired count shows how close you are to catching up.",
+			"from": "HolyArrs poster shelf and Untitled UI progress bars",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "C",
+			"name": "Quick scan",
+			"idea": "Small posters and aligned columns let you compare shows. On a phone the count and bar tuck under the episode, leaving one line for actions.",
+			"from": "Untitled UI compact tables and the existing Watch list",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "D",
+			"name": "Watch dial",
+			"idea": "A ring around the next episode number shows how much you’ve watched. The tick sits with the other actions.",
+			"from": "Untitled UI progress circles and Apple Podcasts played controls",
+			"parts": ["Poster", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "E",
+			"name": "Episode ticket",
+			"idea": "The episode number and how many are left sit on a ticket stub. Read down that column to find a show you can finish tonight.",
+			"from": "Cinema tickets and the episode codes on the Watch page",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		}
+	],
+	"pick": "B",
+	"why": "The poster makes each show easy to find, even when there’s no scene available. The name gets room to wrap and the bar shows which series are nearly finished. Blue draws your eye to a running download."
+}

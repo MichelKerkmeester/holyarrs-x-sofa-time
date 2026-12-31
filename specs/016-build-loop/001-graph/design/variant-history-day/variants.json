@@ -1,0 +1,63 @@
+{
+	"id": "history-day",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Day card",
+			"idea": "A shaded strip runs across the top of each card. The date and totals stay together above all the plays for that day.",
+			"from": "Untitled UI tables with a shaded heading and fine lines between rows",
+			"parts": [
+				"menu",
+				"sheet",
+				"art-placeholder"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Calendar diary",
+			"idea": "Look down the column of dates to find a day. The weekday and totals sit above the plays on a phone and move into the date column on a larger screen.",
+			"from": "Letterboxd diary and the month and day markers in Deezer concert listings",
+			"parts": [
+				"menu",
+				"sheet",
+				"art-placeholder"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Poster shelf",
+			"idea": "Recognize a film or show by its cover. Titles and menus sit below the posters on busy days. A single poster gets its caption alongside it.",
+			"from": "SoundCloud history covers and the artwork in YouTube watch history",
+			"parts": [
+				"menu",
+				"sheet",
+				"art-placeholder"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Watch timeline",
+			"idea": "Follow the line from day to day. Titles come first, with small posters beside the menus and a dot highlighting today.",
+			"from": "Fable streak log and the compact rows in Netflix viewing activity",
+			"parts": [
+				"menu",
+				"sheet",
+				"art-placeholder"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Folded days",
+			"idea": "Closed days show a cover preview beside the date and count. Open a day to see each title with its cover, or open several days to compare them.",
+			"from": "Fable streak log with a date and arrow on each row",
+			"parts": [
+				"icon",
+				"menu",
+				"sheet",
+				"art-placeholder"
+			]
+		}
+	],
+	"pick": "B",
+	"why": "The day numbers line up even when one day has a single movie and the next has six episodes. You can scan for a date and read every title without opening anything."
+}

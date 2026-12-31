@@ -1,0 +1,18 @@
+{
+  "specFolder": "003-fork-agents-file",
+  "description": "Fork AGENTS file",
+  "keywords": [
+    "fork",
+    "agents",
+    "file"
+  ],
+  "lastUpdated": "2026-12-29T17:11:57.516Z",
+  "specId": "003",
+  "folderSlug": "fork-agents-file",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

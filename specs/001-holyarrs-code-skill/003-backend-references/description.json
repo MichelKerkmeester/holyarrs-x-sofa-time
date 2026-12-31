@@ -1,0 +1,18 @@
+{
+  "specFolder": "001-holyarrs-code-skill/003-backend-references",
+  "description": "Phase 3: backend-references",
+  "keywords": [
+    "phase",
+    "backend-references"
+  ],
+  "lastUpdated": "2026-12-29T17:44:52.049Z",
+  "specId": "003",
+  "folderSlug": "backend-references",
+  "parentChain": [
+    "fork",
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

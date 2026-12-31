@@ -1,0 +1,295 @@
+[
+  {
+    "slug": "month-read-api",
+    "title": "Personal month read API",
+    "goal": "A signed-in person fetches their own month of plays, daily buckets and summary in their time zone from GET /api/v1/my/month, and the titles of one day from GET /api/v1/my/month/day.",
+    "files": [
+      "app/backend/internal/mediaservers/routes_month.go",
+      "app/backend/internal/mediaservers/store_month.go",
+      "app/backend/internal/mediaservers/month_viewings.go",
+      "app/backend/internal/mediaservers/month_viewings_test.go",
+      "app/backend/internal/mediaservers/month_day.go",
+      "app/backend/internal/mediaservers/month_day_test.go",
+      "app/backend/internal/mediaservers/routes_month_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/cmd/holyarrs/routes.go",
+      "app/backend/internal/accounts/scopes_month.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "docs/dev/api-routes.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/month_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/month",
+      "GET /api/v1/my/month/day"
+    ],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "005/fork-feature-commands",
+      "006/synced-join-and-dedupe",
+      "013/own-profile-first-cut"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(go test ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/internal/core/parts)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes|TestNoBannedWords')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go vet ./...)",
+      "(make test)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "your-month-screen",
+    "title": "Viewing activity screen",
+    "goal": "A signed-in person sees Viewing activity under Profile: the month day by day, what was watched on a pressed day, its numbers and who can see it, on desktop and phone in light, dark and right to left.",
+    "files": [
+      "app/frontend/src/routes/profile/viewing/+page.svelte",
+      "app/frontend/src/lib/mediaservers/ViewingActivity.svelte",
+      "app/frontend/src/lib/mediaservers/VisibleTo.svelte",
+      "app/frontend/src/lib/mediaservers/MonthGrid.svelte",
+      "app/frontend/src/lib/mediaservers/DayPlays.svelte",
+      "app/frontend/src/lib/mediaservers/month.svelte.ts",
+      "app/frontend/src/lib/mediaservers/visibility.svelte.ts",
+      "app/frontend/src/lib/mediaservers/month.test.ts",
+      "app/frontend/src/lib/mediaservers/index.ts",
+      "app/frontend/src/lib/profile/ProfileView.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/mediaservers.json",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/frontend/playwright.config.ts",
+      "app/tests/mediaservers/month.spec.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/viewing-activity/README.md",
+      "design-system/pages/viewing-activity/screenshots/",
+      "design-system/pages/pages.json",
+      "design-system/pictures.json",
+      "sk-code--holyarrs/references/recipes/frontend/add-a-page.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/activity-p1.jpg"
+    ],
+    "depends_on": [
+      "014/month-read-api",
+      "006/watched-history-page",
+      "013/own-profile-first-cut",
+      "013/my-tv-shows",
+      "013/profile-edit-view-api"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=month)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .",
+      "(go test ./app/backend/internal/core/parts)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "wrapped-card",
+    "title": "Wrapped card",
+    "goal": "Viewing activity opens the Wrapped view of a finished month with its numbers, most watched show, busiest day, top genre and artwork.",
+    "files": [
+      "app/frontend/src/lib/mediaservers/WrappedCard.svelte",
+      "app/frontend/src/lib/mediaservers/month.svelte.ts",
+      "app/frontend/src/lib/mediaservers/ViewingActivity.svelte",
+      "app/frontend/src/lib/mediaservers/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/mediaservers.json",
+      "app/tests/mediaservers/month.spec.ts",
+      "design-system/pages/viewing-activity/README.md",
+      "design-system/pages/viewing-activity/screenshots/",
+      "design-system/pictures.json",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/wrapped-d.jpg",
+      "shots/activity-p2.jpg"
+    ],
+    "depends_on": [
+      "014/your-month-screen"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=month)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "save-and-share-image",
+    "title": "Save and share image",
+    "goal": "The Wrapped card saves as a PNG and shares as an image where the browser allows, with no server name, host or origin on it.",
+    "files": [
+      "app/frontend/src/lib/mediaservers/wrapped-image.ts",
+      "app/frontend/src/lib/mediaservers/wrapped-image.test.ts",
+      "app/frontend/src/lib/mediaservers/WrappedActions.svelte",
+      "app/frontend/src/lib/mediaservers/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/mediaservers.json",
+      "app/frontend/src/lib/mediaservers/ViewingActivity.svelte",
+      "app/tests/mediaservers/month.spec.ts",
+      "design-system/pages/viewing-activity/README.md",
+      "design-system/pages/viewing-activity/screenshots/",
+      "design-system/pictures.json",
+      "sk-code--holyarrs/references/frontend/traps-and-release-moves.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "014/wrapped-card"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=month)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "stored-month-summaries",
+    "title": "Stored month summaries",
+    "goal": "Finished months are stored by a job and again before their sources are erased, and the stored card is used only when the sources are gone.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_user_month_summaries.sql",
+      "app/backend/internal/mediaservers/store_month_summaries.go",
+      "app/backend/internal/mediaservers/store_month_summaries_test.go",
+      "app/backend/internal/mediaservers/month_jobs.go",
+      "app/backend/internal/mediaservers/store_month.go",
+      "app/backend/internal/mediaservers/routes_month.go",
+      "app/backend/internal/mediaservers/routes_month_test.go",
+      "app/backend/internal/mediaservers/routes_playback.go",
+      "app/backend/internal/mediaservers/routes_watch.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/cmd/holyarrs/main.go",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/accounts/delete_person_test.go",
+      "app/backend/tools/structurecheck/allow.go",
+      "app/frontend/src/lib/mediaservers/month.svelte.ts",
+      "app/frontend/src/lib/mediaservers/DayPlays.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/mediaservers.json",
+      "app/tests/mediaservers/month.spec.ts",
+      "design-system/pages/viewing-activity/README.md",
+      "sk-code--holyarrs/references/recipes/add-a-table-and-migration.md"
+    ],
+    "tables": [
+      "user_month_summaries"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "014/month-read-api",
+      "014/your-month-screen",
+      "014/wrapped-card",
+      "006/fork-migration-series",
+      "013/profile-tables-cleanup"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/core/database/... ./app/backend/internal/mediaservers/... ./app/backend/internal/accounts/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go vet ./...)",
+      "(make test)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=month)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "year-and-past-cards",
+    "title": "Wrapped row and the year",
+    "goal": "Viewing activity shows the Wrapped cards of past months, a card for the year that opens on 1 January, the earlier totals and the six tiles.",
+    "files": [
+      "app/backend/internal/mediaservers/routes_wrapped.go",
+      "app/backend/internal/mediaservers/store_wrapped.go",
+      "app/backend/internal/mediaservers/routes_wrapped_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/internal/accounts/scopes_wrapped.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/mediaservers/wrapped.svelte.ts",
+      "app/frontend/src/lib/mediaservers/wrapped.test.ts",
+      "app/frontend/src/lib/mediaservers/WrappedRow.svelte",
+      "app/frontend/src/lib/mediaservers/EarlierMonths.svelte",
+      "app/frontend/src/lib/mediaservers/ProfileTiles.svelte",
+      "app/frontend/src/lib/mediaservers/ViewingActivity.svelte",
+      "app/frontend/src/lib/mediaservers/index.ts",
+      "app/frontend/src/lib/profile/ProfileView.svelte",
+      "app/frontend/src/routes/profile/viewing/+page.svelte",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/routes/library/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/mediaservers.json",
+      "app/tests/mediaservers/month.spec.ts",
+      "design-system/pages/viewing-activity/README.md",
+      "design-system/pages/viewing-activity/screenshots/",
+      "design-system/pictures.json",
+      "sk-code--holyarrs/references/recipes/add-a-route-and-permission.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/wrapped_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/wrapped",
+      "GET /api/v1/my/wrapped/{year}"
+    ],
+    "screens": [
+      "shots/activity-d.jpg"
+    ],
+    "depends_on": [
+      "014/wrapped-card",
+      "014/save-and-share-image",
+      "014/stored-month-summaries",
+      "006/watched-history-page",
+      "009/list-crud-api",
+      "009/lists-and-list-page",
+      "012/ratings-api",
+      "012/still-to-rate"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers -run TestWrapped)",
+      "(go test ./app/backend/internal/accounts/... ./app/backend/internal/core/parts)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(make test)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=month)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "large"
+  }
+]

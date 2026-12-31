@@ -1,0 +1,38 @@
+# Pictures of other apps belong to others. The notes about them are tracked
+/context/library/
+/context/holyarrs/**/*.webp
+
+# Working notes that are not for here
+/context/private/
+/**/context/inspiration/
+
+# Throwaway scripts that drew the first designs
+/context/holyarrs/concept/first-draft-profiles/source/
+
+# Logs of test runs and of the research tooling. The reports are tracked
+/context/checks/baseline-1.4.22/**/*.log
+/**/research/*
+!/**/research/research.md
+!/**/research/resource-map.md
+!/**/research/iterations/
+/**/research/iterations/*.out
+# State and receipts of the build loop hold paths of one machine
+/016-build-loop/001-graph/loop-state.jsonl
+/016-build-loop/001-graph/receipts/
+/016-build-loop/001-graph/.detached/
+__pycache__/
+.DS_Store
+
+# Spec folders about one home setup stay on that machine
+/z_personal/
+
+# Snapshots of the whole work tree
+**/containment/
+
+# Throwaway output of test runs and tools
+*.out
+*.log
+# State of a review run holds paths of one machine. The report and the iterations are tracked
+/**/review/*
+!/**/review/review-report.md
+!/**/review/iterations/

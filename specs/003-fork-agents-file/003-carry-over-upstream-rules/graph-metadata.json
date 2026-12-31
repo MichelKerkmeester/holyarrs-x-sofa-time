@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "003-fork-agents-file/003-carry-over-upstream-rules",
+  "spec_folder": "003-fork-agents-file/003-carry-over-upstream-rules",
+  "parent_id": "003-fork-agents-file",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "carry over upstream rules",
+      "fork technical rules",
+      "phase 3 carry over upstream rules",
+      "carry over upstream rules plan",
+      "fork technical rules plan",
+      "phase 3 carry over upstream rules plan",
+      "carry over upstream rules tasks",
+      "fork technical rules tasks",
+      "phase 3 carry over upstream rules tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "carry",
+      "upstream",
+      "rules",
+      "fork",
+      "technical",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The technical rules in `AGENTS.md` are not yet in `fork/AGENTS.md`",
+    "created_at": "2026-12-29T17:44:15Z",
+    "last_save_at": "2026-12-30T07:00:27.453Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:59f6163d1fe49d66d362363f33fad1d7da5b2785199bbf21c12869770e6a735b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5d94bd29416534dc4a4bbdfd68a098373f57f466719b725ef24c116941edfed6",
+      "plan.md": "f37f9c8337e47ed509124c586b4c68265895ebcec206568b0dd94645860e5edc",
+      "tasks.md": "6d8bb325f258145bd6b4daba8e118e3d51c71de5535d81ebe467fc9993095455",
+      "implementation-summary.md": "474466a262ac417ac769478b2887488458b9fa84fa2e3d1ad9e9448869fda804"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

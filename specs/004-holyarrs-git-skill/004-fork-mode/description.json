@@ -1,0 +1,18 @@
+{
+  "specFolder": "004-holyarrs-git-skill/004-fork-mode",
+  "description": "Phase 4: fork-mode",
+  "keywords": [
+    "phase",
+    "fork-mode"
+  ],
+  "lastUpdated": "2026-12-30T05:40:36.351Z",
+  "specId": "004",
+  "folderSlug": "fork-mode",
+  "parentChain": [
+    "fork",
+    "004-holyarrs-git-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

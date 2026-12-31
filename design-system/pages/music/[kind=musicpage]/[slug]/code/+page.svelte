@@ -1,0 +1,1 @@
+../../../../../../app/frontend/src/routes/music/[kind=musicpage]/[slug]/+page.svelte

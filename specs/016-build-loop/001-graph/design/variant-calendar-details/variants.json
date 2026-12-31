@@ -1,0 +1,42 @@
+{
+  "id": "calendar-details",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Promise first",
+      "idea": "The status sentence stands as the headline directly under the title, before the picture, and the rows let the words carry the weight with quiet buttons, best when people open a date to learn what will happen to it.",
+      "from": "Netflix, Show detail Coming soon (phone)",
+      "parts": ["Sheet", "Button", "Icon", "CalThumb"]
+    },
+    {
+      "k": "B",
+      "name": "Summary panel",
+      "idea": "A tinted panel sums up the promise under the title block, with one full-width main button and quiet rows for the rest, best when one clear act matters most.",
+      "from": "Fable, Scheduling a reading reminder (phone)",
+      "parts": ["Sheet", "Button", "Icon", "CalThumb"]
+    },
+    {
+      "k": "C",
+      "name": "Answer rows",
+      "idea": "The sheet reads as one plain list of rows with hairlines between, the promise first and Close last, best when the facts and the acts should read as a single short answer.",
+      "from": "YouTube TV, Event options (phone)",
+      "parts": ["Sheet", "Button", "Icon", "CalThumb"]
+    },
+    {
+      "k": "D",
+      "name": "Split answer",
+      "idea": "The sheet splits into two zones, picture and facts on one side and the promise with its actions on the other, stacking on phones, best on wide screens where both sides fit.",
+      "from": "Netflix, Filtering episodes (desktop)",
+      "parts": ["Sheet", "Button", "Icon", "CalThumb"]
+    },
+    {
+      "k": "E",
+      "name": "Name on the picture",
+      "idea": "The name is written on the picture itself over a soft scrim and the actions stand as round buttons with their words under them, best when the picture should carry the identity.",
+      "from": "Fable, Book options (phone)",
+      "parts": ["Sheet", "IconButton", "Icon", "CalThumb"]
+    }
+  ],
+  "pick": "A",
+  "why": "It puts the promise first in the sheet and keeps every row quiet, so the list, the tiles, the month and the sheet all answer what will happen before anything else."
+}

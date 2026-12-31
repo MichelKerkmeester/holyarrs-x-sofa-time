@@ -1,0 +1,42 @@
+{
+  "id": "wrapped-card",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Poster shelf",
+      "idea": "The art stands as a square tile with the kind, the name and the counts as quiet lines below it, so no word ever sits on a picture. The better choice when the art should lead and bright, dark, missing or failed pictures must all stay readable.",
+      "from": "Plex Home phone, the poster shelf row with titles below and a cut-off card at the edge",
+      "parts": ["Icon", "Skeleton", "LoadError", "status pill", "press action"]
+    },
+    {
+      "k": "B",
+      "name": "Calendar page",
+      "idea": "The card reads as a paper page whose large title is the period itself, with the two counts as small figures and a stamp of art in the corner. The better choice when the period should be the first thing read.",
+      "from": "Goodreads year in books phone, the cover block where the period becomes the title",
+      "parts": ["Icon", "Skeleton", "LoadError", "status pill", "press action"]
+    },
+    {
+      "k": "C",
+      "name": "Big numbers",
+      "idea": "The two counts lead as large figures with the period small above them and the art as a narrow strip at the start edge. The better choice when the numbers are the reason to open.",
+      "from": "Goodreads year in books phone, the two large figures with small labels",
+      "parts": ["Icon", "Skeleton", "LoadError", "status pill", "press action"]
+    },
+    {
+      "k": "D",
+      "name": "Ticket stub",
+      "idea": "A short wide stub with a small art square, a dashed tear line and the words packed in one column beside it. The better choice when the row should stay quiet and show many cards at once.",
+      "from": "Airbuds weekly recap phone, the whole recap in one small card",
+      "parts": ["Icon", "Skeleton", "LoadError", "status pill", "press action"]
+    },
+    {
+      "k": "E",
+      "name": "Split slate",
+      "idea": "The card is cut in two halves, the art full-bleed on one side and the words stacked on the solid other side with a hairline seam. The better choice when art and words should carry equal weight.",
+      "from": "Spotify Wrapped phone, the recap card that holds art, totals and an action together",
+      "parts": ["Icon", "Skeleton", "LoadError", "status pill", "press action"]
+    }
+  ],
+  "pick": "A",
+  "why": "It keeps every word off the art, so bright, dark, missing and failed pictures all stay readable, and its shelf rhythm matches the rows the rest of the app already uses."
+}

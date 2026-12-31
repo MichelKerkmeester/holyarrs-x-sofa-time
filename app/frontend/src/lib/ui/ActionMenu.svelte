@@ -30,7 +30,7 @@
 			{:else}
 				<Icon name={icon} size={18} />
 				<span class="cap" aria-hidden="true">{caption ?? label}</span>
-				<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				<span class="chev"><Icon name="chevronDown" size={12} stroke={2} /></span>
 			{/if}
 		{/snippet}
 	</Menu>

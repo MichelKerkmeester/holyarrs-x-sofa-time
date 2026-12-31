@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/010-level-and-badges",
+  "spec_folder": "013-f08-personal-profile/010-level-and-badges",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "level and badges",
+      "profile level and badges",
+      "phase 10 level and badges",
+      "level and badges plan",
+      "profile level rules plan",
+      "phase 10 level and badges plan",
+      "level and badges tasks",
+      "profile level rules tasks",
+      "phase 10 level and badges tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "level",
+      "badges",
+      "profile",
+      "phase",
+      "plan",
+      "rules",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The profile has no level and no badges",
+    "created_at": "2026-12-29T18:24:09Z",
+    "last_save_at": "2026-12-30T07:01:12.433Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9edb0247be81adc69b8807b9e241998bf07ed94a8720feac2bc833ee71e46635",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d5ec005276517699fb954a9acca0b66faa5a4358d5fd84c499320095a6d5d82a",
+      "plan.md": "c7d58f7be1e9aed1d75025ea5be8b7b23e518b2aa803b5c4a9f4559b0e7fec0c",
+      "tasks.md": "c2ec69a69dc7c0f35281ac9538452ea4d08c220bf2662184ba9cd43129a3a3b1",
+      "implementation-summary.md": "159b60ce3e5f99982d0c580d262fd1b0fb2e9110c0db9699d7c597176797bad4"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

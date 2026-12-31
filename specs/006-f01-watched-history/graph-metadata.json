@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history",
+  "spec_folder": "006-f01-watched-history",
+  "parent_id": null,
+  "children_ids": [
+    "006-f01-watched-history/001-research-watched-history",
+    "006-f01-watched-history/002-fork-migration-series",
+    "006-f01-watched-history/003-plays-and-hidden-tables",
+    "006-f01-watched-history/004-personal-plays-api",
+    "006-f01-watched-history/005-synced-join-and-dedupe",
+    "006-f01-watched-history/006-episode-tick",
+    "006-f01-watched-history/007-dates-and-month-api",
+    "006-f01-watched-history/008-mark-controls-and-sheets",
+    "006-f01-watched-history/009-watched-history-page",
+    "006-f01-watched-history/010-marks-outside-library"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f01 watched history phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f01",
+      "watched",
+      "history",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-watched-history/goal.md",
+      "002-fork-migration-series/goal.md",
+      "003-plays-and-hidden-tables/goal.md",
+      "004-personal-plays-api/goal.md",
+      "005-synced-join-and-dedupe/goal.md",
+      "006-episode-tick/goal.md",
+      "007-dates-and-month-api/goal.md",
+      "008-mark-controls-and-sheets/goal.md",
+      "009-watched-history-page/goal.md",
+      "010-marks-outside-library/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "Most people cannot mark an episode or movie as watched in HolyArrs, and nobody can see a dated history",
+    "created_at": "2026-12-29T17:11:59Z",
+    "last_save_at": "2026-12-30T07:01:27.536Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:daf6f7c89f145b1f1b21bd3062d037d92c91bbfe3218d5fa977dc8abb2cd2335",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ab40a4ea1ee61f1abdb3b31a9bd426c60036a40112f88523c1b59d9cc5823b85"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

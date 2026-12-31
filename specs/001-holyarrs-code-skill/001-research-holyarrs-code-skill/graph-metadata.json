@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/001-research-holyarrs-code-skill",
+  "spec_folder": "001-holyarrs-code-skill/001-research-holyarrs-code-skill",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research holyarrs code skill",
+      "phase 1 research holyarrs code skill",
+      "research holyarrs code skill plan",
+      "research holyarrs code skill tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research holyarrs code skill implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "holyarrs",
+      "code",
+      "skill",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "research/deep-research-config.json",
+      "fork/holyarrs/AGENTS.md",
+      "fork/README.md",
+      "specs/context/holyarrs/concept/feature-01.md",
+      ".skilled/skills/sk-doc/sk-create-skill/SKILL.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "benchmark/reports/README.md"
+    ],
+    "entities": [],
+    "causal_summary": "Work on the fork has no code skill, so every session reads HolyArrs from scratch and can miss its module, migration and wording rules",
+    "created_at": "2026-12-29T17:08:38Z",
+    "last_save_at": "2026-12-30T07:00:16.131Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:07cbb6ae4df38d53f1c597eae5057e5450e0cc6530055f1bce0a1895b751f65e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7f87196ca3681fcc4455cd693ec95d68c3d3f49c7185df309bff92e18c64e616",
+      "plan.md": "c55b64af1ac8766378dcb8a04df4bd98f1c681e05e691d73acd63bd2d17f5ba9",
+      "tasks.md": "6b865216246bfc37c79042e6e25387a5cbb4c267767357d6e0c141f159428265",
+      "implementation-summary.md": "435d866d3f62fc17a07a84f706392bd0249c8398a0c07fdcc6cb6626a636fbe5",
+      "research/research.md": "4540230377d37cde716c1003485f8fc87e56db0f108d7b0c5008e583231e18fe"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

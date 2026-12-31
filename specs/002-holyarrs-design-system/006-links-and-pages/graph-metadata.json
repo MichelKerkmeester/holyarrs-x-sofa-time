@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/006-links-and-pages",
+  "spec_folder": "002-holyarrs-design-system/006-links-and-pages",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "links and pages",
+      "holyarrs page folders",
+      "design system route coverage",
+      "phase 6 links and pages",
+      "links and pages plan",
+      "holyarrs page folders implementation",
+      "pages.json route coverage",
+      "phase 6 links and pages plan",
+      "links and pages tasks",
+      "holyarrs page folders checklist",
+      "phase 6 links and pages tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "links",
+      "pages",
+      "holyarrs",
+      "page",
+      "folders",
+      "design",
+      "system",
+      "route",
+      "coverage",
+      "phase",
+      "plan",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Phases 5 and 14 write route pictures and part galleries, but the design system still has no route manifest and no code links",
+    "created_at": "2026-12-29T17:45:07Z",
+    "last_save_at": "2026-12-30T07:00:21.464Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ef2e38d40ee0bb1dd39038c69dcb5abe22d373fb323e59ba2c0a4bb8e49c6e31",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9ba9561f4026cc25cb4c9c27a401f76c9c03da08370fa6b4846e58c3b76db9fa",
+      "plan.md": "62b028eb4752f6cc9e8dea0833e8021baa09d1f024a7af11cea2e9dd41d409bf",
+      "tasks.md": "49c78f1e6e9c0f750891120196aa8ae21d6753367a5d53e85021d419d185a4a7",
+      "implementation-summary.md": "f6e50cbed50f12e07d0d2258a13e32ae1fd44850dc06d7a90eaa99cc642c17ae"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

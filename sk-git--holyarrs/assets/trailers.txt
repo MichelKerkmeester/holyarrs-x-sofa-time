@@ -1,0 +1,10 @@
+# Trailer lines that never go into a contribution commit.
+# check-contribution.sh refuses a commit message line that starts with
+# one of these, without regard to case. They stand here and not in a
+# script, because TestCommentHygiene of HolyArrs refuses them in a .sh
+# file.
+Spec:
+Commit-Id:
+Co-Authored-By:
+Generated-By:
+Generated with

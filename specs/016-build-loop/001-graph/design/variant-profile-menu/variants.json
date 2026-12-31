@@ -1,0 +1,42 @@
+{
+	"id": "profile-menu",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Quiet list",
+			"idea": "Flat plain rows with hairline separators and no card boxes. The long list stays calm and sign out rests as a quiet pill at the foot. Best when the person scans a long list and knows what they want.",
+			"from": "Spotify Audio quality and Plex Settings, phone settings lists",
+			"parts": ["Icon", "SegmentedControl"]
+		},
+		{
+			"k": "B",
+			"name": "Count lines",
+			"idea": "Each destination is one compact line with its count on the right. The four shortcuts become big count buttons at the top. Best when the person wants to see at a glance how much is in each place.",
+			"from": "Letterboxd Member profile and IMDb Profile, phone profile pages",
+			"parts": ["Icon", "SegmentedControl"]
+		},
+		{
+			"k": "C",
+			"name": "Groups by doing",
+			"idea": "Sections are named by what the person is doing, not by app structure. One flat card per group, and rows, the appearance control and the exit buttons share it. Best when the person thinks in tasks, not in menus.",
+			"from": "Fable Settings and SoundCloud download settings, phone settings pages",
+			"parts": ["Icon", "SegmentedControl"]
+		},
+		{
+			"k": "D",
+			"name": "Weight and exit",
+			"idea": "Everyday destinations get large rows with icons and a second info line. Rare admin pages get compact rows. The two ways out get their own wide buttons at the bottom. Best when the person needs one thing fast and the exit must be clear but not in the way.",
+			"from": "HBO Max Manage devices and Goodreads Privacy, phone settings pages",
+			"parts": ["Icon", "SegmentedControl"]
+		},
+		{
+			"k": "E",
+			"name": "Destination grid",
+			"idea": "The main places become a two-column grid of icon tiles with count badges. The remaining entries stand as a plain list below. Best when the person recognizes places by icon and wants big tap targets.",
+			"from": "IMDb Profile and Letterboxd Member profile, phone profile pages",
+			"parts": ["Icon", "SegmentedControl"]
+		}
+	],
+	"pick": "D",
+	"why": "Weight and exit gives everyday places the largest targets, keeps rare admin pages compact, and gives sign out its own clear zone at the bottom without shouting red on every row."
+}

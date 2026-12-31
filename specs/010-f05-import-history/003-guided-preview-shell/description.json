@@ -1,0 +1,18 @@
+{
+  "specFolder": "010-f05-import-history/003-guided-preview-shell",
+  "description": "Phase 3: guided-preview-shell",
+  "keywords": [
+    "phase",
+    "guided-preview-shell"
+  ],
+  "lastUpdated": "2026-12-29T18:16:25.508Z",
+  "specId": "003",
+  "folderSlug": "guided-preview-shell",
+  "parentChain": [
+    "fork",
+    "010-f05-import-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

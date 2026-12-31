@@ -1,0 +1,35 @@
+[
+  {
+    "id": "006-010-marks-outside-library",
+    "phase": "006/010",
+    "title": "Watched marks outside the Library",
+    "version": 1,
+    "digest": "cd6c03b0b8ed69b8",
+    "pictures": [
+      "design/006-010-marks-outside-library/v1-failed-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-failed-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-failed-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-failed-phone-light.png",
+      "design/006-010-marks-outside-library/v1-kid-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-kid-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-kid-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-kid-phone-light.png",
+      "design/006-010-marks-outside-library/v1-loading-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-loading-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-loading-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-loading-phone-light.png",
+      "design/006-010-marks-outside-library/v1-no-seasons-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-no-seasons-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-no-seasons-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-no-seasons-phone-light.png",
+      "design/006-010-marks-outside-library/v1-season-date-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-season-date-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-season-date-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-season-date-phone-light.png",
+      "design/006-010-marks-outside-library/v1-seasons-desktop-dark.png",
+      "design/006-010-marks-outside-library/v1-seasons-desktop-light.png",
+      "design/006-010-marks-outside-library/v1-seasons-phone-dark.png",
+      "design/006-010-marks-outside-library/v1-seasons-phone-light.png"
+    ]
+  }
+]

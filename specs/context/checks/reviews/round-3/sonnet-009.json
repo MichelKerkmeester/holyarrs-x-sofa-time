@@ -1,0 +1,125 @@
+[
+ {
+  "id": "S009-01",
+  "topics": [
+   9
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/002-calendar-status-actions/plan.md:97",
+   "specs/009-f06-calendar-download-status/002-calendar-status-actions/plan.md:76",
+   "fork/holyarrs/app/backend/internal/library/edit.go:178",
+   "fork/holyarrs/app/backend/internal/library/calendar.go:483",
+   "fork/holyarrs/app/backend/internal/accounts/scopes.go:388",
+   "specs/009-f06-calendar-download-status/001-research-calendar-download-status/research/research.md:12"
+  ],
+  "problem": "Keep up to date does not work for show episodes. PUT /titles/{id} changes only the title and its versions for a show. Episode switches stay as they are. A date that is notkept because its episode or season is off stays notkept, so it is never searched. The part still shows it as kept after success. Albums look the same: the title route updates items and versions, not the album part that the calendar reads. The research took the concept's route suggestion without opening this branch.",
+  "evidence": "plan 002: 'Keep posts {\"keep_up_to_date\": true} once for the group's title' and 'updates the local status'. edit.go: 'A show's seasons and episodes keep their own switches.' then 'qs = qs[1:]' (drops the items update). calendar.go: 'KeepUpToDate: it.KeepUpToDate && t.KeepUpToDate'.",
+  "fix": "In 002 spec, plan and tasks (and research.md): for an episode call PUT /api/v1/episodes/{item_id} with keep_up_to_date for each notkept entry in the group (its handler ticks the season and show too). For an album use PUT /api/v1/albums/{part_id} (check its body first). Keep PUT /titles/{id} for movies only. Reload the entries instead of setting local state. Add a test with a kept show that has an unkept season."
+ },
+ {
+  "id": "S009-02",
+  "topics": [
+   9
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/004-month-view-count/spec.md:192",
+   "specs/009-f06-calendar-download-status/004-month-view-count/plan.md:69",
+   "fork/holyarrs/app/frontend/src/lib/discover/calendar-scroll.svelte.ts:70",
+   "fork/holyarrs/app/frontend/src/lib/discover/calendar-scroll.svelte.ts:92",
+   "fork/holyarrs/app/frontend/src/routes/calendar/+page.svelte:74",
+   "fork/holyarrs/app/frontend/src/routes/calendar/+page.svelte:37"
+  ],
+  "problem": "Month view has no working way to change month, and no data for later months. The plan keeps the week arrows and replaces MiniMonth (the only month pager) with the agenda. go() moves a week by scrolling to '.cal-main [data-day]' rows, which the grid does not have. The Today button path also depends on those rows and never resets pickMonth. Only a year back plus six weeks is loaded, and the plan forbids a further request, so later months draw empty. The concept shows 'December 2026' with month arrows.",
+  "evidence": "spec 004: 'desktop keeps the current range navigation'. plan 004: 'CalMonth ... calls monthGrid with no request'. calendar-scroll.svelte.ts go(): 'rows.find((r) => dayOfRow(r) >= tw)', else load or edge toast. +page.svelte: 'const REACH = 6'. calendar-d.jpg: '< December 2026 >'.",
+  "fix": "In 004 specify a Month mode for the header: month name, previous and next arrows and Today that set pickYear and pickMonth; keep follow() from changing them while in Month. When the grid's monthRange passes the loaded range, move start or end so the normal load() fetches it. Change REQ-002 to 'no request when the month is already loaded'. Add tests for next month, a month beyond six weeks and Today."
+ },
+ {
+  "id": "S009-03",
+  "topics": [
+   9
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "fork/holyarrs/app/frontend/src/routes/calendar/+page.svelte:546",
+   "fork/holyarrs/app/frontend/src/lib/discover/calendar-scroll.svelte.ts:375",
+   "fork/holyarrs/app/frontend/src/lib/discover/calendar-scroll.svelte.ts:368",
+   "specs/009-f06-calendar-download-status/004-month-view-count/tasks.md:54",
+   "specs/009-f06-calendar-download-status/004-month-view-count/spec.md:143"
+  ],
+  "problem": "Switching to Month will start the endless loader. The sentinel stays under the short month grid, inside 900px of the viewport. It calls more() again after each load until the range is a year ahead, and each load refetches the whole range. REQ-002 (no extra calendar request) fails, and no task touches the loader.",
+  "evidence": "+page.svelte: '<div class=\"endless\" use:scroller.endless={fetching}>' outside the view branches. endless(): 'if (!now && busy && near()) void tick().then(more)'. T010 lists only pickView and the small-month effect.",
+  "fix": "In 004 T010 and T013: do not render the endless sentinel (or make more() return) while view is 'month'."
+ },
+ {
+  "id": "S009-04",
+  "topics": [
+   9
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/006-calendar-docs-acceptance/spec.md:127",
+   "specs/009-f06-calendar-download-status/006-calendar-docs-acceptance/spec.md:99",
+   "fork/holyarrs/app/frontend/src/lib/discover/calendar-scroll.svelte.ts:302",
+   "fork/holyarrs/app/frontend/src/routes/calendar/+page.svelte:544"
+  ],
+  "problem": "Phase 006 asks for a behaviour no earlier phase builds, and forbids app changes. In Month with only past dates there is no 'Nothing from today on' note: it shows for cards, filtered-out, an empty agenda or through CalListRows 'ahead'. The Today button stays hidden because checkToday sets away=false with no day rows. The planned test cannot pass.",
+  "evidence": "006 REQ-004: 'Today returns to the list end and shows the \"Nothing from today on\" note in Month.' +page.svelte: '{#if nothingAhead && (view === 'cards' || filteredOut || agenda.length === 0)}'. checkToday: 'if (!row) { ctx.away = false; return; }'.",
+  "fix": "Define the Month Today and empty-ahead behaviour in 004 (see S009-02) and write the 006 test against it, instead of reusing the Cards and List loop."
+ },
+ {
+  "id": "S009-05",
+  "topics": [
+   9
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/005-movie-release-gate/tasks.md:78",
+   "specs/009-f06-calendar-download-status/005-movie-release-gate/tasks.md:55",
+   "fork/holyarrs/app/frontend/src/lib/discover/TitleLibrary.svelte:523",
+   "fork/holyarrs/app/frontend/src/lib/discover/explore.test.ts:12"
+  ],
+  "problem": "The last check of phase 005 can never pass. lib/discover already holds gate_reason in the title page and in tests, and T012 adds a gate_reason check there too. A builder who makes T028 pass would remove the reason line from the title page.",
+  "evidence": "T028: '! rg -n 'GateReason|gate_reason' ... app/frontend/src/lib/discover exits 0'. TitleLibrary.svelte: 'tip={o.gate_reason}'.",
+  "fix": "In 005 T028 name only the Calendar files (calendar.go, calendar.ts, calendar-status.ts, Cal*.svelte) and exclude test files."
+ },
+ {
+  "id": "S009-06",
+  "topics": [
+   9
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/002-calendar-status-actions/plan.md:68",
+   "fork/holyarrs/app/frontend/src/lib/discover/CalTile.svelte:86",
+   "fork/holyarrs/app/frontend/src/lib/discover/ComingSoon.svelte:96",
+   "fork/holyarrs/app/frontend/src/lib/discover/ComingSoon.svelte:93"
+  ],
+  "problem": "Phase 002 makes Cards tiles taller but leaves their off-screen placeholders at the old size. ComingSoon.svelte is in no phase's file list. Days that draw late then grow, which moves the scroll position (landing on Today, the arrows). Also, the suffix being replaced sits inside the caption <button>. A status part with buttons put there nests buttons.",
+  "evidence": "plan 002: 'It grows the caption area for the status line and action.' ComingSoon.svelte: 'has CalTile's exact box (picture, 8px foot, 6px gap, two caption lines)' and '.pc { display: block; height: 38px; }'. CalTile.svelte: '<button type=\"button\" class=\"caps tap\">{@render capLines()}</button>'.",
+  "fix": "In 002 add ComingSoon.svelte to the files and size its placeholder to the new tile (or reserve a fixed status and action area). State that CalStatus is a sibling after the caption button, never inside it."
+ },
+ {
+  "id": "S009-07",
+  "topics": [
+   9
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/009-f06-calendar-download-status/005-movie-release-gate/plan.md:101",
+   "fork/holyarrs/app/backend/internal/discover/title_view.go:394",
+   "fork/holyarrs/app/backend/internal/library/gate.go:50"
+  ],
+  "problem": "The gate words ignore gate_delay_days, although phase 005 sends it. A movie with a 14 day delay reads 'when out at home', but the search starts two weeks later.",
+  "evidence": "gate.go: 't := at.AddDate(0, 0, delayDays)'. title_view.go adds 'plus N days of delay'. plan 005 has six fixed sentences with no delay form.",
+  "fix": "In 005 add delay forms of the gate messages for gate_delay_days > 0 (not for announced) and test one."
+ }
+]

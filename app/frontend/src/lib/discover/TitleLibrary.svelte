@@ -486,7 +486,7 @@
 							{#if f.audio.length || f.subs.length}
 								<p class="vlangs">{#if f.audio.length}<span class="muted">{t('discover.titleLibrary.audio')}</span>{#each f.audio as l (l)}<span class="vlang">{l}</span>{/each}{/if}{#if f.subs.length}<span class="muted">{t('discover.titleLibrary.subtitles')}</span><SubtitleChips chips={f.subs} />{/if}</p>
 							{/if}
-							{#if f.name}<p class="vfile-name" title={f.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{f.name}</span></p>{/if}{#if f.save}<p class="vacts"><PillButton small icon="download" href={f.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
+							{#if f.name}<p class="vfile-name" title={f.name}><Icon name="file" size={15} /><span>{f.name}</span></p>{/if}{#if f.save}<p class="vacts"><PillButton small icon="download" href={f.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
 						</article>
 					{:else}
 						<p class="muted">{t('discover.titleLibrary.noFileYet2')}</p>
@@ -655,7 +655,7 @@
 	.vtiles > div { display: grid; gap: 2px; min-width: 0; padding: 9px 12px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.vtiles span { color: var(--text-muted); font: 500 11.5px/1.2 var(--font-ui); }
 	.vtiles b { font: 600 14px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.vfile-name svg { flex: none; width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+	.vfile-name :global(svg) { flex: none; width: 15px; height: 15px; }
 	.vfile-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.vacts { display: flex; flex-wrap: wrap; gap: 8px; }
 	.vfile-name { display: flex !important; align-items: center; gap: 8px; margin-top: 2px !important; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

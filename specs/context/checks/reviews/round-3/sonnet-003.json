@@ -1,0 +1,135 @@
+[
+ {
+  "id": "S003-01",
+  "topics": [
+   3
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/plan.md:64",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/plan.md:67",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:85",
+   "specs/003-fork-agents-file/001-research-fork-agents-file/research/research.md:83"
+  ],
+  "problem": "OpenCode started in fork/holyarrs does not reach fork/AGENTS.md. The installed OpenCode 2.7.0 walks up only to the project (git) root unless the folder is inside the home folder. This workspace is /Users/Shared, outside home, and fork/holyarrs has its own .git. The research called this discovery UNKNOWN; the spec states it as fact and adds no pointer for OpenCode. The research's test (start a worker and confirm it reads the file) was dropped, so every Verify line passes anyway.",
+  "evidence": "Spec: 'OpenCode walks up parent folders from `fork/holyarrs` and reaches `fork/AGENTS.md` without a pointer file.' Research: 'Automatic parent walk-up from `fork/holyarrs/` to `fork/AGENTS.md` is UNKNOWN'. opencode.exe bundle: `Q=K!==void 0&&$R(K,N)?K:H` (K home, N start folder, H project folder) and `EEe(N,Q,B)` stops at Q; file names are AGENTS.md and CLAUDE.md only.",
+  "fix": "002 spec, plan, tasks: remove the walk-up claim. Give OpenCode a real route (for example an entry in a config it reads, or a task-prompt rule naming the file). Add a Verify step that starts each tool in fork/holyarrs and checks which rule files it loaded."
+ },
+ {
+  "id": "S003-02",
+  "topics": [
+   3
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:103",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:120",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/tasks.md:50",
+   "fork/holyarrs/AGENTS.md:11"
+  ],
+  "problem": "In Codex, AGENTS.override.md replaces AGENTS.md of the same folder. A one-line pointer in fork/holyarrs/AGENTS.override.md therefore stops the upstream technical rules from loading, and the fork rules load only if the model chooses to open ../AGENTS.md. CLAUDE.md is likewise specified as a mention, not an `@../AGENTS.md` import, so nothing is loaded by it.",
+  "evidence": "Spec: 'prints one line naming `../AGENTS.md`'. codex 0.180.0 binary: 'respecting normal project-document precedence (`AGENTS.override.md`, `AGENTS.md`, then configured fallback filenames)'.",
+  "fix": "002: make the override say to read both `AGENTS.md` (this folder) and `../AGENTS.md` before any change, or generate it with the full text; use the `@../AGENTS.md` and `@AGENTS.md` import lines in CLAUDE.md. Verify by loading, not by rg."
+ },
+ {
+  "id": "S003-03",
+  "topics": [
+   3
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/006-check-agents-paths/plan.md:67",
+   "specs/003-fork-agents-file/006-check-agents-paths/plan.md:69",
+   "specs/003-fork-agents-file/006-check-agents-paths/spec.md:117",
+   "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:113",
+   "fork/holyarrs/AGENTS.md:13"
+  ],
+  "problem": "The path script as specified cannot print OK on the rules file that phases 003 and 004 produce. It fails every backticked token with a slash or suffix that does not resolve from the lab root or fork/holyarrs: `core/outbound`, `routes.go`, `index.ts`, `events/`, `routes_collections.go`, `openapi.json`, and `migrations/fork/`, which does not exist until feature 1. Command check: a fenced line written `(cd fork/holyarrs && ...)`, the form the plans use, gives first word `(cd`, which command -v does not find.",
+  "evidence": "Plan: 'Resolve under `$ROOT` or `$ROOT/fork/holyarrs`, and fail when neither path exists.' Upstream rule to carry: 'route outside calls through `core/outbound`'; REQ-001 requires that term. `test -e` in fork/holyarrs fails for core/outbound, events, index.ts, routes.go, openapi.json, migrations/fork. Research asks to 'wrap repo paths in backticks'.",
+  "fix": "006 plan: check only tokens that start with a known top folder (fork/, app/, docs/, .skilled/, specs/, design-system/), with an explicit list for planned paths; strip a leading `(` and skip `./` script paths in the command check. Or have 003/004 require full paths."
+ },
+ {
+  "id": "S003-04",
+  "topics": [
+   3
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   ".gitignore:1",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:149",
+   "specs/003-fork-agents-file/005-activate-skill-pointers/plan.md:104",
+   "specs/003-fork-agents-file/006-check-agents-paths/plan.md:112",
+   "fork/README.md:3"
+  ],
+  "problem": "fork/AGENTS.md, fork/README.md and fork/check-agents-paths.sh are in no repository that tracks them: the lab repo ignores /fork/ and only fork/holyarrs has its own git. The 'phase commit' of all four files and the rollbacks with git revert cannot be done, and the only copy of the rule file has no history or backup.",
+  "evidence": "Specs: 'Commit all four phase files on `sofa-time`'; 'Revert the single commit that changes `fork/AGENTS.md` with `git revert <sha>` in the lab repo.' `git check-ignore -v fork/README.md` gives `.gitignore:1:/fork/`. README: 'git ignores this folder'.",
+  "fix": "002, 004, 005, 006: say that only the two pointer files are committed; for the other files keep a saved copy for rollback, or decide on a place that versions them."
+ },
+ {
+  "id": "S003-05",
+  "topics": [
+   3
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:118",
+   "specs/003-fork-agents-file/004-add-fork-rules/spec.md:126",
+   "specs/003-fork-agents-file/001-research-fork-agents-file/research/research.md:40",
+   "specs/003-fork-agents-file/001-research-fork-agents-file/research/research.md:76"
+  ],
+  "problem": "Findings lost between research and phases: the browser tests (e2e, run the browser project for a changed page), the web build before Go checks in the checks block, and the local before/after pictures for a visual change. No requirement or Verify line of any phase asks for e2e or the pictures.",
+  "evidence": "Research: 'Setup/build/vet/test/check/lint/test/e2e commands'; 'Keep local before/after pictures only'. A search of 002 to 006 spec, plan and tasks for e2e, browser, screenshot, pictures, 'run build' finds nothing.",
+  "fix": "003 REQ-006 and 004 REQ-008: require `npm --prefix app/frontend run build`, `run e2e -- --project=<area>` and the before/after picture rule."
+ },
+ {
+  "id": "S003-06",
+  "topics": [
+   3
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/003-carry-over-upstream-rules/spec.md:135",
+   "specs/003-fork-agents-file/002-skeleton-and-discovery/spec.md:102"
+  ],
+  "problem": "003 SC-003 always fails: phase 002 has already committed CLAUDE.md and AGENTS.override.md in fork/holyarrs, so the diff against 1.4.22 is not empty.",
+  "evidence": "'`git -C fork/holyarrs diff 1.4.22 --name-only` prints nothing' versus 002: 'Committed pointer to `../AGENTS.md`' in fork/holyarrs.",
+  "fix": "003 SC-003: compare against the commit before the phase, or list the two pointer files as expected."
+ },
+ {
+  "id": "S003-07",
+  "topics": [
+   2,
+   3
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/005-activate-skill-pointers/tasks.md:48",
+   "specs/003-fork-agents-file/005-activate-skill-pointers/spec.md:83",
+   "reference/transcriber/sk-code--skilled-transcriber/SKILL.md:50"
+  ],
+  "problem": "005 tells the builder to add 'the three limits on designer edits', but no HolyArrs phase defines them. They come from the Transcriber skill and name things HolyArrs may not have (panel phase, red lane).",
+  "evidence": "005: 'the three limits on designer edits'. Source: 'Three limits hold for a designer... A new shared value waits for the panel phase.' A search of the topic 002 specs and plans finds no such limits.",
+  "fix": "005: write the limits out for HolyArrs, or drop them."
+ },
+ {
+  "id": "S003-08",
+  "topics": [
+   3
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/003-fork-agents-file/003-carry-over-upstream-rules/tasks.md:61"
+  ],
+  "problem": "003 runs the frontend check, lint and test with no install step. fork/holyarrs/app/frontend has no node_modules today.",
+  "evidence": "T010: 'Verify: `(cd fork/holyarrs && npm --prefix app/frontend run check)` exits 0'. The folder listing of app/frontend shows no node_modules.",
+  "fix": "003 T010: run `npm --prefix app/frontend ci` first."
+ }
+]

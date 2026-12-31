@@ -1,0 +1,78 @@
+{
+  "part": "LibrarySection",
+  "file": "states/molecules/library-section-states.png",
+  "columns": [
+    "rest",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, section",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 422,
+                "h": 138
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 606,
+                "y": 68,
+                "w": 422,
+                "h": 138
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, section",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 290,
+                "w": 422,
+                "h": 138
+              }
+            },
+            {
+              "column": "focused",
+              "props": {},
+              "rect": {
+                "x": 606,
+                "y": 290,
+                "w": 422,
+                "h": 138
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

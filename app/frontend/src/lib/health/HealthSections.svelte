@@ -380,7 +380,7 @@
 						<a class="sx-row" href={l.href} target={l.newTab ? '_blank' : undefined} rel={l.newTab ? 'noopener' : undefined}>
 							<span class="sx-ri" aria-hidden="true"><Icon name={l.icon} size={18} /></span>
 							<span class="sx-tx"><b>{t(`health.support.${l.id}`)}</b><small>{t(`health.sx.${l.id}Sub`)}</small></span>
-							<span class="sx-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></span>
+							<span class="sx-cv" aria-hidden="true"><Icon name="chevronRight" size={16} /></span>
 						</a>
 					{/each}
 				</div>
@@ -416,7 +416,7 @@
 				<div class="sx-h"><h2 id="s-details">{t('health.sx.details')}</h2></div>
 				<div class="sx-card">
 					<details class="sx-acc" open>
-						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sections.system')}</b><small>{t('health.sx.sysSub')}</small></div><span class="sx-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></summary>
+						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sections.system')}</b><small>{t('health.sx.sysSub')}</small></div><span class="sx-cv" aria-hidden="true"><Icon name="chevronDown" size={16} /></span></summary>
 						<div class="sx-accb">
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.uptime')}</b></div><div class="sx-kvv">{uptime(about.uptime_s + Math.max(0, now - aboutAt) / 1000)}</div></div>
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.system')}</b></div><div class="sx-kvv">{about.os}</div></div>
@@ -425,7 +425,7 @@
 						</div>
 					</details>
 					<details class="sx-acc">
-						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sections.database')}</b><small>{t('health.sx.dbSub')}</small></div><span class="sx-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></summary>
+						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sections.database')}</b><small>{t('health.sx.dbSub')}</small></div><span class="sx-cv" aria-hidden="true"><Icon name="chevronDown" size={16} /></span></summary>
 						<div class="sx-accb">
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sx.engine')}</b></div><div class="sx-kvv">SQLite {about.sqlite}</div></div>
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.migration')}</b></div><div class="sx-kvv">{about.migration}</div></div>
@@ -433,7 +433,7 @@
 						</div>
 					</details>
 					<details class="sx-acc">
-						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sx.folders')}</b><small>{t('health.sx.foldersSub')}</small></div><span class="sx-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></summary>
+						<summary class="sx-row"><div class="sx-tx"><b>{t('health.sx.folders')}</b><small>{t('health.sx.foldersSub')}</small></div><span class="sx-cv" aria-hidden="true"><Icon name="chevronDown" size={16} /></span></summary>
 						<div class="sx-accb">
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.configFolder')}</b></div><div class="sx-ac"><span class="sx-kvv"><code>{about.config_dir}</code></span><button type="button" class="sx-b q" onclick={() => navigator.clipboard?.writeText(about?.config_dir ?? '')}>{t('health.sx.copy')}</button></div></div>
 							<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.startFolder')}</b></div><div class="sx-ac"><span class="sx-kvv"><code>{about.start_dir}</code></span><button type="button" class="sx-b q" onclick={() => navigator.clipboard?.writeText(about?.start_dir ?? '')}>{t('health.sx.copy')}</button></div></div>
@@ -441,7 +441,7 @@
 					</details>
 					{#if srv}
 						<details class="sx-acc">
-							<summary class="sx-row"><div class="sx-tx"><b>{t('health.sx.app')}</b><small>{t('health.sx.appSub')}</small></div><span class="sx-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></summary>
+							<summary class="sx-row"><div class="sx-tx"><b>{t('health.sx.app')}</b><small>{t('health.sx.appSub')}</small></div><span class="sx-cv" aria-hidden="true"><Icon name="chevronDown" size={16} /></span></summary>
 							<div class="sx-accb">
 								<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.urlBase')}</b></div><div class="sx-kvv" data-testid="url-base">{srv.url_base || t('health.sections.urlNone')}</div></div>
 								<div class="sx-row sx-kv"><div class="sx-tx"><b>{t('health.sections.liveTabs')}</b></div><div class="sx-kvv">{srv.live_clients}</div></div>

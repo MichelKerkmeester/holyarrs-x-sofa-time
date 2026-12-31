@@ -1,0 +1,42 @@
+{
+  "id": "still-to-rate",
+  "variants": [
+    {
+      "k": "A",
+      "name": "One title at a time",
+      "idea": "One title stands large with its ten scores and a strip of the whole queue below brings any title forward, best when someone rates one at a time and wants the current title impossible to miss.",
+      "from": "Tubi rating titles one at a time with skip, and Letterboxd carousel mode where one poster holds the stage",
+      "parts": ["Button", "Poster", "RatingSheet", "EmptyState", "LoadError", "PageLoader"]
+    },
+    {
+      "k": "B",
+      "name": "Poster wall",
+      "idea": "A wrapping grid of covers, each with its own small score row underneath, best when someone scans many posters and picks whichever title they remember.",
+      "from": "Goodreads Rate 20 books onboarding, a grid of covers with stars under each and Skip on top",
+      "parts": ["Button", "Poster", "RatingSheet", "EmptyState", "LoadError", "PageLoader"]
+    },
+    {
+      "k": "C",
+      "name": "Quiet table",
+      "idea": "Dense rows divided by hairlines, every fact in its own aligned column and one connected score bar at the end, best for long queues on a wide screen where the eyes scan down a column.",
+      "from": "Netflix Viewing activity rating tab and IMDb Ratings, dense rows where the date and the own score stay scannable",
+      "parts": ["Button", "Poster", "RatingSheet", "EmptyState", "LoadError", "PageLoader"]
+    },
+    {
+      "k": "D",
+      "name": "Big key rows",
+      "idea": "Each row gives the title one line with poster and facts, and ten large keys under the name fill the width of the row, best when someone wants big clear press targets.",
+      "from": "Letterboxd rating a film with large stars under the poster, the score control scaled up without becoming a toolbar",
+      "parts": ["Button", "Poster", "RatingSheet", "EmptyState", "LoadError", "PageLoader"]
+    },
+    {
+      "k": "E",
+      "name": "Sideways shelf",
+      "idea": "One snap-scroll shelf of large covers with the next cover peeking in at the edge and a connected score bar under each, best on touch and in a browsing mood rather than a working one.",
+      "from": "Letterboxd Rating a film carousel mode, large covers with neighbours peeking in",
+      "parts": ["Button", "Poster", "RatingSheet", "EmptyState", "LoadError", "PageLoader"]
+    }
+  ],
+  "pick": "C",
+  "why": "It keeps one press of one value on every row, shows every fact in a calm aligned column, and stays quiet across thirty rows, which is the moment this list lives in."
+}

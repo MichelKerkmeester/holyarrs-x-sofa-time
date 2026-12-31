@@ -1,0 +1,165 @@
+{
+  "part": "PageHeader",
+  "file": "states/molecules/page-header-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "large"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "large"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 175,
+                "h": 66
+              }
+            }
+          ]
+        },
+        {
+          "name": "title1",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "title1"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "title1"
+              },
+              "rect": {
+                "x": 164,
+                "y": 128,
+                "w": 169,
+                "h": 65
+              }
+            }
+          ]
+        },
+        {
+          "name": "with subtitle",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "large",
+            "subtitle": "Films and shows in one place"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "large",
+                "subtitle": "Films and shows in one place"
+              },
+              "rect": {
+                "x": 164,
+                "y": 211,
+                "w": 275,
+                "h": 93
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "large"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "large"
+              },
+              "rect": {
+                "x": 164,
+                "y": 364,
+                "w": 175,
+                "h": 66
+              }
+            }
+          ]
+        },
+        {
+          "name": "title1",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "title1"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "title1"
+              },
+              "rect": {
+                "x": 164,
+                "y": 448,
+                "w": 169,
+                "h": 65
+              }
+            }
+          ]
+        },
+        {
+          "name": "with subtitle",
+          "kind": "variant",
+          "props": {
+            "title": "Library",
+            "size": "large",
+            "subtitle": "Films and shows in one place"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Library",
+                "size": "large",
+                "subtitle": "Films and shows in one place"
+              },
+              "rect": {
+                "x": 164,
+                "y": 531,
+                "w": 275,
+                "h": 93
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

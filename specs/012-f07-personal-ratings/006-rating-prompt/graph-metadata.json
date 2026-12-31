@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/006-rating-prompt",
+  "spec_folder": "012-f07-personal-ratings/006-rating-prompt",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "rating prompt",
+      "phase 6 rating prompt",
+      "finished season prompt",
+      "score question after a tick",
+      "rating prompt plan",
+      "finished season prompt plan",
+      "rating prompt tasks",
+      "finished season prompt checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "rating",
+      "prompt",
+      "phase",
+      "finished",
+      "season",
+      "score",
+      "question",
+      "tick",
+      "plan",
+      "tasks",
+      "checklist",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "ROUTER.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "After `004-score-tile-and-sheet` a person can score a title from the title page, but nothing asks about a finished movie or show season",
+    "created_at": "2026-12-29T18:23:52Z",
+    "last_save_at": "2026-12-30T07:01:06.579Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d8a6422bc207616d110db2912785d5cee94e49e6afa33970957fcb7317d3e765",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "367ad2e306c7ee29d770ef62b3f8d0ee345dd883b2b80f725cecf1a973bdc860",
+      "plan.md": "16130ec1d118a653b2e671d4ac0d2cb9440f96a222a8ceb2b1b59e180631e724",
+      "tasks.md": "7f42a46fc8fbd8a673c04d5476280162ee4577c12f86350c5989a1abe79a8ba3",
+      "implementation-summary.md": "94dd74c38db5d03a6ac086c35abd50c408110e1d909cca317f25ec450518368a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

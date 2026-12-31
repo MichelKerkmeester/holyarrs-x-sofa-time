@@ -1,0 +1,1032 @@
+{
+  "part": "TitleTabs",
+  "file": "states/molecules/title-tabs-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "chosen"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "with count",
+          "kind": "variant",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library",
+                "count": 3
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library",
+                    "count": 3
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 390,
+                "h": 73
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 159,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 561,
+                "y": 159,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 958,
+                "y": 159,
+                "w": 377,
+                "h": 73
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs, chosen",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 274,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "library"
+              },
+              "rect": {
+                "x": 561,
+                "y": 274,
+                "w": 377,
+                "h": 73
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "with count",
+          "kind": "variant",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library",
+                "count": 3
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library",
+                    "count": 3
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 407,
+                "w": 390,
+                "h": 77
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 526,
+                "w": 377,
+                "h": 77
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 561,
+                "y": 526,
+                "w": 377,
+                "h": 77
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs, chosen",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 645,
+                "w": 377,
+                "h": 77
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "library"
+              },
+              "rect": {
+                "x": 561,
+                "y": 645,
+                "w": 377,
+                "h": 77
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "with count",
+          "kind": "variant",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library",
+                "count": 3
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library",
+                    "count": 3
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 782,
+                "w": 390,
+                "h": 73
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 897,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 561,
+                "y": 897,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 958,
+                "y": 897,
+                "w": 377,
+                "h": 73
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs, chosen",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1012,
+                "w": 377,
+                "h": 73
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "library"
+              },
+              "rect": {
+                "x": 561,
+                "y": 1012,
+                "w": 377,
+                "h": 73
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "with count",
+          "kind": "variant",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library",
+                "count": 3
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library",
+                    "count": 3
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1145,
+                "w": 390,
+                "h": 77
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1264,
+                "w": 377,
+                "h": 77
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 561,
+                "y": 1264,
+                "w": 377,
+                "h": 77
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tabs, chosen",
+          "kind": "states",
+          "props": {
+            "tabs": [
+              {
+                "v": "overview",
+                "label": "Overview"
+              },
+              {
+                "v": "library",
+                "label": "Library"
+              },
+              {
+                "v": "history",
+                "label": "History"
+              },
+              {
+                "v": "settings",
+                "label": "Settings"
+              }
+            ],
+            "value": "overview"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "overview"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1383,
+                "w": 377,
+                "h": 77
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "tabs": [
+                  {
+                    "v": "overview",
+                    "label": "Overview"
+                  },
+                  {
+                    "v": "library",
+                    "label": "Library"
+                  },
+                  {
+                    "v": "history",
+                    "label": "History"
+                  },
+                  {
+                    "v": "settings",
+                    "label": "Settings"
+                  }
+                ],
+                "value": "library"
+              },
+              "rect": {
+                "x": 561,
+                "y": 1383,
+                "w": 377,
+                "h": 77
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

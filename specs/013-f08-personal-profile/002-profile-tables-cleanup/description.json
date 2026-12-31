@@ -1,0 +1,18 @@
+{
+  "specFolder": "013-f08-personal-profile/002-profile-tables-cleanup",
+  "description": "Phase 2: profile-tables-cleanup",
+  "keywords": [
+    "phase",
+    "profile-tables-cleanup"
+  ],
+  "lastUpdated": "2026-12-29T18:23:57.681Z",
+  "specId": "002",
+  "folderSlug": "profile-tables-cleanup",
+  "parentChain": [
+    "fork",
+    "013-f08-personal-profile"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

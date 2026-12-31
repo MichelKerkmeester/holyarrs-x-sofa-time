@@ -1,0 +1,11 @@
+build.yml	push and pull request to main, daily	Builds the image and scans it. Publishes nothing.	disable
+cla.yml	pull request, comment, by hand	Fails: needs the bot key of HolyArrs.	disable
+codeql.yml	push main, pull request, weekly	Scans Go. Collides with the CodeQL default setup of our settings.	disable
+desk.yml	issues, comments, pull requests, hourly	Fails every hour: needs the bot key.	disable
+linux.yml	after Release, by hand	With a release in our repository it would build and attach downloads. No secrets needed.	disable
+lock.yml	daily, by hand	Comments on and locks quiet closed issues of our repository. It asks for issues: write itself.	disable
+release.yml	tag X.Y.Z, by hand	Builds an image, then fails at the Docker Hub sign-in.	disable, and never push a version tag
+scorecard.yml	ruleset or branch rule change, push main, weekly	Publishes a public score of our repository.	disable
+sign.yml	called, by hand	Reads the image of HolyArrs, then fails at the sign-in.	disable
+synology.yml	after Release, by hand	With a release it would attach packages built from the image of HolyArrs.	disable
+updates.yml	after Linux downloads, by hand	Fails: needs the signing keys.	disable

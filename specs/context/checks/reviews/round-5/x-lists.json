@@ -1,0 +1,96 @@
+[
+ {
+  "id": "x-lists-01",
+  "topics": [
+   7,
+   13
+  ],
+  "severity": "major",
+  "kind": "contract mismatch",
+  "files": [
+   "007-f04-watchlist-and-lists/010-watchlist-ui-and-download/plan.md:62",
+   "007-f04-watchlist-and-lists/010-watchlist-ui-and-download/plan.md:67",
+   "013-f10-public-profiles/004-same-server-profiles/plan.md:89",
+   "013-f10-public-profiles/004-same-server-profiles/plan.md:133",
+   "013-f10-public-profiles/011-public-lists-screen/plan.md:71",
+   "013-f10-public-profiles/014-follow-details/plan.md:59",
+   "013-f10-public-profiles/014-follow-details/plan.md:86"
+  ],
+  "problem": "ListDownload.one picks its dialog with actionFor, which needs a list item with server_state and watched. The profile, public list and feed items of topic 013 have neither (favourites have on_server, public list items have no server field at all). Passed as they are, actionFor gives null, so Download and Request never work there, or the type check fails.",
+  "evidence": [
+   "007/010: \"`actionFor(session, item)` (`'download' | 'request' | null`, null when watched or not `not_on_server`)\"",
+   "013/004: \"Entries use the `mediafiles.FavouritesOf` fields `{kind, tmdb_id, ref, title_id, name, year, poster, on_server}`\"",
+   "013/011: \"items:[{kind,tmdb_id,ref,name,poster_path,position}]\""
+  ],
+  "fix": "007 defines the part, so change topic 013 (004, 011, 014 plan and tasks): build the list item each call needs, with kind, tmdb_id, ref, title_id, watched and server_state 'not_on_server' when the title is not on the server, and say where on_server and title_id come from for public list items. Or name in 007/010 plan.md a smaller exported input type for one() and actionFor that 013 can fill, and quote it in 013."
+ },
+ {
+  "id": "x-lists-02",
+  "topics": [
+   7,
+   13
+  ],
+  "severity": "minor",
+  "kind": "missing dependency",
+  "files": [
+   "007-f04-watchlist-and-lists/011-lists-page-shelves/plan.md:62",
+   "007-f04-watchlist-and-lists/011-lists-page-shelves/spec.md:116",
+   "013-f10-public-profiles/008-following-feed/spec.md:156",
+   "013-f10-public-profiles/008-following-feed/tasks.md:56",
+   "013-f10-public-profiles/phases.json:493"
+  ],
+  "problem": "007/lists-page-shelves rebuilds the Lists page and 013/following-feed adds ListsTabs to the same page. No depends_on orders them, and the shelves plan does not list the tabs among what it keeps. Built in the other order, the tabs to People you follow can be lost.",
+  "evidence": [
+   "007/011: \"keeps the title, the Rows and Covers control and \\\"+ New list\\\"\"",
+   "013/008: \"Show `ListsTabs` on the Lists page of feature 4\""
+  ],
+  "fix": "Add 007/lists-page-shelves to depends_on of following-feed in 013 phases.json and to the dependencies of 013/008 spec.md and plan.md."
+ },
+ {
+  "id": "x-lists-03",
+  "topics": [
+   8,
+   13
+  ],
+  "severity": "minor",
+  "kind": "function form cannot be built as written",
+  "files": [
+   "008-f05-import-history/005-confirmed-import-job/plan.md:146",
+   "008-f05-import-history/005-confirmed-import-job/plan.md:151",
+   "008-f05-import-history/005-confirmed-import-job/plan.md:154",
+   "008-f05-import-history/009-match-chooser/plan.md:64",
+   "013-f10-public-profiles/002-visibility-settings-api/plan.md:262"
+  ],
+  "problem": "The play and list import and undo functions are written with no database handle and no receiver, while ImportRatings takes q RatingDB. ImportWatchlistItems calls ensureWatchlist with a store it does not get. 013 needs DeleteListsByImport to call its hook, which takes an execer, in the same transaction as the Undo.",
+  "evidence": [
+   "008/005: \"`DeleteListsByImport(ctx context.Context, userID, importID int64) (int64, error)`\"",
+   "008/005: \"It first calls `ensureWatchlist(ctx, store, userID)`\"",
+   "013/002: \"Every function there that deletes a `user_lists` row calls it in the same transaction\""
+  ],
+  "fix": "In 008/005 plan.md give each function its store or transaction parameter (the delete functions a transaction, as DeleteRatingsByImport does), and quote the same form in 008/009."
+ },
+ {
+  "id": "x-lists-04",
+  "topics": [
+   10,
+   11,
+   12
+  ],
+  "severity": "minor",
+  "kind": "same number read two ways",
+  "files": [
+   "010-f07-personal-ratings/005-still-to-rate/plan.md:97",
+   "010-f07-personal-ratings/005-still-to-rate/spec.md:211",
+   "011-f08-personal-profile/003-own-profile-first-cut/plan.md:68",
+   "011-f08-personal-profile/003-own-profile-first-cut/plan.md:163",
+   "012-f09-activity-and-wrapped/007-year-and-past-cards/plan.md:64"
+  ],
+  "problem": "The still route can answer complete:false with a total that is too low. The year card asks again until complete is true, but the own profile shows total as it stands, so it can show 0 or a low Still to rate count.",
+  "evidence": [
+   "010/005: \"While `complete` is false the count can be lower than the truth.\"",
+   "011/003: \"The link shows with the number from `total`, including 0.\"",
+   "012/007: \"uses `total` ... only when `complete` is true\""
+  ],
+  "fix": "In 011/003 plan.md add complete to the quoted answer and show the number only when it is true, with the same retry as 012/007."
+ }
+]

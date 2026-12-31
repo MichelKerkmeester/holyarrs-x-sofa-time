@@ -1,0 +1,18 @@
+{
+  "specFolder": "003-fork-agents-file/001-research-fork-agents-file",
+  "description": "Phase 1: research-fork-agents-file",
+  "keywords": [
+    "phase",
+    "research-fork-agents-file"
+  ],
+  "lastUpdated": "2026-12-29T17:11:58.577Z",
+  "specId": "001",
+  "folderSlug": "research-fork-agents-file",
+  "parentChain": [
+    "fork",
+    "003-fork-agents-file"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

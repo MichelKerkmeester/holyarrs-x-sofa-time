@@ -1,0 +1,13 @@
+{
+  "workflowMode": "sk-code-holyarrs",
+  "packet": ".",
+  "leafRoots": [
+    "references",
+    "assets",
+    "feature-catalog",
+    "manual-testing-playbook"
+  ],
+  "excludeIndexFiles": true,
+  "resourceContractVersion": 1,
+  "_note": "Standalone single-mode manifest config. sk-code-holyarrs is a normal skill (no mode-registry.json); its references, assets, feature-catalog and playbook docs are the routed leaves that the ROUTER.md INTENT_SIGNALS + RESOURCE_MAP router selects. The recipes live under references/recipes because the leaf contract admits no top-level recipes root. scripts/ holds the runtime probes, benchmark/ holds run output, changelog/ holds release history and file-labels.json holds probe data, so none of them is a routed leaf and all sit outside leafRoots. SKILL.md, ROUTER.md and README.md are root control documents that ROUTER.md declares in ROOT_RESOURCES instead. Consumed by generate-leaf-manifest.cjs to emit leaf-manifest.json; leaf-aliases.json is the derived identity projection of that manifest, so regenerate both together via fork/check-skills.sh --write."
+}

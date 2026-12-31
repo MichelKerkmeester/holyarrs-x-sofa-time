@@ -1,0 +1,42 @@
+{
+	"id": "activity-month",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Day bars",
+			"idea": "Every day with plays draws one bar as tall as its count, with the count written on top, so the month reads as a rhythm of heights instead of red fills. Better when someone wants to spot busy and quiet days at a glance.",
+			"from": "YouTube, Time watched phone screen: seven daily bars with a daily average under them",
+			"parts": []
+		},
+		{
+			"k": "B",
+			"name": "Diary rows",
+			"idea": "The month becomes a flat list with one row per day that has plays: the weekday and day number, a dot that carries the strength of the day, and the play count in words. Days without plays fold into one quiet line, so a phone does not scroll thirty rows. Better on a phone, where rows scroll naturally and every count stays readable.",
+			"from": "Letterboxd, Diary profile phone screen: rows grouped under a month with the day number; Plex, Watch history phone screen: totals above dated rows",
+			"parts": []
+		},
+		{
+			"k": "C",
+			"name": "Month strip",
+			"idea": "All days stand in one horizontal row of small tiles that scrolls sideways and opens on today, with a soft fade at both edges that shows the strip scrolls. Better when the whole month should read in one glance like a film strip.",
+			"from": "Apple Music, Replay phone screen: a month strip under one headline sentence; Fable, Profile phone screen: finished titles as small covers on one row per month",
+			"parts": []
+		},
+		{
+			"k": "D",
+			"name": "Numbers first",
+			"idea": "A headline names the busiest day with its count, and under it a quiet grid carries the day number with the play count on a small coloured pill, so no cell fills with red. Better when the one outstanding day should be answered before the pattern.",
+			"from": "Letterboxd, Member stats phone screen: big headline totals; Twitch, Analytics phone screen: number tiles with the change since the previous period",
+			"parts": []
+		},
+		{
+			"k": "E",
+			"name": "Day cards",
+			"idea": "Each day is a roomy card that stacks the day number, the play count in words and the split into episodes and movies, with a thin strength bar at its edge instead of a red fill. Better when someone wants to read what a day held, not only how much.",
+			"from": "Hypelist, Diary phone screen: a month grid with counts per category under the days; Fable, Editing streaks log phone screen: every day listed with a mark on active days",
+			"parts": ["icon"]
+		}
+	],
+	"pick": "A",
+	"why": "It keeps the calendar shape people know, makes busy days jump out by height instead of by red, and stays compact on a phone."
+}

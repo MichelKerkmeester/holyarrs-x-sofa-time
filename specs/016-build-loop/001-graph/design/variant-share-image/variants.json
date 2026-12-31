@@ -1,0 +1,42 @@
+{
+	"id": "share-image",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Base band",
+			"idea": "The actions sit in one band flush with the bottom edge of the dialog so the card ends on its way out, best when the way out should feel part of the card.",
+			"from": "Spotify, Getting a report: the Share button sits inside the report card itself",
+			"parts": ["Button", "Icon", "the Wrapped footer lines", "design tokens"]
+		},
+		{
+			"k": "B",
+			"name": "Pill and whisper",
+			"idea": "Share is the one red pill with Save as a quiet text button under it and the promise as a small seal above, best when one action should lead and the other stay reachable without matching it.",
+			"from": "Apple Books, Daily goal achieved: one calm Share pill with a quiet second action under it",
+			"parts": ["Button", "Icon", "the Wrapped footer lines", "design tokens"]
+		},
+		{
+			"k": "C",
+			"name": "Joined pair",
+			"idea": "Share and Save are two halves of one joined control split by a hairline with the promise under the whole control, best when the two actions read as equals in one choice.",
+			"from": "YouTube Music, Share lyrics: the share sheet offers Save image next to sharing to other apps",
+			"parts": ["Button", "Icon", "the Wrapped footer lines", "design tokens"]
+		},
+		{
+			"k": "D",
+			"name": "Target sheet",
+			"idea": "The actions become two icon rows in one raised panel like a share sheet with the promise as its last line, best when they should read as targets to hand the card to.",
+			"from": "Spotify, Sharing a song with Messages: targets listed as icon rows in one sheet",
+			"parts": ["Button", "Icon", "the Wrapped footer lines", "design tokens"]
+		},
+		{
+			"k": "E",
+			"name": "Stacked slabs",
+			"idea": "The actions stack as two full-width slabs with the promise under them, best on phones where thumbs want big targets.",
+			"from": "Airbuds Widget, Weekly recap: one clear Share button under the finished cards",
+			"parts": ["Button", "Icon", "the Wrapped footer lines", "design tokens"]
+		}
+	],
+	"pick": "A",
+	"why": "The band makes the way out part of the card itself, so the story ends on the card and the actions never fight it, and it holds with one button with busy and errors inside the same calm base."
+}

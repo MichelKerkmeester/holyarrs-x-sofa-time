@@ -1,0 +1,29 @@
+-- Template: one fork migration file.
+-- Copy this shape for a new file of the fork series.
+--
+-- Our migration files stand in
+-- app/backend/internal/core/database/migrations/fork/, never in migrations/main.
+-- That series has its own bookkeeping table and runs after the main series.
+-- [SOURCE: specs/context/decisions/shared-decisions.md:14]
+-- This template defines no table of its own and names no fork table.
+--
+-- The file name is <next>_<name>.sql. <next> is the first free number in
+-- migrations/fork/ when you add the file.
+-- [SOURCE: specs/context/decisions/shared-decisions.md:58]
+--
+-- The loader refuses a name without a positive number and an underscore,
+-- a duplicate number, and the statements PRAGMA, VACUUM, COMMIT, ROLLBACK,
+-- END TRANSACTION and a transaction BEGIN.
+-- [SOURCE: app/backend/internal/core/database/migrate.go:31-33]
+-- [SOURCE: app/backend/internal/core/database/migrate.go:151-183]
+--
+-- baseline-migrations.txt covers only the main and events folders, so a fork
+-- file never changes it.
+-- [SOURCE: app/backend/tools/structurecheck/snapshot_test.go:69-105]
+-- At release 1.4.26 the migrations folder holds only main and events,
+-- so no fork migration test exists yet.
+--
+-- Replace the placeholder below with one plain statement for the change.
+-- Keep the header comment. Say why the change exists.
+
+ALTER TABLE <table> ADD COLUMN <column> TEXT;

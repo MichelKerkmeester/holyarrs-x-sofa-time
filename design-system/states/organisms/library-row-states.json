@@ -1,0 +1,915 @@
+{
+  "part": "LibraryRow",
+  "file": "states/organisms/library-row-states.png",
+  "columns": [
+    "rest",
+    "focused",
+    "open"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "full",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "9 / 9",
+            "countTone": "full",
+            "pct": 100,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "9 / 9",
+                "countTone": "full",
+                "pct": 100,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 160,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "none",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "0 / 9",
+            "countTone": "none",
+            "pct": 0,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "0 / 9",
+                "countTone": "none",
+                "pct": 0,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 276,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, part",
+          "kind": "states",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 416,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 556,
+                "y": 416,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ],
+                "open": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 416,
+                "w": 372,
+                "h": 267
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "full",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "9 / 9",
+            "countTone": "full",
+            "pct": 100,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "9 / 9",
+                "countTone": "full",
+                "pct": 100,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 743,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 859,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "none",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "0 / 9",
+            "countTone": "none",
+            "pct": 0,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "0 / 9",
+                "countTone": "none",
+                "pct": 0,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 975,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, part",
+          "kind": "states",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1115,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 556,
+                "y": 1115,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ],
+                "open": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 1115,
+                "w": 372,
+                "h": 267
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "full",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "9 / 9",
+            "countTone": "full",
+            "pct": 100,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "9 / 9",
+                "countTone": "full",
+                "pct": 100,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1442,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1558,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "none",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "0 / 9",
+            "countTone": "none",
+            "pct": 0,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "0 / 9",
+                "countTone": "none",
+                "pct": 0,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1674,
+                "w": 426,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, part",
+          "kind": "states",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1814,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 556,
+                "y": 1814,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ],
+                "open": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 1814,
+                "w": 372,
+                "h": 267
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "full",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "9 / 9",
+            "countTone": "full",
+            "pct": 100,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "9 / 9",
+                "countTone": "full",
+                "pct": 100,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2141,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2257,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "none",
+          "kind": "variant",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "0 / 9",
+            "countTone": "none",
+            "pct": 0,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "0 / 9",
+                "countTone": "none",
+                "pct": 0,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2373,
+                "w": 304,
+                "h": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, part",
+          "kind": "states",
+          "props": {
+            "name": "Season 1",
+            "cover": "/design-system/preview/art/severance.jpg",
+            "count": "3 / 9",
+            "countTone": "part",
+            "pct": 33,
+            "actions": [
+              {
+                "key": "search",
+                "icon": "search",
+                "label": "Look for it"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2513,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 556,
+                "y": 2513,
+                "w": 372,
+                "h": 267
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "name": "Season 1",
+                "cover": "/design-system/preview/art/severance.jpg",
+                "count": "3 / 9",
+                "countTone": "part",
+                "pct": 33,
+                "actions": [
+                  {
+                    "key": "search",
+                    "icon": "search",
+                    "label": "Look for it"
+                  }
+                ],
+                "open": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 2513,
+                "w": 372,
+                "h": 267
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

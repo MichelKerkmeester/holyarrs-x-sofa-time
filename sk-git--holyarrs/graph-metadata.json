@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "skill_id": "sk-git-holyarrs",
+  "family": "sk-util",
+  "category": "utility",
+  "edges": {
+    "depends_on": [
+      {
+        "target": "sk-git",
+        "weight": 1.0,
+        "context": "Worktrees, conventional commits, finishing and push permission come from the general git skill"
+      }
+    ],
+    "enhances": [],
+    "siblings": [
+      {
+        "target": "sk-git",
+        "weight": 0.5,
+        "context": "HolyArrs Git modes applied next to the generic git workflow"
+      }
+    ],
+    "conflicts_with": [],
+    "prerequisite_for": []
+  },
+  "domains": [
+    "holyarrs",
+    "holyarrs-fork",
+    "git",
+    "fork-mode",
+    "contribute-mode",
+    "preflight",
+    "ignore-check",
+    "private-check",
+    "push-check",
+    "workflow-check",
+    "repo-settings",
+    "upstream-rules",
+    "contribution-check",
+    "text-check",
+    "repin",
+    "playbook",
+    "skill-check"
+  ],
+  "intent_signals": [
+    "HolyArrs fork commit",
+    "HolyArrs contribute mode",
+    "fork or contribute mode",
+    "preflight before commit",
+    "check ignored before push",
+    "check private details before push",
+    "check a push before it runs",
+    "repin the fork to a new release",
+    "take over a fix for HolyArrs",
+    "prepare an issue or pull request text",
+    "check the skill is complete",
+    "try a playbook scenario",
+    "HolyArrs git work",
+    "sk-git-holyarrs",
+    "read the feature catalog of the HolyArrs git skill"
+  ],
+  "derived": {
+    "trigger_phrases": [
+      "sk-git-holyarrs",
+      "holyarrs git skill",
+      "fork mode or contribute mode",
+      "holyarrs preflight",
+      "holyarrs ignore check",
+      "holyarrs private check",
+      "holyarrs push check",
+      "holyarrs git playbook"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "sk-git",
+      "git",
+      "fork-mode",
+      "contribute-mode",
+      "preflight",
+      "private-check",
+      "push-check",
+      "repin",
+      "playbook"
+    ],
+    "intent_signals": [
+      "pick the fork or contribute mode for HolyArrs git work",
+      "run the preflight before a commit on the fork",
+      "check what git ignores before a push",
+      "check commits for private details before a push",
+      "run the gate that prints the push command",
+      "move the fork to a new release with a repin",
+      "carry one fix to HolyArrs on a clean branch",
+      "check and seal a text before the owner posts it",
+      "run the skill tests on stand-in repositories",
+      "check that no recipe, route, test or link is missing",
+      "try a playbook scenario on stand-in repositories"
+    ],
+    "key_files": [
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/README.md",
+      "sk-git--holyarrs/graph-metadata.json",
+      "sk-git--holyarrs/scripts/lib.sh",
+      "sk-git--holyarrs/scripts/mode.sh",
+      "sk-git--holyarrs/scripts/preflight.sh",
+      "sk-git--holyarrs/scripts/check-ignored.sh",
+      "sk-git--holyarrs/scripts/check-private.sh",
+      "sk-git--holyarrs/scripts/push-check.sh",
+      "sk-git--holyarrs/scripts/check-workflows.sh",
+      "sk-git--holyarrs/scripts/check-repo-settings.sh",
+      "sk-git--holyarrs/scripts/check-upstream-rules.sh",
+      "sk-git--holyarrs/scripts/start-contribution.sh",
+      "sk-git--holyarrs/scripts/check-contribution.sh",
+      "sk-git--holyarrs/scripts/check-text.sh",
+      "sk-git--holyarrs/scripts/check-skill.sh",
+      "sk-git--holyarrs/references/mode-fork.md",
+      "sk-git--holyarrs/references/mode-contribute.md",
+      "sk-git--holyarrs/references/recipes/start-work.md",
+      "sk-git--holyarrs/references/recipes/commit.md",
+      "sk-git--holyarrs/references/recipes/push.md",
+      "sk-git--holyarrs/references/recipes/repin.md",
+      "sk-git--holyarrs/references/recipes/check-private.md",
+      "sk-git--holyarrs/references/recipes/take-over-a-fix.md",
+      "sk-git--holyarrs/references/recipes/prepare-issue.md",
+      "sk-git--holyarrs/references/recipes/prepare-pull-request.md",
+      "sk-git--holyarrs/references/recipes/answer-review.md",
+      "sk-git--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-git--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+      "sk-git--holyarrs/tests/lib.sh",
+      "sk-git--holyarrs/tests/run-all.sh",
+      "sk-git--holyarrs/tests/test-check-skill.sh",
+      "sk-git--holyarrs/tests/stand-in-session.sh",
+      "sk-git--holyarrs/leaf-manifest.config.json",
+      "sk-git--holyarrs/benchmark/README.md",
+      "sk-git--holyarrs/benchmark/reports/README.md",
+      "sk-git--holyarrs/changelog/v0.8.0.0.md"
+    ],
+    "source_docs": [
+      "SKILL.md",
+      "README.md",
+      "ROUTER.md"
+    ],
+    "entities": [
+      {
+        "name": "sk-git-holyarrs",
+        "kind": "skill",
+        "path": "sk-git--holyarrs/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README",
+        "kind": "reference",
+        "path": "sk-git--holyarrs/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "mode",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/mode.sh",
+        "source": "derived"
+      },
+      {
+        "name": "preflight",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/preflight.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_ignored",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-ignored.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_private",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-private.sh",
+        "source": "derived"
+      },
+      {
+        "name": "push_check",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/push-check.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_workflows",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-workflows.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_repo_settings",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-repo-settings.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_upstream_rules",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-upstream-rules.sh",
+        "source": "derived"
+      },
+      {
+        "name": "start_contribution",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/start-contribution.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_contribution",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-contribution.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_text",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-text.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check_skill",
+        "kind": "script",
+        "path": "sk-git--holyarrs/scripts/check-skill.sh",
+        "source": "derived"
+      },
+      {
+        "name": "playbook",
+        "kind": "reference",
+        "path": "sk-git--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature_catalog",
+        "kind": "reference",
+        "path": "sk-git--holyarrs/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "run_all",
+        "kind": "test",
+        "path": "sk-git--holyarrs/tests/run-all.sh",
+        "source": "derived"
+      },
+      {
+        "name": "stand_in_session",
+        "kind": "test",
+        "path": "sk-git--holyarrs/tests/stand-in-session.sh",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Git work on the HolyArrs fork picks the fork or contribute mode, checks the repository before work, checks the ignores and the private details before a push, prints the push command for the owner, carries one fix to HolyArrs on a clean branch, and shows every mode in a playbook on stand-in repositories, on top of the general sk-git workflow.",
+    "created_at": "2026-12-30T00:00:00Z",
+    "last_updated_at": "2026-12-30T20:09:09Z",
+    "sanitizer_version": "sanitizeSkillLabel:v2"
+  }
+}

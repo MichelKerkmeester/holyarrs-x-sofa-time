@@ -1,0 +1,24 @@
+# Content patterns for check-private.sh.
+# Format: rule name, a tab, then an awk ERE pattern.
+# Lines that start with # are comments. Empty lines are skipped.
+# Word boundaries use (^|[^0-9A-Za-z.]) and ([^0-9A-Za-z]|$) because
+# awk does not know \b. The trailing boundary allows a dot so a
+# sentence-ending period after an address still matches. Octets allow
+# * for wildcard forms. The email rule filters allowed
+# domains after the pattern matches.
+# No interval expressions with braces are used. They do not work in
+# every awk, so repeated characters are written out.
+home-path	/Users/[^/[:space:]]+
+home-path	(^|[^0-9A-Za-z._-])/home/[^/[:space:]]+
+home-path	C:\\Users\\[^\\[:space:]]+
+home-path	/volume[0-9]+/
+private-address	(^|[^0-9.])10\.[0-9*]+\.[0-9*]+\.[0-9*]+([^0-9]|$)
+private-address	(^|[^0-9.])172\.(1[6-9]|2[0-9]|3[01])\.[0-9*]+\.[0-9*]+([^0-9]|$)
+private-address	(^|[^0-9.])192\.168\.[0-9*]+\.[0-9*]+([^0-9]|$)
+private-address	(^|[^0-9.])100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9*]+\.[0-9*]+([^0-9]|$)
+private-address	(^|[^0-9A-Za-z])fd[0-9a-fA-F][0-9a-fA-F]:[0-9a-fA-F:]+([^0-9A-Za-z]|$)
+private-host	(^|[^0-9A-Za-z-])[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.local([^0-9A-Za-z-]|$)
+private-host	(^|[^0-9A-Za-z-])[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.lan([^0-9A-Za-z-]|$)
+private-host	(^|[^0-9A-Za-z-])[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.home\.arpa([^0-9A-Za-z-]|$)
+private-host	(^|[^0-9A-Za-z-])[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.ts\.net([^0-9A-Za-z-]|$)
+email	[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z][a-zA-Z]+

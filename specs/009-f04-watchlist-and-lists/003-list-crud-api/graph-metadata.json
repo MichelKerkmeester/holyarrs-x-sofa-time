@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/003-list-crud-api",
+  "spec_folder": "009-f04-watchlist-and-lists/003-list-crud-api",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "list crud and sharing api",
+      "my lists routes",
+      "personal list permissions and scopes",
+      "list crud and sharing api plan",
+      "my lists routes technical design",
+      "list crud and sharing api tasks",
+      "my lists routes tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "list crud api implementation summary"
+    ],
+    "key_topics": [
+      "list",
+      "crud",
+      "sharing",
+      "api",
+      "lists",
+      "routes",
+      "personal",
+      "permissions",
+      "scopes",
+      "plan",
+      "technical",
+      "design"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has no personal list routes, so a signed-in person cannot create, list, read, rename, share or delete a Watchlist or personal list",
+    "created_at": "2026-12-29T18:16:18Z",
+    "last_save_at": "2026-12-30T07:00:52.644Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:73e6161263efb011e11cf04623e6fabaa23b31d1c47e575f3d38da158377c30f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b3aca222aa207906892560d90e1a562c1faa9deafe132874f7a2613177118d86",
+      "plan.md": "50298109492d55b1f718d7f79d31adfd97c60c0de3de0f2f8961d989eeb07adb",
+      "tasks.md": "7afeab99dddb209ff44c24c40596ca67b4c05bd2cd006db8b14a2a4eb5c58fe4",
+      "implementation-summary.md": "c60ef5cebbe7f97964eadfb63479f12756019677649f3ef4ea27fb6141901189"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+	"variantpart.title": "The end of an import",
+	"variantpart.subtitle": "Five forms of the done view. Open ?v=A to ?v=E, or ?v=now for the present form.",
+	"variantpart.states": "Other states",
+	"variantpart.stopped": "Stopped",
+	"variantpart.failed": "Failed",
+	"variantpart.undone": "Undone",
+	"variantpart.download": "Chose to download missing titles",
+	"variantpart.undated": "Items without a date",
+	"variantpart.partError": "A part that failed"
+}

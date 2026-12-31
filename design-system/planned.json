@@ -1,0 +1,11 @@
+{
+  "description": "Planned concept parts stay out of the real manifests until their code exists.",
+  "schema": {
+    "id": "kebab-case unique part id",
+    "name": "Human part name",
+    "status": "Always the word planned",
+    "conceptRef": "Path to specs/context/holyarrs/concept/feature-NN.md",
+    "notes": "Short note naming the feature or screen"
+  },
+  "parts": []
+}

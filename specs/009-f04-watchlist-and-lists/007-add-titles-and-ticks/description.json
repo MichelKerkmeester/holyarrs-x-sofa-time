@@ -1,0 +1,18 @@
+{
+  "specFolder": "009-f04-watchlist-and-lists/007-add-titles-and-ticks",
+  "description": "Phase 7: add-titles-and-ticks",
+  "keywords": [
+    "phase",
+    "add-titles-and-ticks"
+  ],
+  "lastUpdated": "2026-12-29T18:16:20.979Z",
+  "specId": "007",
+  "folderSlug": "add-titles-and-ticks",
+  "parentChain": [
+    "fork",
+    "009-f04-watchlist-and-lists"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

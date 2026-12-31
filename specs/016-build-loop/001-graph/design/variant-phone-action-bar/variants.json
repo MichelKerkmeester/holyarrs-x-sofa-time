@@ -1,0 +1,42 @@
+{
+	"id": "phone-action-bar",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Floating dock",
+			"idea": "The bar lifts off the bottom edge as one rounded card with a shadow, inset from the sides, so it reads as an object that belongs to this title and not as a strip of the app.",
+			"from": "Apple Music, Library on a phone: the floating tab bar with the mini player layered above the bottom edge",
+			"parts": ["the hero action button", "the watched, lists and favourite controls", "the app icons and colour tokens"]
+		},
+		{
+			"k": "B",
+			"name": "Labelled deck",
+			"idea": "The bar stays on the bottom edge and grows a second storey: the main action keeps the full width on top whatever its word, and once the page is scrolled the three quiet controls join below with their words under their icons.",
+			"from": "Google TV, movie detail on a phone: Watch now and Download above a row of labelled Watchlist, Watched, Like and Dislike",
+			"parts": ["the hero action button", "the watched, lists and favourite controls with their words", "the app icons and colour tokens"]
+		},
+		{
+			"k": "C",
+			"name": "Poster rail",
+			"idea": "The strip carries the title's poster as a tall rail at its start edge with the main action beside it, and once the page is scrolled the three quiet icons join on their own row under the main, so the art stays and every word keeps one line.",
+			"from": "Apple Music, Library on a phone: the mini player carries the title's artwork beside its controls",
+			"parts": ["the hero action button", "the watched, lists and favourite controls", "the title poster and the app icons"]
+		},
+		{
+			"k": "D",
+			"name": "Main plus More",
+			"idea": "The strip keeps one row forever: the main action stretches and one quiet More button at the end opens the app sheet with the three secondary controls as labelled rows, so the bar never grows and buries as little of the page as possible.",
+			"from": "IMDb, Home on a phone: a small floating bar with only three icons, restraint",
+			"parts": ["the hero action button", "the watched, lists and favourite controls as sheet rows", "the app sheet and icons"]
+		},
+		{
+			"k": "E",
+			"name": "Floating controls",
+			"idea": "There is no bar surface at all: the main action floats at one edge and the three quiet controls float at the other as separate round buttons, with open page between them that still takes presses.",
+			"from": "Peacock, Home on a phone: a floating pill of controls over the artwork, with the page visible around it",
+			"parts": ["the hero action button", "the watched, lists and favourite controls", "the app icons, shadows and colour tokens"]
+		}
+	],
+	"pick": "B",
+	"why": "The main action keeps the full width whatever its word or state, and the three quiet controls say their names in the bar without opening anything, so a person deciding what to do next sees every choice at once."
+}

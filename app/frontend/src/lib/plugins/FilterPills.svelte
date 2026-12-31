@@ -5,7 +5,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 
-	type Opt = { id: string; label: string; icon?: IconName; flag?: string; path?: string; sq?: string; n?: number };
+	type Opt = { id: string; label: string; icon?: IconName; flag?: string; sq?: string; n?: number };
 	type Field = { id: string; label: string; icon?: IconName; few?: number; options: Opt[] };
 	let { fields, picked = $bindable({}), testid }: { fields: Field[]; picked: Record<string, string>; testid: string } = $props();
 
@@ -79,7 +79,7 @@
 	}
 </script>
 
-{#snippet pic(o: Opt)}{#if o.icon}<Icon name={o.icon} size={14} />{:else if o.flag}<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.path}<svg class="path" viewBox="0 0 24 24" aria-hidden="true">{@html o.path}</svg>{:else if o.sq}<span class="sq {o.sq}" aria-hidden="true"></span>{/if}{/snippet}
+{#snippet pic(o: Opt)}{#if o.icon}<Icon name={o.icon} size={14} />{:else if o.flag}<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.sq}<span class="sq {o.sq}" aria-hidden="true"></span>{/if}{/snippet}
 
 <svelte:window onpointerdown={outside} />
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -90,14 +90,14 @@
 		{@const open = openId === f.id}
 		{@const shown = front(f)}
 		{@const rest = f.options.filter((o) => !shown.includes(o))}
-		<div class="pw" class:open class:set={!!cur} class:hp={!!(cur ? cur.icon || cur.flag || cur.path || cur.sq : f.icon)} data-id={f.id}>
+		<div class="pw" class:open class:set={!!cur} class:hp={!!(cur ? cur.icon || cur.flag || cur.sq : f.icon)} data-id={f.id}>
 			<button type="button" class="tab" aria-expanded={open} aria-label="{f.label}: {cur?.label ?? t('plugins.tabAll')}" title={cur ? `${f.label}: ${cur.label}` : f.label} onclick={() => toggle(f.id)} data-testid="{testid}-pill" data-key={f.id}>
 				{#if cur}{@render pic(cur)}<span class="lb">{cur.label}</span>{:else}{#if f.icon}<Icon name={f.icon} size={14} />{/if}<span class="lb">{f.label}</span>{/if}
 			</button>
 			<div class="subwrap" inert={!open}>
 				<div class="subin">
 					{#each [all(), ...shown] as o (o.id)}
-						<button type="button" class="stab" class:on={now === o.id} class:ic={o.icon || o.flag || o.path || o.sq} aria-pressed={now === o.id} title={o.label} onclick={() => choose(f, o.id)}>{@render pic(o)}<span class="sl">{o.label}</span></button>
+						<button type="button" class="stab" class:on={now === o.id} class:ic={o.icon || o.flag || o.sq} aria-pressed={now === o.id} title={o.label} onclick={() => choose(f, o.id)}>{@render pic(o)}<span class="sl">{o.label}</span></button>
 					{/each}
 					{#if rest.length}
 						<button type="button" class="stab more" aria-expanded={moreOpen} aria-haspopup="true" onclick={() => { moreOpen = !moreOpen; moreTerm = ''; }} data-testid="{testid}-more">{t('plugins.languageMore', { n: rest.length })}</button>
@@ -149,7 +149,6 @@
 	.fp[data-lvl="4"] .pw.open .subin { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); }
 	.fp[data-lvl="4"] .pw.open .subin::-webkit-scrollbar { display: none; }
 	.flag { flex: none; width: 18px; height: 12px; border-radius: 2px; }
-	.path { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 	.sq { flex: none; width: 9px; height: 9px; border-radius: 2px; background: #b7b0a2; }
 	.sq.up { background: #2fbf71; } .sq.limited { background: #e0a91b; } .sq.down { background: var(--red, #d22f25); }
 	.pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: grid; gap: 4px; width: 240px; max-width: calc(100vw - 24px); padding: 6px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.2); }

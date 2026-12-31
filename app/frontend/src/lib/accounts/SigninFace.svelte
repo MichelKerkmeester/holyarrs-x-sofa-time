@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { to } from '#lib/core/paths.ts';
 	import type { RecentPerson } from './recent-people.ts';
 
@@ -24,7 +25,7 @@
 				{:else if p.way === 'silo'}
 					<img src={to('/apps/silo.svg')} alt="" />
 				{:else}
-					<svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="4" /><path d="M12 12h9M18 12v3M21 12v2" /></svg>
+					<Icon name="key" size={24} />
 				{/if}
 			</span>
 		{/if}
@@ -36,7 +37,8 @@
 	:global(.light) .face.plus { background: rgb(0 0 0 / 0.05); border-color: rgb(0 0 0 / 0.25); color: rgb(0 0 0 / 0.6); }
 	/* Light badges: a white disc, not a heavy black one. */
 	:global(.light) .badge { background: #fff; box-shadow: 0 0 0 2px #fff; }
-	:global(.light) .badge svg[stroke='#f5f5f7'] { stroke: #1d1d1f; }
+	.badge :global(svg.icon) { color: #f5f5f7; }
+	:global(.light) .badge :global(svg.icon) { color: #1d1d1f; }
 	.face {
 		position: relative;
 		flex: none;

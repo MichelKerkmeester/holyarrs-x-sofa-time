@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "008-f03-up-next/008-up-next-own-marks",
+  "spec_folder": "008-f03-up-next/008-up-next-own-marks",
+  "parent_id": "008-f03-up-next",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "up next own marks",
+      "phase 8 up next own marks",
+      "up next own plays",
+      "up next hidden plays",
+      "up next own marks plan",
+      "up next own plays implementation",
+      "phase 8 up next own marks plan",
+      "up next own marks tasks",
+      "up next own plays tasks",
+      "phase 8 up next own marks tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "next",
+      "own",
+      "marks",
+      "phase",
+      "plays",
+      "hidden",
+      "plan",
+      "implementation",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md"
+    ],
+    "entities": [],
+    "causal_summary": "`WatchedBy` returns at once when `WatchHistoryOn` is false (`app/backend/internal/mediaservers/watchedmine.go:30-34`)",
+    "created_at": "2026-12-29T18:16:14Z",
+    "last_save_at": "2026-12-30T07:00:50.024Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:14f8e20d331deb8d97818e7a4edd46f3075b6a89d7c0329fd12e88a9bb687fc3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fe036e85717d249c04a17b9d78f1f3916bc4006a2ed8e66305d76525c909ebe9",
+      "plan.md": "2ef7b060f9d8ffa0df770c02b6c0525dc920a5807c4c83972b1e12ec880a886b",
+      "tasks.md": "3578664ff7b059e720ae07d4e23ada1d7575d7f41553601c612f71c72573fb68",
+      "implementation-summary.md": "9833c387902ccf0ba3a0ae209f35e9a4ee94d936cb28813fd614376d600b592d"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

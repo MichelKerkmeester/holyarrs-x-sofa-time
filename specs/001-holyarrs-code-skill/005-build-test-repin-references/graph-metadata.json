@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "packet_id": "001-holyarrs-code-skill/005-build-test-repin-references",
+  "spec_folder": "001-holyarrs-code-skill/005-build-test-repin-references",
+  "parent_id": "001-holyarrs-code-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs build and repin references",
+      "holyarrs testing and generated files reference",
+      "holyarrs private surface setup",
+      "holyarrs build and repin references plan",
+      "holyarrs testing reference plan",
+      "holyarrs build and repin references tasks",
+      "holyarrs testing reference tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "build test repin references implementation summary"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "repin",
+      "references",
+      "testing",
+      "files",
+      "reference",
+      "private",
+      "surface",
+      "setup",
+      "plan",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/001-holyarrs-code-skill/001-research-holyarrs-code-skill/research/research.md",
+      "fork/repin.sh",
+      "ROUTER.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/README.md"
+    ],
+    "entities": [],
+    "causal_summary": "Work on the fork has backend and frontend references after the earlier phases but no cited guide for builds, full tests, structure checks, browser tests, generated files or release moves",
+    "created_at": "2026-12-29T17:44:53Z",
+    "last_save_at": "2026-12-30T07:00:15.265Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b3a856619a939d5f549423e29940b5d0dc45403b817a7ba7219a4853e09ba7af",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "13fb504d716674968a4bc375b39cc4673b5dfd54d814783e50215bfffb42b0dd",
+      "plan.md": "c8b3a43ef0e716925e97012fdc89de697471f59dd02b3eb9cf4cdbceb67566ec",
+      "tasks.md": "f89eec75f6c1cb06be0276e42a37842dd4558ce42b1cef4280bbb9f2d7b6b5b1",
+      "implementation-summary.md": "25a9b8289e3ca80d997d57f675213f17235d0268b7d00f17640adb662c7e62fa"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

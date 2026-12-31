@@ -1,0 +1,1 @@
+../../../../../../app/frontend/src/routes/title/[kind]/[tmdb]/+page.svelte

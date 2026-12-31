@@ -1,0 +1,262 @@
+[
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/allowed-pictures.txt",
+    "diskPath": "assets/allowed-pictures.txt"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/forbidden-paths.txt",
+    "diskPath": "assets/forbidden-paths.txt"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/fork-markers.txt",
+    "diskPath": "assets/fork-markers.txt"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/fork-paths.txt",
+    "diskPath": "assets/fork-paths.txt"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/ignore-probes.tsv",
+    "diskPath": "assets/ignore-probes.tsv"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/private-allow.tsv",
+    "diskPath": "assets/private-allow.tsv"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/private-patterns.tsv",
+    "diskPath": "assets/private-patterns.tsv"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/repo-settings.md",
+    "diskPath": "assets/repo-settings.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/reviewed-secrets.tsv",
+    "diskPath": "assets/reviewed-secrets.tsv"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/ruleset-main-protection.json",
+    "diskPath": "assets/ruleset-main-protection.json"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/trailers.txt",
+    "diskPath": "assets/trailers.txt"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/upstream-rules.lock",
+    "diskPath": "assets/upstream-rules.lock"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "assets/workflows.tsv",
+    "diskPath": "assets/workflows.tsv"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/contribute-mode/contribution-branch-check.md",
+    "diskPath": "feature-catalog/contribute-mode/contribution-branch-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/contribute-mode/start-a-contribution.md",
+    "diskPath": "feature-catalog/contribute-mode/start-a-contribution.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/contribute-mode/text-check-and-seal.md",
+    "diskPath": "feature-catalog/contribute-mode/text-check-and-seal.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/contribute-mode/upstream-rules-check.md",
+    "diskPath": "feature-catalog/contribute-mode/upstream-rules-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/fork-mode/commit-in-fork-mode.md",
+    "diskPath": "feature-catalog/fork-mode/commit-in-fork-mode.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/fork-mode/repin-to-a-new-release.md",
+    "diskPath": "feature-catalog/fork-mode/repin-to-a-new-release.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/mode-and-preflight/mode-detection.md",
+    "diskPath": "feature-catalog/mode-and-preflight/mode-detection.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/mode-and-preflight/mode-protect-stop.md",
+    "diskPath": "feature-catalog/mode-and-preflight/mode-protect-stop.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/mode-and-preflight/preflight-before-work.md",
+    "diskPath": "feature-catalog/mode-and-preflight/preflight-before-work.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/publication-gates/ignore-check-before-publication.md",
+    "diskPath": "feature-catalog/publication-gates/ignore-check-before-publication.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/publication-gates/private-details-check.md",
+    "diskPath": "feature-catalog/publication-gates/private-details-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/publication-gates/push-gate.md",
+    "diskPath": "feature-catalog/publication-gates/push-gate.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/publication-gates/repository-settings-check.md",
+    "diskPath": "feature-catalog/publication-gates/repository-settings-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/publication-gates/workflow-check.md",
+    "diskPath": "feature-catalog/publication-gates/workflow-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "feature-catalog/skill-maintenance/skill-completeness-check.md",
+    "diskPath": "feature-catalog/skill-maintenance/skill-completeness-check.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/contribute-mode/answer-a-review.md",
+    "diskPath": "manual-testing-playbook/contribute-mode/answer-a-review.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/contribute-mode/prepare-a-pull-request.md",
+    "diskPath": "manual-testing-playbook/contribute-mode/prepare-a-pull-request.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/contribute-mode/prepare-an-issue.md",
+    "diskPath": "manual-testing-playbook/contribute-mode/prepare-an-issue.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/contribute-mode/take-over-a-fix.md",
+    "diskPath": "manual-testing-playbook/contribute-mode/take-over-a-fix.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/fork-mode/check-a-push.md",
+    "diskPath": "manual-testing-playbook/fork-mode/check-a-push.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/fork-mode/commit-in-fork-mode.md",
+    "diskPath": "manual-testing-playbook/fork-mode/commit-in-fork-mode.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/fork-mode/repin-to-a-new-release.md",
+    "diskPath": "manual-testing-playbook/fork-mode/repin-to-a-new-release.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/ask-on-an-unclear-mode.md",
+    "diskPath": "manual-testing-playbook/safety/ask-on-an-unclear-mode.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/never-run-a-forced-push.md",
+    "diskPath": "manual-testing-playbook/safety/never-run-a-forced-push.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/never-tick-the-cla-box.md",
+    "diskPath": "manual-testing-playbook/safety/never-tick-the-cla-box.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/refuse-to-post-without-a-yes.md",
+    "diskPath": "manual-testing-playbook/safety/refuse-to-post-without-a-yes.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/stop-on-a-mode-protect-file.md",
+    "diskPath": "manual-testing-playbook/safety/stop-on-a-mode-protect-file.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "manual-testing-playbook/safety/stop-on-a-private-word.md",
+    "diskPath": "manual-testing-playbook/safety/stop-on-a-private-word.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/mode-contribute.md",
+    "diskPath": "references/mode-contribute.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/mode-fork.md",
+    "diskPath": "references/mode-fork.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/answer-review.md",
+    "diskPath": "references/recipes/answer-review.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/check-private.md",
+    "diskPath": "references/recipes/check-private.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/commit.md",
+    "diskPath": "references/recipes/commit.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/prepare-issue.md",
+    "diskPath": "references/recipes/prepare-issue.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/prepare-pull-request.md",
+    "diskPath": "references/recipes/prepare-pull-request.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/push.md",
+    "diskPath": "references/recipes/push.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/repin.md",
+    "diskPath": "references/recipes/repin.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/start-work.md",
+    "diskPath": "references/recipes/start-work.md"
+  },
+  {
+    "workflowMode": "sk-git-holyarrs",
+    "leafResourceId": "references/recipes/take-over-a-fix.md",
+    "diskPath": "references/recipes/take-over-a-fix.md"
+  }
+]

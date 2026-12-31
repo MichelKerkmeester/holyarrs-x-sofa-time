@@ -1,0 +1,62 @@
+{
+  "id": "import-check",
+  "variants": [
+    {
+      "k": "A",
+      "name": "One card",
+      "idea": "The whole step is one card. The watchlist question opens right under the watchlist row, and the card ends with what comes in and the one button.",
+      "from": "Hypelist, Importing a website",
+      "parts": [
+        "Button",
+        "Icon",
+        "FileNotes"
+      ]
+    },
+    {
+      "k": "B",
+      "name": "Number tiles",
+      "idea": "Each part is a tile with a large count, and pressing the tile ticks it on or off. Parts the service does not share become one quiet line.",
+      "from": "Spotify, Requesting data",
+      "parts": [
+        "Button",
+        "Icon",
+        "FileNotes"
+      ]
+    },
+    {
+      "k": "C",
+      "name": "Button first",
+      "idea": "One line at the top names what comes in and holds the button. Compact switches and the watchlist question follow.",
+      "from": "Netflix, Transfer a profile",
+      "parts": [
+        "Button",
+        "Icon",
+        "FileNotes"
+      ]
+    },
+    {
+      "k": "D",
+      "name": "Pills",
+      "idea": "Each part is a pill to press on or off, in one narrow centred column, so the whole step is short and quick to scan.",
+      "from": "YouTube Music, Filtering and sorting library",
+      "parts": [
+        "Button",
+        "Icon",
+        "FileNotes"
+      ]
+    },
+    {
+      "k": "E",
+      "name": "Side rail",
+      "idea": "The parts stand in a list on one side. The watchlist question, the summary and the button share one card beside it. On a phone the card follows the list.",
+      "from": "Netflix, Transfer a profile",
+      "parts": [
+        "Button",
+        "Icon",
+        "FileNotes"
+      ]
+    }
+  ],
+  "pick": "A",
+  "why": "Every choice sits where its part is, so nothing needs to be matched up further down, and the step ends in one card with one button."
+}

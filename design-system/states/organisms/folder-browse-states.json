@@ -1,0 +1,320 @@
+{
+  "part": "FolderBrowse",
+  "file": "states/organisms/folder-browse-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "chosen"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, browsing",
+          "kind": "states",
+          "props": {
+            "names": [
+              "Movies"
+            ],
+            "title": "Pick a folder",
+            "hint": "HolyArrs reads the titles inside each folder."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 556,
+                "y": 68,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 948,
+                "y": 68,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder.",
+                "current": "/media/Movies/Science Fiction"
+              },
+              "rect": {
+                "x": 1340,
+                "y": 68,
+                "w": 372,
+                "h": 526
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, browsing",
+          "kind": "states",
+          "props": {
+            "names": [
+              "Movies"
+            ],
+            "title": "Pick a folder",
+            "hint": "HolyArrs reads the titles inside each folder."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 164,
+                "y": 678,
+                "w": 372,
+                "h": 564
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 556,
+                "y": 678,
+                "w": 372,
+                "h": 564
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder.",
+                "current": "/media/Movies/Science Fiction"
+              },
+              "rect": {
+                "x": 948,
+                "y": 678,
+                "w": 372,
+                "h": 564
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, browsing",
+          "kind": "states",
+          "props": {
+            "names": [
+              "Movies"
+            ],
+            "title": "Pick a folder",
+            "hint": "HolyArrs reads the titles inside each folder."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 164,
+                "y": 1326,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 556,
+                "y": 1326,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 948,
+                "y": 1326,
+                "w": 372,
+                "h": 526
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder.",
+                "current": "/media/Movies/Science Fiction"
+              },
+              "rect": {
+                "x": 1340,
+                "y": 1326,
+                "w": 372,
+                "h": 526
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, browsing",
+          "kind": "states",
+          "props": {
+            "names": [
+              "Movies"
+            ],
+            "title": "Pick a folder",
+            "hint": "HolyArrs reads the titles inside each folder."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 164,
+                "y": 1936,
+                "w": 372,
+                "h": 564
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder."
+              },
+              "rect": {
+                "x": 556,
+                "y": 1936,
+                "w": 372,
+                "h": 564
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "names": [
+                  "Movies"
+                ],
+                "title": "Pick a folder",
+                "hint": "HolyArrs reads the titles inside each folder.",
+                "current": "/media/Movies/Science Fiction"
+              },
+              "rect": {
+                "x": 948,
+                "y": 1936,
+                "w": 372,
+                "h": 564
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

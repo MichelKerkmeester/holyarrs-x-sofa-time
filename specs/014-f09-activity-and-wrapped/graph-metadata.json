@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped",
+  "spec_folder": "014-f09-activity-and-wrapped",
+  "parent_id": null,
+  "children_ids": [
+    "014-f09-activity-and-wrapped/001-research-activity-and-wrapped",
+    "014-f09-activity-and-wrapped/002-month-read-api",
+    "014-f09-activity-and-wrapped/003-your-month-screen",
+    "014-f09-activity-and-wrapped/004-wrapped-card",
+    "014-f09-activity-and-wrapped/005-save-and-share-image",
+    "014-f09-activity-and-wrapped/006-stored-month-summaries",
+    "014-f09-activity-and-wrapped/007-year-and-past-cards"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f09 activity and wrapped phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f09",
+      "activity",
+      "wrapped",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-activity-and-wrapped/goal.md",
+      "002-month-read-api/goal.md",
+      "003-your-month-screen/goal.md",
+      "004-wrapped-card/goal.md",
+      "005-save-and-share-image/goal.md",
+      "006-stored-month-summaries/goal.md",
+      "007-year-and-past-cards/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "The watch record is not turned into anything a person can look back on",
+    "created_at": "2026-12-29T17:12:21Z",
+    "last_save_at": "2026-12-30T07:01:32.811Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:4d2f67c003d6f9802c462a2d5d4e1573a2f0668fa5cb5c58d7d96c1514e86e23",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a1e69913640a18765f8511a3fb3ed5e7df94bacadc680120e02a7520cf0f01dc"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

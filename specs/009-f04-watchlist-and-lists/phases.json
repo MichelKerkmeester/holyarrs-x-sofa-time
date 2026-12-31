@@ -1,0 +1,476 @@
+[
+  {
+    "slug": "list-tables-store",
+    "title": "List tables and store",
+    "goal": "The three list tables exist with cleanup on person delete, triggers that link list items to titles and nullable import-run columns on lists and list items for Undo.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_user_lists.sql",
+      "app/backend/internal/core/database/migrate_rules_test.go",
+      "app/backend/tools/structurecheck/allow.go",
+      "app/backend/internal/requests/store_lists.go",
+      "app/backend/internal/requests/store_lists_test.go",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/accounts/delete_person_lists_test.go",
+      "sk-code--holyarrs/references/recipes/add-a-table-and-migration.md"
+    ],
+    "tables": [
+      "user_lists",
+      "user_list_items",
+      "user_list_people"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/fork-migration-series",
+      "006/plays-and-hidden-tables",
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "005/fork-feature-commands"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/... ./app/backend/internal/accounts/... ./app/backend/internal/core/database/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "list-crud-api",
+    "title": "List CRUD and sharing API",
+    "goal": "Signed in people can create, list, read, rename and delete their lists and pick who sees them, the Watchlist is made at the first read, with scopes, part owners and regenerated route snapshots.",
+    "files": [
+      "app/backend/internal/requests/routes_my_lists.go",
+      "app/backend/internal/requests/routes_my_lists_test.go",
+      "app/backend/internal/requests/store_lists.go",
+      "app/backend/internal/requests/store_lists_test.go",
+      "app/backend/internal/accounts/scopes_lists.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "sk-code--holyarrs/references/recipes/add-a-route-and-permission.md",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go",
+      "fork/holyarrs-cli/group.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/lists",
+      "POST /api/v1/my/lists",
+      "GET /api/v1/my/lists/{id}",
+      "PUT /api/v1/my/lists/{id}",
+      "DELETE /api/v1/my/lists/{id}",
+      "PUT /api/v1/my/lists/{id}/sharing"
+    ],
+    "screens": [],
+    "depends_on": [
+      "009/list-tables-store",
+      "006/fork-migration-series"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/... ./app/backend/internal/accounts/... ./app/backend/cmd/holyarrs/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestRouteTableUnchanged)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes|TestEveryRouteHasAPart')"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "list-items-api",
+    "title": "List items and order API",
+    "goal": "Owners and picked viewers can add titles, owners can remove and reorder them, and a title page can read its membership in own and shared lists with the owner named, through the remaining four list routes. An add keeps an import run id only when the run belongs to the person.",
+    "files": [
+      "app/backend/internal/requests/routes_my_lists.go",
+      "app/backend/internal/requests/routes_my_lists_test.go",
+      "app/backend/internal/requests/store_lists.go",
+      "app/backend/internal/requests/store_lists_test.go",
+      "app/backend/internal/accounts/scopes_lists.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "sk-code--holyarrs/references/recipes/add-a-route-and-permission.md",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/cmd_lists.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/group.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/features_test.go",
+      "sk-cli--holyarrs/references/commands.md",
+      "sk-cli--holyarrs/commands/holyarrs/lists.md",
+      "sk-cli--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-cli--holyarrs/feature-catalog/mine/lists.md"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/lists/for-title",
+      "POST /api/v1/my/lists/{id}/items",
+      "DELETE /api/v1/my/lists/{id}/items/{itemId}",
+      "PUT /api/v1/my/lists/{id}/order"
+    ],
+    "screens": [],
+    "depends_on": [
+      "009/list-crud-api"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/... ./app/backend/internal/accounts/... ./app/backend/cmd/holyarrs/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestRouteTableUnchanged)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes|TestEveryRouteHasAPart')"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "list-progress-and-kid",
+    "title": "Progress counts and Kid filter",
+    "goal": "List answers show per viewer watched and total counts and episode progress from own and synced plays, and Kid accounts only see and add titles within their limit.",
+    "files": [
+      "app/backend/internal/requests/lists_progress.go",
+      "app/backend/internal/requests/lists_progress_test.go",
+      "app/backend/internal/requests/routes_my_lists.go",
+      "app/backend/internal/requests/store_lists.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "sk-code--holyarrs/references/recipes/add-a-kid-check.md",
+      "app/backend/internal/mediafiles/store_list_reads.go",
+      "app/backend/internal/mediafiles/store_list_reads_test.go",
+      "fork/holyarrs-cli/cmd_lists.go",
+      "fork/holyarrs-cli/features_test.go",
+      "sk-cli--holyarrs/references/commands.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "009/list-items-api",
+      "006/plays-and-hidden-tables",
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/...)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestRouteTableUnchanged)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "lists-and-list-page",
+    "title": "Lists page and list view",
+    "goal": "The Lists page shows personal lists as rows, the list page shows a header with counts and Not watched first, New list asks a name, Delete asks first and the menu has Lists.",
+    "files": [
+      "app/frontend/src/routes/lists/+page.svelte",
+      "app/frontend/src/routes/lists/+page.ts",
+      "app/frontend/src/routes/lists/[id]/+page.svelte",
+      "app/frontend/src/routes/lists/[id]/+page.ts",
+      "app/frontend/src/lib/requests/personal-lists.ts",
+      "app/frontend/src/lib/requests/personal-lists.test.ts",
+      "app/frontend/src/lib/requests/ListRow.svelte",
+      "app/frontend/src/lib/requests/ListItemsView.svelte",
+      "app/frontend/src/lib/requests/NewListSheet.svelte",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/structure-graph.ts",
+      "app/frontend/src/routes/(frame)/nav.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/frame.json",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "app/tests/requests/personal-lists.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/lists/README.md",
+      "design-system/pages/lists/[id]/README.md",
+      "design-system/pages/lists/screenshots/",
+      "design-system/pages/lists/[id]/screenshots/",
+      "sk-code--holyarrs/references/recipes/frontend/add-a-page.md",
+      "app/frontend/src/routes/(frame)/nav.test.ts",
+      "app/frontend/src/lib/requests/ListHero.svelte",
+      "app/frontend/src/lib/requests/DeleteListSheet.svelte"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Open a list",
+      "Press Delete list"
+    ],
+    "depends_on": [
+      "009/list-progress-and-kid",
+      "008/watch-page-list-view"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=personal-lists)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(go test ./app/backend/internal/core/parts/...)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "add-titles-and-ticks",
+    "title": "Add titles and ticks",
+    "goal": "People can search and add titles on or off the server on an add page, tick a row to save a play with Undo and untick after a question, which ships the smallest useful version.",
+    "files": [
+      "app/frontend/src/lib/requests/ListItemsView.svelte",
+      "app/frontend/src/lib/requests/ListRow.svelte",
+      "app/frontend/src/lib/requests/personal-lists.ts",
+      "app/frontend/src/lib/requests/personal-lists.test.ts",
+      "app/frontend/src/routes/lists/[id]/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/tests/requests/personal-lists.spec.ts",
+      "design-system/pages/lists/[id]/README.md",
+      "design-system/pages/lists/[id]/screenshots/",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "app/frontend/src/lib/requests/AddTitlesView.svelte",
+      "app/frontend/src/routes/lists/[id]/add/+page.svelte",
+      "app/frontend/src/routes/lists/[id]/add/+page.ts",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/lists/[id]/add/"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Tick Arrival",
+      "Press Add titles"
+    ],
+    "depends_on": [
+      "009/lists-and-list-page",
+      "006/personal-plays-api",
+      "006/episode-tick",
+      "006/dates-and-month-api",
+      "006/mark-controls-and-sheets",
+      "006/synced-join-and-dedupe",
+      "006/marks-outside-library"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=personal-lists)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(go test ./app/backend/internal/core/parts/...)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "sharing-order-covers",
+    "title": "Sharing, order and covers",
+    "goal": "People can save the Covers view, share lists with picked active adults, reorder and remove items on an order page and see list covers.",
+    "files": [
+      "app/frontend/src/lib/requests/ListCover.svelte",
+      "app/frontend/src/lib/requests/ListMenu.svelte",
+      "app/frontend/src/lib/requests/ShareSheet.svelte",
+      "app/frontend/src/lib/requests/EditOrder.svelte",
+      "app/frontend/src/lib/requests/ListCard.svelte",
+      "app/frontend/src/lib/requests/ListItemsView.svelte",
+      "app/frontend/src/lib/requests/NewListSheet.svelte",
+      "app/frontend/src/lib/requests/personal-lists.ts",
+      "app/frontend/src/lib/requests/personal-lists.test.ts",
+      "app/frontend/src/routes/lists/+page.svelte",
+      "app/frontend/src/routes/lists/[id]/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/tests/requests/personal-lists.spec.ts",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "design-system/pages/pages.json",
+      "design-system/pages/lists/README.md",
+      "design-system/pages/lists/[id]/README.md",
+      "design-system/pages/lists/screenshots/",
+      "design-system/pages/lists/[id]/screenshots/",
+      "sk-code--holyarrs/references/recipes/frontend/add-a-page.md",
+      "app/backend/internal/requests/routes_my_lists.go",
+      "app/backend/internal/requests/routes_my_lists_test.go",
+      "app/backend/internal/accounts/scopes_lists.go",
+      "app/backend/internal/accounts/scopes_lists_test.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/requests/ListSection.svelte",
+      "app/frontend/src/routes/lists/[id]/order/+page.svelte",
+      "app/frontend/src/routes/lists/[id]/order/+page.ts",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/lists/[id]/order/",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/lists/people"
+    ],
+    "screens": [
+      "Press New list",
+      "Press Edit order",
+      "Press Sharing"
+    ],
+    "depends_on": [
+      "009/add-titles-and-ticks"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/... ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=personal-lists)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(go test ./app/backend/internal/core/parts/...)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "watchlist-read-and-state",
+    "title": "Watchlist read and server state",
+    "goal": "Watchlist reads hide watched titles, return next episode or title count and carry server state for list rows.",
+    "files": [
+      "app/backend/internal/requests/lists_watchlist.go",
+      "app/backend/internal/requests/lists_watchlist_test.go",
+      "app/backend/internal/requests/lists_progress.go",
+      "app/backend/internal/requests/lists_progress_test.go",
+      "app/backend/internal/requests/routes_my_lists.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "sk-code--holyarrs/references/recipes/add-a-route-and-permission.md",
+      "app/backend/internal/mediafiles/store_list_reads.go",
+      "app/backend/internal/mediafiles/store_list_reads_test.go",
+      "design-system/pages/lists/README.md",
+      "design-system/pages/lists/[id]/README.md",
+      "fork/holyarrs-cli/cmd_lists.go",
+      "fork/holyarrs-cli/features_test.go",
+      "sk-cli--holyarrs/references/commands.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "009/lists-and-list-page",
+      "009/list-progress-and-kid"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests/...)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestRouteTableUnchanged)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "watchlist-ui-and-download",
+    "title": "Watchlist UI and download",
+    "goal": "List rows show Download, Request or the server state, one press requests or downloads every missing movie of a list, and empty lists suggest titles from the Watchlist. Before watched movies are sent, the press asks whether to include them.",
+    "files": [
+      "app/frontend/src/lib/requests/ListMenu.svelte",
+      "app/frontend/src/lib/requests/ListItemsView.svelte",
+      "app/frontend/src/lib/requests/personal-lists.ts",
+      "app/frontend/src/lib/requests/personal-lists.test.ts",
+      "app/frontend/src/routes/lists/[id]/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/tests/requests/personal-lists.spec.ts",
+      "design-system/pages/lists/[id]/README.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "app/frontend/src/lib/requests/ListDownload.svelte",
+      "app/frontend/src/lib/requests/AddMovieDialog.svelte",
+      "app/frontend/src/lib/requests/AddShowDialog.svelte",
+      "app/frontend/src/lib/requests/AskMovieDialog.svelte",
+      "app/frontend/src/lib/requests/AskShowDialog.svelte",
+      "app/frontend/src/lib/requests/AddTitlesView.svelte",
+      "app/frontend/src/lib/requests/index.ts",
+      "design-system/pages/lists/[id]/add/README.md",
+      "app/frontend/src/lib/requests/AskAllSheet.svelte",
+      "app/frontend/src/lib/requests/ask-all.ts",
+      "app/frontend/src/lib/requests/ask-all.test.ts"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "The new list opens",
+      "Press the dots on a list"
+    ],
+    "depends_on": [
+      "009/sharing-order-covers",
+      "009/watchlist-read-and-state",
+      "009/add-titles-and-ticks",
+      "007/movie-download-add-sheet"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=personal-lists)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "lists-page-shelves",
+    "title": "Lists page with shelves",
+    "goal": "The Lists page shows the Watchlist as a TV shows shelf and a Movies shelf, a featured personal list with its titles, side cards and Watchlist cover tiles.",
+    "files": [
+      "app/frontend/src/lib/requests/WatchlistShelves.svelte",
+      "app/frontend/src/lib/requests/FeaturedList.svelte",
+      "app/frontend/src/lib/requests/ListCard.svelte",
+      "app/frontend/src/lib/requests/ListItemsView.svelte",
+      "app/frontend/src/lib/requests/personal-lists.ts",
+      "app/frontend/src/lib/requests/personal-lists.test.ts",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/routes/lists/+page.svelte",
+      "app/frontend/src/routes/lists/[id]/+page.ts",
+      "app/frontend/src/routes/lists/[id]/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/tests/requests/personal-lists.spec.ts",
+      "design-system/pages/lists/README.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Your lists as rows",
+      "The same lists as covers"
+    ],
+    "depends_on": [
+      "009/watchlist-ui-and-download",
+      "009/watchlist-read-and-state",
+      "009/sharing-order-covers"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run e2e -- --project=personal-lists)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
+  }
+]

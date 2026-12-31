@@ -1,0 +1,194 @@
+{
+  "part": "PageLoader",
+  "file": "states/organisms/page-loader-states.png",
+  "columns": [
+    "rest",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, page",
+          "kind": "states",
+          "props": {
+            "loading": false,
+            "immediate": true,
+            "status": "Loading library"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 352,
+                "h": 780
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 536,
+                "y": 68,
+                "w": 352,
+                "h": 780
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, page",
+          "kind": "states",
+          "props": {
+            "loading": false,
+            "immediate": true,
+            "status": "Loading library"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 164,
+                "y": 932,
+                "w": 352,
+                "h": 724
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 536,
+                "y": 932,
+                "w": 352,
+                "h": 724
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, page",
+          "kind": "states",
+          "props": {
+            "loading": false,
+            "immediate": true,
+            "status": "Loading library"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1740,
+                "w": 352,
+                "h": 780
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 536,
+                "y": 1740,
+                "w": 352,
+                "h": 780
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, page",
+          "kind": "states",
+          "props": {
+            "loading": false,
+            "immediate": true,
+            "status": "Loading library"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2604,
+                "w": 352,
+                "h": 724
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true,
+                "immediate": true,
+                "status": "Loading library"
+              },
+              "rect": {
+                "x": 536,
+                "y": 2604,
+                "w": 352,
+                "h": 724
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

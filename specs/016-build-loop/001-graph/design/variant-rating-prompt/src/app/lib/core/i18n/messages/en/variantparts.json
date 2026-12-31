@@ -1,0 +1,11 @@
+{
+	"variantparts.rating.main": "The question, no score yet",
+	"variantparts.rating.chosen": "A score chosen",
+	"variantparts.rating.noted": "A finished season, a score and a note",
+	"variantparts.rating.reading": "Reading",
+	"variantparts.rating.readFailed": "A failed read, with Try again",
+	"variantparts.rating.saving": "Saving",
+	"variantparts.rating.saveFailed": "A failed save",
+	"variantparts.rating.note": "Worth the wait.",
+	"variantparts.rating.serverBusy": "The server is busy."
+}

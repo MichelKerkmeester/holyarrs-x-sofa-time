@@ -1,0 +1,104 @@
+// States of the show card variants.
+// The part states open /variant-part?v=X and crop to the data-part box.
+// The page states open /profile/shows?variant=X with the cards in view.
+// The clock stands at 28 December 2026, 12:00 UTC.
+
+const IMG = 'http://127.0.0.1:23799/images/w500';
+const IMG_WIDE = 'http://127.0.0.1:23799/images/w1280';
+const BG = 'http://127.0.0.1:23799/images/w780';
+
+// The same made-up data as the badge moments mockup.
+const coverChoices = [
+	{ kind: 'show', tmdb_id: '800006', name: 'Dark', backdrop: `${BG}/s70523-b.jpg` },
+	{ kind: 'movie', tmdb_id: '900011', name: 'Blade Runner 2049', backdrop: `${BG}/m335984-b.jpg` },
+	{ kind: 'movie', tmdb_id: '900002', name: 'Interstellar', backdrop: `${BG}/m157336-b.jpg` },
+	{ kind: 'show', tmdb_id: '800001', name: 'Severance', backdrop: `${BG}/s95396-b.jpg` },
+	{ kind: 'movie', tmdb_id: '900016', name: 'Dune', backdrop: `${BG}/m438631-b.jpg` }
+];
+const settingsAnswer = { favourites: true, shared_lists: true, totals: false, activity: false, scores: false, cover: { kind: 'show', tmdb_id: '800001' }, cover_url: `${IMG_WIDE}/s95396-b.jpg`, cover_choices: coverChoices };
+
+const totals = { enabled: true, linked: true, movies: 186, shows: 8, episodes: 184, rewatches: 12, minutes: 26880 };
+const profileAnswer = { display_name: 'Maya', username: 'demo.owner', language: '', opens_on: 'home' };
+const stillAnswer = { enabled: true, linked: true, items: [], total: 31, complete: true };
+
+const downloadRow = {
+	id: 1, state: 'downloading', label: 'Downloading', text: '40% done.', progress: 0.4, speed: 1048576,
+	active: true, phase: 'downloading', name: 'Squid.Game.S01.1080p.WEB-DL.H264-LAB', title_id: 22,
+	title: 'Squid Game', year: 2021, version: 'Main', downloader: 'Lab qBittorrent', size: 4000000000,
+	started_at: '2026-12-28T10:00:00Z', updated_at: '2026-12-28T11:55:00Z', can_act: true, kind: 'show',
+	episodes: [
+		{ slot_id: 724, season: 1, episode: 1, label: 'S01E01', name: 'Red Light, Green Light', state: 'downloading' },
+		{ slot_id: 725, season: 1, episode: 2, label: 'S01E02', name: 'Hell', state: 'downloading' }
+	]
+};
+const downloadsAnswer = { downloads: [downloadRow] };
+
+const favouritesAnswer = {
+	favourites: [
+		{ kind: 'show', tmdb_id: '800006', ref: 'tmdb:800006', name: 'Dark', year: 2017, poster: `${IMG}/s70523-p.jpg`, on_server: false, created_at: '2026-12-24T10:00:00Z' },
+		{ kind: 'show', tmdb_id: '800001', ref: 'tmdb:800001', title_id: 5, name: 'Severance', year: 2022, poster: `${IMG}/s95396-p.jpg`, on_server: true, created_at: '2026-12-20T10:00:00Z' },
+		{ kind: 'show', tmdb_id: '800002', ref: 'tmdb:800002', title_id: 6, name: 'Wednesday', year: 2022, poster: `${IMG}/s119051-p.jpg`, on_server: true, created_at: '2026-12-18T10:00:00Z' },
+		{ kind: 'show', tmdb_id: '800041', ref: 'tmdb:800041', title_id: 22, name: 'Squid Game', year: 2021, poster: `${IMG}/s93405-p.jpg`, on_server: true, created_at: '2026-12-15T10:00:00Z' },
+		{ kind: 'show', tmdb_id: '800003', ref: 'tmdb:800003', title_id: 11, name: 'Chernobyl', year: 2019, poster: `${IMG}/s87108-p.jpg`, on_server: true, created_at: '2026-12-10T10:00:00Z' },
+		{ kind: 'movie', tmdb_id: '900011', ref: 'tmdb:900011', name: 'Blade Runner 2049', year: 2017, poster: `${IMG}/m335984-p.jpg`, on_server: false, created_at: '2026-12-24T10:00:00Z' },
+		{ kind: 'movie', tmdb_id: '900002', ref: 'tmdb:900002', title_id: 1, name: 'Interstellar', year: 2014, poster: `${IMG}/m157336-p.jpg`, on_server: true, created_at: '2026-12-22T10:00:00Z' },
+		{ kind: 'movie', tmdb_id: '900016', ref: 'tmdb:900016', title_id: 2, name: 'Dune', year: 2021, poster: `${IMG}/m438631-p.jpg`, on_server: true, created_at: '2026-12-19T10:00:00Z' }
+	]
+};
+
+const severance = { key: 'show:800001', tmdb_id: '800001', ref: 'tmdb:800001', title_id: 5, name: 'Severance', year: 2022, poster: `${IMG}/s95396-p.jpg`, group: 'in_progress', watched: 11, total: 19, left: 8, seasons: 2, next: { season: 2, episode: 3, on_server: true, state: 'available' }, on_server: true, last_watched_at: '2026-12-27T20:00:00Z' };
+const dark = { key: 'show:800006', tmdb_id: '800006', ref: 'tmdb:800006', name: 'Dark', year: 2017, poster: `${IMG}/s70523-p.jpg`, group: 'in_progress', watched: 10, total: 26, left: 16, seasons: 3, next: { season: 2, episode: 1, on_server: false, state: 'missing' }, on_server: false, last_watched_at: '2026-12-22T20:00:00Z' };
+const onlyMurders = { key: 'show:800004', tmdb_id: '800004', ref: 'tmdb:800004', title_id: 12, name: 'Only Murders in the Building', year: 2021, poster: `${IMG}/s48830-p.jpg`, group: 'waiting', watched: 55, total: 55, left: 0, seasons: 6, upcoming: { season: 6, episode: 6, air_day: '2026-12-29' }, on_server: true, last_watched_at: '2026-12-20T20:00:00Z' };
+const pValley = { key: 'show:800005', tmdb_id: '800005', ref: 'tmdb:800005', title_id: 13, name: 'P-Valley', year: 2020, poster: `${IMG}/s19678-p.jpg`, group: 'waiting', watched: 23, total: 23, left: 0, seasons: 3, upcoming: { season: 3, episode: 6, air_day: '2027-01-01' }, on_server: true, last_watched_at: '2026-12-18T20:00:00Z' };
+const lastOfUs = { key: 'show:800008', tmdb_id: '800008', ref: 'tmdb:800008', name: 'The Last of Us', year: 2023, poster: `${IMG}/s100088-p.jpg`, group: 'waiting', watched: 16, total: 16, left: 0, seasons: 2, on_server: false, last_watched_at: '2026-12-16T20:00:00Z' };
+const chernobyl = { key: 'show:800003', tmdb_id: '800003', ref: 'tmdb:800003', title_id: 11, name: 'Chernobyl', year: 2019, poster: `${IMG}/s87108-p.jpg`, group: 'finished', watched: 5, total: 5, left: 0, seasons: 1, on_server: true, last_watched_at: '2026-12-14T20:00:00Z' };
+const andor = { key: 'show:800007', tmdb_id: '800007', ref: 'tmdb:800007', name: 'Andor', year: 2022, poster: `${IMG}/s83867-p.jpg`, group: 'finished', watched: 24, total: 24, left: 0, seasons: 2, on_server: false, last_watched_at: '2026-12-10T20:00:00Z' };
+const homeTown = { key: 'show:870004', tmdb_id: '870004', ref: 'tmdb:870004', name: 'Home Town', year: 2017, poster: `${IMG}/s12135-p.jpg`, group: 'dropped', watched: 40, total: 145, left: 105, seasons: 11, on_server: false, last_watched_at: '2026-11-20T20:00:00Z' };
+
+const showsAnswer = { enabled: true, linked: true, shows: [severance, dark, onlyMurders, pValley, lastOfUs, chernobyl, andor, homeTown] };
+
+const levelAnswer = { enabled: true, level: 8, next: 9, points: 556, percent: 48, rank: 'regular', earned: 23, total: 60, partial: false, reached_on: '2026-12-22T20:00:00Z', badges: [] };
+
+const cleanFrame = {
+	'GET /api/v1/messages': { messages: [], unread: 0 },
+	'GET /api/v1/needs-decision': { items: [], count: 0 },
+	'GET /api/v1/settings/status': { items: [], unset: {}, known: [] }
+};
+
+const base = {
+	'GET /api/v1/my/profile': profileAnswer,
+	'GET /api/v1/my/profile-totals': totals,
+	'GET /api/v1/my/ratings/still?limit=1': stillAnswer,
+	'GET /api/v1/downloads/view?limit=100&rest=0': downloadsAnswer,
+	'GET /api/v1/my/favourites': favouritesAnswer,
+	'GET /api/v1/my/shows': showsAnswer,
+	'GET /api/v1/my/level': levelAnswer,
+	'GET /api/v1/my/profile-settings': settingsAnswer,
+	'POST /api/v1/my/level/check': { news: null },
+	'GET /api/v1/my/level/settings': { enabled: true },
+	...cleanFrame
+};
+
+// Scrolls the shows grid into view on the My TV shows page.
+const toShows = async (page) => {
+	await page.evaluate(() => {
+		const el = document.querySelector('.grid');
+		if (el) el.scrollIntoView({ block: 'start' });
+		else window.scrollTo(0, 0);
+	});
+	await page.waitForTimeout(400);
+};
+
+export default () => ({
+	'part-now': { path: '/variant-part?v=now', answers: base, crop: '[data-part]' },
+	'part-A': { path: '/variant-part?v=A', answers: base, crop: '[data-part]' },
+	'part-B': { path: '/variant-part?v=B', answers: base, crop: '[data-part]' },
+	'part-C': { path: '/variant-part?v=C', answers: base, crop: '[data-part]' },
+	'part-D': { path: '/variant-part?v=D', answers: base, crop: '[data-part]' },
+	'part-E': { path: '/variant-part?v=E', answers: base, crop: '[data-part]' },
+	'page-A': { path: '/profile/shows?variant=A', answers: base, steps: toShows },
+	'page-B': { path: '/profile/shows?variant=B', answers: base, steps: toShows },
+	'page-C': { path: '/profile/shows?variant=C', answers: base, steps: toShows },
+	'page-D': { path: '/profile/shows?variant=D', answers: base, steps: toShows },
+	'page-E': { path: '/profile/shows?variant=E', answers: base, steps: toShows }
+});

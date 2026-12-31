@@ -1,0 +1,202 @@
+[
+ {
+  "id": "S008-01",
+  "topics": [
+   8
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/007-sofa-time-reader/plan.md:74",
+   "fork/holyarrs/app/backend/cmd/holyarrs/httpguard.go:19",
+   "fork/holyarrs/app/backend/cmd/holyarrs/httpguard.go:24"
+  ],
+  "problem": "The running server refuses every API body over 1 MiB before the handler, unless the path is in the ownLimit list. The Sofa Time upload allows 16 MiB, but no phase edits httpguard.go. Any export over 1 MiB gets 413. The handler tests call the handler directly and still pass.",
+  "evidence": "Plan: 'SofaTimeMaxBytes = 16 << 20'. Code: 'const maxBody = 1 << 20' and ownLimit lists only restore, avatar, migrate, theme and hooks paths.",
+  "fix": "007: add cmd/holyarrs/httpguard.go to Files to Change and upstream edits, add the upload path to ownLimit, and add a test through limitBodies with a file over 1 MiB."
+ },
+ {
+  "id": "S008-02",
+  "topics": [
+   8
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/010-optional-download/plan.md:96",
+   "specs/008-f05-import-history/006-full-guided-page/spec.md:137",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:204"
+  ],
+  "problem": "The download option needs a list of missing titles (kind and TMDB id). Nothing supplies it. The run and part answers hold counts only, the ledger stores no titles, 006 shows no titles and the match list holds only ambiguous ones. 010 cannot be built. It also sits on the done view only, while the concept offers 'Download what is missing' as a Watchlist choice on the check step.",
+  "evidence": "010: 'The done view from 006-full-guided-page lists titles that did not come across.' 006: 'DoneUndo.svelte shows per-part imported, skipped, unmatched and failed counts'. Picture import-d2.jpg: 'Starts on the 7 titles that are not on the server.'",
+  "fix": "005 and 004: record the run's Watchlist titles that are not on the server and add a read route (or a field in the run view) with kind, tmdb_id and name. 006 and 010: follow the concept's two Watchlist choices on the check step, or record the owner's decision against it."
+ },
+ {
+  "id": "S008-03",
+  "topics": [
+   8
+  ],
+  "severity": "blocker",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/009-match-chooser/plan.md:117",
+   "specs/008-f05-import-history/009-match-chooser/tasks.md:45",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:214",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:135"
+  ],
+  "problem": "No phase says what makes a title ambiguous or where the candidate TMDB ids come from. 005 resolves by source ids only, counts the rest as unmatched and drops them. No phase calls a title search. The shared ImportData play type has no title name or year, so 009 cannot even fill source_title and source_year. A builder gets a chooser that is always empty, or has to invent the matching.",
+  "evidence": "005: 'Items that still have no TMDB id count as `unmatched`... Phase 9 handles ambiguous matches.' 009: 'For an ambiguous title it writes one import_matches row per part with candidates holding options and pending.' ImportPlayData: 'Kind, TMDBID, TVDBID, IMDBID, Season, Episode, PlayedAt and Plays'.",
+  "fix": "005: add Name and Year to the normalized items. 009: define the rule (no id, then a TMDB search by name and year through metadata; more than one hit is ambiguous, none is unmatched), name the function, and test it."
+ },
+ {
+  "id": "S008-04",
+  "topics": [
+   8,
+   4,
+   6,
+   7
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:144",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:149",
+   "specs/004-f01-watched-history/003-plays-and-hidden-tables/plan.md:140",
+   "specs/006-f03-up-next/008-up-next-own-marks/plan.md:89"
+  ],
+  "problem": "ImportPlays and ImportWatchlistItems are never told to set title_id. Feature 1's link triggers fire only on an UPDATE of titles, so imported rows for titles already in the Library stay NULL (list items until a restart or title event relinks). Up next skips NULL rows, so the concept's 'Up next starts where you left off' fails.",
+  "evidence": "Feature 1: triggers 'after update of state, source_ids or kind'. Up next: 'Null rows are skipped by Up next.' 005: ImportPlays 'inserts new rows keyed by kind, TMDB id or ref, season and episode with import_run_id'.",
+  "fix": "005: both functions resolve title_id at insert (resolvePlayTitle for plays, the same key lookup for list items). Add a test that imports a title already in the Library and reads its title_id."
+ },
+ {
+  "id": "S008-05",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:30",
+   "specs/008-f05-import-history/006-full-guided-page/plan.md:114",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:167"
+  ],
+  "problem": "After leaving the page a person cannot get back to the run. The run id lives only in the URL, and no route lists or returns the person's latest run (ImportRunsForPerson from 004 has no route). Opening Bring in your history again shows the source pick, so progress, results, the match chooser and Undo are lost.",
+  "evidence": "006 resumes only 'On a stored `run` id'. Routes are only POST runs, GET runs/{id} and POST runs/{id}/undo. Concept: 'You can leave the page while it works.'",
+  "fix": "005: add GET /api/v1/my/import/runs (own runs, newest first) with permission, scope, plugin-closed entry. 006: on opening with no query, show the latest run that is not undone."
+ },
+ {
+  "id": "S008-06",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/spec.md:118",
+   "fork/holyarrs/app/backend/cmd/holyarrs/supervise_test.go:136",
+   "fork/holyarrs/app/backend/internal/core/jobs/pools.go:39"
+  ],
+  "problem": "The new job kind history_import gets no pool. TestEveryJobKindHasAPool fails. pools.go is in no file list, and the phase runs cmd/holyarrs tests only with a -run filter, so the phase reports ok and the full suite is red.",
+  "evidence": "Test: 'job kind %s has no pool in internal/jobs/pools.go'. 005 edits main.go and table_import.go only.",
+  "fix": "005: add a \"history_import\": PoolIO row (in pools.go, or an init() in a new file in core/jobs), list it, and run TestEveryJobKindHasAPool."
+ },
+ {
+  "id": "S008-07",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:212",
+   "fork/holyarrs/app/backend/internal/mediaservers/trakt_watch.go:130",
+   "fork/holyarrs/app/backend/internal/mediaservers/trakt_watch.go:145",
+   "specs/008-f05-import-history/002-preview-api/spec.md:131"
+  ],
+  "problem": "Trakt's watched shows can come without seasons. HolyArrs then reads progress per show. The import job does not mention this fallback, so the episodes of those shows are silently not imported, while the preview count from Trakt stats still includes them.",
+  "evidence": "Code: 'if len(w.Seasons) > 0 {...continue}' then 'Trakt.Read(ctx, person, \"/shows/\"+ref+\"/progress/watched?specials=true\"'. 005 readTrakt describes pages only.",
+  "fix": "005: the job does the same per-show progress read (with rate limit handling) for a show without seasons, or asks for an answer form that holds them, with a test."
+ },
+ {
+  "id": "S008-08",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/spec.md:180",
+   "specs/context/holyarrs/concept/feature-05.md:78",
+   "specs/008-f05-import-history/001-research-import-history/research/research.md:149"
+  ],
+  "problem": "Simkl ratings are dropped. The concept asks for new rating reads and its check and done screens show Ratings for Simkl. The synthesis never checked a Simkl rating read, and 005 turns that gap into a permanent 'unavailable' with no phase to close it. This goes against shared decision 29. Preview also marks the part unavailable.",
+  "evidence": "005: 'the Simkl ratings part reports zero and `failed` with a plain unavailable error until a stand-in test confirms a path.' Concept: 'New reads for ratings and lists'. Picture import-d2.jpg 'Found on Simkl ... Ratings 142'.",
+  "fix": "002 and 005: look up Simkl's ratings endpoint in its API documents and read it, tested with a stand-in. If it truly cannot be read, record an owner decision and mark the part skipped, not failed."
+ },
+ {
+  "id": "S008-09",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/006-full-guided-page/plan.md:72",
+   "specs/008-f05-import-history/002-preview-api/plan.md:84",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:204",
+   "specs/008-f05-import-history/006-full-guided-page/plan.md:73",
+   "specs/008-f05-import-history/006-full-guided-page/plan.md:145"
+  ],
+  "problem": "The pages differ from the concept in function. Episodes and movies are one 'plays' part, so they cannot be switched or counted apart (check screen and done screen show both). Missing: the overall percent and the Stop button on the run screen (no cancel route exists), the message when done, and Go to Up next on the done screen.",
+  "evidence": "002: '`plays` counts watched movies and episodes'. Pictures: import-d2.jpg has switches 'Watched episodes' and 'Watched movies'; i-done-d.jpg '1,198 of 1,204 episodes', '184 of 186 movies', 'Go to Up next'; i-run-d.jpg 'Stop', 'you get a message when it is done'.",
+  "fix": "002, 004, 005, 006: split plays into episode and movie counts and switches; add a cancel route and Stop; add the done message and the Up next link. Record any part the owner drops."
+ },
+ {
+  "id": "S008-10",
+  "topics": [
+   8
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/007-sofa-time-reader/plan.md:98",
+   "specs/008-f05-import-history/008-sofa-time-file-picker/spec.md:84",
+   "specs/008-f05-import-history/010-optional-download/plan.md:77"
+  ],
+  "problem": "The watch history switch blocks the Sofa Time file (refused and the choice hidden), although a file reads nothing from a server or another service and own plays show while the switch is off. 010 also refuses a download for this reason. 009 does the same for match choices from a file.",
+  "evidence": "007: '409: owner watch history is off.' Concept: 'Watch history reading is an owner switch ... Then nothing is read for anyone' and 'No other account is needed.'",
+  "fix": "007, 008, 009, 010: apply the switch to Simkl and Trakt reads only."
+ },
+ {
+  "id": "S008-11",
+  "topics": [
+   8,
+   4
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:135",
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:214",
+   "specs/context/decisions/shared-decisions.md:32"
+  ],
+  "problem": "Titles without a TMDB id are dropped although feature 1 keys them by ref. ImportPlays speaks of a 'ref', but ImportPlay has no such field. The TVDB and IMDb fallback uses TitlesBySourceID, which returns a Library title id and not a TMDB id, and the plan does not say how to get from one to the key.",
+  "evidence": "'ImportPlay has fields Kind, TMDBID, TVDBID, IMDBID, Season, Episode, PlayedAt and Plays' against 'Items without a TMDB id or ref count as unmatched'. Shared decision 3: feature 1 answers for shows without TMDB id 'and the others follow it'.",
+  "fix": "005: add Ref to the items and state how a matched Library title gives tmdb_id or ref, the same way feature 1's owner copy does."
+ },
+ {
+  "id": "S008-12",
+  "topics": [
+   8
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/008-f05-import-history/005-confirmed-import-job/plan.md:144",
+   "specs/004-f01-watched-history/003-plays-and-hidden-tables/plan.md:100"
+  ],
+  "problem": "A watched item without a date has no rule. user_plays.watched_at is NOT NULL, and HolyArrs' readers accept Simkl and Trakt rows without a date.",
+  "evidence": "Feature 1: 'watched_at | TEXT NOT NULL'. Code: traktTime returns nil for an unreadable or empty time.",
+  "fix": "005: state the stored value or count such items as failed, with a test."
+ }
+]

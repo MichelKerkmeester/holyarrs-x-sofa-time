@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped/005-save-and-share-image",
+  "spec_folder": "014-f09-activity-and-wrapped/005-save-and-share-image",
+  "parent_id": "014-f09-activity-and-wrapped",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "save and share wrapped image",
+      "wrapped card png download",
+      "share wrapped card image",
+      "phase 5 save and share image",
+      "save and share image plan",
+      "wrapped card png canvas export",
+      "phase 5 save and share image plan",
+      "save and share image tasks",
+      "wrapped card png export checklist",
+      "phase 5 save and share image tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "save",
+      "share",
+      "wrapped",
+      "image",
+      "card",
+      "png",
+      "download",
+      "phase",
+      "plan",
+      "canvas",
+      "export",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The Wrapped card shows a finished month on screen but has no way to save it or send it as an image",
+    "created_at": "2026-12-29T18:16:33Z",
+    "last_save_at": "2026-12-30T07:01:15.477Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5449672e3364b360ee6559357d582e0107fe7c0c885e6512cd74de992a758138",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "03473c344add1bd5686e097c9627cf4640441d52672a31bb39e2be58cfee398d",
+      "plan.md": "52bcce12fff1f0701bd9409bab25f23deecb8e2bff0b6546d54a412f360e46b7",
+      "tasks.md": "e8397d76740e48bc8e1acc7c6b115cfec902de069047394ea2180547c974bd27",
+      "implementation-summary.md": "d22d20dddf851eebee57eac468029253f33d3c3e0bad529370556bc57c6ac65f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

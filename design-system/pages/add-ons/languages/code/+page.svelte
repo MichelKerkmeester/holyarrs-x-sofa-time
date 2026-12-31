@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/add-ons/languages/+page.svelte

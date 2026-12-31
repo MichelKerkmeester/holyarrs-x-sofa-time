@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/006-hide-title",
+  "description": "Phase 6: hide-title",
+  "keywords": [
+    "phase",
+    "hide-title"
+  ],
+  "lastUpdated": "2026-12-29T18:31:07.750Z",
+  "specId": "006",
+  "folderSlug": "hide-title",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

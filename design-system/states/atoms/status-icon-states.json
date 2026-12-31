@@ -1,0 +1,437 @@
+{
+  "part": "StatusIcon",
+  "file": "states/atoms/status-icon-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "pending",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "pending"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "pending"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "upcoming",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "upcoming"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "upcoming"
+              },
+              "rect": {
+                "x": 164,
+                "y": 114,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "searching",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "searching"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "searching"
+              },
+              "rect": {
+                "x": 164,
+                "y": 184,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "downloading"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "downloading"
+              },
+              "rect": {
+                "x": 164,
+                "y": 254,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "importing",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "importing"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "importing"
+              },
+              "rect": {
+                "x": 164,
+                "y": 324,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "processing",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "processing"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "processing"
+              },
+              "rect": {
+                "x": 164,
+                "y": 394,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "ready",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "ready"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "ready"
+              },
+              "rect": {
+                "x": 164,
+                "y": 464,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "failed"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "failed"
+              },
+              "rect": {
+                "x": 164,
+                "y": 534,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "declined",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "declined"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "declined"
+              },
+              "rect": {
+                "x": 164,
+                "y": 604,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "pending",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "pending"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "pending"
+              },
+              "rect": {
+                "x": 164,
+                "y": 716,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "upcoming",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "upcoming"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "upcoming"
+              },
+              "rect": {
+                "x": 164,
+                "y": 786,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "searching",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "searching"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "searching"
+              },
+              "rect": {
+                "x": 164,
+                "y": 856,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "downloading"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "downloading"
+              },
+              "rect": {
+                "x": 164,
+                "y": 926,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "importing",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "importing"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "importing"
+              },
+              "rect": {
+                "x": 164,
+                "y": 996,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "processing",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "processing"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "processing"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1066,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "ready",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "ready"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "ready"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1136,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "failed"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "failed"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1206,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "declined",
+          "kind": "variant",
+          "props": {
+            "size": 20,
+            "status": "declined"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "size": 20,
+                "status": "declined"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1276,
+                "w": 52,
+                "h": 52
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

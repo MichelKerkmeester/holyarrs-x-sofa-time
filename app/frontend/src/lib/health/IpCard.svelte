@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	// The public address HolyArrs and its torrent clients use, to check a VPN. No service can name an address as a VPN's, so it only says when the two are the same.
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -55,7 +56,7 @@
 					{#each view.downloaders as d, i (i)}
 						{@const known = d.ips.length > 0}
 						<div class="sx-row">
-							<span class="sx-ri" class:w={known && d.same} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.3 2.5 13.7 0 16M12 4c-2.5 2.3-2.5 13.7 0 16" /></svg></span>
+							<span class="sx-ri" class:w={known && d.same} aria-hidden="true"><Icon name="globe" size={18} /></span>
 							<div class="sx-tx">
 								<b>{t('health.ip.title')}</b>
 								<small>HolyArrs {ownText} &middot; {d.name} {known ? d.ips.join(', ') : t('health.ip.notReported')}{#if known}{' ('}{d.same ? t('health.ip.sameWord') : t('health.ip.differentWord')}){/if}</small>
@@ -64,7 +65,7 @@
 						</div>
 					{:else}
 						<div class="sx-row">
-							<span class="sx-ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.3 2.5 13.7 0 16M12 4c-2.5 2.3-2.5 13.7 0 16" /></svg></span>
+							<span class="sx-ri" aria-hidden="true"><Icon name="globe" size={18} /></span>
 							<div class="sx-tx"><b>{t('health.ip.title')}</b><small>HolyArrs {ownText}</small></div>
 						</div>
 					{/each}

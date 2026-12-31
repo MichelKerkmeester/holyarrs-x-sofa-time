@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/011-dropped-and-rewatched-shows",
+  "description": "Phase 11: dropped-and-rewatched-shows",
+  "keywords": [
+    "phase",
+    "dropped-and-rewatched-shows"
+  ],
+  "lastUpdated": "2026-12-30T05:23:10.602Z",
+  "specId": "011",
+  "folderSlug": "dropped-and-rewatched-shows",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

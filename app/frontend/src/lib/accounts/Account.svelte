@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -385,14 +386,14 @@
 			<span class="label">{t('accounts.account.username')}</span>
 			<div class="line">
 				<span class="value">{session.s.name}</span>
-				<span class="lock" title={t('accounts.account.usernameTip')} role="img" aria-label={t('accounts.account.usernameLocked')}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+				<span class="lock" title={t('accounts.account.usernameTip')} role="img" aria-label={t('accounts.account.usernameLocked')}><Icon name="lock" size={13} stroke={2} /></span>
 			</div>
 		</div>
 		<div class="box" data-testid="box-role">
 			<span class="label">{t('accounts.account.role')}</span>
 			<div class="line">
 				<span class="value">{roleWord(session.s.role)}</span>
-				<span class="lock" title={t('accounts.account.roleTip')} role="img" aria-label={t('accounts.account.roleLocked')}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+				<span class="lock" title={t('accounts.account.roleTip')} role="img" aria-label={t('accounts.account.roleLocked')}><Icon name="lock" size={13} stroke={2} /></span>
 			</div>
 		</div>
 		<div class="box" data-testid="box-sign-in">

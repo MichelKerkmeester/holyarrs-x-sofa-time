@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "skill-skeleton-and-modes",
+    "title": "Skill skeleton and modes",
+    "goal": "The skill sk-git--holyarrs exists, picks the fork or contribute mode from the remote and the goal, asks when unclear, and its tests run on local bare repositories.",
+    "files": [
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/README.md",
+      "sk-git--holyarrs/graph-metadata.json",
+      "sk-git--holyarrs/changelog/v0.1.0.0.md",
+      "sk-git--holyarrs/scripts/lib.sh",
+      "sk-git--holyarrs/scripts/mode.sh",
+      "sk-git--holyarrs/scripts/preflight.sh",
+      "sk-git--holyarrs/tests/lib.sh",
+      "sk-git--holyarrs/tests/run-all.sh",
+      "sk-git--holyarrs/tests/test-mode.sh",
+      "sk-git--holyarrs/tests/test-preflight.sh",
+      ".skilled/skills/local-sk-git--holyarrs",
+      "specs/.gitignore",
+      "fork/.gitignore",
+      "sk-git--holyarrs/scripts/check-ignored.sh",
+      "sk-git--holyarrs/assets/ignore-probes.tsv",
+      "sk-git--holyarrs/tests/test-check-ignored.sh"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "003/skeleton-and-discovery"
+    ],
+    "tests": [
+      "bash sk-git--holyarrs/tests/run-all.sh",
+      "git status --porcelain -- app docs deploy",
+      "bash sk-git--holyarrs/scripts/check-ignored.sh ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "private-details-check",
+    "title": "Private details check",
+    "goal": "check-private.sh finds secrets, private paths, addresses, names and forbidden files in commits, whole histories and texts, never prints the found value and stops when it cannot check.",
+    "files": [
+      "sk-git--holyarrs/scripts/check-private.sh",
+      "sk-git--holyarrs/assets/private-patterns.tsv",
+      "sk-git--holyarrs/assets/forbidden-paths.txt",
+      "sk-git--holyarrs/assets/private-allow.tsv",
+      "sk-git--holyarrs/references/recipes/check-private.md",
+      "sk-git--holyarrs/tests/test-check-private.sh",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/changelog/v0.2.0.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "004/skill-skeleton-and-modes"
+    ],
+    "tests": [
+      "bash sk-git--holyarrs/tests/test-check-private.sh",
+      "bash sk-git--holyarrs/tests/run-all.sh",
+      "manual: the owner sees one --all run over all our commits"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "fork-mode",
+    "title": "Fork mode",
+    "goal": "In fork mode the skill starts work, makes small signed commits, checks a push and prints its command, carries a repin to a forced push that only the owner runs, and proves that the HolyArrs workflows stay off.",
+    "files": [
+      "sk-git--holyarrs/references/mode-fork.md",
+      "sk-git--holyarrs/references/recipes/start-work.md",
+      "sk-git--holyarrs/references/recipes/commit.md",
+      "sk-git--holyarrs/references/recipes/push.md",
+      "sk-git--holyarrs/references/recipes/repin.md",
+      "sk-git--holyarrs/scripts/push-check.sh",
+      "sk-git--holyarrs/scripts/check-workflows.sh",
+      "sk-git--holyarrs/scripts/check-repo-settings.sh",
+      "sk-git--holyarrs/assets/workflows.tsv",
+      "sk-git--holyarrs/assets/ruleset-main-protection.json",
+      "sk-git--holyarrs/assets/repo-settings.md",
+      "sk-git--holyarrs/tests/standin-gh",
+      "sk-git--holyarrs/tests/test-push-check.sh",
+      "sk-git--holyarrs/tests/test-repin.sh",
+      "sk-git--holyarrs/tests/test-workflows.sh",
+      "sk-git--holyarrs/tests/test-repo-settings.sh",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/changelog/v0.3.0.0.md",
+      "fork/repin.sh"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "004/private-details-check"
+    ],
+    "tests": [
+      "bash sk-git--holyarrs/tests/run-all.sh",
+      "bash sk-git--holyarrs/scripts/check-workflows.sh .",
+      "git status --porcelain -- app docs deploy"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "contribute-mode",
+    "title": "Contribute mode",
+    "goal": "In contribute mode the skill carries one fix to a clean branch from upstream/main, checks it and every text, and posts nothing without a yes for that exact text.",
+    "files": [
+      "sk-git--holyarrs/references/mode-contribute.md",
+      "sk-git--holyarrs/references/recipes/take-over-a-fix.md",
+      "sk-git--holyarrs/references/recipes/prepare-issue.md",
+      "sk-git--holyarrs/references/recipes/prepare-pull-request.md",
+      "sk-git--holyarrs/references/recipes/answer-review.md",
+      "sk-git--holyarrs/scripts/check-upstream-rules.sh",
+      "sk-git--holyarrs/scripts/start-contribution.sh",
+      "sk-git--holyarrs/scripts/check-contribution.sh",
+      "sk-git--holyarrs/scripts/check-text.sh",
+      "sk-git--holyarrs/assets/upstream-rules.lock",
+      "sk-git--holyarrs/assets/fork-markers.txt",
+      "sk-git--holyarrs/assets/fork-paths.txt",
+      "sk-git--holyarrs/assets/trailers.txt",
+      "sk-git--holyarrs/tests/test-upstream-rules.sh",
+      "sk-git--holyarrs/tests/test-take-over.sh",
+      "sk-git--holyarrs/tests/test-check-contribution.sh",
+      "sk-git--holyarrs/tests/test-check-text.sh",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/changelog/v0.4.0.0.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "004/fork-mode"
+    ],
+    "tests": [
+      "bash sk-git--holyarrs/tests/run-all.sh",
+      "git status --porcelain -- app docs deploy"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "playbook-and-final-pass",
+    "title": "Playbook and final pass",
+    "goal": "The playbook covers both modes and the safety stops, the skill check passes, and fork/AGENTS.md sends every Git job to the skill.",
+    "files": [
+      "sk-git--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
+      "sk-git--holyarrs/manual-testing-playbook/fork-mode.md",
+      "sk-git--holyarrs/manual-testing-playbook/contribute-mode.md",
+      "sk-git--holyarrs/manual-testing-playbook/safety.md",
+      "sk-git--holyarrs/scripts/check-skill.sh",
+      "sk-git--holyarrs/tests/test-check-skill.sh",
+      "sk-git--holyarrs/README.md",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/changelog/v0.5.0.0.md",
+      "fork/AGENTS.md",
+      "CLAUDE.md",
+      "AGENTS.override.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "004/contribute-mode",
+      "003/add-fork-rules"
+    ],
+    "tests": [
+      "bash sk-git--holyarrs/tests/run-all.sh",
+      "bash sk-git--holyarrs/scripts/check-skill.sh",
+      "node fork/write-tool-rules.cjs --check",
+      "manual: safety scenarios",
+      "go test -tags structure ./app/backend/tools/structurecheck -run TestCommentHygiene"
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "skill-standard",
+    "title": "Git skill meets the skill standard",
+    "goal": "The Git skill meets the standards for a skill, a feature catalog and a manual testing playbook in every check.",
+    "files": [
+      "sk-git--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-git--holyarrs/feature-catalog/*/*.md",
+      "sk-git--holyarrs/manual-testing-playbook/",
+      "sk-git--holyarrs/leaf-manifest.config.json",
+      "sk-git--holyarrs/leaf-manifest.json",
+      "sk-git--holyarrs/leaf-aliases.json",
+      "sk-git--holyarrs/SKILL.md, ROUTER.md, README.md, graph-metadata.json",
+      "sk-git--holyarrs/references/, assets/, recipes/",
+      "sk-git--holyarrs/benchmark/",
+      "sk-git--holyarrs/changelog/"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "004/playbook-and-final-pass",
+      "003/skill-standard"
+    ],
+    "tests": [
+      "bash fork/check-skills.sh sk-git--holyarrs"
+    ],
+    "size": "medium"
+  }
+]

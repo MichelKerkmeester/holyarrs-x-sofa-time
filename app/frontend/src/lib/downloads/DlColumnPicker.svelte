@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { COL } from './columns.ts';
 	import type { Columns } from './columns-grid.svelte.ts';
@@ -16,7 +17,7 @@
 			{#each cols.layout.order as id (id)}
 				{@const c = COL[id]}
 				<li data-id={id} class:held={cols.held === id} class:off={c.missing}>
-					<button type="button" class="hd" data-handle={id} aria-label={t('downloads.col.move', { label: c.label })} aria-pressed={cols.held === id} aria-describedby="dl-pick-help" disabled={c.missing} onkeydown={(e) => cols.handleKey(e, id)} onpointerdown={(e) => cols.handleDown(e, id)}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="3" r="1.2"/><circle cx="9" cy="3" r="1.2"/><circle cx="5" cy="7" r="1.2"/><circle cx="9" cy="7" r="1.2"/><circle cx="5" cy="11" r="1.2"/><circle cx="9" cy="11" r="1.2"/></g></svg></button>
+					<button type="button" class="hd" data-handle={id} aria-label={t('downloads.col.move', { label: c.label })} aria-pressed={cols.held === id} aria-describedby="dl-pick-help" disabled={c.missing} onkeydown={(e) => cols.handleKey(e, id)} onpointerdown={(e) => cols.handleDown(e, id)}><Icon name="grip" size={14} stroke={2} /></button>
 					<label class="pkl"><input type="checkbox" checked={!c.missing && !cols.layout.hidden.includes(id)} disabled={c.missing} onchange={() => cols.flip(id)} data-testid="dl-pick-{id}" /><span>{c.label}</span>{#if c.missing}<span class="nr">{t('downloads.col.notReported')}</span>{/if}</label>
 				</li>
 			{/each}

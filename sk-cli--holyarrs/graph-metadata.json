@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "skill_id": "sk-cli-holyarrs",
+  "family": "sk-util",
+  "category": "utility",
+  "edges": {
+    "depends_on": [],
+    "enhances": [],
+    "siblings": [
+      {
+        "target": "sk-holyarrs-nas",
+        "weight": 0.5,
+        "context": "Server, container and VPN work stays with the NAS skill"
+      },
+      {
+        "target": "sk-code--holyarrs",
+        "weight": 0.4,
+        "context": "Changes to the program itself belong to the code skill"
+      },
+      {
+        "target": "sk-git--holyarrs",
+        "weight": 0.3,
+        "context": "Git work on this repository belongs to the git skill"
+      }
+    ],
+    "conflicts_with": [],
+    "prerequisite_for": []
+  },
+  "domains": [
+    "holyarrs",
+    "holyarrs-cli",
+    "command-line",
+    "api-key",
+    "server",
+    "status",
+    "find",
+    "add",
+    "ask",
+    "downloads",
+    "calendar",
+    "doctor",
+    "plan",
+    "yes",
+    "dry-run",
+    "care-groups",
+    "exit-codes",
+    "slash-commands"
+  ],
+  "intent_signals": [
+    "use the holyarrs-cli program",
+    "what is downloading on the HolyArrs server",
+    "add a title to the HolyArrs library",
+    "ask for a title on HolyArrs",
+    "show the HolyArrs calendar",
+    "check the health of the HolyArrs server",
+    "call a route of the HolyArrs API",
+    "set up a server with holyarrs-cli",
+    "what does exit code 10 mean",
+    "run a write after the person says yes",
+    "holyarrs cli skill",
+    "sk-cli-holyarrs"
+  ],
+  "derived": {
+    "trigger_phrases": [
+      "sk-cli-holyarrs",
+      "holyarrs cli skill",
+      "holyarrs command line",
+      "holyarrs-cli program",
+      "holyarrs api key",
+      "holyarrs server status"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "holyarrs-cli",
+      "command-line",
+      "api-key",
+      "care-groups",
+      "plan-and-yes",
+      "slash-commands"
+    ],
+    "intent_signals": [
+      "run a read on the HolyArrs server with holyarrs-cli",
+      "show a plan and wait for the yes of the person",
+      "add a title after the person picked one",
+      "list what is downloading right now",
+      "call any route through the general command api",
+      "set up a server without pasting a key into a chat",
+      "understand what each exit code means"
+    ],
+    "key_files": [
+      "sk-cli--holyarrs/SKILL.md",
+      "sk-cli--holyarrs/ROUTER.md",
+      "sk-cli--holyarrs/graph-metadata.json",
+      "sk-cli--holyarrs/leaf-manifest.config.json",
+      "sk-cli--holyarrs/references/README.md",
+      "sk-cli--holyarrs/references/commands.md",
+      "sk-cli--holyarrs/references/general-command.md",
+      "sk-cli--holyarrs/references/care-and-yes.md",
+      "sk-cli--holyarrs/references/errors-and-exit-codes.md",
+      "sk-cli--holyarrs/references/servers-and-keys.md",
+      "sk-cli--holyarrs/references/release-and-features.md",
+      "sk-cli--holyarrs/commands/holyarrs/status.md",
+      "sk-cli--holyarrs/commands/holyarrs/find.md",
+      "sk-cli--holyarrs/commands/holyarrs/add.md",
+      "sk-cli--holyarrs/commands/holyarrs/ask.md",
+      "sk-cli--holyarrs/commands/holyarrs/downloads.md",
+      "sk-cli--holyarrs/commands/holyarrs/calendar.md",
+      "sk-cli--holyarrs/commands/holyarrs/doctor.md",
+      "sk-cli--holyarrs/commands/holyarrs/server.md",
+      "sk-cli--holyarrs/scripts/link.cjs",
+      "sk-cli--holyarrs/scripts/check-names.sh"
+    ],
+    "source_docs": [
+      "SKILL.md",
+      "ROUTER.md"
+    ],
+    "entities": [
+      {
+        "name": "sk-cli-holyarrs",
+        "kind": "skill",
+        "path": "sk-cli--holyarrs/SKILL.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The holyarrs-cli skill teaches an AI one safe way to use the command line program: reads run at once, writes in risky groups print a plan and wait for the yes of the person, the key never enters a chat, and server, container and VPN work stays with the NAS skill.",
+    "created_at": "2026-12-30T00:00:00Z",
+    "last_updated_at": "2026-12-30T00:00:00Z",
+    "sanitizer_version": "sanitizeSkillLabel:v2"
+  }
+}

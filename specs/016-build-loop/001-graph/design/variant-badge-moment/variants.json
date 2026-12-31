@@ -1,0 +1,42 @@
+{
+	"id": "badge-moment",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Name first",
+			"idea": "The badge or rank name stands large beside a small sign, with the day a quiet line under it, so the words carry the moment; best when the news should feel noticed through the name itself.",
+			"from": "Goodreads, the detail of a newly earned achievement on a phone, with the featured icon beside a heading",
+			"parts": ["Sheet", "Button", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "Corner card",
+			"idea": "The message tucks into the bottom corner of a wide screen with a soft dim behind it, and rides up as a bottom sheet on a phone; best when it should stay out of the way of whatever she was watching.",
+			"from": "SoundCloud, the corner notice when liking a playlist on a computer, with Audible's compact badge card over a collection on a phone",
+			"parts": ["Sheet", "Button", "Icon"]
+		},
+		{
+			"k": "C",
+			"name": "Full screen",
+			"idea": "The message takes the whole phone screen with the sign large and the name in the biggest type, and stands as a wide stage on a computer; best when one good thing deserves a pause of its own.",
+			"from": "YouTube, the full-screen congratulation for premium badges on a phone",
+			"parts": ["Sheet", "Button", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "Top bar",
+			"idea": "The news arrives as a dark bar anchored at the top, the sign, the title and the close in one row and both actions inline under the lines; best when it should read like the app talking to her, quiet and brief.",
+			"from": "Fable, the dark pill at the top when blocking a user on a phone, with Deezer's dark bar when liking a song",
+			"parts": ["Sheet", "Button", "Icon", "IconButton"]
+		},
+		{
+			"k": "E",
+			"name": "Ruled rows",
+			"idea": "The news stands as ruled rows the way the badges page keeps them, a small sign at the start and the day small above each name; best when it should feel matter-of-fact, one more line in a record she already knows.",
+			"from": "Apple Music, earned milestones with their date small above their names on a phone",
+			"parts": ["Sheet", "Button", "Icon"]
+		}
+	],
+	"pick": "A",
+	"why": "The name in large type beside a small sign feels noticed without noise, holds all four kinds of news without dropping a fact, and stays the calm dialog the app already knows."
+}

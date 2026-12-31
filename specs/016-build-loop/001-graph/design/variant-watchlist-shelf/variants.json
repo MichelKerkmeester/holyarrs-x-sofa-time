@@ -1,0 +1,42 @@
+{
+	"id": "watchlist-shelf",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Action card first",
+			"idea": "The head stays one calm line with no button in it, and the download or request button opens the poster row as its first card, so the action is seen at once.",
+			"from": "Deezer Home phone (a control carried by the shelf itself) and Spotify Home desktop (one calm line, Show all far right)",
+			"parts": ["PosterCard", "Button", "Menu", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "Shelves in panels",
+			"idea": "Each kind sits in its own bordered panel: title and View all on top, the poster row inside, and the sort, counts and button together in a footer under the row.",
+			"from": "Tubi Home phone (a shelf held in its own panel)",
+			"parts": ["PosterCard", "Button", "Menu", "ListCover", "Icon"]
+		},
+		{
+			"k": "C",
+			"name": "Wide cards",
+			"idea": "No sideways row at all: each kind is a wrapping grid of wide backdrop cards, and every card carries its own state word, name and caption.",
+			"from": "Hulu My stuff desktop and Disney+ Watchlist desktop (rows of wide cards with the next episode under each)",
+			"parts": ["Button", "Menu", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "Compact rows",
+			"idea": "Each kind is a list of quiet rows with a small poster, the name, the caption and the server word beside it, in two columns on desktop and one on phone.",
+			"from": "IMDb Watchlist phone (rows with a small poster, the facts and the state)",
+			"parts": ["Button", "Menu", "ProgressBar", "ListCover", "Icon"]
+		},
+		{
+			"k": "E",
+			"name": "State on the poster",
+			"idea": "Each poster wears its server state as a small pill on the art, and the head keeps the sort and View all on the first line with the counts and the button under it.",
+			"from": "Paramount+ Home desktop (strips riding on posters) and IMDb Home phone (a mark on every poster)",
+			"parts": ["PosterCard", "StatusPill", "ArtPill", "Button", "Menu", "Icon"]
+		}
+	],
+	"pick": "A",
+	"why": "It keeps the poster row people know, calms the head to one line, and puts the download button where it is seen at once, without adding a single box to the page."
+}

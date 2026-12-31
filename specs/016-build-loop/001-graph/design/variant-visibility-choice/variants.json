@@ -1,0 +1,42 @@
+{
+	"id": "visibility-choice",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Check list",
+			"idea": "Read the three rules down one list. A tick at the end marks the one in use. On phones the tick sits above the audience name.",
+			"from": "Apple Music, Following friends, and Audible, Player settings",
+			"parts": ["Icon"]
+		},
+		{
+			"k": "B",
+			"name": "Cards and pills",
+			"idea": "Each profile rule gets a card with a radio button. The four audience choices sit in a row of pills. A tick marks the choice on desktop and a filled pill marks it on phones.",
+			"from": "Untitled UI radio buttons and the current profile cards",
+			"parts": ["Icon"]
+		},
+		{
+			"k": "C",
+			"name": "Rules and menus",
+			"idea": "Compare the three profile rules in full. Below them, each row shows who can see that part of your profile. Open its menu to change it.",
+			"from": "TIDAL, Updating track visibility, and the month screen’s audience menu",
+			"parts": ["Icon", "Menu"]
+		},
+		{
+			"k": "D",
+			"name": "Icon tray",
+			"idea": "The chosen audience sits on a raised tile with a bright icon. Each audience keeps its place across rows, so you can spot a change by looking down a column.",
+			"from": "The current segmented control and the grouped settings in Airbuds Widget",
+			"parts": ["Icon"]
+		},
+		{
+			"k": "E",
+			"name": "Privacy line",
+			"idea": "A fine line connects the three profile choices. It turns vertical on a phone to leave room for every explanation. For individual settings, an underline marks the chosen audience.",
+			"from": "The first draft’s level track and the tabs in SoundCloud settings",
+			"parts": ["Icon"]
+		}
+	],
+	"pick": "C",
+	"why": "You can read what each profile rule means before choosing. Then you can scan who sees your favourites, scores and lists in one column, without reading the same four choices on every row."
+}

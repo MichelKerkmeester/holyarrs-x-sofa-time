@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import '#lib/ui/sections.css';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { page } from '$app/state';
@@ -42,7 +43,7 @@
 		<b class="rv">{plainVersion(r.version)}</b>
 		<small>{[i === 0 && known ? t('updates.releases.newest') : '', r.version === current ? t('updates.releases.yours') : '', r.date ? ago(r.date) : '', notes ? (isOpenAt(r, i) ? '' : (r.lines[0] ?? '')) : (r.lines[0] ?? '')].filter(Boolean).join(' \u00b7 ')}</small>
 	</span>
-	{#if notes}<span class="sx-cv" class:up={isOpenAt(r, i)} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span>{/if}
+	{#if notes}<span class="sx-cv" class:up={isOpenAt(r, i)} aria-hidden="true"><Icon name="chevronDown" size={16} /></span>{/if}
 {/snippet}
 
 <section class="sx-sec" aria-labelledby="s-rel" data-testid="whats-new">

@@ -1,0 +1,42 @@
+{
+	"id": "level-and-badges",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Ring and rows",
+			"idea": "A ring with the percent at its centre heads the level and every badge is a quiet row with its count or date at the far end, better when one glance should say where you stand and what is close.",
+			"from": "Letterboxd, Member stats phone screen: progress as a ring with the number at its centre; Twitch, Achievements desktop screen: open goals as quiet rows with the count at the far end",
+			"parts": ["Button", "Icon", "ProgressBar", "Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "B",
+			"name": "Medal wall",
+			"idea": "The rank sign is minted as one large medal and the collection hangs as a wall of round family medals with the goal and the date small under each name, better when the badges should feel like objects kept on a shelf.",
+			"from": "Apple Music, Milestones phone screens: one milestone given the weight of an object and a large collection with dates small under the names; Audible, Badge collection phone screen: simple monochrome icons and short names carry a whole collection",
+			"parts": ["Button", "Icon", "ProgressBar", "Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "C",
+			"name": "Memory line",
+			"idea": "The day the level was reached leads the card and every earned badge opens with its date in a column at the start, better when the dates should read as memories down the edge of a diary.",
+			"from": "Apple Music, Milestones phone screen: one milestone with its goal and date read calmly beneath it",
+			"parts": ["Button", "Icon", "ProgressBar", "Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "D",
+			"name": "Name and paths",
+			"idea": "The rank name stands large with the level number small above it, every badge row carries its family icon, and the all-60 view draws each family as a path of steps, better when the names and the way forward should carry the page.",
+			"from": "Audible, Listening level phone screen: the rank name large with the number small; Twitch, Achievements desktop screen: open goals as steps on a path",
+			"parts": ["Button", "Icon", "ProgressBar", "Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "E",
+			"name": "Plain words",
+			"idea": "Words carry everything: the percent sentence takes the strong line, the sign stays small, and no badge wears an icon, better when the page should read as plain sentences rather than a grid.",
+			"from": "Goodreads, Achievement detail phone screen: a badge almost earned shown as 2 of 3 with plain words, close rather than failed",
+			"parts": ["Button", "Icon", "ProgressBar", "Skeleton", "LoadError", "EmptyState"]
+		}
+	],
+	"pick": "A",
+	"why": "It shows where you stand and what is close in one glance, keeps every name readable, and stays quiet beside the other profile cards."
+}

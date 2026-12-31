@@ -1,0 +1,835 @@
+{
+  "part": "ActionButton",
+  "file": "states/atoms/action-button-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "pressed",
+    "focused",
+    "disabled",
+    "busy",
+    "chosen"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "below",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "above-start",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "above-start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "above-start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 186,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 352,
+                "w": 124,
+                "h": 124
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below",
+                "pressed": true
+              },
+              "rect": {
+                "x": 308,
+                "y": 352,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round, tip",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 518,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 372,
+                "y": 518,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 580,
+                "y": 518,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 788,
+                "y": 518,
+                "w": 188,
+                "h": 188
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, pill",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "pill": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 748,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "disabled": true
+              },
+              "rect": {
+                "x": 424,
+                "y": 748,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "busy": true
+              },
+              "rect": {
+                "x": 684,
+                "y": 748,
+                "w": 240,
+                "h": 124
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "below",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 932,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "above-start",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "above-start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "above-start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1074,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1240,
+                "w": 124,
+                "h": 124
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below",
+                "pressed": true
+              },
+              "rect": {
+                "x": 308,
+                "y": 1240,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round, tip",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1406,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 372,
+                "y": 1406,
+                "w": 188,
+                "h": 188
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, pill",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "pill": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1636,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "disabled": true
+              },
+              "rect": {
+                "x": 424,
+                "y": 1636,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "busy": true
+              },
+              "rect": {
+                "x": 684,
+                "y": 1636,
+                "w": 240,
+                "h": 124
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "below",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1820,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "above-start",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "above-start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "above-start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1962,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2128,
+                "w": 124,
+                "h": 124
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below",
+                "pressed": true
+              },
+              "rect": {
+                "x": 308,
+                "y": 2128,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round, tip",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2294,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 372,
+                "y": 2294,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 580,
+                "y": 2294,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 788,
+                "y": 2294,
+                "w": 188,
+                "h": 188
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, pill",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "pill": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 2524,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "disabled": true
+              },
+              "rect": {
+                "x": 424,
+                "y": 2524,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "busy": true
+              },
+              "rect": {
+                "x": 684,
+                "y": 2524,
+                "w": 240,
+                "h": 124
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "below",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2708,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "above-start",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "above-start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "above-start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2850,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3016,
+                "w": 124,
+                "h": 124
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below",
+                "pressed": true
+              },
+              "rect": {
+                "x": 308,
+                "y": 3016,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, round, tip",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "tipAt": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3182,
+                "w": 188,
+                "h": 188
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "tipAt": "below"
+              },
+              "rect": {
+                "x": 372,
+                "y": 3182,
+                "w": 188,
+                "h": 188
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, pill",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add to library",
+            "pill": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 3412,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "disabled": true
+              },
+              "rect": {
+                "x": 424,
+                "y": 3412,
+                "w": 240,
+                "h": 124
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "icon": "plus",
+                "label": "Add to library",
+                "pill": true,
+                "busy": true
+              },
+              "rect": {
+                "x": 684,
+                "y": 3412,
+                "w": 240,
+                "h": 124
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

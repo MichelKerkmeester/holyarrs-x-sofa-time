@@ -1,0 +1,51 @@
+I refined phases 003 to 014. I reviewed 002 and found nothing that needed changing. All thirteen pass `validate.sh --strict` with 0 errors and 0 warnings. Nothing was built or run.
+
+**Most important improvements per phase**
+
+| Phase | Improvement |
+|---|---|
+| 003 Settings screen | Every control's behaviour, failure and layout is written down, including reload after a change in another tab. The Lists sheet now has the missing "All lists, at most" picker. |
+| 004 Same-server profiles | Says what each profile block holds, what is left to later phases, and reuses the existing download and request dialogs. |
+| 005 Maker pages | Exact rules for matching a maker to plugins and themes, all page states, and which links only the owner sees. |
+| 006 Hide title | One wording everywhere, Undo, hiding a whole show, and hidden keys read once per request. |
+| 007 Follow and privacy | Every button and sheet is specified. There is now a Blocked section with Unblock. |
+| 008 Following feed | Order and paging never expose play time, and every state has its words. |
+| 009 Recommend | Sheet, states, limit of 20 and received rows are fully described. |
+| 010 Hosted copy | The preview answer now lists unfinished sends, so a failed publish can be shown. |
+| 011 Public lists | List page states and words, using one shared download component. |
+| 012 Preview | Publish states and words. |
+| 013 Find people | Order, search, states and layout. |
+| 014 Follow details | What each press does. |
+
+**Mistakes repaired**
+- There was no way to unblock someone on screen (007).
+- There was no control to set the Lists part that the per-list limits depend on (003).
+- The settings controls would have kept showing a choice the server had rejected (003).
+- Calendar has two places that read follower names, and the plans filtered only one (004, 006).
+- Several plans passed an empty time zone to the play reader, which would crash it (007, 009, 013).
+- "Both love" meant two different things (004 and 013).
+- A Kid error code did not match phase 002 (009, 010).
+- The number of profile entries contradicted itself (004).
+
+**Ideas for the owner**
+1. Split 011, 013 and 014 so that list pages, Find people and follow details on your own server don't wait for the blocked online-service phases.
+2. Tell people at upgrade that follower names disappear from Calendar until each person opens that setting.
+3. Notify people of follow requests and recommendations. Today there is at most a count they have to go and find.
+4. Add a page listing hidden titles, so they can be reviewed and shown again in one place.
+5. Let people dismiss a recommendation they received.
+
+**For other topics**
+- **Play reader (topic 004):** it cannot filter by title, and merged episodes don't say whether they were imported. Each title page view therefore reads every followed person's full history.
+- **Play reader time zone (topic 004):** say what an empty time zone means, or reject it.
+- **Download component (topic 007):** export `ListDownload` from `lib/requests/index.ts`.
+
+**Choices I made that you may want to change**
+- A declined follow request shows a disabled "Requested", so the person is not told.
+- "Watching now" covers the last 30 days.
+- A plugin gets a "Made by" card only when it has one developer.
+
+**Not checked**
+- Features that other topics provide exist only as specs, so I could not verify them in code.
+- I did not deeply re-review the online-service contract in 010, 012 and 013.
+- I did not read every task or research file in full, or view every mockup.
+- Git does not track `specs/` here (a global ignore rule covers it), so `git status` will not show these edits. The modified `AGENTS.md` is not my change.

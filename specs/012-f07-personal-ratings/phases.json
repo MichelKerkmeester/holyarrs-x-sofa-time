@@ -1,0 +1,267 @@
+[
+  {
+    "slug": "ratings-table-store",
+    "title": "Ratings table and store",
+    "goal": "The fork migration series adds user_ratings, its store keeps one private score per person, title and season, person deletion clears it, and exported helpers serve imports and public profiles.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_user_ratings.sql",
+      "app/backend/internal/requests/store_ratings.go",
+      "app/backend/internal/requests/store_ratings_test.go",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/accounts/delete_person_test.go",
+      "app/backend/tools/structurecheck/allow.go"
+    ],
+    "tables": [
+      "user_ratings"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "006/fork-migration-series",
+      "005/fork-feature-commands"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests ./app/backend/internal/accounts ./app/backend/internal/core/database)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "ratings-api",
+    "title": "Own ratings API",
+    "goal": "A signed-in person can read their own rating history, read one title's rows, save a score and delete one row, while Kids see and change only titles they may see, and an Undo can put a score back with its import run.",
+    "files": [
+      "app/backend/internal/requests/ratings.go",
+      "app/backend/internal/requests/routes_ratings.go",
+      "app/backend/internal/requests/routes_ratings_test.go",
+      "app/backend/cmd/holyarrs/ratings_wiring.go",
+      "app/backend/cmd/holyarrs/router.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/internal/accounts/scopes_ratings.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/cmd_rate.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/group.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/features_test.go",
+      "sk-cli--holyarrs/references/commands.md",
+      "sk-cli--holyarrs/commands/holyarrs/rate.md",
+      "sk-cli--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-cli--holyarrs/feature-catalog/mine/scores.md"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/ratings",
+      "GET /api/v1/my/ratings/{kind}/{tmdb_id}",
+      "PUT /api/v1/my/ratings/{kind}/{tmdb_id}",
+      "DELETE /api/v1/my/ratings/{kind}/{tmdb_id}"
+    ],
+    "screens": [],
+    "depends_on": [
+      "012/ratings-table-store",
+      "006/fork-migration-series"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests ./app/backend/internal/accounts ./app/backend/cmd/holyarrs)",
+      "(go test ./app/backend/internal/requests -run TestRatingImportRun -v)",
+      "(go test ./app/backend/internal/accounts -run 'TestEveryGETHasAnExplicitScope|TestEveryRouteMappedOrClosedForPlugins|TestEveryRouteChecksItsScope')",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestEveryRouteHasAPart|TestEveryRouteHasAPermission')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "score-tile-and-sheet",
+    "title": "Your score tile and rating sheet",
+    "goal": "Your score sits first in the title page score row, opens a bottom sheet on a phone or a small dialog on desktop, and saves or clears a score out of 10 with an optional note even when no other score exists.",
+    "files": [
+      "app/frontend/src/lib/requests/ratings.ts",
+      "app/frontend/src/lib/requests/ratings.svelte.ts",
+      "app/frontend/src/lib/requests/YourScore.svelte",
+      "app/frontend/src/lib/requests/RatingSheet.svelte",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/routes/title/[kind]/[tmdb]/+page.svelte",
+      "app/frontend/src/routes/library/[id]/LibraryTitlePage.svelte",
+      "app/frontend/src/routes/library/[id]/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/frontend/src/lib/requests/ratings.test.ts",
+      "app/tests/requests/ratings.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "design-system/pages/title/[kind]/[tmdb]/README.md",
+      "design-system/pages/title/[kind]/[tmdb]/screenshots/*.png",
+      "design-system/pictures.json",
+      "design-system/guides/controls.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-state.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/r-after-d.jpg",
+      "shots/r-after-p.jpg"
+    ],
+    "depends_on": [
+      "012/ratings-api",
+      "001/frontend-recipes",
+      "002/page-docs-main",
+      "007/download-labels-check-releases"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=ratings)",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestFileSizeCap)",
+      "(node design-system/scripts/check.mjs)",
+      "(rg -q '^name: sk-code-holyarrs$' sk-code--holyarrs/SKILL.md && rg -Fq '(./ROUTER.md)' sk-code--holyarrs/SKILL.md && echo ok)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "still-to-rate",
+    "title": "Still to rate endpoint and page",
+    "goal": "A signed-in person sees watched movies and finished show seasons with no own score at /profile/ratings, newest first, scores one with a single press, opens their rating history, and watch history off or unlinked shows clear empty states.",
+    "files": [
+      "app/backend/internal/requests/ratings.go",
+      "app/backend/internal/requests/routes_ratings.go",
+      "app/backend/internal/requests/still_to_rate_test.go",
+      "app/backend/cmd/holyarrs/ratings_wiring.go",
+      "app/backend/internal/accounts/scopes_ratings.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/frontend/src/lib/requests/StillToRateList.svelte",
+      "app/frontend/src/lib/requests/RatingHistory.svelte",
+      "app/frontend/src/lib/requests/RatingSheet.svelte",
+      "app/frontend/src/lib/requests/ratings.ts",
+      "app/frontend/src/lib/requests/ratings.svelte.ts",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/routes/profile/ratings/+page.svelte",
+      "app/frontend/src/structure-graph.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/frontend/src/lib/requests/still-to-rate.test.ts",
+      "app/tests/requests/still-to-rate.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/profile/ratings/README.md",
+      "design-system/pages/profile/ratings/screenshots/*.png",
+      "design-system/pictures.json",
+      "design-system/guides/routes.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-a-page.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/features_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "GET /api/v1/my/ratings/still"
+    ],
+    "screens": [
+      "shots/r-todo-d.jpg",
+      "shots/r-todo-p.jpg"
+    ],
+    "depends_on": [
+      "012/ratings-api",
+      "012/score-tile-and-sheet",
+      "006/synced-join-and-dedupe",
+      "001/frontend-recipes",
+      "002/page-docs-main"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/requests ./app/backend/internal/accounts ./app/backend/cmd/holyarrs -run 'Still|Rating|OpenAPI|Part|Permission')",
+      "(go test ./app/backend/internal/accounts -run 'TestEveryGETHasAnExplicitScope|TestEveryRouteMappedOrClosedForPlugins|TestEveryRouteChecksItsScope')",
+      "(go test ./app/backend/internal/core/parts -run TestEveryScreenHasAPart)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=ratings)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "(rg -q '^name: sk-code-holyarrs$' sk-code--holyarrs/SKILL.md && rg -Fq '(./ROUTER.md)' sk-code--holyarrs/SKILL.md && echo ok)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "rating-prompt",
+    "title": "Score question after a tick and at the next visit",
+    "goal": "One score question comes right after the tick of a movie or of the last aired episode of a finished season, also without a linked account, and at the next title page visit after playback elsewhere, as a dialog on desktop and a bottom sheet on phone, asked once per person. Each person can turn the question off in their settings.",
+    "files": [
+      "app/frontend/src/lib/requests/RatingQuestionHost.svelte",
+      "app/frontend/src/lib/requests/rating-question.ts",
+      "app/frontend/src/lib/requests/rating-question.test.ts",
+      "app/frontend/src/routes/+layout.svelte",
+      "app/frontend/src/lib/requests/RatingPrompt.svelte",
+      "app/frontend/src/lib/requests/RatingSheet.svelte",
+      "app/frontend/src/lib/requests/ratings.ts",
+      "app/frontend/src/lib/requests/ratings.svelte.ts",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/routes/title/[kind]/[tmdb]/+page.svelte",
+      "app/frontend/src/routes/library/[id]/LibraryTitlePage.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/requests.json",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_ratings_test.go",
+      "app/frontend/src/lib/requests/rating-prompt.test.ts",
+      "app/tests/requests/rating-prompt.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "design-system/pages/title/[kind]/[tmdb]/README.md",
+      "design-system/pages/title/[kind]/[tmdb]/screenshots/*.png",
+      "design-system/pictures.json",
+      "design-system/guides/controls.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-state.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/lib/accounts/Account.svelte",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/accounts.json",
+      "design-system/pages/settings/home-explore/README.md",
+      "design-system/pages/settings/home-explore/screenshots/*.png"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "shots/r-ask-d.jpg",
+      "shots/r-ask-p.jpg"
+    ],
+    "depends_on": [
+      "012/score-tile-and-sheet",
+      "012/still-to-rate",
+      "006/episode-tick",
+      "006/mark-controls-and-sheets",
+      "006/synced-join-and-dedupe",
+      "001/frontend-recipes",
+      "002/page-docs-main",
+      "007/download-labels-check-releases"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/accounts -run 'View|Rating')",
+      "(go test -tags structure ./app/backend/tools/structurecheck -run TestFileSizeCap)",
+      "(npm --prefix app/frontend run build)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=ratings)",
+      "(node design-system/scripts/check.mjs)",
+      "(rg -q '^name: sk-code-holyarrs$' sk-code--holyarrs/SKILL.md && rg -Fq '(./ROUTER.md)' sk-code--holyarrs/SKILL.md && echo ok)"
+    ],
+    "size": "large"
+  }
+]

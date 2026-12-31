@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/007-download-ask-and-panel",
+  "description": "Phase 7: download-ask-and-panel",
+  "keywords": [
+    "phase",
+    "download-ask-and-panel"
+  ],
+  "lastUpdated": "2026-12-29T18:16:14.579Z",
+  "specId": "007",
+  "folderSlug": "download-ask-and-panel",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

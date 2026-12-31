@@ -1,0 +1,236 @@
+{
+  "part": "SettingPick",
+  "file": "states/molecules/setting-pick-states.png",
+  "columns": [
+    "rest",
+    "hover"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, pick",
+          "kind": "states",
+          "props": {
+            "label": "Quality",
+            "text": "Auto",
+            "items": [
+              {
+                "label": "Auto"
+              },
+              {
+                "label": "High"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 182,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 366,
+                "y": 68,
+                "w": 182,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, pick",
+          "kind": "states",
+          "props": {
+            "label": "Quality",
+            "text": "Auto",
+            "items": [
+              {
+                "label": "Auto"
+              },
+              {
+                "label": "High"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 220,
+                "w": 182,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, pick",
+          "kind": "states",
+          "props": {
+            "label": "Quality",
+            "text": "Auto",
+            "items": [
+              {
+                "label": "Auto"
+              },
+              {
+                "label": "High"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 380,
+                "w": 182,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 366,
+                "y": 380,
+                "w": 182,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, pick",
+          "kind": "states",
+          "props": {
+            "label": "Quality",
+            "text": "Auto",
+            "items": [
+              {
+                "label": "Auto"
+              },
+              {
+                "label": "High"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Quality",
+                "text": "Auto",
+                "items": [
+                  {
+                    "label": "Auto"
+                  },
+                  {
+                    "label": "High"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 532,
+                "w": 182,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

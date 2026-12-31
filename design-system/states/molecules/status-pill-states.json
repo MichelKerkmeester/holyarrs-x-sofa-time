@@ -1,0 +1,541 @@
+{
+  "part": "StatusPill",
+  "file": "states/molecules/status-pill-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "in_library",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 146,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "on": "surface",
+            "percent": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "on": "surface",
+                "percent": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 119,
+                "w": 167,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 194,
+                "w": 109,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "requested",
+          "kind": "variant",
+          "props": {
+            "kind": "requested",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "requested",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 269,
+                "w": 109,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "kind": "variant",
+          "props": {
+            "kind": "approved",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "approved",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 344,
+                "w": 127,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "turned_down",
+          "kind": "variant",
+          "props": {
+            "kind": "turned_down",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "turned_down",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 419,
+                "w": 116,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 494,
+                "w": 100,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "coming_soon",
+          "kind": "variant",
+          "props": {
+            "kind": "coming_soon",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "coming_soon",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 569,
+                "w": 139,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "on art",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "art"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "art"
+              },
+              "rect": {
+                "x": 164,
+                "y": 644,
+                "w": 199,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "on art, downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "on": "art",
+            "percent": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "on": "art",
+                "percent": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 769,
+                "w": 220,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "compact",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "surface",
+            "compact": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "surface",
+                "compact": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 894,
+                "w": 146,
+                "h": 57
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "in_library",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1011,
+                "w": 146,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "on": "surface",
+            "percent": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "on": "surface",
+                "percent": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 1086,
+                "w": 167,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1161,
+                "w": 109,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "requested",
+          "kind": "variant",
+          "props": {
+            "kind": "requested",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "requested",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1236,
+                "w": 109,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "kind": "variant",
+          "props": {
+            "kind": "approved",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "approved",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1311,
+                "w": 127,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "turned_down",
+          "kind": "variant",
+          "props": {
+            "kind": "turned_down",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "turned_down",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1386,
+                "w": 116,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1461,
+                "w": 100,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "coming_soon",
+          "kind": "variant",
+          "props": {
+            "kind": "coming_soon",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "coming_soon",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1536,
+                "w": 139,
+                "h": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "on art",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "art"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "art"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1611,
+                "w": 199,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "on art, downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "on": "art",
+            "percent": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "on": "art",
+                "percent": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 1736,
+                "w": 220,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "compact",
+          "kind": "variant",
+          "props": {
+            "kind": "in_library",
+            "on": "surface",
+            "compact": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "in_library",
+                "on": "surface",
+                "compact": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1861,
+                "w": 146,
+                "h": 57
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

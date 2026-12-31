@@ -1,0 +1,18 @@
+{
+  "specFolder": "003-fork-agents-file/004-add-fork-rules",
+  "description": "Phase 4: add-fork-rules",
+  "keywords": [
+    "phase",
+    "add-fork-rules"
+  ],
+  "lastUpdated": "2026-12-29T17:44:17.357Z",
+  "specId": "004",
+  "folderSlug": "add-fork-rules",
+  "parentChain": [
+    "fork",
+    "003-fork-agents-file"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

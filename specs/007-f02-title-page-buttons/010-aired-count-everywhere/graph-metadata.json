@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/010-aired-count-everywhere",
+  "spec_folder": "007-f02-title-page-buttons/010-aired-count-everywhere",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "aired count everywhere",
+      "phase 10 aired count everywhere",
+      "aired count everywhere plan",
+      "aired count everywhere tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "aired count everywhere implementation summary"
+    ],
+    "key_topics": [
+      "aired",
+      "count",
+      "everywhere",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "A Library card writes `have/all`, where `all` is every listed episode, also the ones that have not aired",
+    "created_at": "2026-12-30T05:23:07Z",
+    "last_save_at": "2026-12-30T07:00:44.948Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:010b493a5803f9ea7aa7f5ce19f8f98e1d89a0fd789761b14d1667b2442ab5b8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "69ce6c5f08cb002234d3f4b2d30a8a3795f48773f1beb6d5c9d80b18ae99725d",
+      "plan.md": "68f839653238108e92eeb296e086870f8df847178fd7abe88c869a7312033ba6",
+      "tasks.md": "01de124e33e1204c7731337bca3f372c1a8b7ef749cd5fed59fe8b9e7535618a",
+      "implementation-summary.md": "92895e41b2decdf49cdf77e296a8e971c3ed90b2703d3f1951000559a47cfdf9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

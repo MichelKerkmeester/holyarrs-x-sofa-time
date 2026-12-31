@@ -1,0 +1,1 @@
+../../../../../../app/frontend/src/routes/music/artist/[mbid]/+page.svelte

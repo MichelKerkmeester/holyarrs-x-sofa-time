@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/004-score-tile-and-sheet",
+  "spec_folder": "012-f07-personal-ratings/004-score-tile-and-sheet",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "your score tile",
+      "rating sheet",
+      "rate a title",
+      "personal score on title page",
+      "your score tile plan",
+      "rating sheet plan",
+      "title page personal rating plan",
+      "your score tile tasks",
+      "rating sheet tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "score",
+      "tile",
+      "rating",
+      "sheet",
+      "rate",
+      "title",
+      "personal",
+      "page",
+      "plan",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "`TitleScores.svelte` renders TMDB and outside scores only and has no personal score slot",
+    "created_at": "2026-12-29T18:23:49Z",
+    "last_save_at": "2026-12-30T07:01:06.484Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2e919fd18fa29ede236ba15bfe29f1ed48071a171467ed6a530a0439df5574a3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "da9f6c1c80ca823798f586f985194c892aa8d427f60adb269f326c15d81c0c82",
+      "plan.md": "15bcf28ffecc3e3dba300f4c8500db7fdfb33b967572265ce51bb80e7ab9c933",
+      "tasks.md": "8950895306d391711908b1506ba08d22e36a45229abb287ddb2e5adf0c3a5969",
+      "implementation-summary.md": "95412f7e0f49bd8e18641fd58efa0c9cc94970544502d2ca466f6a065e138af3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

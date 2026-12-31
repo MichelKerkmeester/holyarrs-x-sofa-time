@@ -1,0 +1,8 @@
+ci 0
+build 1
+vitest 1
+lint 0
+check 0
+vet 0
+structure 0
+gotest 1

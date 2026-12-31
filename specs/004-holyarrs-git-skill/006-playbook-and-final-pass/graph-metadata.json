@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/006-playbook-and-final-pass",
+  "spec_folder": "004-holyarrs-git-skill/006-playbook-and-final-pass",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "playbook and final pass",
+      "git skill phase 6",
+      "playbook and final pass plan",
+      "playbook and final pass tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "playbook and final pass implementation summary"
+    ],
+    "key_topics": [
+      "playbook",
+      "final",
+      "pass",
+      "git",
+      "skill",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/README.md"
+    ],
+    "entities": [],
+    "causal_summary": "Without scenarios nobody can tell how the skill behaves with a person, and a tool started in the repository root does not know that the skill exists",
+    "created_at": "2026-12-30T05:40:39Z",
+    "last_save_at": "2026-12-30T07:00:30.823Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f587c468334a7f079710041e31dc9b3f83ab93b4935dadd0c55034b3e7d8bd2b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "842e12953c91d228a11b29ab5f62af35ca776d09eb641f4c5665d01fd3c158ac",
+      "plan.md": "a917ce42ca84bc7b2bf98fa93c15a85019589bf528e2576a240b824bc46711c2",
+      "tasks.md": "2f7fa17fa3ff75855e8f6876216add0f6ac1561e5ec01887a2fe3061ef0a7d0b",
+      "implementation-summary.md": "75afcd8cbd8452defdb2fb94e8e2b5c3b4f4ca117dc4a30fe0adb0860fad9e8a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

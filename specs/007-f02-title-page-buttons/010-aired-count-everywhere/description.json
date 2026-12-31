@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/010-aired-count-everywhere",
+  "description": "Phase 10: aired-count-everywhere",
+  "keywords": [
+    "phase",
+    "aired-count-everywhere"
+  ],
+  "lastUpdated": "2026-12-30T05:23:08.799Z",
+  "specId": "010",
+  "folderSlug": "aired-count-everywhere",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -24,7 +24,7 @@ describe('Your choices card buttons', () => {
 		expect(cls).toContain('secondary');
 		expect(cls).not.toContain('plain');
 		expect(cls).toContain('md');
-		expect(body).toMatch(/data-testid="plugin-folder-add">(<!--[^>]*-->)?<svg[^>]*>\s*<path d="M12 5v14M5 12h14"/);
+		expect(body).toMatch(/data-testid="plugin-folder-add">(<!--[^>]*-->)?<svg[^>]*>\s*<path d="M224,128/);
 	});
 
 	it('draws Save as a secondary button while nothing has changed', () => {

@@ -1,0 +1,19 @@
+{
+  "specFolder": "001-holyarrs-code-skill/011-skill-standard",
+  "description": "Phase 11: Code skill meets the skill standard",
+  "keywords": [
+    "phase",
+    "skill-standard",
+    "feature-catalog",
+    "manual-testing-playbook"
+  ],
+  "lastUpdated": "2026-12-30T05:40:39.900Z",
+  "specId": "011",
+  "folderSlug": "skill-standard",
+  "parentChain": [
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

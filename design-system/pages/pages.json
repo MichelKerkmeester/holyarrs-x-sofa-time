@@ -1,0 +1,1257 @@
+{
+  "description": "Manifest of the pages in the HolyArrs design system.",
+  "holyarrsVersion": "1.4.26",
+  "pages": [
+    {
+      "folder": "home",
+      "name": "Home",
+      "route": "/",
+      "code": [
+        "(home)/*.svelte",
+        "(home)/*.ts"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "account",
+      "name": "My account",
+      "route": "/account",
+      "code": [
+        "account/*.svelte",
+        "account/*.ts"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "activity/playback",
+      "name": "Playback",
+      "route": "/activity/playback",
+      "code": [
+        "activity/playback/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "add-ons",
+      "name": "Add-ons",
+      "route": "/add-ons",
+      "code": [
+        "add-ons/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "add-ons/[plugin]/[page]",
+      "name": "Add-on page",
+      "route": "/add-ons/[plugin]/[page]",
+      "code": [
+        "add-ons/[plugin]/[page]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "add-ons/indexers",
+      "name": "Indexers",
+      "route": "/add-ons/indexers",
+      "code": [
+        "add-ons/indexers/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "add-ons/languages",
+      "name": "Languages",
+      "route": "/add-ons/languages",
+      "code": [
+        "add-ons/languages/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "add-ons/themes",
+      "name": "Themes",
+      "route": "/add-ons/themes",
+      "code": [
+        "add-ons/themes/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "ai",
+      "name": "Connect an AI app",
+      "route": "/ai",
+      "code": [
+        "ai/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "ai/approve",
+      "name": "Approve",
+      "route": "/ai/approve",
+      "code": [
+        "ai/approve/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "calendar",
+      "name": "Calendar",
+      "route": "/calendar",
+      "code": [
+        "calendar/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "dev/ui",
+      "name": "UI samples",
+      "route": "/dev/ui",
+      "code": [
+        "dev/ui/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "downloads",
+      "name": "Downloads",
+      "route": "/downloads",
+      "code": [
+        "downloads/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "downloads/decide",
+      "name": "Decide",
+      "route": "/downloads/decide",
+      "code": [
+        "downloads/decide/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "downloads/groups",
+      "name": "Groups",
+      "route": "/downloads/groups",
+      "code": [
+        "downloads/groups/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "downloads/history",
+      "name": "History",
+      "route": "/downloads/history",
+      "code": [
+        "downloads/history/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "downloads/turned-down",
+      "name": "Turned down downloads",
+      "route": "/downloads/turned-down",
+      "code": [
+        "downloads/turned-down/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "explore",
+      "name": "Explore",
+      "route": "/explore",
+      "code": [
+        "explore/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "health",
+      "name": "Health",
+      "route": "/health",
+      "code": [
+        "health/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "invite/[token]",
+      "name": "Invite",
+      "route": "/invite/[token]",
+      "code": [
+        "invite/[token]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library",
+      "name": "Library",
+      "route": "/library",
+      "code": [
+        "library/*.svelte",
+        "library/*.ts"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/[id]",
+      "name": "Library title",
+      "route": "/library/[id]",
+      "code": [
+        "library/[id]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/[id]/albums/[album]",
+      "name": "Library album",
+      "route": "/library/[id]/albums/[album]",
+      "code": [
+        "library/[id]/albums/[album]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/collections/[id]",
+      "name": "Collection",
+      "route": "/library/collections/[id]",
+      "code": [
+        "library/collections/[id]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/copies",
+      "name": "Copies",
+      "route": "/library/copies",
+      "code": [
+        "library/copies/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/deleted",
+      "name": "Deleted",
+      "route": "/library/deleted",
+      "code": [
+        "library/deleted/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/held",
+      "name": "Held",
+      "route": "/library/held",
+      "code": [
+        "library/held/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/import",
+      "name": "Import",
+      "route": "/library/import",
+      "code": [
+        "library/import/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/import-files",
+      "name": "Import files",
+      "route": "/library/import-files",
+      "code": [
+        "library/import-files/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/leaving-soon",
+      "name": "Leaving soon",
+      "route": "/library/leaving-soon",
+      "code": [
+        "library/leaving-soon/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/missing-subtitles",
+      "name": "Missing subtitles",
+      "route": "/library/missing-subtitles",
+      "code": [
+        "library/missing-subtitles/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/rename",
+      "name": "Rename",
+      "route": "/library/rename",
+      "code": [
+        "library/rename/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/stats",
+      "name": "Stats",
+      "route": "/library/stats",
+      "code": [
+        "library/stats/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "library/turned-down",
+      "name": "Turned down in the Library",
+      "route": "/library/turned-down",
+      "code": [
+        "library/turned-down/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "login",
+      "name": "Sign in",
+      "route": "/login",
+      "code": [
+        "login/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "music/[kind=musicpage]/[slug]",
+      "name": "Music",
+      "route": "/music/[kind=musicpage]/[slug]",
+      "code": [
+        "music/[kind=musicpage]/[slug]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "music/album/[mbid]",
+      "name": "Album",
+      "route": "/music/album/[mbid]",
+      "code": [
+        "music/album/[mbid]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "music/artist/[mbid]",
+      "name": "Artist",
+      "route": "/music/artist/[mbid]",
+      "code": [
+        "music/artist/[mbid]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "music/genre/[slug]",
+      "name": "Genre",
+      "route": "/music/genre/[slug]",
+      "code": [
+        "music/genre/[slug]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "people/[id]",
+      "name": "Person",
+      "route": "/people/[id]",
+      "code": [
+        "people/[id]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "plex-done",
+      "name": "Plex sign-in",
+      "route": "/plex-done",
+      "code": [
+        "plex-done/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "popular",
+      "name": "Popular",
+      "route": "/popular",
+      "code": [
+        "popular/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "requests",
+      "name": "Requests",
+      "route": "/requests",
+      "code": [
+        "requests/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "requests/reports",
+      "name": "Reports",
+      "route": "/requests/reports",
+      "code": [
+        "requests/reports/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "search",
+      "name": "Search",
+      "route": "/search",
+      "code": [
+        "search/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings",
+      "name": "Settings",
+      "route": "/settings",
+      "code": [
+        "settings/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/[group]",
+      "name": "Settings group",
+      "route": "/settings/[group]",
+      "code": [
+        "settings/[group]/*.svelte",
+        "settings/[group]/*.ts"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/account",
+      "name": "Account settings",
+      "route": "/settings/account",
+      "code": [
+        "settings/account/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/ai",
+      "name": "AI Apps",
+      "route": "/settings/ai",
+      "code": [
+        "settings/ai/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/alerts",
+      "name": "Alerts",
+      "route": "/settings/alerts",
+      "code": [
+        "settings/alerts/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/api",
+      "name": "API",
+      "route": "/settings/api",
+      "code": [
+        "settings/api/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/appearance",
+      "name": "Appearance",
+      "route": "/settings/appearance",
+      "code": [
+        "settings/appearance/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/backups",
+      "name": "Backups",
+      "route": "/settings/backups",
+      "code": [
+        "settings/backups/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/cleanup",
+      "name": "Cleanup",
+      "route": "/settings/cleanup",
+      "code": [
+        "settings/cleanup/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/danger",
+      "name": "Danger",
+      "route": "/settings/danger",
+      "code": [
+        "settings/danger/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/download-apps",
+      "name": "Download apps",
+      "route": "/settings/download-apps",
+      "code": [
+        "settings/download-apps/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/download-handling",
+      "name": "Download handling",
+      "route": "/settings/download-handling",
+      "code": [
+        "settings/download-handling/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/downloaders",
+      "name": "Downloaders",
+      "route": "/settings/downloaders",
+      "code": [
+        "settings/downloaders/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/email",
+      "name": "Email",
+      "route": "/settings/email",
+      "code": [
+        "settings/email/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/health",
+      "name": "Health settings",
+      "route": "/settings/health",
+      "code": [
+        "settings/health/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/home-explore",
+      "name": "Home & Explore",
+      "route": "/settings/home-explore",
+      "code": [
+        "settings/home-explore/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/library-folders",
+      "name": "Library folders",
+      "route": "/settings/library-folders",
+      "code": [
+        "settings/library-folders/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/logs",
+      "name": "Logs",
+      "route": "/settings/logs",
+      "code": [
+        "settings/logs/*.svelte",
+        "settings/logs/*.ts"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/media-servers",
+      "name": "Media servers",
+      "route": "/settings/media-servers",
+      "code": [
+        "settings/media-servers/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/move",
+      "name": "Move",
+      "route": "/settings/move",
+      "code": [
+        "settings/move/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/music",
+      "name": "Music settings",
+      "route": "/settings/music",
+      "code": [
+        "settings/music/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/my-alerts",
+      "name": "My alerts",
+      "route": "/settings/my-alerts",
+      "code": [
+        "settings/my-alerts/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/naming",
+      "name": "Naming",
+      "route": "/settings/naming",
+      "code": [
+        "settings/naming/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/outside-lists",
+      "name": "Outside lists",
+      "route": "/settings/outside-lists",
+      "code": [
+        "settings/outside-lists/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/parts",
+      "name": "Parts",
+      "route": "/settings/parts",
+      "code": [
+        "settings/parts/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/pick-rules",
+      "name": "Pick rules",
+      "route": "/settings/pick-rules",
+      "code": [
+        "settings/pick-rules/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/pick-rules/[id]",
+      "name": "Pick rule",
+      "route": "/settings/pick-rules/[id]",
+      "code": [
+        "settings/pick-rules/[id]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/remote-access",
+      "name": "Remote access",
+      "route": "/settings/remote-access",
+      "code": [
+        "settings/remote-access/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/request-apps",
+      "name": "Request apps",
+      "route": "/settings/request-apps",
+      "code": [
+        "settings/request-apps/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/requests",
+      "name": "Request settings",
+      "route": "/settings/requests",
+      "code": [
+        "settings/requests/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/schedules",
+      "name": "Schedules",
+      "route": "/settings/schedules",
+      "code": [
+        "settings/schedules/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/search",
+      "name": "Search settings",
+      "route": "/settings/search",
+      "code": [
+        "settings/search/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/security",
+      "name": "Security",
+      "route": "/settings/security",
+      "code": [
+        "settings/security/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/sign-in",
+      "name": "Sign-in settings",
+      "route": "/settings/sign-in",
+      "code": [
+        "settings/sign-in/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/sources",
+      "name": "Sources",
+      "route": "/settings/sources",
+      "code": [
+        "settings/sources/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/sources/[id]",
+      "name": "Source",
+      "route": "/settings/sources/[id]",
+      "code": [
+        "settings/sources/[id]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/storage",
+      "name": "Storage",
+      "route": "/settings/storage",
+      "code": [
+        "settings/storage/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/subtitles",
+      "name": "Subtitles",
+      "route": "/settings/subtitles",
+      "code": [
+        "settings/subtitles/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/this-app",
+      "name": "This app",
+      "route": "/settings/this-app",
+      "code": [
+        "settings/this-app/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/title-defaults",
+      "name": "Title defaults",
+      "route": "/settings/title-defaults",
+      "code": [
+        "settings/title-defaults/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/tmdb",
+      "name": "Metadata",
+      "route": "/settings/tmdb",
+      "code": [
+        "settings/tmdb/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "settings/users",
+      "name": "Users",
+      "route": "/settings/users",
+      "code": [
+        "settings/users/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "title/[kind]/[tmdb]",
+      "name": "Title",
+      "route": "/title/[kind]/[tmdb]",
+      "code": [
+        "title/[kind]/[tmdb]/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    },
+    {
+      "folder": "welcome",
+      "name": "Welcome",
+      "route": "/welcome",
+      "code": [
+        "welcome/*.svelte"
+      ],
+      "screenshots": [
+        "desktop-light.png",
+        "desktop-dark.png",
+        "phone-light.png",
+        "phone-dark.png"
+      ]
+    }
+  ]
+}

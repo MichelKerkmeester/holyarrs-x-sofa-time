@@ -1,0 +1,11 @@
+{
+	"variants.part.entryForms": "Calendar entry forms",
+	"variants.part.inList": "In a list",
+	"variants.part.alone": "Alone",
+	"variants.part.done": "Done",
+	"variants.part.busy": "Busy",
+	"variants.part.failed": "Failed",
+	"variants.part.longName": "A long name",
+	"variants.part.notKept": "Not kept up to date",
+	"variants.part.missing": "Missing"
+}

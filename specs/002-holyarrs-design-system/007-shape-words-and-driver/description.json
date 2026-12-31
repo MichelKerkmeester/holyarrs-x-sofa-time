@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/007-shape-words-and-driver",
+  "description": "Phase 7: shape-words-and-driver",
+  "keywords": [
+    "phase",
+    "shape-words-and-driver"
+  ],
+  "lastUpdated": "2026-12-29T17:45:09.261Z",
+  "specId": "007",
+  "folderSlug": "shape-words-and-driver",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,42 @@
+{
+	"id": "order-editor",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Ranked rows",
+			"idea": "A rank number in a small disc leads every row, so the order reads as positions at a glance. Better when the list is a ranking and people check places, not only titles.",
+			"from": "Letterboxd, adding a film to a list on the phone: each row carries a rank, a remove and a drag handle at once, and the rank makes the order readable.",
+			"parts": ["Button", "IconButton", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "B",
+			"name": "Handle gutter",
+			"idea": "The drag handle sits in its own narrow gutter before the poster, and on a wide screen the fact line takes its own column so the facts line up down the page. Better when people move titles often and want the handle easy to grab.",
+			"from": "YouTube, reordering videos on the desktop: the handle stands apart from the title yet the row still reads as a title row.",
+			"parts": ["Button", "IconButton", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "C",
+			"name": "Large poster rows",
+			"idea": "A large poster leads each row with the name in title type beside it, and the rows sit calm without separators. Better when the art is what people know their list by and each title can have room.",
+			"from": "HBO Max, removing a show from a list on the phone: the rows stay calm while a removal is confirmed in place.",
+			"parts": ["Button", "IconButton", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "D",
+			"name": "Poster grid",
+			"idea": "No rows at all, just a grid of poster tiles with the rank on one corner and remove on the other, and the name under the art. Better when people know their list by its posters and want to see many at once.",
+			"from": "Hulu, removing items from My Stuff on the desktop: a poster grid where what changes in a tile is easy to see.",
+			"parts": ["Button", "IconButton", "Icon", "ArtPlaceholder"]
+		},
+		{
+			"k": "E",
+			"name": "Sheet editor",
+			"idea": "The whole editor opens as a sheet over the list, with Done at the top and flat rows inside. Better on a phone, where the job stays in one thumb reach and the list waits behind it.",
+			"from": "SoundCloud, reordering a playlist on the phone: a plain editing surface where the result of a move is obvious.",
+			"parts": ["Button", "IconButton", "Icon", "ArtPlaceholder", "Sheet"]
+		}
+	],
+	"pick": "A",
+	"why": "The rank number makes the order readable at a glance, the rows stay calm at twenty titles, and Undo sits in the row where the title was."
+}

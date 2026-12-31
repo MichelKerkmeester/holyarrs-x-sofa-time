@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/001-research-public-profiles",
+  "description": "Phase 1: research-public-profiles",
+  "keywords": [
+    "phase",
+    "research-public-profiles"
+  ],
+  "lastUpdated": "2026-12-29T17:12:25.607Z",
+  "specId": "001",
+  "folderSlug": "research-public-profiles",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

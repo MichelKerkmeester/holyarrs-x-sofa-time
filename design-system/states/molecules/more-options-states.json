@@ -1,0 +1,78 @@
+{
+  "part": "MoreOptions",
+  "file": "states/molecules/more-options-states.png",
+  "columns": [
+    "rest",
+    "hover"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, options",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 159,
+                "h": 76
+              }
+            },
+            {
+              "column": "hover",
+              "props": {},
+              "rect": {
+                "x": 343,
+                "y": 68,
+                "w": 159,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, options",
+          "kind": "states",
+          "props": {},
+          "cells": [
+            {
+              "column": "rest",
+              "props": {},
+              "rect": {
+                "x": 164,
+                "y": 228,
+                "w": 159,
+                "h": 76
+              }
+            },
+            {
+              "column": "hover",
+              "props": {},
+              "rect": {
+                "x": 343,
+                "y": 228,
+                "w": 159,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

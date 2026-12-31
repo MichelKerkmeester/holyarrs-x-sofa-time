@@ -1,0 +1,1 @@
+../../../../../../app/frontend/src/routes/settings/pick-rules/[id]/+page.svelte

@@ -1,0 +1,107 @@
+{
+ "id": "up-next-hero",
+ "variants": [
+  {
+   "k": "A",
+   "name": "Centre stage",
+   "idea": "The scene fades into a dark stage where the title and controls sit together. On a phone the picture opens up above the title.",
+   "from": "Apple TV Home, with the title and controls low in the scene",
+   "parts": [
+    "ProgressBar",
+    "PlayTick",
+    "DropMenu"
+   ]
+  },
+  {
+   "k": "B",
+   "name": "Poster and facts",
+   "idea": "A compact poster sits beside the show details. The progress bar stretches across the space above the buttons. On phones it runs under the poster.",
+   "from": "Apple Podcasts Latest Episodes, with cover art beside the episode details",
+   "parts": [
+    "Poster",
+    "ProgressBar",
+    "PlayTick",
+    "DropMenu"
+   ]
+  },
+  {
+   "k": "C",
+   "name": "Panorama",
+   "idea": "A wide scene sits above a shallow panel. Progress sits beside the title on wide screens and below it on phones.",
+   "from": "Disney+ For You, with a wide still above the episode details",
+   "parts": [
+    "ProgressBar",
+    "PlayTick",
+    "DropMenu"
+   ]
+  },
+  {
+   "k": "D",
+   "name": "Episode close-up",
+   "idea": "The scene has its own space beside the details. On a phone the episode number takes the lead beside a small still, with the show name underneath.",
+   "from": "Prime Video Home, with the featured title and scene on opposite sides",
+   "parts": [
+    "ProgressBar",
+    "PlayTick",
+    "DropMenu"
+   ]
+  },
+  {
+   "k": "E",
+   "name": "Progress banner",
+   "idea": "The episode, watched count and server status share a line under the title, leaving the picture clear. On a phone the watched count and bar come first.",
+   "from": "Hulu Home, with a shallow banner above the next row of shows",
+   "parts": [
+    "ProgressBar",
+    "PlayTick",
+    "DropMenu"
+   ]
+  }
+ ],
+ "pick": "D",
+ "why": "The scene is easy to recognise and the episode is easy to find. The controls stay readable whatever the picture, and there is still room to see the next shows.",
+ "three": {
+  "today": {
+   "mockup": "holyarrs-today",
+   "state": "title",
+   "idea": "There is no Watch page yet. The closest page is the one of a show, here the same show. Its picture stands in a rounded frame, and it does not say which episode is next or how far you are."
+  },
+  "best": {
+   "k": "D",
+   "idea": "A flat card with a cropped picture and seven small controls. On a phone the page leaves it out, so the phone picture shows the card alone.",
+   "phone": "alone"
+  },
+  "new": {
+   "k": "F",
+   "name": "Full scene",
+   "idea": "The whole page. One button leads and fills the row on the phone. The see-through icons with a word now stand close to it. Every icon is from Phosphor. Sort and view share one quiet line without fields.",
+   "from": [
+    "Apple TV, Home on the phone: a tall picture to the top, the page name on it, the title and one wide button centred below",
+    "Netflix, Home: the picture runs across the page and the next row starts right under it",
+    "Hulu, Home: the number and name of the episode in one line under the title",
+    "Prime Video and Paramount+, Home: the picture fades to dark on the side of the words"
+   ],
+   "why": "You see at once which show is next and where you stopped. The picture does the work that lines of small text did before. No button is lost: Check releases and Drop show stand in the dots menu."
+  },
+  "parts": {
+   "state": "parts",
+   "name": "The shared parts",
+   "idea": "Drawn from Untitled UI and HeroUI, new on the left and today on the right. The seven colours share one lightness and one strength, so they stay calm together, and each keeps one meaning."
+  },
+  "ready": {
+   "state": "ready",
+   "name": "New, when the episode is on your server",
+   "idea": "Watching leads now, so that button is white and Download moves to the icons with a word."
+  },
+  "toggle": {
+   "state": "toggle",
+   "name": "Posters or list, three proposals",
+   "idea": "The words move to the tooltip and the icons say it. The first form is used in the page above and is the advised one: no fields, a hairline, and the picked icon is bright. The second is the joined button group of HeroUI. The third marks the choice with a solid circle, which asks for the most attention."
+  },
+  "icons": {
+   "state": "icons",
+   "name": "The icons of the whole app",
+   "idea": "Grey is the old drawing, white or black is Phosphor. Two shapes stay our own because Phosphor has none: the bell with a tick and the folder with an arrow. The last row shows the marks for states and messages. Logos of apps, flags and progress rings stay as they were."
+  }
+ }
+}

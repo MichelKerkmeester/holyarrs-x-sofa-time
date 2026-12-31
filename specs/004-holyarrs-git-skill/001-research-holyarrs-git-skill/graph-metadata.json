@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/001-research-holyarrs-git-skill",
+  "spec_folder": "004-holyarrs-git-skill/001-research-holyarrs-git-skill",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research holyarrs git skill",
+      "git skill phase 1",
+      "research holyarrs git skill plan",
+      "research holyarrs git skill tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research holyarrs git skill implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "holyarrs",
+      "git",
+      "skill",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "ref/AGENTS.md",
+      "fork/repin.sh",
+      "specs/004-holyarrs-git-skill/001-research-holyarrs-git-skill/research/research.md",
+      "specs/004-holyarrs-git-skill/phases.json",
+      "ref/.github/CONTRIBUTING.md",
+      "ref/.github/PULL_REQUEST_TEMPLATE.md",
+      "ref/.github/workflows/cla.yml",
+      "ref/.github/CLA.md",
+      "ref/.github/SECURITY.md",
+      "ref/.github/ISSUE_TEMPLATE/config.yml",
+      ".skilled/skills/sk-git/references/remote-branch-policy.md",
+      ".skilled/scripts/git-hooks/lib/message-contract-gate.sh",
+      "ref/github/ruleset-main-protection.json",
+      "ref/github/settings.md"
+    ],
+    "entities": [],
+    "causal_summary": "Decisions 120 and 121 make both repositories public and ask for one Git skill with a fork mode and a contribute mode",
+    "created_at": "2026-12-30T05:35:15Z",
+    "last_save_at": "2026-12-30T07:00:30.232Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:d653400396beada250bb08eb824d843a2d01665891e4f5ca4a34f4f048991c9e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5e62db2d5a618be31585f65cd2253d07ba20f5422c1d7a43b52994368c60c1f7",
+      "plan.md": "d6e1b88060a18116d663ea70e570f255ca31b6917c9283145f1c7997efc41898",
+      "tasks.md": "265650dbdba000abab448b741e03b922d35da9316fc66d8b60458e00e76f5fdf",
+      "implementation-summary.md": "e9ce3b84fc3c6cd72d75c8d6abe1ff7aabc0b8b56e3ee939445da421353d430f",
+      "research/research.md": "e4fc787181a4c5d654373b433b084d28d641e457f044cc8bdf463bf46ec1943e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

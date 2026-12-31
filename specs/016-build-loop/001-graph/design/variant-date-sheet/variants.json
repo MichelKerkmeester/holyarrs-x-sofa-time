@@ -1,0 +1,42 @@
+{
+	"id": "date-sheet",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Pills over calendar",
+			"idea": "Three answer pills sit over a calendar that is always open and follows the answer, best when most days are one of the shortcuts and the calendar is a glance away.",
+			"from": "Apple Music, filtering concerts",
+			"parts": ["sheet", "button", "icon", "icon-button"]
+		},
+		{
+			"k": "B",
+			"name": "Tick rows",
+			"idea": "The sheet opens on three rows with a tick on the chosen one, and the calendar replaces the rows only when Pick a date is pressed, best when the common answer should cost one press and the calendar should stay out of the way.",
+			"from": "Plex, filtering a watchlist, and HBO Max, picking a season",
+			"parts": ["sheet", "button", "icon", "icon-button"]
+		},
+		{
+			"k": "C",
+			"name": "Scrolling months",
+			"idea": "Two shortcut buttons sit above a scrolling column of month grids with the answer in words beside Save date, best when the true day is often weeks or months back.",
+			"from": "Hypelist, adding a date, and Spotify, filtering event dates",
+			"parts": ["sheet", "button", "icon", "icon-button"]
+		},
+		{
+			"k": "D",
+			"name": "Side by side",
+			"idea": "On a wide screen the answer rows sit beside the calendar in one dialog and the phone stacks them, best at a desk where the extra width should shorten the sheet instead of stretching it.",
+			"from": "Spotify, filtering event dates on a wide screen",
+			"parts": ["sheet", "button", "icon", "icon-button"]
+		},
+		{
+			"k": "E",
+			"name": "The day in words",
+			"idea": "The chosen day leads in large words above the calendar and three icon actions, best when seeing the saved day at a glance matters most.",
+			"from": "YouTube, scheduling a release time, and Letterboxd, marking a film watched",
+			"parts": ["sheet", "button", "icon", "icon-button"]
+		}
+	],
+	"pick": "B",
+	"why": "It keeps the two cheap answers at one press each, hides the calendar until it is needed, and still says the chosen day in words on both screens."
+}

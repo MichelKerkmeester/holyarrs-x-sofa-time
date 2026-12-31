@@ -1,0 +1,18 @@
+{
+  "specFolder": "010-f05-import-history/008-sofa-time-file-picker",
+  "description": "Phase 8: sofa-time-file-picker",
+  "keywords": [
+    "phase",
+    "sofa-time-file-picker"
+  ],
+  "lastUpdated": "2026-12-29T18:16:28.672Z",
+  "specId": "008",
+  "folderSlug": "sofa-time-file-picker",
+  "parentChain": [
+    "fork",
+    "010-f05-import-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

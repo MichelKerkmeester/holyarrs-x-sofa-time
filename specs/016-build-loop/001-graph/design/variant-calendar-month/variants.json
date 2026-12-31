@@ -1,0 +1,42 @@
+{
+  "id": "calendar-month",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Bare lines",
+      "idea": "Titles stand as plain lines with a mark, a name and a code, with no box around them and rows that take the height their words need, best when a quiet month should read as words rather than tiles.",
+      "from": "Plex, Upcoming airings (phone) and Paramount+, News schedule (phone)",
+      "parts": ["Icon"]
+    },
+    {
+      "k": "B",
+      "name": "Poster month",
+      "idea": "Every day that has titles stands on its poster with the day number, the count and the day's mark on its corners, best when pictures should lead and the words can wait behind a press.",
+      "from": "Deezer, Browse concerts (desktop)",
+      "parts": ["Icon"]
+    },
+    {
+      "k": "C",
+      "name": "Day list",
+      "idea": "No grid at all: the month runs down the page as one row per day that has titles, each row starting with a date tile, best when few days hold titles and each one deserves a full row.",
+      "from": "Spotify, See all concerts (phone) and Twitch, My schedule (phone)",
+      "parts": ["Icon", "EmptyState"]
+    },
+    {
+      "k": "D",
+      "name": "Week cards",
+      "idea": "The month breaks into one card per week with its own date range above seven day columns, best when people read a month in weeks and want every word of the present grid kept.",
+      "from": "Twitch, Stream schedule (desktop) and Peacock, Olympics schedule (phone)",
+      "parts": ["Icon"]
+    },
+    {
+      "k": "E",
+      "name": "Count mesh",
+      "idea": "Every day cell carries its day number, the count of its titles and the day's most pressing mark, with no title words, best when the eye should read how busy the month is and open a day for its words.",
+      "from": "Spotify, Filtering dates (phone) and Disney+, Downloads (phone)",
+      "parts": ["Icon"]
+    }
+  ],
+  "pick": "D",
+  "why": "It keeps every word and mark of the present grid, and the week cards with their own date ranges let a busy month read in chunks instead of one long grid."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mark-watched-sheet",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Pick bars",
+      "idea": "Both questions become one joined bar each: the picked what segment sits raised with its count under the name, and every when segment carries an icon, its word and its date, so the usual answer costs one press. Best when the two questions should feel like two quick taps.",
+      "from": "YouTube Music sleep timer, HBO Max season picker",
+      "parts": ["icon", "icon-button", "sheet"]
+    },
+    {
+      "k": "B",
+      "name": "Deed rows",
+      "idea": "The what becomes rows with a round picker, the name and its count, and every when row spells the whole deed under its word, so a press says exactly what it will mark before it happens. Best when nobody should wonder what a press will mark.",
+      "from": "Apple Podcasts marking all episodes as played, YouTube changing video quality",
+      "parts": ["icon", "icon-button", "sheet"]
+    },
+    {
+      "k": "C",
+      "name": "Big tiles",
+      "idea": "The what becomes three large tiles, the picked one carrying a check and a red edge, and the when becomes three large icon tiles with the date under the word. Best on a phone held in one hand, where big targets matter most.",
+      "from": "Letterboxd marking a film as watched, Fable setting a reading status",
+      "parts": ["icon", "icon-button", "sheet"]
+    },
+    {
+      "k": "D",
+      "name": "Calendar inside",
+      "idea": "The what becomes small pills with their counts, and Pick a date opens the month calendar inside the same sheet with a Save date button, instead of a second window. Best when picking a past day should not leave the sheet.",
+      "from": "Fable editing a streaks log",
+      "parts": ["button", "icon", "icon-button", "sheet"]
+    },
+    {
+      "k": "E",
+      "name": "Episode dots",
+      "idea": "Each what choice becomes a card with one small dot per episode it covers: red for the ones a press would mark, gray for the ones already watched, an empty ring for the ones not out yet. Best when the size of a mark should be seen at a glance.",
+      "from": "Spotify marking episodes as played",
+      "parts": ["icon", "icon-button", "sheet"]
+    }
+  ],
+  "pick": "B",
+  "why": "It keeps the app's quiet row language, every when row states the whole deed before a press, and the common answer still costs one touch."
+}

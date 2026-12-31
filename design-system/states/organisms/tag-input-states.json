@@ -1,0 +1,450 @@
+{
+  "part": "TagInput",
+  "file": "states/organisms/tag-input-states.png",
+  "columns": [
+    "rest",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "three tags",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 372,
+                "h": 154
+              }
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": []
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": []
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 372,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, three tags",
+          "kind": "states",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 334,
+                "w": 372,
+                "h": 154
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ],
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 334,
+                "w": 372,
+                "h": 154
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "three tags",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 548,
+                "w": 372,
+                "h": 178
+              }
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": []
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": []
+              },
+              "rect": {
+                "x": 164,
+                "y": 744,
+                "w": 372,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, three tags",
+          "kind": "states",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 862,
+                "w": 372,
+                "h": 178
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ],
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 862,
+                "w": 372,
+                "h": 178
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "three tags",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1100,
+                "w": 372,
+                "h": 154
+              }
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": []
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": []
+              },
+              "rect": {
+                "x": 164,
+                "y": 1272,
+                "w": 372,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, three tags",
+          "kind": "states",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1390,
+                "w": 372,
+                "h": 154
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ],
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 1390,
+                "w": 372,
+                "h": 154
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "three tags",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1604,
+                "w": 372,
+                "h": 178
+              }
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "kind": "variant",
+          "props": {
+            "id": "demo-tags",
+            "value": []
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": []
+              },
+              "rect": {
+                "x": 164,
+                "y": 1800,
+                "w": 372,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, three tags",
+          "kind": "states",
+          "props": {
+            "id": "demo-tags",
+            "value": [
+              "Drama",
+              "Mystery",
+              "Slow burn"
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1918,
+                "w": 372,
+                "h": 178
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-tags",
+                "value": [
+                  "Drama",
+                  "Mystery",
+                  "Slow burn"
+                ],
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 1918,
+                "w": 372,
+                "h": 178
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

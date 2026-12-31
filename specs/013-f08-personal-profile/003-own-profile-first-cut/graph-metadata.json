@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/003-own-profile-first-cut",
+  "spec_folder": "013-f08-personal-profile/003-own-profile-first-cut",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "own profile first cut",
+      "phase 3 own profile first cut",
+      "holyarrs profile page first cut",
+      "own profile first cut plan",
+      "holyarrs profile page plan",
+      "own profile first cut tasks",
+      "holyarrs profile page tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "own profile first cut implementation summary"
+    ],
+    "key_topics": [
+      "own",
+      "profile",
+      "first",
+      "cut",
+      "phase",
+      "holyarrs",
+      "page",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/013-f08-personal-profile/001-research-personal-profile/research/research.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A signed-in person has no page of their own",
+    "created_at": "2026-12-29T18:23:58Z",
+    "last_save_at": "2026-12-30T07:01:08.035Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f4d287c2ad22fa2c3e5157dd92db0c62243823608c28636f487aa66c0484d09a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "aae646297bdd1fb87bb0033916c714a01ab705e359ac8c7ab21004226bed6526",
+      "plan.md": "43f1467bb7fab44ceb8e45f142ed00f4179475e20bb043a88a29e5dffa504a90",
+      "tasks.md": "6c57d68e389ed5a6b87347648cd7ea5967ff6dbc3f55404170698b8666e559e2",
+      "implementation-summary.md": "4bb47f7216cdf6185bff1fc0b40a20d9af6fed4503ede3ecd548a0f508fa7aca"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

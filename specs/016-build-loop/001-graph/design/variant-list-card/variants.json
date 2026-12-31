@@ -1,0 +1,42 @@
+{
+	"id": "list-card",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Poster deck",
+			"idea": "Three overlapping posters step down in size, with the chosen cover in front. A single poster leaves more room for the name. The bar makes it easy to compare how much is left.",
+			"from": "Letterboxd, Lists 05. I overlapped the three posters from the preview to leave room for the name.",
+			"parts": ["Badge", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "Panorama",
+			"idea": "A scene fills the card. The name sits in the shade along the bottom. A thin bar beside the watched count shows how far you’ve got.",
+			"from": "Hypelist, List detail 01. A wide picture carries the list name at its lower edge.",
+			"parts": ["Badge", "ProgressBar"]
+		},
+		{
+			"k": "C",
+			"name": "Cinema ticket",
+			"idea": "A dashed line separates the list details from a shaded ticket stub holding the poster. Sharing comes first, so you can quickly tell which lists other people can see.",
+			"from": "Apple Books, Library 01. A single upright cover keeps its full shape. The ticket stub borrows from printed cinema tickets.",
+			"parts": ["Badge", "ProgressBar", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "Watch dial",
+			"idea": "A ring around the picture shows how far you’ve watched. The names line up in a quiet column, with a small arrow showing where to open each list.",
+			"from": "Apple Music, Playlists 03 and Fable, Library 04. A simple row pairs a cover with a reading progress cue.",
+			"parts": ["Icon"]
+		},
+		{
+			"k": "E",
+			"name": "Filmstrip",
+			"idea": "Up to four covers sit side by side above the name. One picture gets the whole width. You can see what’s in the list without opening it.",
+			"from": "Letterboxd, Lists 02. A strip of covers previews the selection.",
+			"parts": ["Badge", "ProgressBar", "Icon"]
+		}
+	],
+	"pick": "A",
+	"why": "The front poster makes the list familiar, and the two behind it give a hint of what else is inside. There’s still room to compare progress across several lists beside the featured one."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "import-source",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Side by side",
+      "idea": "The introduction sits beside a short list on wide screens and above it on phones. A check marks the chosen row. One button confirms the choice.",
+      "from": "Apple Music, Transfer music & playlists",
+      "parts": ["Button", "Icon", "IconButton", "Sheet"]
+    },
+    {
+      "k": "B",
+      "name": "File and accounts",
+      "idea": "Three cards show a file box and two account initials. On a phone the file spans the top, leaving the two accounts side by side for comparison.",
+      "from": "Deezer, Transfer favorites",
+      "parts": ["Button", "Icon", "IconButton", "Sheet"]
+    },
+    {
+      "k": "C",
+      "name": "Poster fan",
+      "idea": "Three library covers frame the opening step. Pick a name to see its details and the next action. Any unavailable choices keep their explanation below.",
+      "from": "Fable, Library and Apple TV, Connect to Disney+",
+      "parts": ["Button", "Icon", "IconButton", "SegmentedControl", "Sheet"]
+    },
+    {
+      "k": "D",
+      "name": "One press",
+      "idea": "The recommended account comes first when available. Otherwise the file gets the red button. Each action goes straight to the next step.",
+      "from": "Airbuds Widget, Giving feedback and YouTube, Connecting to an app",
+      "parts": ["Button", "Icon", "IconButton", "Sheet"]
+    },
+    {
+      "k": "E",
+      "name": "Open a row",
+      "idea": "Each row keeps its description and sign-in details in view. Open one to reveal its button directly underneath.",
+      "from": "Netflix, Access & devices",
+      "parts": ["Button", "Icon", "IconButton", "Sheet"]
+    }
+  ],
+  "pick": "B",
+  "why": "The wide file card makes it easy to spot where to bring an export. The two accounts stay together, so you can check which one is signed in before continuing."
+}

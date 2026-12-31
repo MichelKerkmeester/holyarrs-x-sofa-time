@@ -1,0 +1,912 @@
+{
+  "part": "PosterCard",
+  "file": "states/organisms/poster-card-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "pressed",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "square show",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "show",
+            "typed": true,
+            "shape": "square",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "show",
+                "typed": true,
+                "shape": "square",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "round artist",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "artist",
+            "typed": true,
+            "shape": "round",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "artist",
+                "typed": true,
+                "shape": "round",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 321,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "episode",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "episode",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "episode",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 598,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "movie",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 989,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 396,
+                "y": 989,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 628,
+                "y": 989,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 860,
+                "y": 989,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "square show",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "show",
+            "typed": true,
+            "shape": "square",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "show",
+                "typed": true,
+                "shape": "square",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1398,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "round artist",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "artist",
+            "typed": true,
+            "shape": "round",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "artist",
+                "typed": true,
+                "shape": "round",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1675,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "episode",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "episode",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "episode",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1952,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "movie",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 2343,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 396,
+                "y": 2343,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "square show",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "show",
+            "typed": true,
+            "shape": "square",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "show",
+                "typed": true,
+                "shape": "square",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 2752,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "round artist",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "artist",
+            "typed": true,
+            "shape": "round",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "artist",
+                "typed": true,
+                "shape": "round",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 3029,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "episode",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "episode",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "episode",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 3306,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "movie",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 3697,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 396,
+                "y": 3697,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 628,
+                "y": 3697,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 860,
+                "y": 3697,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "square show",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "show",
+            "typed": true,
+            "shape": "square",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "show",
+                "typed": true,
+                "shape": "square",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 4106,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "round artist",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "artist",
+            "typed": true,
+            "shape": "round",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "artist",
+                "typed": true,
+                "shape": "round",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 4383,
+                "w": 212,
+                "h": 259
+              }
+            }
+          ]
+        },
+        {
+          "name": "episode",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "episode",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "episode",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 4660,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "title": "Dune: Part Two",
+            "href": "/title/693134",
+            "image": "/design-system/preview/art/dune-part-two.jpg",
+            "subtitle": "2024",
+            "badges": [
+              "4K"
+            ],
+            "width": "180px",
+            "kind": "movie",
+            "typed": true,
+            "shape": "poster",
+            "actionOnHover": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 5051,
+                "w": 212,
+                "h": 349
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Dune: Part Two",
+                "href": "/title/693134",
+                "image": "/design-system/preview/art/dune-part-two.jpg",
+                "subtitle": "2024",
+                "badges": [
+                  "4K"
+                ],
+                "width": "180px",
+                "kind": "movie",
+                "typed": true,
+                "shape": "poster",
+                "actionOnHover": true
+              },
+              "rect": {
+                "x": 396,
+                "y": 5051,
+                "w": 212,
+                "h": 349
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

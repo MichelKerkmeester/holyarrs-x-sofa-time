@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/010-watchlist-ui-and-download",
+  "spec_folder": "009-f04-watchlist-and-lists/010-watchlist-ui-and-download",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "watchlist ui and download",
+      "list download and request",
+      "empty list suggestions watchlist",
+      "phase 10 watchlist ui and download",
+      "watchlist ui and download plan",
+      "list download and request plan",
+      "empty list suggestions plan",
+      "phase 10 watchlist ui and download plan",
+      "watchlist ui and download tasks",
+      "list download and request tasks",
+      "phase 10 watchlist ui and download tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "watchlist",
+      "download",
+      "list",
+      "request",
+      "empty",
+      "suggestions",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "answers"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 9 the list answers carry server state and missing counts, but no list screen shows them",
+    "created_at": "2026-12-29T18:16:22Z",
+    "last_save_at": "2026-12-30T07:00:55.337Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:66c3c9877a5a4ce88d59a88575d1ec30be63ccc9bbbf18c76c154d895707ca4d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b5781d78f15cca160365e4177906090c73691cd0738817a8e81a94f04fdcc19b",
+      "plan.md": "fc58becc22634c88d36fba74e5ed898de77ed58ac65becd99ba2f56ba4492c27",
+      "tasks.md": "cb42db82dccffbd07013a205630182fb45845304785f971def5931198df6c49f",
+      "implementation-summary.md": "2a6dfa2be07d9641d459d42d4737636b11727e67011f4edb650e7e2bf9bd28c0"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

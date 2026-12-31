@@ -1,0 +1,275 @@
+// The states of the movie release gate mockup: a movie date says in words when
+// HolyArrs will search for it by itself, from the gate driver the answer sends.
+// Every state stands on the phase 002, 003 and 004 mockups, so the status
+// words, the Download and Keep buttons, the waiting show's Add link, the month
+// grid and the count stay in the pictures. One crafted answer of made-up dates
+// stands under every state, so the same title, date and number read the same on
+// every picture. The titles are the demo server's own or come from the titles
+// list of the demo build, read at run time; their picture files are read from
+// the image server of the demo, whose address is taken from a real answer at
+// run time, never written down here.
+import { readFileSync } from 'node:fs';
+
+const TITLES_URL = new URL('../../../../../../../../runs/titles.json', import.meta.url);
+
+function demoTitles() {
+	try {
+		return JSON.parse(readFileSync(TITLES_URL, 'utf8'));
+	} catch {
+		throw new Error('cannot read the titles list of the demo build; the movie rows need it');
+	}
+}
+
+// The image server of the demo, read once from a real calendar answer.
+let basePromise = null;
+function imageBase(run) {
+	if (!basePromise) {
+		basePromise = (async () => {
+			const login = await fetch(`${run.url}/api/v1/auth/login`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ name: run.user, password: run.password })
+			});
+			if (login.status >= 300) throw new Error(`demo sign-in failed: ${login.status}`);
+			const cookie = login.headers.get('set-cookie')?.split(';')[0] ?? '';
+			const r = await fetch(`${run.url}/api/v1/calendar?from=2026-12-01&to=2027-01-31`, { headers: { cookie } });
+			const a = await r.json();
+			const url = (a.dates ?? []).map((d) => d.backdrop || d.poster || d.banner).find(Boolean);
+			if (!url) throw new Error('the demo calendar answer holds no picture address');
+			return new URL(url).origin;
+		})();
+	}
+	return basePromise;
+}
+
+// One set of made-up dates around the fixed clock, built on the demo titles.
+// The episode cast of the earlier phases stays as it was. The movies carry the
+// five gate fields the server fills from the title row: the driver, the delay,
+// the day the gate opens and whether it is open at the clock. Four of the six
+// drivers appear, with one empty driver for the fallback, and one kept movie
+// stands past its date with its gate still closed, so its row shows the gate
+// words next to a Download. The drivers physical and none are not drawn. Eight
+// filler days after the count window give the list room to scroll.
+function craftedDates(base, me) {
+	const img = (w, f) => `${base}/images/${w}/${f}`;
+	const follower = { id: 1, name: me, me: true };
+	const titles = demoTitles();
+	const ep = (o) => ({ kind: 'episode', timed: true, following: true, followers: [follower], ...o });
+	// A waiting episode has no title_id and no item_id; its TMDB id names it. It
+	// carries no episode name, because none is known for sure.
+	const wait = Object.values(titles.shows).find((s) => s.name === 'Wednesday');
+	if (!wait) throw new Error('the titles list holds no Wednesday');
+	const waiting = (o) => ({
+		kind: 'episode',
+		title_id: 0,
+		timed: true,
+		following: true,
+		followers: [follower],
+		name: wait.name,
+		year: wait.year,
+		tmdb: String(wait.tmdb),
+		network: wait.network,
+		runtime: 45,
+		season_total: 8,
+		season_last: 8,
+		poster: img('w500', wait.poster),
+		backdrop: img('w1280', wait.backdrop),
+		still: img('w1280', wait.backdrop),
+		...o
+	});
+	// A movie date with its gate fields, as the server fills them from the title
+	// row. The opening day follows the driver and the delay, so the words never
+	// contradict the dates: open means the clock has reached the opening day.
+	const film = (name, o) => {
+		const found = Object.entries(titles.movies).find(([, m]) => m.name === name);
+		if (!found) throw new Error(`the titles list holds no ${name}`);
+		const [key, m] = found;
+		return {
+			title_id: Number(key),
+			name: m.name,
+			year: m.year,
+			tmdb: String(m.id),
+			genres: m.genres,
+			following: true,
+			followers: [follower],
+			keep_up_to_date: true,
+			poster: img('w500', m.poster),
+			backdrop: img('w1280', m.backdrop),
+			...o
+		};
+	};
+	const dates = [
+		// Yesterday: two past episodes of the waiting show on one day, one row
+		// with one link, then two past episodes of one Library show on one day,
+		// one row, and one past episode not in the Library.
+		waiting({ date: '2026-12-27T00:30:00Z', air_day: '2026-12-27', season: 3, episode: 1 }),
+		waiting({ date: '2026-12-27T00:30:00Z', air_day: '2026-12-27', season: 3, episode: 2 }),
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2026-12-27T01:00:00Z', item_id: 401, season: 13, episode: 10, tmdb: '870002', air_day: '2026-12-27', runtime: 60, network: 'Bravo', season_total: 16, season_last: 18, state: 'wanted', keep_up_to_date: true, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2026-12-27T01:00:00Z', item_id: 402, season: 13, episode: 11, tmdb: '870002', air_day: '2026-12-27', runtime: 60, network: 'Bravo', season_total: 16, season_last: 18, state: 'wanted', keep_up_to_date: true, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		ep({ title_id: 12, name: 'Only Murders in the Building', year: 2021, date: '2026-12-27T01:00:00Z', item_id: 103, season: 6, episode: 5, tmdb: '800004', air_day: '2026-12-27', runtime: 38, network: 'Hulu', season_total: 10, season_last: 10, state: 'wanted', keep_up_to_date: true, backdrop: img('w1280', 's48830-b0.jpg'), poster: img('w500', 's48830-p.jpg') }),
+		// A kept movie past its home date whose gate is still closed: the delay
+		// keeps the search closed, so the row reads the gate words and keeps Download.
+		film('Hostiles', { kind: 'digital', date: '2026-12-20T00:00:00Z', digital_date: '2026-12-20', state: '', release_gate: 'released', gate_delay_days: 14, gate_driver: 'digital', gate_opens_at: '2027-01-03T00:00:00Z', gate_open: false }),
+		// The day of the clock: an episode of a show that is not kept up to date,
+		// and a movie in cinemas with no home date yet. Its gate falls back to
+		// 90 days after the cinema date, and movies sort first, so its card
+		// stands first today.
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2026-12-28T01:00:00Z', item_id: 403, season: 13, episode: 12, episode_name: 'Baddies on Deck', tmdb: '870002', air_day: '2026-12-28', runtime: 60, network: 'Bravo', season_total: 16, season_last: 18, state: 'wanted', keep_up_to_date: false, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		film("Don't Look Up", { kind: 'cinema', date: '2026-12-28T00:00:00Z', cinema_date: '2026-12-28', state: 'not_out_yet', release_gate: 'released', gate_delay_days: 0, gate_driver: 'cinema_plus_90', gate_opens_at: '2027-03-28T00:00:00Z', gate_open: false }),
+		// Coming dates: one episode of the waiting show still to come, airing
+		// first so its tile stands first in the day column, then one date that
+		// downloads by itself and one only searching so far.
+		waiting({ date: '2026-12-29T00:30:00Z', air_day: '2026-12-29', season: 3, episode: 3 }),
+		ep({ title_id: 12, name: 'Only Murders in the Building', year: 2021, date: '2026-12-29T01:00:00Z', item_id: 104, season: 6, episode: 6, episode_name: 'London Bridges', tmdb: '800004', air_day: '2026-12-29', runtime: 38, network: 'Hulu', season_total: 10, season_last: 10, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's48830-b0.jpg'), poster: img('w500', 's48830-p.jpg') }),
+		ep({ title_id: 13, name: 'P-Valley', year: 2020, date: '2026-12-29T01:00:00Z', item_id: 131, season: 3, episode: 5, tmdb: '800005', air_day: '2026-12-29', runtime: 60, network: 'STARZ', season_total: 9, season_last: 9, state: 'searching', keep_up_to_date: true, backdrop: img('w1280', 's19678-b0.jpg'), poster: img('w500', 's19678-p.jpg') }),
+		// The crowded day: a date whose download runs now, with its percentage,
+		// one whose search failed, and three episodes already in the Library.
+		ep({ title_id: 20, name: 'Expedition Unknown', year: 2015, date: '2026-12-30T01:00:00Z', item_id: 569, season: 18, episode: 1, episode_name: 'Biggest American Treasure Hunt', tmdb: '870003', air_day: '2026-12-30', runtime: 42, network: 'Discovery', season_total: 6, season_last: 6, state: 'downloading', keep_up_to_date: true, backdrop: img('w1280', 's612-b0.jpg'), poster: img('w500', 's612-p.jpg') }),
+		ep({ title_id: 18, name: "It's Florida, Man", year: 2024, date: '2026-12-30T01:00:00Z', item_id: 176, season: 3, episode: 4, tmdb: '870001', air_day: '2026-12-30', runtime: 30, network: 'HBO', season_total: 6, season_last: 6, state: 'failed', keep_up_to_date: true, backdrop: img('w1280', 's80035-b0.jpg'), poster: img('w500', 's80035-p.jpg') }),
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2026-12-30T01:00:00Z', item_id: 411, season: 12, episode: 5, tmdb: '870002', air_day: '2026-12-30', runtime: 60, network: 'Bravo', season_total: 10, season_have: 10, season_last: 10, state: 'in_library', keep_up_to_date: true, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		ep({ title_id: 12, name: 'Only Murders in the Building', year: 2021, date: '2026-12-30T01:00:00Z', item_id: 111, season: 5, episode: 8, tmdb: '800004', air_day: '2026-12-30', runtime: 38, network: 'Hulu', season_total: 10, season_have: 10, season_last: 10, state: 'in_library', keep_up_to_date: true, backdrop: img('w1280', 's48830-b0.jpg'), poster: img('w500', 's48830-p.jpg') }),
+		ep({ title_id: 21, name: 'Home Town', year: 2017, date: '2026-12-30T01:00:00Z', item_id: 731, season: 10, episode: 3, tmdb: '870004', air_day: '2026-12-30', runtime: 60, network: 'HGTV', season_total: 8, season_have: 8, season_last: 8, state: 'in_library', keep_up_to_date: true, backdrop: img('w1280', 's12135-b0.jpg'), poster: img('w500', 's12135-p.jpg') }),
+		// An episode already in the Library before its day.
+		ep({ title_id: 21, name: 'Home Town', year: 2017, date: '2026-12-31T01:00:00Z', item_id: 719, season: 11, episode: 1, episode_name: 'House Full of Memories', tmdb: '870004', air_day: '2026-12-31', runtime: 60, network: 'HGTV', season_total: 5, season_last: 5, state: 'in_library', keep_up_to_date: true, backdrop: img('w1280', 's12135-b0.jpg'), poster: img('w500', 's12135-p.jpg') }),
+		// Two coming dates on one day.
+		ep({ title_id: 18, name: "It's Florida, Man", year: 2024, date: '2027-01-01T01:00:00Z', item_id: 177, season: 3, episode: 5, episode_name: 'Jet Ski', tmdb: '870001', air_day: '2027-01-01', runtime: 30, network: 'HBO', season_total: 6, season_last: 6, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's80035-b0.jpg'), poster: img('w500', 's80035-p.jpg') }),
+		ep({ title_id: 13, name: 'P-Valley', year: 2020, date: '2027-01-01T01:00:00Z', item_id: 132, season: 3, episode: 6, episode_name: 'Nine Nights', tmdb: '800005', air_day: '2027-01-01', runtime: 60, network: 'STARZ', season_total: 9, season_last: 9, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's19678-b0.jpg'), poster: img('w500', 's19678-p.jpg') }),
+		ep({ title_id: 21, name: 'Home Town', year: 2017, date: '2027-01-03T01:00:00Z', item_id: 720, season: 11, episode: 2, episode_name: 'The Blueberry Farm', tmdb: '870004', air_day: '2027-01-03', runtime: 60, network: 'HGTV', season_total: 5, season_last: 5, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's12135-b0.jpg'), poster: img('w500', 's12135-p.jpg') }),
+		// The movie home release of the earlier phases, now with its gate fields.
+		film('Dune: Part Three', { kind: 'digital', date: '2027-01-05T00:00:00Z', digital_date: '2027-01-05', state: 'not_out_yet', release_gate: 'released', gate_delay_days: 0, gate_driver: 'digital', gate_opens_at: '2027-01-05T00:00:00Z', gate_open: false }),
+		// A movie whose gate driver is empty: the row keeps the phase 2 words.
+		film('Hot Summer Nights', { kind: 'digital', date: '2027-01-08T00:00:00Z', digital_date: '2027-01-08', state: 'not_out_yet', release_gate: 'released', gate_delay_days: 0, gate_driver: '', gate_opens_at: '2027-01-08T00:00:00Z', gate_open: false }),
+		// A movie gated on its cinema date.
+		film('Marty Supreme', { kind: 'cinema', date: '2027-01-10T00:00:00Z', cinema_date: '2027-01-10', state: 'not_out_yet', release_gate: 'in_cinemas', gate_delay_days: 0, gate_driver: 'cinema', gate_opens_at: '2027-01-10T00:00:00Z', gate_open: false }),
+		// A movie whose gate adds 14 days to its cinema date.
+		film('Wonka', { kind: 'cinema', date: '2027-01-12T00:00:00Z', cinema_date: '2027-01-12', state: 'not_out_yet', release_gate: 'in_cinemas', gate_delay_days: 14, gate_driver: 'cinema', gate_opens_at: '2027-01-26T00:00:00Z', gate_open: false }),
+		// A movie gated on announced: the search may start any time.
+		film('The King', { kind: 'digital', date: '2027-01-14T00:00:00Z', digital_date: '2027-01-14', state: 'not_out_yet', release_gate: 'announced', gate_delay_days: 0, gate_driver: 'announced', gate_open: true }),
+		// Filler days after the count window. They give the list room below the
+		// last movie day, so a movie day can scroll to the top of the page
+		// instead of stopping at the end of the document. They stand outside
+		// the next 3 weeks, so the count and the month agenda never see them.
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2027-01-18T01:00:00Z', item_id: 404, season: 13, episode: 13, tmdb: '870002', air_day: '2027-01-18', runtime: 60, network: 'Bravo', season_total: 16, season_last: 18, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		ep({ title_id: 12, name: 'Only Murders in the Building', year: 2021, date: '2027-01-19T01:00:00Z', item_id: 105, season: 6, episode: 7, tmdb: '800004', air_day: '2027-01-19', runtime: 38, network: 'Hulu', season_total: 10, season_last: 10, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's48830-b0.jpg'), poster: img('w500', 's48830-p.jpg') }),
+		ep({ title_id: 21, name: 'Home Town', year: 2017, date: '2027-01-20T01:00:00Z', item_id: 721, season: 11, episode: 3, tmdb: '870004', air_day: '2027-01-20', runtime: 60, network: 'HGTV', season_total: 5, season_last: 5, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's12135-b0.jpg'), poster: img('w500', 's12135-p.jpg') }),
+		ep({ title_id: 18, name: "It's Florida, Man", year: 2024, date: '2027-01-21T01:00:00Z', item_id: 178, season: 3, episode: 6, tmdb: '870001', air_day: '2027-01-21', runtime: 30, network: 'HBO', season_total: 6, season_last: 6, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's80035-b0.jpg'), poster: img('w500', 's80035-p.jpg') }),
+		ep({ title_id: 13, name: 'P-Valley', year: 2020, date: '2027-01-22T01:00:00Z', item_id: 133, season: 3, episode: 7, tmdb: '800005', air_day: '2027-01-22', runtime: 60, network: 'STARZ', season_total: 9, season_last: 9, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's19678-b0.jpg'), poster: img('w500', 's19678-p.jpg') }),
+		ep({ title_id: 20, name: 'Expedition Unknown', year: 2015, date: '2027-01-23T01:00:00Z', item_id: 570, season: 18, episode: 2, tmdb: '870003', air_day: '2027-01-23', runtime: 42, network: 'Discovery', season_total: 6, season_last: 6, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's612-b0.jpg'), poster: img('w500', 's612-p.jpg') }),
+		ep({ title_id: 19, name: 'Below Deck', year: 2013, date: '2027-01-24T01:00:00Z', item_id: 405, season: 13, episode: 14, tmdb: '870002', air_day: '2027-01-24', runtime: 60, network: 'Bravo', season_total: 16, season_last: 18, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's2900-b0.jpg'), poster: img('w500', 's2900-p.jpg') }),
+		ep({ title_id: 12, name: 'Only Murders in the Building', year: 2021, date: '2027-01-25T01:00:00Z', item_id: 106, season: 6, episode: 8, tmdb: '800004', air_day: '2027-01-25', runtime: 38, network: 'Hulu', season_total: 10, season_last: 10, state: 'not_out_yet', keep_up_to_date: true, backdrop: img('w1280', 's48830-b0.jpg'), poster: img('w500', 's48830-p.jpg') })
+	];
+	return dates;
+}
+
+// The calendar answer of a state: the crafted dates under the demo's own counts.
+function calendarAnswer(run, me) {
+	return async () => {
+		const base = await imageBase(run);
+		return { dates: craftedDates(base, me), from: '2026-12-01', to: '2027-02-28', my_follows: 23, people: 2, library_empty: false };
+	};
+}
+
+// The running download of the getting date, so its row reads the percentage.
+const downloadsAnswer = (withRow) => ({
+	'GET /api/v1/downloads/view': {
+		downloads: withRow
+			? [{ id: 1, title_id: 20, name: 'Expedition Unknown', title: 'Expedition Unknown', state: 'downloading', active: true, progress: 0.42, episodes: [{ slot_id: 569, season: 18, episode: 1, label: 'S18E1', state: 'downloading' }] }]
+			: []
+	}
+});
+
+export default (run) => {
+	// Every state answers the account's view write, so no write reaches the demo server.
+	const base = { 'PUT /api/v1/my/views': {} };
+	const owner = { ...base, ...downloadsAnswer(true), 'GET /api/v1/calendar': calendarAnswer(run, 'demo.owner') };
+	// Scrolls a day of the List or the Cards under the bars. The rows above draw
+	// as they come near and grow, so the scroll repeats until the day stops moving.
+	const scrollToDay = async (page, day, view) => {
+		const off = view.phone ? 130 : 60;
+		for (let i = 0; i < 8; i++) {
+			const moved = await page.evaluate(
+				({ day, off }) => {
+					const el = document.querySelector(`section.day[data-day="${day}"]`);
+					if (!el) return false;
+					const top = el.getBoundingClientRect().top;
+					if (Math.abs(top - off) < 2) return false;
+					window.scrollTo(0, window.scrollY + top - off);
+					return true;
+				},
+				{ day, off }
+			);
+			await page.waitForTimeout(600);
+			if (!moved) break;
+		}
+	};
+	// Scrolls the month so that on desktop the count card, the whole grid and the
+	// agenda of today stand in one picture, and on a phone the cell of today and
+	// the card of the movie stand between the pager and the tab bar.
+	const scrollMonth = async (page, view, day, name) => {
+		for (let i = 0; i < 4; i++) {
+			const moved = await page.evaluate(
+				({ phone, day, name }) => {
+					if (!phone) {
+						const card = document.querySelector('[data-testid="cal-count-card"]');
+						if (!card) return false;
+						const top = card.getBoundingClientRect().top;
+						if (Math.abs(top - 145) < 2) return false;
+						window.scrollTo(0, window.scrollY + top - 145);
+						return true;
+					}
+					const cell = document.querySelector(`[data-testid="cal-pcell-${day}"]`);
+					const card = [...document.querySelectorAll('[data-testid="cal-agenda"] [data-testid="cal-item"]')].find((c) => c.textContent.includes(name));
+					if (!cell || !card) return false;
+					const cellTop = cell.getBoundingClientRect().top + window.scrollY;
+					const cardBottom = card.getBoundingClientRect().bottom + window.scrollY;
+					let y = Math.max(0, cellTop - 130);
+					if (cardBottom - y > 740) y = Math.max(0, cardBottom - 740);
+					if (Math.abs(window.scrollY - y) < 2) return false;
+					window.scrollTo(0, y);
+					return true;
+				},
+				{ phone: view.phone, day, name }
+			);
+			await page.waitForTimeout(600);
+			if (!moved) break;
+		}
+	};
+
+	return {
+		// The List row of a movie gated on its cinema date: the row says when the
+		// search starts by itself. The rows of the earlier phases keep their words.
+		cinema: { path: '/calendar?view=list', answers: owner, steps: (page, view) => scrollToDay(page, '2027-01-10', view) },
+		// The Cards tiles of the home release and its neighbours: a tile lets the
+		// gate sentence take a third line and grows. A phone tile keeps Will download.
+		home: { path: '/calendar?view=cards', answers: owner, steps: (page, view) => scrollToDay(page, '2027-01-05', view) },
+		// The details sheet of a movie whose gate adds 14 days to its cinema date,
+		// standing on the List behind it.
+		delay: {
+			path: '/calendar?view=list',
+			answers: owner,
+			steps: async (page, view) => {
+				await scrollToDay(page, '2027-01-12', view);
+				// A press on the left of the row, clear of the status and its buttons.
+				await page.locator('[data-testid="cal-item"]', { hasText: 'Wonka' }).locator('.hit').first().click({ position: { x: 100, y: 40 } });
+				// Park the mouse off the sheet, so no row shows its hover underline.
+				await page.mouse.move(4, 4);
+			}
+		},
+		// The Month agenda card and the grid cell of a movie with no home date
+		// yet: the gate falls back to 90 days after its cinema date. The scroll
+		// keeps the count card, the cell of today and the card of the movie in
+		// one picture.
+		nodate: {
+			path: '/calendar?view=month',
+			answers: owner,
+			steps: (page, view) => scrollMonth(page, view, '2026-12-28', "Don't Look Up")
+		},
+		// The List row of a movie whose gate driver is empty: no gate word applies,
+		// so the row keeps the phase 2 words, which read the same as the home
+		// release row above it.
+		unknown: { path: '/calendar?view=list', answers: owner, steps: (page, view) => scrollToDay(page, '2027-01-05', view) },
+		// The List row of a kept movie past its home date with its gate still
+		// closed: the gate words stand next to a Download, which skips the gate.
+		closed: { path: '/calendar?view=list', answers: owner, steps: (page, view) => scrollToDay(page, '2026-12-20', view) }
+	};
+};

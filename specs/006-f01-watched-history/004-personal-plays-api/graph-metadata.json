@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/004-personal-plays-api",
+  "spec_folder": "006-f01-watched-history/004-personal-plays-api",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "personal plays api",
+      "phase 4 personal plays api",
+      "personal plays api plan",
+      "personal plays api tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "personal plays api implementation summary"
+    ],
+    "key_topics": [
+      "personal",
+      "plays",
+      "api",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/006-f01-watched-history/001-research-watched-history/research/research.md"
+    ],
+    "entities": [],
+    "causal_summary": "Phase 3 creates personal play tables, but no HTTP route can read or change them, so no signed-in member can mark an episode or hide a synced play",
+    "created_at": "2026-12-29T18:16:05Z",
+    "last_save_at": "2026-12-30T07:00:38.219Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b0ab6de243cfcfb7063bd69331f4552a40257fa517201646ad6ee9b445cf5ce0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "64a2d73c88a9a94c3749a6bf697f318bc543ae5def73865290038a1b7657fbfe",
+      "plan.md": "ce4817aa54c842a86c728a85b55c6283817bcfb95e59b64bce3276618647be4e",
+      "tasks.md": "6965fa000975aa3b835a0dea8e86ce7745368c03b9dbf8c793209c27c717f11c",
+      "implementation-summary.md": "12f3e89c2947fb51dc23f6e3e03a3376a6cb32b2a287bd7e83be67db7ddfa7c9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

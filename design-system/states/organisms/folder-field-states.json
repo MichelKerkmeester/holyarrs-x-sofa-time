@@ -1,0 +1,367 @@
+{
+  "part": "FolderField",
+  "file": "states/organisms/folder-field-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "disabled",
+    "error"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, folder",
+          "kind": "states",
+          "props": {
+            "id": "demo-folder",
+            "label": "Movie folder",
+            "kind": "movie",
+            "value": "/media/Movies"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 556,
+                "y": 68,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 948,
+                "y": 68,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "disabled": true
+              },
+              "rect": {
+                "x": 1340,
+                "y": 68,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "error",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "error": "That folder is not on this server."
+              },
+              "rect": {
+                "x": 1732,
+                "y": 68,
+                "w": 372,
+                "h": 115
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, folder",
+          "kind": "states",
+          "props": {
+            "id": "demo-folder",
+            "label": "Movie folder",
+            "kind": "movie",
+            "value": "/media/Movies"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 164,
+                "y": 267,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 556,
+                "y": 267,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "disabled": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 267,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "error",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "error": "That folder is not on this server."
+              },
+              "rect": {
+                "x": 1340,
+                "y": 267,
+                "w": 372,
+                "h": 115
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, folder",
+          "kind": "states",
+          "props": {
+            "id": "demo-folder",
+            "label": "Movie folder",
+            "kind": "movie",
+            "value": "/media/Movies"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 164,
+                "y": 466,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 556,
+                "y": 466,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 948,
+                "y": 466,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "disabled": true
+              },
+              "rect": {
+                "x": 1340,
+                "y": 466,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "error",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "error": "That folder is not on this server."
+              },
+              "rect": {
+                "x": 1732,
+                "y": 466,
+                "w": 372,
+                "h": 115
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, folder",
+          "kind": "states",
+          "props": {
+            "id": "demo-folder",
+            "label": "Movie folder",
+            "kind": "movie",
+            "value": "/media/Movies"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 164,
+                "y": 665,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies"
+              },
+              "rect": {
+                "x": 556,
+                "y": 665,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "disabled": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 665,
+                "w": 372,
+                "h": 115
+              }
+            },
+            {
+              "column": "error",
+              "props": {
+                "id": "demo-folder",
+                "label": "Movie folder",
+                "kind": "movie",
+                "value": "/media/Movies",
+                "error": "That folder is not on this server."
+              },
+              "rect": {
+                "x": 1340,
+                "y": 665,
+                "w": 372,
+                "h": 115
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

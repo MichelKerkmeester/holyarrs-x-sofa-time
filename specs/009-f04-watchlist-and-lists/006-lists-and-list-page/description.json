@@ -1,0 +1,18 @@
+{
+  "specFolder": "009-f04-watchlist-and-lists/006-lists-and-list-page",
+  "description": "Phase 6: lists-and-list-page",
+  "keywords": [
+    "phase",
+    "lists-and-list-page"
+  ],
+  "lastUpdated": "2026-12-29T18:16:20.371Z",
+  "specId": "006",
+  "folderSlug": "lists-and-list-page",
+  "parentChain": [
+    "fork",
+    "009-f04-watchlist-and-lists"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,8 @@
+{
+	"variantparts.source.watchOff": "Watch history is off",
+	"variantparts.source.noTrakt": "Trakt is not set up yet",
+	"variantparts.source.signedOut": "Simkl is not signed in",
+	"variantparts.source.fileSheet": "The file sheet",
+	"variantparts.source.signInSheet": "The sign-in sheet",
+	"variantparts.source.main": "All three sources, Simkl signed in"
+}

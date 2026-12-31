@@ -1,0 +1,64 @@
+{
+	"id": "wrapped-page",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Big number",
+			"idea": "The month is one red poster: the hours stand huge, the two counts under them, then the other facts as ruled lines with a small poster. Better when the card should look like something to show off, even in a month with no good picture.",
+			"from": "Spotify, 2025 Wrapped minutes screen; Goodreads, 2025 year in books figures",
+			"parts": [
+				"brand-mark",
+				"icon-button",
+				"button",
+				"poster"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Written report",
+			"idea": "A letterhead with the name, the month and a small poster, then the facts as large sentences that share the whole height, with the values bright and the other words quiet. Better when the month should read like a note, not a dashboard.",
+			"from": "Spotify, Getting a report; Apple Music, Replay monthly page",
+			"parts": [
+				"brand-mark",
+				"icon-button",
+				"button",
+				"poster"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Full screen art",
+			"idea": "The poster of the most watched title fills the whole view and fades away under the facts, which stand at its foot like the closing credits of a film. Better when the show itself should be the first thing the eye meets.",
+			"from": "Letterboxd, Year in Review top title card; Apple Music, Watching a highlight reel",
+			"parts": [
+				"brand-mark",
+				"icon-button",
+				"button"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Round story",
+			"idea": "One fact per page with a large circle: the art of the month first, then the most watched title, the day, the genre and the hours. Arrows, arrow keys or a tap turn the page. Better when each fact should have its own moment.",
+			"from": "Deezer, Group story; Airbuds Widget, Weekly awards",
+			"parts": [
+				"brand-mark",
+				"icon-button",
+				"button"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Mosaic",
+			"idea": "All facts on one screen as tiles of different sizes: a tall poster, a red tile for the hours and smaller tiles for the rest. Better when someone wants to see everything at once.",
+			"from": "Spotify, 2025 Wrapped summary card; Airbuds Widget, Weekly recap card",
+			"parts": [
+				"brand-mark",
+				"icon-button",
+				"button"
+			]
+		}
+	],
+	"pick": "A",
+	"why": "It is the boldest of the five and still shows every fact together. It does not lean on the picture of a title, so it looks finished even when a month has no good art."
+}

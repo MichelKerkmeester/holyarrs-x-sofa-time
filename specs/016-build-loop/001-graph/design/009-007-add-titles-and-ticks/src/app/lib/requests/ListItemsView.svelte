@@ -1,0 +1,187 @@
+<script lang="ts">
+	// The body of a list page: the hero, the rows in their groups, the owner menu and the
+	// tick wiring. A tick saves a play and moves the row to the Watched group; a pressed tick
+	// asks first. Both toasts offer one Undo.
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { api } from '#lib/core/api.ts';
+	import { to } from '#lib/core/paths.ts';
+	import { session } from '#lib/core/session.svelte.ts';
+	import { toasts } from '#lib/core/toasts.svelte.ts';
+	import { ask } from '#lib/ui/ask.svelte.ts';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import type { MenuItem } from '#lib/ui/Menu.svelte';
+	import ListHero from './ListHero.svelte';
+	import ListRow from './ListRow.svelte';
+	import { splitItems, type ListAnswer, type ListItem } from './personal-lists.ts';
+
+	let { list }: { list: ListAnswer } = $props();
+
+	// The rows are held here so a tick shows at once; the page reloads the list when it is left and opened again.
+	let items = $state<ListItem[]>(list.items.map((i) => ({ ...i })));
+	let order = $state<'not_watched' | 'list'>('not_watched');
+	let busyId = $state<number | null>(null);
+	let justId = $state<number | null>(null);
+
+	const kid = $derived(session.kid);
+	const watched = $derived(items.filter((i) => i.watched).length);
+	const total = $derived(items.length);
+	const groups = $derived(splitItems(items, order));
+	const addHref = $derived(to(`/lists/${list.id}/add`));
+	// The owner sees Rename and Delete list next to Add titles. A picked viewer and the own Watchlist see only Add titles.
+	const own = $derived((list.owner_id ?? 0) === 0);
+	const menuItems = $derived<MenuItem[]>([
+		{ label: t('requests.personalLists.addTitles'), icon: 'plus', href: addHref },
+		...(own && list.kind !== 'watchlist'
+			? [
+					{ label: t('requests.personalLists.renameList'), icon: 'pencil', onselect: () => {} },
+					{ label: t('requests.personalLists.deleteList'), icon: 'trash', destructive: true, onselect: () => {} }
+				]
+			: [])
+	]);
+
+	function patch(id: number, change: Partial<ListItem>) {
+		items = items.map((i) => (i.id === id ? { ...i, ...change } : i));
+	}
+
+	async function ontick(item: ListItem) {
+		if (busyId !== null) return;
+		if (item.watched) {
+			// A pressed tick asks first; the answer removes the marks and one Undo brings them back with their dates.
+			const said = await ask(`${t('requests.personalLists.untickQuestion', { name: item.name })}\n${t('requests.personalLists.untickBody')}`, {
+				yes: t('requests.personalLists.untick'),
+				no: t('requests.personalLists.keepWatched')
+			});
+			if (!said) return;
+			busyId = item.id;
+			try {
+				await api.put('/my/unwatched', { kind: item.kind, tmdb_id: item.tmdb_id, ref: item.ref, season: 0, episode: 0, hidden_before: '1970-01-01T00:00:00Z' });
+				const before = { watched: item.watched, last_watched_at: item.last_watched_at, seen_episodes: item.seen_episodes };
+				patch(item.id, { watched: false, last_watched_at: undefined });
+				toasts.push(t('requests.personalLists.unticked', { name: item.name }), 'ok', {
+					action: {
+						label: t('requests.personalLists.undo'),
+						run: () => {
+							patch(item.id, before);
+							void api.post('/my/plays', { kind: item.kind, tmdb_id: item.tmdb_id, ref: item.ref, episodes: [] }).catch(() => {});
+						}
+					}
+				});
+			} catch {
+				toasts.push(t('requests.personalLists.tickFailed'), 'fail');
+			} finally {
+				busyId = null;
+			}
+			return;
+		}
+		busyId = item.id;
+		try {
+			// The real build sends the aired episodes through the shared marking helpers; the mockup answers this one call.
+			const saved = await api.post<{ ids: number[] }>('/my/plays', { kind: item.kind, tmdb_id: item.tmdb_id, ref: item.ref, episodes: [] });
+			const before = { watched: item.watched, last_watched_at: item.last_watched_at, seen_episodes: item.seen_episodes };
+			patch(item.id, { watched: true, last_watched_at: new Date().toISOString(), seen_episodes: item.kind === 'show' ? item.aired_episodes : item.seen_episodes });
+			justId = item.id;
+			const phone = window.innerWidth < 768;
+			const word =
+				list.kind === 'watchlist' || phone
+					? t('requests.personalLists.tickedShort', { name: item.name })
+					: t('requests.personalLists.tickedCount', { name: item.name, done: watched, total });
+			toasts.push(word, 'ok', {
+				action: {
+					label: t('requests.personalLists.undo'),
+					run: () => {
+						patch(item.id, before);
+						for (const id of saved.ids ?? []) void api.del(`/my/plays/${id}`).catch(() => {});
+					}
+				}
+			});
+		} catch {
+			// A failed write leaves the tick as it was and says so.
+			toasts.push(t('requests.personalLists.tickFailed'), 'fail');
+		} finally {
+			busyId = null;
+		}
+	}
+</script>
+
+<ListHero {list} {watched} {total} {order} onorder={(o) => (order = o)}>
+	{#snippet menu()}
+		<Menu label={t('requests.personalLists.listMenu')} icon="more" variant="icon" items={menuItems} width={240} align="end" />
+	{/snippet}
+</ListHero>
+
+{#if list.history_off}
+	<p class="note">{t('requests.personalLists.historyOff')}</p>
+{/if}
+
+{#if total === 0}
+	<EmptyState
+		icon="list"
+		title={t('requests.personalLists.emptyTitle')}
+		text={t('requests.personalLists.emptyBody')}
+		action={{ label: t('requests.personalLists.addTitlesButton'), href: addHref }}
+	/>
+{:else}
+	<div class="rows">
+		{#each groups.open as item (item.id)}
+			<ListRow {item} {kid} busy={busyId === item.id} justTicked={justId === item.id} ontick={ontick} />
+		{/each}
+	</div>
+	{#if groups.watched.length > 0}
+		<h2 class="group">{t('requests.personalLists.watchedGroup', { n: groups.watched.length })}</h2>
+		<div class="rows">
+			{#each groups.watched as item (item.id)}
+				<ListRow {item} {kid} busy={busyId === item.id} justTicked={justId === item.id} ontick={ontick} />
+			{/each}
+		</div>
+	{/if}
+	<a class="add-row" href={addHref}>
+		<span class="plus" aria-hidden="true"><Icon name="plus" size={18} /></span>
+		<span>{t('requests.personalLists.addTitles')}</span>
+	</a>
+{/if}
+
+<style>
+	.note {
+		margin: var(--s-3) 0 0;
+		font: var(--t-footnote);
+		color: var(--text-muted);
+	}
+	.rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-1);
+		margin-top: var(--s-3);
+	}
+	.group {
+		margin: var(--s-5) 0 0;
+		font: var(--t-subhead);
+		color: var(--text-muted);
+	}
+	.add-row {
+		display: flex;
+		align-items: center;
+		gap: var(--s-3);
+		min-height: var(--tap);
+		margin-top: var(--s-3);
+		padding: var(--s-2) var(--s-3);
+		border: 1px dashed var(--line-strong);
+		border-radius: var(--r-card);
+		color: var(--text-muted);
+		font: var(--t-subhead);
+		text-decoration: none;
+	}
+	.add-row:hover {
+		color: var(--text);
+		border-color: var(--text-muted);
+	}
+	.plus {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--r-sm);
+		background: var(--surface-2);
+	}
+</style>

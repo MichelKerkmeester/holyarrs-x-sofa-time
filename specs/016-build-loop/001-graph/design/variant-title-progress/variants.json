@@ -1,0 +1,42 @@
+{
+	"id": "title-progress",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Ring and dots",
+			"idea": "The watched story becomes one ring with its count beside it and the server story a row of dots, one per season, so the fraction and every season read at a glance; better than today when the panel must stay small on busy artwork.",
+			"from": "Spotify, downloading a playlist",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "B",
+			"name": "Filling capsules",
+			"idea": "Every story folds into a capsule that fills from inside, one wide capsule for watched and small labelled capsules for the seasons; better than today when a small shape should carry the whole state and make someone smile.",
+			"from": "Apple TV, TV show detail",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "C",
+			"name": "Episode grid",
+			"idea": "The watched story becomes a grid of small cells, one per aired episode grouped by season, and the server story a mark at the end of each row; better than today when someone wants to see exactly which episodes are watched.",
+			"from": "Disney+, downloading a series",
+			"parts": ["Skeleton"]
+		},
+		{
+			"k": "D",
+			"name": "Season rows",
+			"idea": "The panel becomes a short list with the watched story on top and one row per season, each with a tick, a download mark or a dash and a thin line; better than today when every season should state itself plainly.",
+			"from": "Deezer, downloading an album",
+			"parts": ["Icon", "ProgressBar", "Skeleton"]
+		},
+		{
+			"k": "E",
+			"name": "Two plain lines",
+			"idea": "No card at all, just two lines of words on the artwork, the watched line with a thin rule under it and the server line with one dash per season; better than today when progress should ask for the least attention.",
+			"from": "Netflix, show detail on a phone",
+			"parts": ["ProgressBar", "Skeleton"]
+		}
+	],
+	"pick": "A",
+	"why": "The ring shows how much is watched at a glance and the dots give every season its own state, while the panel stays as compact as today's card on any artwork, which suits a phone opened in low light."
+}

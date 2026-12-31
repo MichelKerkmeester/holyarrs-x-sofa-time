@@ -1,0 +1,11 @@
+# Build output of our own tools
+/holyarrs-cli/bin/
+node_modules/
+__pycache__/
+
+# Image builds of this machine
+/build/
+
+# Throwaway output of test runs and tools
+*.out
+*.log

@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/add-ons/themes/+page.svelte

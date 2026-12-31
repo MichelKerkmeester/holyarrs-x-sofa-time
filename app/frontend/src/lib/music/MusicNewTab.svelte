@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -192,7 +193,7 @@
 	<EmptyState icon="music" title={t('music.noNewMusicYet')} text={t('music.newReleasesFillIn')} />
 {:else if all}
 	<section class="see-all" data-testid="new-music-all">
-		<button class="back" type="button" onclick={() => seeAll(null)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>{t('music.newMusic')}</button>
+		<button class="back" type="button" onclick={() => seeAll(null)}><Icon name="chevronLeft" size={18} />{t('music.newMusic')}</button>
 		<h2>{serverWords(all.title)}</h2>
 		<p class="sub">{serverWords(all.reason)}</p>
 		<ul class="grid">
@@ -226,14 +227,14 @@
 						</article>
 					{/each}
 				</div>
-				<button class="paddle prev" class:show={!atStart} aria-label={t('music.previous')} tabindex={atStart ? -1 : 0} onclick={() => page(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg></button>
-				<button class="paddle next" class:show={!atEnd} aria-label={t('music.next')} tabindex={atEnd ? -1 : 0} onclick={() => page(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg></button>
+				<button class="paddle prev" class:show={!atStart} aria-label={t('music.previous')} tabindex={atStart ? -1 : 0} onclick={() => page(-1)}><Icon name="chevronLeft" size={18} /></button>
+				<button class="paddle next" class:show={!atEnd} aria-label={t('music.next')} tabindex={atEnd ? -1 : 0} onclick={() => page(1)}><Icon name="chevronRight" size={18} /></button>
 			</div>
 		{/if}
 
 		{#if tracks}
 			<section class="tracks-row" aria-labelledby="np-tracks-h">
-				<header class="sh"><h2 id="np-tracks-h"><button type="button" onclick={() => seeAll(tracks.id)}>{serverWords(tracks.title)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg></button></h2><p>{serverWords(tracks.reason)}</p></header>
+				<header class="sh"><h2 id="np-tracks-h"><button type="button" onclick={() => seeAll(tracks.id)}>{serverWords(tracks.title)}<Icon name="chevronRight" size={18} /></button></h2><p>{serverWords(tracks.reason)}</p></header>
 				<div class="pager">
 					<ol class="tracks" use:dragScroll bind:this={trackList} onscroll={tEdges} data-testid="new-music-tracks">
 						{#each tracks.items as raw (raw.key)}
@@ -245,8 +246,8 @@
 							</li>
 						{/each}
 					</ol>
-					<button class="paddle prev" class:show={!tStart} aria-label={t('music.previousTracks')} tabindex={tStart ? -1 : 0} onclick={() => page(-1, trackList)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg></button>
-					<button class="paddle next" class:show={!tEnd} aria-label={t('music.moreTracks')} tabindex={tEnd ? -1 : 0} onclick={() => page(1, trackList)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg></button>
+					<button class="paddle prev" class:show={!tStart} aria-label={t('music.previousTracks')} tabindex={tStart ? -1 : 0} onclick={() => page(-1, trackList)}><Icon name="chevronLeft" size={18} /></button>
+					<button class="paddle next" class:show={!tEnd} aria-label={t('music.moreTracks')} tabindex={tEnd ? -1 : 0} onclick={() => page(1, trackList)}><Icon name="chevronRight" size={18} /></button>
 				</div>
 			</section>
 		{/if}
@@ -291,7 +292,7 @@
 	@media (max-width: 640px) { .music-new { gap: 36px; --album-item: calc((100cqi - 20px) / 2.3); } }
 	.sh h2 { margin: 0; }
 	.sh h2 button { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; font: var(--t-title-3, 600 20px/1.3 var(--font-ui)); }
-	.sh h2 svg, .back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--text-muted); }
+	.sh h2 :global(svg), .back :global(svg) { width: 18px; height: 18px; color: var(--text-muted); }
 	.sh p { margin: 2px 0 10px; color: var(--text-muted); font-size: 14px; }
 	.pager { position: relative; }
 	.pager:hover .paddle.show { opacity: 1; pointer-events: auto; }
@@ -314,7 +315,7 @@
 	.h-act { position: absolute; bottom: 16px; right: 12px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 	.h-card:hover .h-act, .h-card:focus-within .h-act { opacity: 1; }
 	.paddle { position: absolute; top: calc(50% + 2.3em); transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: color-mix(in srgb, var(--surface-1, var(--bg)) 86%, transparent); color: var(--text); box-shadow: 0 2px 10px color-mix(in srgb, var(--shade, #000) 25%, transparent); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out); z-index: 2; }
-	.paddle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.paddle :global(svg) { width: 18px; height: 18px; }
 	.paddle.prev { left: -10px; }
 	.paddle.next { right: -10px; }
 	.hero-wrap:hover .paddle.show, .paddle.show:focus-visible { opacity: 1; pointer-events: auto; }

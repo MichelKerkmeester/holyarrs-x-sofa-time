@@ -74,11 +74,10 @@
 	const drops = $derived([
 		{ id: 'cat', label: t('sources.sites.category'), pill: true, icon: 'grid' as const, options: kinds.map((k) => ({ id: k.id, label: k.label, icon: k.icon })) },
 		{ id: 'lang', label: t('sources.sites.language'), pill: true, few: 4, icon: 'globe' as const, options: [...new Set(sites.flatMap((s) => langsOf(s.id)))].map((c) => ({ id: c, label: langName(c), flag: flagOf(c), n: sites.filter((s) => langsOf(s.id).includes(c)).length })).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)) },
-		{ id: 'proto', label: t('sources.sites.protocol'), pill: true, icon: 'source' as const, options: (['torrent', 'usenet', 'direct'] as const).map((k) => ({ id: k, label: t(`sources.sites.proto.${k}`), ...(k === 'torrent' ? { path: MAGNET } : { icon: k === 'usenet' ? ('mail' as const) : ('download' as const) }) })) },
+		{ id: 'proto', label: t('sources.sites.protocol'), pill: true, icon: 'source' as const, options: (['torrent', 'usenet', 'direct'] as const).map((k) => ({ id: k, label: t(`sources.sites.proto.${k}`), icon: k === 'torrent' ? ('torrent' as const) : k === 'usenet' ? ('mail' as const) : ('download' as const) })) },
 		{ id: 'access', label: t('sources.sites.access'), pill: true, icon: 'key' as const, options: [{ id: 'open', label: t('sources.sites.open'), icon: 'globe' as const }, { id: 'signup', label: t('sources.sites.signup'), icon: 'user' as const }, { id: 'private', label: t('sources.sites.private'), icon: 'key' as const }] },
 		{ id: 'now', label: t('sources.sites.status'), pill: true, icon: 'gauge' as const, options: (['up', 'limited', 'down', 'unknown'] as const).map((k) => ({ id: k, label: nowWord(k), sq: k })) }
 	]);
-	const MAGNET = '<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" /><path d="M5 8h4M15 8h4" />';
 	// The language picked in the filter, so a long row keeps it among its first flags.
 	let pickedLang = '';
 	const firstLangs = (all: string[]) => (all.length <= 4 ? all : pickedLang && all.indexOf(pickedLang) > 2 ? [...all.slice(0, 2), pickedLang] : all.slice(0, 3));
@@ -153,7 +152,7 @@
 					<span class="own"><span class="nm"><b>{i.name}</b>{#if i.note}<ExperimentalBadge />{/if}</span><span class="about" title={i.about}>{i.about}</span></span>
 					<span class="c kinds">{#each kinds as k (k.id)}{@const on = has(i.site, k.id)}<span class:off={!on} aria-hidden="true" title={k.label}><Icon name={k.icon} size={16} /></span>{#if on}<span class="sr">{k.label}</span>{/if}{/each}</span>
 					<span class="c langs">{#each few as c (c)}<span class="lg" title={langName(c)}><svg viewBox="0 0 30 20" aria-hidden="true">{@html flagOf(c)}</svg>{c.toUpperCase()}</span>{:else}<span class="lg">{t('sources.sites.anyLanguage')}</span>{/each}{#if all.length > few.length}{@const rest = all.filter((c) => !few.includes(c)).map(langName).join(', ')}<span class="lg more" title={rest} aria-label={rest}>+{all.length - few.length}</span>{/if}</span>
-					{#if siteProtocol(i.key) === 'usenet'}<span class="c mid" title={t('sources.sites.proto.usenet')}><Icon name="mail" size={16} /><span class="sr">{t('sources.sites.proto.usenet')}</span></span>{:else}<span class="c mid" title={t('sources.sites.proto.torrent')}><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" /><path d="M5 8h4M15 8h4" /></svg><span class="sr">{t('sources.sites.proto.torrent')}</span></span>{/if}
+					{#if siteProtocol(i.key) === 'usenet'}<span class="c mid" title={t('sources.sites.proto.usenet')}><Icon name="mail" size={16} /><span class="sr">{t('sources.sites.proto.usenet')}</span></span>{:else}<span class="c mid" title={t('sources.sites.proto.torrent')}><Icon name="torrent" size={16} /><span class="sr">{t('sources.sites.proto.torrent')}</span></span>{/if}
 					<span class="c mid" title={t(i.site.key ? 'sources.sites.private' : 'sources.sites.open')}><Icon name={i.site.key ? 'key' : 'globe'} size={16} /><span class="sr">{t(i.site.key ? 'sources.sites.private' : 'sources.sites.open')}</span></span>
 					<span class="c mid" title={checkTip(i)}><span class="sq {i.now}" aria-hidden="true"></span><span class="sr">{nowWord(i.now)}</span></span>
 					<span class="st">{@render action(i)}</span>
@@ -231,7 +230,6 @@
 	.lg { display: inline-flex; align-items: center; gap: 4px; flex: none; border: 1px solid var(--line-strong); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.lg svg { width: 18px; height: 12px; border-radius: 2px; }
 	.mid { display: flex; justify-content: center; color: var(--text-muted); }
-	.pi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 	.sq { width: 12px; height: 12px; border-radius: 2px; background: #b7b0a2; }
 	.sq.up { background: #2fbf71; }
 	.sq.limited { background: #e0a91b; }

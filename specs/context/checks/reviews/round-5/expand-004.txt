@@ -1,0 +1,43 @@
+I updated all nine build phases (002 to 010) and `phases.json`, and all nine pass `validate.sh --strict` with 0 errors and 0 warnings. Nothing was built, so none of the tests or Verify commands in the specs have been run.
+
+## Per phase
+
+| Phase | Most important improvements |
+|---|---|
+| 002 fork migrations | The fork runner now reuses the existing `migrate()` instead of copying it. Its backup is named so that `holyarrs restore --pre-update` can find it. |
+| 003 tables | The copy of the owner's old marks can no longer stop startup on a duplicate or unkeyed mark. |
+| 004 play API | One stored key per item. One access rule that separates a Kid from an adult with a hidden part. |
+| 005 merge | Synced rows say `episode` where our keys say `show`, and the plan now maps them. A repeated owner mark adds one play, not two. |
+| 006 episode tick | A double press saves once. Failure, offline and no-rights states are defined, and the screen reader name no longer changes when pressed. |
+| 007 dates and month | Fixed the access filter, the `kind=show` query and the "watched again" lookup across months. |
+| 008 sheets | Added every English text, keyboard and focus rules, and behaviour for a save that fails part way. |
+| 009 history page | Added loading, failed, empty and filter states, Undo for a date change, and where focus goes after a removal. |
+| 010 outside Library | A `tmdb:` ref is now stored as the TMDB id. Added the screen states, and moved a test-only check out of app code. |
+
+## Mistakes repaired
+- **Backups (002):** the restore code only adopts `main` and `events` copies, so a `fork-pre-update` copy could not be restored.
+- **Test databases (002):** fork files would have run on test fixtures that lack the `users` and `titles` tables.
+- **Triggers (003):** two triggers on the same event have no defined order, so unlink and link are now one trigger.
+- **Access rule (004, 007):** `view.Limited()` was used to mean Kid, so an adult with only Music hidden would have lost history.
+- **Earlier-episode question (008):** "Cancel" saved the mark. Closing the question now saves nothing.
+- **Season "On release date" (008):** every episode got one date. Each now gets its own air day, as topic 005 already does.
+- **History menu (009):** it used a white menu button made for artwork, which would be invisible on a light row.
+- **Requirements table (009):** a blank line had broken it.
+
+## Ideas for the owner
+1. Give the owner a "Turn on" link on the history page, because watch history is off on a new install.
+2. Split phase 009 and build the show progress panel as its own phase, since it is large enough to hold up the list.
+3. Add month and year pickers to the date grid, so an old date does not take dozens of presses.
+4. Add search to the history page: your phone picture shows a search icon, and it needs a new route.
+5. Store the fork schema version in backup details, so a too-new backup is refused at restore rather than at startup.
+
+## For other topics
+- **012 month read and 010 ratings:** their "limited view" rule drops titles with an unknown rating. An adult with one hidden part could see a title in watched history but not there.
+- **006 Up next:** its Kid rule also tests `Limited()`, and its plan should be checked for the `episode` kind in synced tables.
+- **005 title page:** closing the earlier-episode question now means `ontick` is never called, so the page should not expect it.
+
+## What I did not check
+- I viewed about 15 inspiration screens, not every screen in the six folders.
+- I did not re-check most file and line citations that were already in the specs.
+- I did not read the other topics in full. The notes above come from searches.
+- The spec folders are ignored by git, so there is no diff to review. `AGENTS.md` shows as modified from before this work, and I did not touch it.

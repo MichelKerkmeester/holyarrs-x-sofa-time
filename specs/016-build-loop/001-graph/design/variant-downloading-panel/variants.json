@@ -1,0 +1,42 @@
+{
+	"id": "downloading-panel",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Ring at the row end",
+			"idea": "Each row ends with a part-filled ring that shows how far along the download is, in the colour of its phase, and a word phase shows its icon inside the ring. Best when one glance should say how far and what state.",
+			"from": "Netflix phone, Downloading a show: a part-filled circle repeated at two sizes so the eye links the show and its episode",
+			"parts": ["Poster", "Icon", "Ring (shared part in this folder)"]
+		},
+		{
+			"k": "B",
+			"name": "Quiet lines",
+			"idea": "No card and no bar: each row is one wrapping line of facts with a hairline progress line at its bottom edge, so the page stays the subject. Best when the panel must never shout beside the list.",
+			"from": "YouTube Music desktop, Uploading a music: a thin progress line, a count and Stop, and the page stays the subject",
+			"parts": ["Poster", "Button"]
+		},
+		{
+			"k": "C",
+			"name": "State words",
+			"idea": "No bar and no ring: each row ends with a word pill whose dot carries the phase colour, so the state reads as a word and red stays for the one row that is broken. Best when a percent alone would not say enough.",
+			"from": "Paramount+ phone, Downloads: In Queue as a word and a colour carries the waiting state beside a row with a stop circle",
+			"parts": ["Poster", "Ring (shared part in this folder)"]
+		},
+		{
+			"k": "D",
+			"name": "Poster strip",
+			"idea": "Each row is a small poster card in a wrapping strip, with the progress bar directly under the artwork so the eye links the show and its progress. Best when several downloads run at once and art should lead.",
+			"from": "HBO Max phone, Sorting downloads: a progress bar under art beside a plain series row and a red error label",
+			"parts": ["Poster", "ProgressBar", "Button"]
+		},
+		{
+			"k": "E",
+			"name": "Episode marks",
+			"idea": "A row shows one small mark per episode of the season, so how far along reads as episodes and not only a percent, with the season line and the word beside them. Best when a season pack downloads episode by episode.",
+			"from": "Disney+ phone, Downloading a series: a whole season shows queued rings per episode and a count",
+			"parts": ["Poster", "Icon", "Ring (shared part in this folder)"]
+		}
+	],
+	"pick": "A",
+	"why": "The ring says how far and what phase in one small mark at the row end, keeps red for the one broken row, and the pill shows busy in the same ring, so both homes read as one part."
+}

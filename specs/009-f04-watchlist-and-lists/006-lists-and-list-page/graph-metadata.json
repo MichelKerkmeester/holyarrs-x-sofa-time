@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/006-lists-and-list-page",
+  "spec_folder": "009-f04-watchlist-and-lists/006-lists-and-list-page",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "lists and list page",
+      "personal lists page",
+      "list page watched count",
+      "phase 6 watchlist lists",
+      "lists and list page plan",
+      "personal lists page plan",
+      "list page watched count plan",
+      "phase 6 watchlist lists plan",
+      "lists and list page tasks",
+      "personal lists page tasks",
+      "list page watched count tasks",
+      "phase 6 watchlist lists tasks"
+    ],
+    "key_topics": [
+      "lists",
+      "list",
+      "page",
+      "personal",
+      "watched",
+      "count",
+      "phase",
+      "watchlist",
+      "plan",
+      "tasks",
+      "route",
+      "exists"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "No `/lists` route exists in 1.4.26 and no personal list page or API client exists (`app/frontend/src/structure-graph.ts:91` maps only requests and wishlist routes to the requests module)",
+    "created_at": "2026-12-29T18:16:19Z",
+    "last_save_at": "2026-12-30T07:00:53.224Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:15bab174d8935946e67a846149eb3886701a8fba1bee4289f90577a0a63fb5f3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a3cc7b86328432decbcb652b62dbfa6d9c39b4dee329e3907fc9b9bc26448026",
+      "plan.md": "fcc5dac66425b790aec739af0c88be9c50386f5a8b71e9cf7e076e467df8cbbc",
+      "tasks.md": "5c600c2b7dfad7ff5803b15e927e5953c19cbfde6fb9466fc4f49d4cfa08cfb5",
+      "implementation-summary.md": "17173c69ff59a3eb58235a131551066f83ad0d12ddd240d4a97b6c5e28681aea"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

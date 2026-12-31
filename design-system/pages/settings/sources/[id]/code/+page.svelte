@@ -1,0 +1,1 @@
+../../../../../../app/frontend/src/routes/settings/sources/[id]/+page.svelte

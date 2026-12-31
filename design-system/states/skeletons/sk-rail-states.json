@@ -1,0 +1,211 @@
+{
+  "part": "SkRail",
+  "file": "states/skeletons/sk-rail-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "kind": "poster",
+            "count": 4
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "poster",
+                "count": 4
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 752,
+                "h": 400
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "kind": "wide",
+            "count": 3
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "wide",
+                "count": 3
+              },
+              "rect": {
+                "x": 164,
+                "y": 462,
+                "w": 846,
+                "h": 255
+              }
+            }
+          ]
+        },
+        {
+          "name": "person",
+          "kind": "variant",
+          "props": {
+            "kind": "person",
+            "count": 6
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "person",
+                "count": 6
+              },
+              "rect": {
+                "x": 164,
+                "y": 735,
+                "w": 784,
+                "h": 240
+              }
+            }
+          ]
+        },
+        {
+          "name": "no title",
+          "kind": "variant",
+          "props": {
+            "kind": "poster",
+            "count": 4,
+            "title": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "poster",
+                "count": 4,
+                "title": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 993,
+                "w": 752,
+                "h": 344
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "kind": "poster",
+            "count": 4
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "poster",
+                "count": 4
+              },
+              "rect": {
+                "x": 164,
+                "y": 1397,
+                "w": 752,
+                "h": 400
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "kind": "wide",
+            "count": 3
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "wide",
+                "count": 3
+              },
+              "rect": {
+                "x": 164,
+                "y": 1815,
+                "w": 846,
+                "h": 255
+              }
+            }
+          ]
+        },
+        {
+          "name": "person",
+          "kind": "variant",
+          "props": {
+            "kind": "person",
+            "count": 6
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "person",
+                "count": 6
+              },
+              "rect": {
+                "x": 164,
+                "y": 2088,
+                "w": 784,
+                "h": 240
+              }
+            }
+          ]
+        },
+        {
+          "name": "no title",
+          "kind": "variant",
+          "props": {
+            "kind": "poster",
+            "count": 4,
+            "title": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "poster",
+                "count": 4,
+                "title": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 2346,
+                "w": 752,
+                "h": 344
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

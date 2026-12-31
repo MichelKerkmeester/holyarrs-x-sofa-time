@@ -1,0 +1,61 @@
+{
+	"id": "feed-entry",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Opening shot",
+			"idea": "The person introduces a wide scene. The title sits in the shade along its lower edge, leaving the rest of the picture clear.",
+			"from": "Plex Discover places the viewer above the scene. YouTube Community gives each picture the width of the post.",
+			"parts": [
+				"Avatar",
+				"ArtPlaceholder"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Watch log",
+			"idea": "Read down the bold titles to catch up quickly. A small poster marks each row, with the viewer and episode count under the title.",
+			"from": "Netflix Notifications pairs a small picture with two lines. Letterboxd Activity separates short updates with fine rules.",
+			"parts": [
+				"Avatar",
+				"Poster",
+				"ArtPlaceholder"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Daily thread",
+			"idea": "A fine line connects the faces for each day. Each person’s update has a small panel underneath that opens the title.",
+			"from": "Fable Activity tucks a book under the person’s update. Hypelist Notifications gives each face a clear place at the start of the row.",
+			"parts": [
+				"Avatar",
+				"Poster",
+				"ArtPlaceholder"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Poster shelf",
+			"idea": "Browse full posters two across on a phone and three across on desktop. Under each title, the viewer’s name sits above a full line for what they watched.",
+			"from": "YouTube Subscriptions groups pictures in rows. Letterboxd Activity keeps the original poster shape.",
+			"parts": [
+				"Avatar",
+				"Poster",
+				"ArtPlaceholder"
+			]
+		},
+		{
+			"k": "E",
+			"name": "In colour",
+			"idea": "Each viewer has a colour that matches their initials. It spreads softly from behind the poster, so you can spot the same person across different days.",
+			"from": "Goodreads Status Update pairs the cover with the reader’s words. Untitled UI groups the avatar and name closely.",
+			"parts": [
+				"Avatar",
+				"Poster",
+				"ArtPlaceholder"
+			]
+		}
+	],
+	"pick": "C",
+	"why": "You can follow the faces down the page and see where each day ends. Tap a person’s name to visit their profile or the panel below to open the film or show."
+}

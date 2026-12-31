@@ -1,0 +1,461 @@
+{
+  "part": "PluginCards",
+  "file": "states/organisms/plugin-cards-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "cards": [
+              {
+                "plugin": "reading-list",
+                "title": "Reading list",
+                "rows": [
+                  {
+                    "value": "12",
+                    "text": "Titles tracked",
+                    "sub": "Since Monday",
+                    "link": "/library"
+                  },
+                  {
+                    "value": "4",
+                    "text": "Waiting for you",
+                    "sub": "Since Friday",
+                    "link": "https://example.com/reading"
+                  }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 332,
+                "h": 243
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 516,
+                "y": 68,
+                "w": 332,
+                "h": 243
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 868,
+                "y": 68,
+                "w": 332,
+                "h": 243
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "cards": [
+              {
+                "plugin": "reading-list",
+                "title": "Reading list",
+                "rows": [
+                  {
+                    "value": "12",
+                    "text": "Titles tracked",
+                    "sub": "Since Monday",
+                    "link": "/library"
+                  },
+                  {
+                    "value": "4",
+                    "text": "Waiting for you",
+                    "sub": "Since Friday",
+                    "link": "https://example.com/reading"
+                  }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 395,
+                "w": 332,
+                "h": 223
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 516,
+                "y": 395,
+                "w": 332,
+                "h": 223
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "cards": [
+              {
+                "plugin": "reading-list",
+                "title": "Reading list",
+                "rows": [
+                  {
+                    "value": "12",
+                    "text": "Titles tracked",
+                    "sub": "Since Monday",
+                    "link": "/library"
+                  },
+                  {
+                    "value": "4",
+                    "text": "Waiting for you",
+                    "sub": "Since Friday",
+                    "link": "https://example.com/reading"
+                  }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 702,
+                "w": 332,
+                "h": 243
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 516,
+                "y": 702,
+                "w": 332,
+                "h": 243
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 868,
+                "y": 702,
+                "w": 332,
+                "h": 243
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "cards": [
+              {
+                "plugin": "reading-list",
+                "title": "Reading list",
+                "rows": [
+                  {
+                    "value": "12",
+                    "text": "Titles tracked",
+                    "sub": "Since Monday",
+                    "link": "/library"
+                  },
+                  {
+                    "value": "4",
+                    "text": "Waiting for you",
+                    "sub": "Since Friday",
+                    "link": "https://example.com/reading"
+                  }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1029,
+                "w": 332,
+                "h": 223
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "cards": [
+                  {
+                    "plugin": "reading-list",
+                    "title": "Reading list",
+                    "rows": [
+                      {
+                        "value": "12",
+                        "text": "Titles tracked",
+                        "sub": "Since Monday",
+                        "link": "/library"
+                      },
+                      {
+                        "value": "4",
+                        "text": "Waiting for you",
+                        "sub": "Since Friday",
+                        "link": "https://example.com/reading"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 516,
+                "y": 1029,
+                "w": 332,
+                "h": 223
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

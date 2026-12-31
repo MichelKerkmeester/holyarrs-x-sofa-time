@@ -1,0 +1,82 @@
+{
+	"id": "rating-sheet",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Rising bars",
+			"idea": "Slide across ten rising bars. The number and its meaning change as you move, and every point stays visible.",
+			"from": "Fable, reviewing a book",
+			"parts": [
+				"sheet",
+				"button",
+				"icon",
+				"skeleton",
+				"poster",
+				"icon-button",
+				"menu"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Half stars",
+			"idea": "Each half star is worth one point. After watching, the poster sits above the question and the stars.",
+			"from": "Fable, reviewing a book and Spotify, rating a podcast",
+			"parts": [
+				"sheet",
+				"button",
+				"icon-button",
+				"icon",
+				"poster",
+				"menu",
+				"skeleton"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Find the words",
+			"idea": "Read down two columns to find the words that fit. Each choice shows the number you’ll save.",
+			"from": "Audible, removing a recommendation",
+			"parts": [
+				"sheet",
+				"button",
+				"icon",
+				"skeleton",
+				"poster",
+				"icon-button",
+				"menu"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Season scorecard",
+			"idea": "Compare the whole show and up to two saved seasons above a two-row number pad. Longer lists use a season menu.",
+			"from": "HBO Max, selecting a season",
+			"parts": [
+				"sheet",
+				"button",
+				"icon",
+				"skeleton",
+				"poster",
+				"icon-button",
+				"menu"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Score ring",
+			"idea": "Tap or slide along the numbers. Each point fills one more piece of the ring beside the words that describe your score.",
+			"from": "Apple Books, changing a rating",
+			"parts": [
+				"sheet",
+				"button",
+				"icon-button",
+				"icon",
+				"menu",
+				"skeleton",
+				"poster"
+			]
+		}
+	],
+	"pick": "D",
+	"why": "You can check which season you’re rating, see its saved score and tap any number in two short rows. Even on a phone there’s room for the note."
+}

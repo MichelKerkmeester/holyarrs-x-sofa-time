@@ -1,0 +1,1 @@
+../../../../app/frontend/src/lib/ui/BrandMark.svelte

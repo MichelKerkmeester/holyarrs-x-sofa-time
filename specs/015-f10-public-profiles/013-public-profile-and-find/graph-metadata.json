@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/013-public-profile-and-find",
+  "spec_folder": "015-f10-public-profiles/013-public-profile-and-find",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "public profile and find",
+      "find people page",
+      "open a public profile",
+      "phase 13 public profile and find",
+      "public profile and find plan",
+      "find people plan",
+      "open a public profile plan",
+      "public profile and find tasks",
+      "find people tasks",
+      "open a public profile tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "public",
+      "profile",
+      "find",
+      "people",
+      "page",
+      "open",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/015-f10-public-profiles/context/online-service.md",
+      "specs/016-build-loop/001-graph/design/decisions.json",
+      "specs/006-f01-watched-history/005-synced-join-and-dedupe/spec.md",
+      "specs/015-f10-public-profiles/002-visibility-settings-api/spec.md",
+      "specs/012-f07-personal-ratings/002-ratings-table-store/spec.md",
+      "specs/013-f08-personal-profile/007-profile-edit-view-api/spec.md",
+      "specs/015-f10-public-profiles/013-public-profile-and-find/spec.md"
+    ],
+    "entities": [],
+    "causal_summary": "Phase 012 builds a published profile snapshot and phase 010 stores it",
+    "created_at": "2026-12-29T18:31:11Z",
+    "last_save_at": "2026-12-30T07:01:24.357Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c4eeab9bb50612751b11543db17ca727ce01e34ff33dad254289df901c1e8102",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4981092b3a260ab7cb8efaa1207ab975391dab869e9e6292985f1b7c2d909cc3",
+      "plan.md": "6c3a2cbe8d15f85ce60ff1ba8f1e2f4ef5c5d88774342e7e719135e3fe3ccf09",
+      "tasks.md": "5d9138ed5e9301b74d6360fbbbb2f6b1028fdec871cb4e2907508a762fd4b865",
+      "implementation-summary.md": "edd01bbab73a603e94b391982bda277753a853c202c6f0c1901b241a7742541f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

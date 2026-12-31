@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/001-research-personal-profile",
+  "spec_folder": "013-f08-personal-profile/001-research-personal-profile",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research personal profile",
+      "phase 1 research personal profile",
+      "research personal profile plan",
+      "research personal profile tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research personal profile implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "personal",
+      "profile",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json"
+    ],
+    "entities": [],
+    "causal_summary": "A person has account settings, but no page of their own with what they watch and like",
+    "created_at": "2026-12-29T17:12:18Z",
+    "last_save_at": "2026-12-30T07:01:07.913Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:5da9b1f5b341742452651c6ee08c5e5995ab7a1c7b9f59215f1f1d6b8b60ab42",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "db45e8e9d0fee518122429864850bd3862a06941a866051da02a0c87a8209489",
+      "plan.md": "a830920901837aad88edacdfcadfc20a7ace6e106a567b0e7dd41c776c1fbf11",
+      "tasks.md": "2d2c8f6a5b4f1622fd3eef111f20ec3b7f443afc6c879c0f6ea06b1f847ebd09",
+      "implementation-summary.md": "b3ec83d27745453091fd17548fb8dbf5086bc93df58cb2f3232b69e583f83296",
+      "research/research.md": "c01a0c95649d855e78a6575d18dcd84de0d58abc2918838a23c602912edd0345"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

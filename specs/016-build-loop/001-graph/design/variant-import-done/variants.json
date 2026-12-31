@@ -1,0 +1,42 @@
+{
+	"id": "import-done",
+	"variants": [
+		{
+			"k": "A",
+			"name": "In one sentence",
+			"idea": "The counts read as one prose sentence with the numbers in bold and no card or grid around them, so what came across reads as a story and not a receipt. Best when the person should read the result rather than scan it.",
+			"from": "Paramount+ desktop, Removing a series from a list: a count in words carries the weight of the undo",
+			"parts": ["Button", "Icon", "Ask sheet", "Help card (shared part in this folder)"]
+		},
+		{
+			"k": "B",
+			"name": "One card of rows",
+			"idea": "Each kind of thing gets its own row inside one card, its name at the start edge and its count at the end edge, so one kind or seven stay easy to scan. Best when the counts must line up for a quick check.",
+			"from": "HBO Max desktop, Signing a device out: a row is replaced by a signed out message and the state closes calmly",
+			"parts": ["Button", "Ask sheet", "Help card (shared part in this folder)"]
+		},
+		{
+			"k": "C",
+			"name": "One small card",
+			"idea": "The whole result lives in one small card, the counts, the help and both buttons inside it, so the arrival takes little room on the page. Best when the page should stay quiet after a long wait.",
+			"from": "YouTube Music desktop, Uploading a music: one compact card turns a running job into a finished one with a result count and the next action",
+			"parts": ["Button", "Icon", "Ask sheet"]
+		},
+		{
+			"k": "D",
+			"name": "A line of steps",
+			"idea": "A ticked line of the three import steps sits above the result and the counts stand as inline stats under a hairline, so the person sees how the run went. Best when they left the page while it ran and came back.",
+			"from": "SoundCloud desktop, Mastering a track: a done screen says it is ready, sums up what was done and offers the next action",
+			"parts": ["Button", "Icon", "Ask sheet", "Help card (shared part in this folder)"]
+		},
+		{
+			"k": "E",
+			"name": "Statement bar",
+			"idea": "The done sentence and the undo action share one bar and the counts sit as small pills below it, so undo stands right beside the statement of what changed. Best when undo should be close at hand but never the loudest thing.",
+			"from": "Netflix desktop, Removing an item from my list: a toast names what was removed and offers Undo right beside the statement",
+			"parts": ["Button", "Icon", "Ask sheet", "Help card (shared part in this folder)"]
+		}
+	],
+	"pick": "E",
+	"why": "The bar answers what arrived, that nothing was downloaded and what now in one glance, undo sits inside it but stays quiet, and one button carries the next step, so the page feels like an arrival and not a receipt."
+}

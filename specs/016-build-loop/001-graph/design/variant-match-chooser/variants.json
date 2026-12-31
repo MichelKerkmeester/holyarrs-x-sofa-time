@@ -1,0 +1,42 @@
+{
+  "id": "match-chooser",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Quiet list",
+      "idea": "Every title and candidate stands in one hairline list, each label starting at the same edge so the words that tell two answers apart line up down the page, with one save bar below. Best when a run holds many titles and the page should read like the settings around it.",
+      "from": "Netflix, Reporting an issue",
+      "parts": ["Button", "Icon", "LoadError", "SettingsCard", "Skeleton"]
+    },
+    {
+      "k": "B",
+      "name": "In the sentence",
+      "idea": "No rows at all: each title is a short piece of text and its candidates are pill-shaped choices that wrap like words inside it. Best when there are few titles and the page should not look like a form to fill in.",
+      "from": "Letterboxd, Adding a film to diary",
+      "parts": ["Button", "Icon", "LoadError", "SettingsCard", "Skeleton"]
+    },
+    {
+      "k": "C",
+      "name": "Large print",
+      "idea": "The title heads stay small and quiet while the candidate labels are set large with the mark at the far end, so the difference between two answers reads as a big shape. Best when people are unsure and need the difference to stand out.",
+      "from": "Hypelist, Adding an item to diary",
+      "parts": ["Button", "Icon", "LoadError", "SettingsCard", "Skeleton"]
+    },
+    {
+      "k": "D",
+      "name": "Side by side",
+      "idea": "The candidates of one title share a single strip divided by hairlines, each label above a small mark, so the answers stand next to each other and compare in one glance. Best when two candidates are the norm.",
+      "from": "Goodreads, Editions",
+      "parts": ["Button", "Icon", "LoadError", "SettingsCard", "Skeleton"]
+    },
+    {
+      "k": "E",
+      "name": "Plain words",
+      "idea": "No circles and no dividers: the candidates read as plain lines of text with air around them, and only the chosen line carries a small tick in the space every line keeps free. Best when the page should feel like reading, not like filling in.",
+      "from": "Spotify, Flagging an issue",
+      "parts": ["Button", "Icon", "LoadError", "SettingsCard", "Skeleton"]
+    }
+  ],
+  "pick": "A",
+  "why": "It lines the words that tell two answers apart up down one edge, reads like the settings page around it, and leaves an unpicked title looking untouched rather than unfilled."
+}

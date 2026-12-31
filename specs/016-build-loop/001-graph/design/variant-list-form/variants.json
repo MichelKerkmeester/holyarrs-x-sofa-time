@@ -1,0 +1,42 @@
+{
+	"id": "list-form",
+	"variants": [
+		{
+			"k": "A",
+			"name": "One row per fact",
+			"idea": "Who can see it stays one quiet row that already says the choice and opens its two choices under itself, so the sheet stays short and the household scrolls in its own place. Best when the form should not grow into a wall of cards.",
+			"from": "YouTube Music, Editing a playlist",
+			"parts": ["Sheet", "Button", "Field", "Avatar", "Icon", "ArtPlaceholder", "switch"]
+		},
+		{
+			"k": "B",
+			"name": "One switch, one line",
+			"idea": "Private or Shared is one calm row with a switch at its end and the consequence said in one line, and picked people wear a tick on their picture so red stays only on the main button. Best when a house picks several people and the sheet would otherwise glow red.",
+			"from": "Fable, Creating a list",
+			"parts": ["Sheet", "Button", "Field", "Avatar", "Icon", "ArtPlaceholder", "switch"]
+		},
+		{
+			"k": "C",
+			"name": "Two halves",
+			"idea": "The name and the choice stay pinned at the top while the household takes the lower half behind a hairline, and the cover pick becomes a wall of poster tiles. Best for a long family or a long list, where one half must scroll on its own.",
+			"from": "Hypelist, Creating a list",
+			"parts": ["Sheet", "Button", "Field", "Avatar", "ArtPlaceholder", "switch"]
+		},
+		{
+			"k": "D",
+			"name": "Choices along the bottom",
+			"idea": "The choice rests as two quiet icon-and-word buttons along the foot of the form, and the cover pick shows the wide picture each cover actually is with the name on the art. Best when the choice should feel light and picking a cover should feel like choosing a face.",
+			"from": "Letterboxd, Updating list visibility settings",
+			"parts": ["Sheet", "Button", "Field", "Avatar", "Icon", "ArtPlaceholder", "switch"]
+		},
+		{
+			"k": "E",
+			"name": "Flat rows, no boxes",
+			"idea": "The whole form reads as labelled rows divided by hairlines, the way a settings list reads, and the cover pick keeps the same flat rhythm with the tick alone marking the cover. Best when the pages around it are already flat and quiet.",
+			"from": "IMDb, Creating a list",
+			"parts": ["Sheet", "Button", "Field", "Avatar", "ArtPlaceholder", "switch"]
+		}
+	],
+	"pick": "A",
+	"why": "It changes only the form and keeps every part of the app as it is: one quiet row says who can see the list, the household scrolls in its own place, and a wait that is only a next step never wears the fault colour."
+}

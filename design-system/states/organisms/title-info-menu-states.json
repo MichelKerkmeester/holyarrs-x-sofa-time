@@ -1,0 +1,362 @@
+{
+  "part": "TitleInfoMenu",
+  "file": "states/organisms/title-info-menu-states.png",
+  "columns": [
+    "rest",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, trigger",
+          "kind": "states",
+          "props": {
+            "titleId": 693134,
+            "askers": [
+              {
+                "id": 1,
+                "name": "Casey Jones",
+                "asked_at": "2026-12-20T10:00:00Z",
+                "me": false
+              }
+            ],
+            "items": [
+              {
+                "label": "Report",
+                "icon": "alert"
+              }
+            ],
+            "label": "Info",
+            "search": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 140,
+                "h": 140
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 324,
+                "y": 68,
+                "w": 140,
+                "h": 140
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, trigger",
+          "kind": "states",
+          "props": {
+            "titleId": 693134,
+            "askers": [
+              {
+                "id": 1,
+                "name": "Casey Jones",
+                "asked_at": "2026-12-20T10:00:00Z",
+                "me": false
+              }
+            ],
+            "items": [
+              {
+                "label": "Report",
+                "icon": "alert"
+              }
+            ],
+            "label": "Info",
+            "search": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 292,
+                "w": 140,
+                "h": 140
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 324,
+                "y": 292,
+                "w": 140,
+                "h": 140
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, trigger",
+          "kind": "states",
+          "props": {
+            "titleId": 693134,
+            "askers": [
+              {
+                "id": 1,
+                "name": "Casey Jones",
+                "asked_at": "2026-12-20T10:00:00Z",
+                "me": false
+              }
+            ],
+            "items": [
+              {
+                "label": "Report",
+                "icon": "alert"
+              }
+            ],
+            "label": "Info",
+            "search": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 516,
+                "w": 140,
+                "h": 140
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 324,
+                "y": 516,
+                "w": 140,
+                "h": 140
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, trigger",
+          "kind": "states",
+          "props": {
+            "titleId": 693134,
+            "askers": [
+              {
+                "id": 1,
+                "name": "Casey Jones",
+                "asked_at": "2026-12-20T10:00:00Z",
+                "me": false
+              }
+            ],
+            "items": [
+              {
+                "label": "Report",
+                "icon": "alert"
+              }
+            ],
+            "label": "Info",
+            "search": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 740,
+                "w": 140,
+                "h": 140
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "titleId": 693134,
+                "askers": [
+                  {
+                    "id": 1,
+                    "name": "Casey Jones",
+                    "asked_at": "2026-12-20T10:00:00Z",
+                    "me": false
+                  }
+                ],
+                "items": [
+                  {
+                    "label": "Report",
+                    "icon": "alert"
+                  }
+                ],
+                "label": "Info",
+                "search": true
+              },
+              "rect": {
+                "x": 324,
+                "y": 740,
+                "w": 140,
+                "h": 140
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

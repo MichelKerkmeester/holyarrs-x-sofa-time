@@ -1,0 +1,170 @@
+{
+  "part": "Silhouette",
+  "file": "states/skeletons/silhouette-states.png",
+  "columns": [
+    "rest",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, load",
+          "kind": "states",
+          "props": {
+            "loading": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 252,
+                "h": 320
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true
+              },
+              "rect": {
+                "x": 436,
+                "y": 68,
+                "w": 252,
+                "h": 320
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, load",
+          "kind": "states",
+          "props": {
+            "loading": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 472,
+                "w": 252,
+                "h": 320
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true
+              },
+              "rect": {
+                "x": 436,
+                "y": 472,
+                "w": 252,
+                "h": 320
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, load",
+          "kind": "states",
+          "props": {
+            "loading": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 876,
+                "w": 252,
+                "h": 320
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true
+              },
+              "rect": {
+                "x": 436,
+                "y": 876,
+                "w": 252,
+                "h": 320
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, load",
+          "kind": "states",
+          "props": {
+            "loading": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "loading": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1280,
+                "w": 252,
+                "h": 320
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "loading": true
+              },
+              "rect": {
+                "x": 436,
+                "y": 1280,
+                "w": 252,
+                "h": 320
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+	"variant.addMovie.partForm": "The full form after a conflict",
+	"variant.addMovie.partLongName": "A long film name, no Undo",
+	"variant.addMovie.partLoading": "The defaults still loading",
+	"variant.addMovie.partFoldersFailed": "The folder list failed",
+	"variant.addMovie.partHandsOff": "A hands-off library, no folder",
+	"variant.addMovie.partFailed": "The add failed"
+}

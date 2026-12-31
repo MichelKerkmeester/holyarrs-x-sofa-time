@@ -1,0 +1,320 @@
+[
+  {
+    "id": "R-001",
+    "topics": [4, 10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:107",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:164",
+      "specs/013-f10-public-profiles/011-public-lists-screen/spec.md:48",
+      "specs/013-f10-public-profiles/011-public-lists-screen/spec.md:144",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/spec.md:48",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/spec.md:119",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/plan.md:75",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/plan.md:78"
+    ],
+    "problem": "Feature 10 calls POST /api/v1/my/lists/copy and says feature 4 phase 004 supplies it, but feature 4 phase 004 defines only four other routes and feature 10 adds no backend file. No phase builds this route, and the list tables belong to feature 4.",
+    "evidence": "Phase 011: \"`specs/007-f04-watchlist-and-lists/004-list-items-api`: `POST /api/v1/my/lists/copy` route and its Kid filtering.\" Phase 004: \"Four more routes in `routes_my_lists.go`: `GET /api/v1/my/lists/for-title`, `POST /api/v1/my/lists/{id}/items`, `DELETE /api/v1/my/lists/{id}/items/{itemId}` and `PUT /api/v1/my/lists/{id}/order`.\"",
+    "fix": "Add POST /api/v1/my/lists/copy to specs/007-f04-watchlist-and-lists/004-list-items-api/spec.md and plan.md as a fifth route owned by requests (NeedSignedIn, write scope, Media, Kid filtered, request {source_handle, source_list_id}, answer {list_id, name}), and add its scope, part and plugin closed rows there. Keep the phase 011 client call on that contract."
+  },
+  {
+    "id": "R-002",
+    "topics": [5],
+    "severity": "blocker",
+    "files": [
+      "specs/008-f05-import-history/007-sofa-time-reader/plan.md:94",
+      "specs/008-f05-import-history/007-sofa-time-reader/spec.md:128",
+      "specs/008-f05-import-history/008-sofa-time-file-picker/plan.md:71",
+      "specs/008-f05-import-history/008-sofa-time-file-picker/plan.md:76",
+      "specs/008-f05-import-history/008-sofa-time-file-picker/plan.md:79"
+    ],
+    "problem": "The defining phase 007 returns the shared preview answer plus upload_token and upload_bytes, with no run_id and no nested preview object. Phase 008 expects {run_id, source, preview:{allowed, watchHistoryOn, plays, watchlist, lists, ratings}} and reads only run_id and preview, so its upload client cannot read the real response.",
+    "evidence": "Phase 007: \"200 JSON: the shared preview answer fields from ... plus `upload_token` ... and `upload_bytes` ...\". Phase 008: \"200 JSON `{ \"run_id\": 12, \"source\": \"sofa_time\", \"preview\": { \"allowed\": true, \"watchHistoryOn\": true, ... } }`\" and \"reads only `run_id` and `preview`\".",
+    "fix": "In specs/008-f05-import-history/008-sofa-time-file-picker/plan.md and spec.md, change the upload answer and SofaUpload type to the phase 007 fields: source, signed_in, watch_history_on, partial, counts, upload_token and upload_bytes. Remove run_id and the nested preview. Store the preview fields directly and use upload_token when phase 006 confirms a run."
+  },
+  {
+    "id": "R-003",
+    "topics": [1, 2],
+    "severity": "blocker",
+    "files": [
+      "specs/005-f02-title-page-buttons/005-watched-progress-episode-ticks/plan.md:78",
+      "specs/005-f02-title-page-buttons/005-watched-progress-episode-ticks/plan.md:87",
+      "specs/004-f01-watched-history/005-synced-join-and-dedupe/plan.md:104",
+      "specs/004-f01-watched-history/005-synced-join-and-dedupe/plan.md:112",
+      "specs/004-f01-watched-history/005-synced-join-and-dedupe/plan.md:122"
+    ],
+    "problem": "Phase 005 of feature 2 reads enabled, linked, movie and episodes[].display_season, display_episode and watched_at from GET /api/v1/my/watched/{kind}/{key}. The defining feature 1 answer has kind, key, in_library, title_id and episodes[] with season, episode, tmdb_season, tmdb_episode, watched, hidden, last_watched_at, source, synced and play_id. It has no enabled, linked, movie or display_* keys.",
+    "evidence": "Feature 2: \"Answer fields this phase reads: `enabled` ... `linked` ... `movie` = { ... } ... and `episodes` = list of { `season`, `episode`, `display_season`, `display_episode`, `watched_at`, `source`, `hidden` }\". Feature 1: \"Answer fields for `GET /api/v1/my/watched/{kind}/{key}`\" lists `kind`, `key`, `in_library`, `title_id`, `episodes`, `episodes[].season`, `episodes[].episode`, `episodes[].tmdb_season`, `episodes[].tmdb_episode`, `episodes[].watched`, `episodes[].hidden`, `episodes[].last_watched_at`, `episodes[].source`, `episodes[].synced`, `episodes[].play_id`.",
+    "fix": "In specs/005-f02-title-page-buttons/005-watched-progress-episode-ticks/plan.md and spec.md, change the contract to feature 1's fields: kind, key, in_library, title_id and episodes[] with season, episode, optional tmdb_season, tmdb_episode, watched, hidden, last_watched_at, source, synced and play_id. Read enabled and linked from GET /api/v1/my/watched instead of the per-title route, and map display numbers from the episode row's own numbers."
+  },
+  {
+    "id": "R-004",
+    "topics": [10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:142",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:150",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:189",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:201",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:104",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:105",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:106",
+      "specs/013-f10-public-profiles/011-public-lists-screen/spec.md:145",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:126",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:127",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:128"
+    ],
+    "problem": "Phase 010, which owns the preview, publish and public-copy routes, defines a list preview query list_id, answer revision, generated_at, lists and stays_home, a publish body {scope, list_id, revision} with answer {queued, outbox_id, revision}, and a public-copy delete answer {deleted, queued}. Phase 011 and phase 012 call the same routes with view or preview_hash fields and different answers, and phase 012 adds a profile publish scope phase 010 rejects.",
+    "evidence": "Phase 010: \"`GET .../preview` query: optional `list_id` ... `\"revision\": ... \"generated_at\": ...`\", \"`{\"scope\": \"list\", \"list_id\": 7, \"revision\": ...}`\", \"`{\"deleted\": 1, \"queued\": 1}`\". Phase 011: \"`GET .../preview` | none | `preview_hash`, `generated_on`, `lists` ...\", \"`POST .../publish` | JSON `{\"preview_hash\":\"<hex>\"}` | `state` queued, `outbox_id`, `preview_hash`\". Phase 012: \"`GET .../preview` | Query `view` ... | `preview_hash`, `preview_at`, `generated_on`, `view`, `leaves_server`, ...\".",
+    "fix": "Keep phase 010 as the route owner. Update specs/013-f10-public-profiles/011-public-lists-screen/plan.md and spec.md and 012-profile-preview/plan.md and spec.md to the phase 010 paths, queries, bodies and answers (or make phase 010 the single owner that adds profile scope and preview_hash, then update 011 and 012 to that same contract). All three phases must name one query, one publish body and one answer shape."
+  },
+  {
+    "id": "R-005",
+    "topics": [10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:79",
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:85",
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:94",
+      "specs/013-f10-public-profiles/007-follow-requests-and-privacy/plan.md:132",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/plan.md:115",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/plan.md:120",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/spec.md:158"
+    ],
+    "problem": "GET /api/v1/profiles/{handle} has three different answer contracts. Phase 004 returns handle, display_name, avatar_url, cover_url, visible_parts, watched, favourites, lists, ratings, title_follows and in_common. Phase 007 adds user_id and follow_state. Phase 013 replaces the answer with handle, display_name, avatar_url, published, source, updated_on, nested parts, overlap and next_cursor, and drops user_id, follow_state and visible_parts.",
+    "evidence": "Phase 004: \"`GET /api/v1/profiles/{handle}` answer `PublicProfile`\" lists `visible_parts`, `watched`, `in_common`. Phase 007: \"`GET /api/v1/profiles/{handle}` additive fields: `user_id` ... and `follow_state` ... Existing opened-part fields stay unchanged.\" Phase 013: \"`GET /api/v1/profiles/{handle}` | ... | `handle`, `display_name`, `avatar_url`, `published`, `source` ... `parts` ... `overlap`, `next_cursor`\".",
+    "fix": "Keep phase 004's PublicProfile field names as the base and phase 007's user_id and follow_state additions. Update specs/013-f10-public-profiles/013-public-profile-and-find/plan.md and spec.md to return those names, and add published, source, updated_on and next_cursor only as extra fields. Replace the new nested parts and overlap names in the phase 013 answer example and frontend types with the phase 004 names."
+  },
+  {
+    "id": "R-006",
+    "topics": [10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/006-hide-title/plan.md:87",
+      "specs/013-f10-public-profiles/006-hide-title/plan.md:95",
+      "specs/013-f10-public-profiles/006-hide-title/plan.md:97",
+      "specs/013-f10-public-profiles/006-hide-title/plan.md:98",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:129",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:130",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:131"
+    ],
+    "problem": "Phase 006 owns the hidden-title routes and answers PUT with {hidden, kind, tmdb_id, ref, hidden_at} and DELETE with {hidden, kind, tmdb_id, ref}, and GET rows without name. Phase 012 lists the same three routes with GET rows that include name and PUT/DELETE answers that return hidden_count and preview_stale instead.",
+    "evidence": "Phase 006: \"`GET`: ... `{\"titles\":[{\"kind\":\"movie\",\"tmdb_id\":\"411\",\"ref\":\"\",\"hidden_at\":\"...\"}]}`\", \"`PUT`: ... `{\"hidden\":true,\"kind\":\"movie\",\"tmdb_id\":\"411\",\"ref\":\"\",\"hidden_at\":\"...\"}`\". Phase 012: \"`PUT .../hidden-titles` | ... | `{\"hidden\":true,\"hidden_count\":<int>,\"preview_stale\":true}`\" and \"`DELETE .../hidden-titles` | ... | `{\"hidden\":false,\"hidden_count\":<int>,\"preview_stale\":true}`\".",
+    "fix": "Phase 006 is the route owner named by phase 012's own dependencies. Update specs/013-f10-public-profiles/012-profile-preview/plan.md to phase 006's hidden-title request and answer shapes, and have the preview page derive staleness locally. If hidden_count and preview_stale are required on the wire, add them to phase 006's route contract and tests as the single owner."
+  },
+  {
+    "id": "R-007",
+    "topics": [10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:146",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:233",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:241",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:103",
+      "specs/013-f10-public-profiles/011-public-lists-screen/spec.md:140",
+      "specs/013-f10-public-profiles/011-public-lists-screen/spec.md:145"
+    ],
+    "problem": "Phase 010 defines GET /api/v1/profiles/{handle}/lists/{list_id} as {list:{handle, list_id, name, cover_kind, cover_tmdb_id, cover_ref, published_at, items:[{kind, tmdb_id, ref, name, poster_path, position}]}} and gives it no paging query. Phase 011 calls it with limit and cursor and reads flat handle, list_id, name, description, updated_on, next_cursor and items with year, on_server, title_id and poster.",
+    "evidence": "Phase 010: \"`GET /api/v1/profiles/{handle}/lists/{list_id}` answer:\" shows top-level `list` and item fields `ref`, `poster_path`, `position`. Phase 011: \"`GET /api/v1/profiles/{handle}/lists/{list_id}` | Query `limit` 1 to 500 default 100, `cursor` ... | `handle`, `list_id`, `name`, `description`, `updated_on`, `items` each with `kind`, `tmdb_id`, `name`, `year`, `on_server`, `title_id`, `poster`, `next_cursor`\".",
+    "fix": "Keep phase 010 as the route owner. Update specs/013-f10-public-profiles/011-public-lists-screen/plan.md, spec.md and the PublicList client to read the phase 010 {list:{...}} answer, its item field names (ref, poster_path) and its query contract. If paging or local on_server fields are needed, add them explicitly to phase 010's route contract first."
+  },
+  {
+    "id": "R-008",
+    "topics": [1, 3],
+    "severity": "blocker",
+    "files": [
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:94",
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:104",
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:117",
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:141",
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:217",
+      "specs/006-f03-up-next/009-tick-moves-row/spec.md:150",
+      "specs/006-f03-up-next/002-up-next-backend/plan.md:107",
+      "specs/006-f03-up-next/008-up-next-own-marks/plan.md:104",
+      "specs/006-f03-up-next/008-up-next-own-marks/plan.md:134",
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:105"
+    ],
+    "problem": "Phase 009 builds every tick mark body from show tmdb_id or ref and episode tmdb_season or tmdb_episode on GET /api/v1/my/up-next. Phase 002's answer fields have only title_id and next.item_id, season and episode, and phase 008 says it adds no answer field. Phase 009 also sends title_id in the POST /api/v1/my/plays body, which feature 1 phase 007 does not list.",
+    "evidence": "Phase 009: \"`UpNextShow` | `tmdb_id` ... Request to 002\" and \"`UpNextEpisode` | `tmdb_season` ... Request to 002\". Phase 002 answer table starts at \"Show | `title_id`\" and has no tmdb_id, ref, tmdb_season or tmdb_episode row. Phase 008: \"This phase adds no route and changes no permission, scope, part owner or answer field.\" Feature 1 POST request table: \"`kind` ... `tmdb_id` ... `ref` ... `episodes` ... `watched_at`\".",
+    "fix": "Add tmdb_id and ref to UpNextShow and optional tmdb_season and tmdb_episode to UpNextEpisode in specs/006-f03-up-next/002-up-next-backend/plan.md and spec.md and carry them in phase 008's answer. Remove title_id from the playBody in specs/006-f03-up-next/009-tick-moves-row/plan.md and spec.md, or add it to feature 1's POST request contract in specs/004-f01-watched-history/007-dates-and-month-api/plan.md and spec.md; the key fields are enough for feature 1's resolver."
+  },
+  {
+    "id": "R-009",
+    "topics": [5],
+    "severity": "blocker",
+    "files": [
+      "specs/008-f05-import-history/002-preview-api/plan.md:74",
+      "specs/008-f05-import-history/005-confirmed-import-job/plan.md:145",
+      "specs/008-f05-import-history/007-sofa-time-reader/plan.md:85",
+      "specs/008-f05-import-history/009-match-chooser/plan.md:74",
+      "specs/008-f05-import-history/010-optional-download/plan.md:75",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes_test.go:15",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes.go:31"
+    ],
+    "problem": "Feature 5 adds nine routes across phases 002, 005, 007, 009 and 010 but none of its specs adds them to the closed list in accounts/plugin_scopes.json. TestEveryRouteMappedOrClosedForPlugins checks exact route strings and fails after the first route is registered.",
+    "evidence": "Feature 5 files and route lists name accounts/scopes_import.go and core/parts/table_import.go only. Source test: \"for _, r := range allRoutes(t) { ... if mapped == closed { t.Errorf(...) } }\" and PluginClosed is an exact map from the JSON closed array.",
+    "fix": "Add to specs/008-f05-import-history/002-preview-api, 005-confirmed-import-job, 007-sofa-time-reader, 009-match-chooser and 010-optional-download the edit to accounts/plugin_scopes.json closed for every new route: GET /api/v1/my/simkl/preview, GET /api/v1/my/trakt/preview, POST /api/v1/my/import/runs, GET /api/v1/my/import/runs/{id}, POST /api/v1/my/import/runs/{id}/undo, POST /api/v1/my/import/sofa-time, GET /api/v1/my/import/runs/{id}/matches, PUT /api/v1/my/import/matches/{match_id} and POST /api/v1/my/import/runs/{id}/download."
+  },
+  {
+    "id": "R-010",
+    "topics": [4],
+    "severity": "blocker",
+    "files": [
+      "specs/007-f04-watchlist-and-lists/003-list-crud-api/plan.md:75",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/plan.md:75",
+      "specs/007-f04-watchlist-and-lists/008-sharing-order-covers/plan.md:121",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes_test.go:15",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes.go:31"
+    ],
+    "problem": "Feature 4 registers eleven /api/v1/my/lists routes and adds permissions, scopes and Media part owners, but no feature 4 phase adds any of them to accounts/plugin_scopes.json closed. TestEveryRouteMappedOrClosedForPlugins will fail after phase 003.",
+    "evidence": "Phase 003 route table starts \"GET /api/v1/my/lists ...\" through \"PUT /api/v1/my/lists/{id}/sharing\"; phase 004 adds four more; phase 008 adds GET /api/v1/my/lists/people. No file list or task mentions plugin_scopes.json. Source test requires every route in exactly one of PluginScopes or PluginClosed.",
+    "fix": "Add the accounts/plugin_scopes.json closed edits to feature 4 phase 003 for the six list CRUD routes, phase 004 for the four item/order routes, and phase 008 for GET /api/v1/my/lists/people, with the exact method and path strings."
+  },
+  {
+    "id": "R-011",
+    "topics": [10],
+    "severity": "blocker",
+    "files": [
+      "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:146",
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:66",
+      "specs/013-f10-public-profiles/005-maker-pages/plan.md:105",
+      "specs/013-f10-public-profiles/006-hide-title/plan.md:89",
+      "specs/013-f10-public-profiles/007-follow-requests-and-privacy/plan.md:108",
+      "specs/013-f10-public-profiles/008-following-feed/plan.md:99",
+      "specs/013-f10-public-profiles/009-recommend-title/plan.md:101",
+      "specs/013-f10-public-profiles/010-hosted-copy-and-outbox/plan.md:142",
+      "specs/013-f10-public-profiles/011-public-lists-screen/plan.md:107",
+      "specs/013-f10-public-profiles/012-profile-preview/plan.md:129",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/plan.md:115",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes_test.go:15",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes.go:31"
+    ],
+    "problem": "Feature 10 adds all its routes through accounts/scope_profiles.go, core/parts/table_profiles.go and the per-phase route tables, but no feature 10 phase mentions accounts/plugin_scopes.json or the closed list. The first feature 10 route fails TestEveryRouteMappedOrClosedForPlugins.",
+    "evidence": "Feature 10 route tables list the routes and their NeedSelf or NeedSignedIn permissions and Core owners. Phase 002 files list includes accounts/scope_profiles.go and core/parts/table_profiles.go but not plugin_scopes.json. Source test requires exact route entries in PluginClosed or PluginScopes.",
+    "fix": "Add the accounts/plugin_scopes.json closed entries to the phase that registers each feature 10 route: phase 002 for the six my/profile-visibility routes and two settings/profile-visibility routes, phase 004 for GET /api/v1/profiles and GET /api/v1/profiles/{handle}, phase 005 for GET /api/v1/makers/{login}, phase 006 for the three hidden-title routes, phase 007 for the ten follow, request, follower, block and report routes, phase 008 for the three following/people routes, phase 009 for POST /api/v1/profiles/recommend and GET /api/v1/my/recommendations, phase 010 for the five preview/publish/public-copy/public-list routes, phase 011 for POST /api/v1/my/lists/copy, and phase 013 for GET /api/v1/profiles/find."
+  },
+  {
+    "id": "R-012",
+    "topics": [1, 3],
+    "severity": "blocker",
+    "files": [
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:90",
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:91",
+      "specs/006-f03-up-next/002-up-next-backend/plan.md:76",
+      "specs/006-f03-up-next/005-split-days-setting/spec.md:162",
+      "fork/holyarrs/app/backend/internal/accounts/plugin_scopes_test.go:15"
+    ],
+    "problem": "Feature 1 phase 007 adds PUT /api/v1/my/plays/{id} and GET /api/v1/my/plays but never adds them to plugin_scopes.json closed. Feature 3 phase 002 adds GET /api/v1/my/up-next and also omits the closed entry, which phase 005's own dependency note says phase 002 must add.",
+    "evidence": "Phase 007 files and route table list the two new play routes with no plugin_scopes.json edit. Phase 005 spec: \"Phase 2 must add `GET /api/v1/my/up-next` to the closed list in `plugin_scopes.json`. | `go test ./app/backend/internal/accounts/...` fails before this phase starts.\" Phase 002 files list has no plugin_scopes.json.",
+    "fix": "Add accounts/plugin_scopes.json closed edits to specs/004-f01-watched-history/007-dates-and-month-api/plan.md and spec.md for PUT /api/v1/my/plays/{id} and GET /api/v1/my/plays, and to specs/006-f03-up-next/002-up-next-backend/plan.md and spec.md for GET /api/v1/my/up-next."
+  },
+  {
+    "id": "R-013",
+    "topics": [1, 3, 9],
+    "severity": "blocker",
+    "files": [
+      "fork/holyarrs/app/backend/internal/accounts/scopes.go:800",
+      "fork/holyarrs/app/backend/internal/core/parts/table.go:800",
+      "fork/holyarrs/app/backend/tools/structurecheck/structure_test.go:317",
+      "specs/004-f01-watched-history/004-personal-plays-api/plan.md:35",
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:68",
+      "specs/006-f03-up-next/002-up-next-backend/plan.md:68",
+      "specs/006-f03-up-next/002-up-next-backend/spec.md:115",
+      "specs/012-f09-activity-and-wrapped/002-month-read-api/plan.md:64",
+      "specs/012-f09-activity-and-wrapped/002-month-read-api/spec.md:113"
+    ],
+    "problem": "Several specs add new route rows to accounts/scopes.go and core/parts/table.go. Both files are exactly 800 lines, and TestFileSizeCap fails any non-test Go file over 800 lines, so these phases cannot pass the structure check as written.",
+    "evidence": "Source sizes: scopes.go 800 lines and table.go 800 lines. Structure test: \"if n := countLines(t, filepath.Join(root, rel)); n > 800 { t.Errorf(\"%s: %d lines, the cap is 800\", rel, n) }\". Feature 9 plan: \"accounts/scopes.go RoutePerms ... core/parts/table.go routeOwners ...\". Feature 3 phase 005 risk: \"accounts/scopes.go and core/parts/table.go sit at the 800-line cap and fail TestFileSizeCap if grown.\"",
+    "fix": "Leave scopes.go and table.go unchanged. Put the play route owners in a new core/parts/table_plays.go init (and keep scope rows in scope_plays.go); put the up-next route permission and part owner in new accounts/scope_upnext.go and core/parts/table_upnext.go; put the month route permission and part owner in new accounts/scope_month.go and core/parts/table_month.go. Update the file lists and tasks in specs/004-f01-watched-history/004-personal-plays-api and 007-dates-and-month-api, specs/006-f03-up-next/002-up-next-backend, and specs/012-f09-activity-and-wrapped/002-month-read-api."
+  },
+  {
+    "id": "R-014",
+    "topics": [4],
+    "severity": "major",
+    "files": [
+      "specs/007-f04-watchlist-and-lists/003-list-crud-api/plan.md:114",
+      "specs/007-f04-watchlist-and-lists/008-sharing-order-covers/plan.md:126",
+      "specs/007-f04-watchlist-and-lists/008-sharing-order-covers/plan.md:127",
+      "specs/007-f04-watchlist-and-lists/008-sharing-order-covers/plan.md:128",
+      "specs/007-f04-watchlist-and-lists/004-list-items-api/plan.md:109",
+      "specs/007-f04-watchlist-and-lists/007-add-titles-and-ticks/plan.md:83",
+      "specs/007-f04-watchlist-and-lists/010-watchlist-ui-and-download/plan.md:110"
+    ],
+    "problem": "Feature 4's defining plans return a bare ListAnswer from POST /api/v1/my/lists, PUT /api/v1/my/lists/{id} and PUT /api/v1/my/lists/{id}/sharing, but phase 008's contract table wraps those answers as {list: List}. The item add route is likewise a bare ItemAnswer in phase 004, while phases 007 and 010 say {item:...} or item fields directly, so the client and server can be built to different shapes.",
+    "evidence": "Phase 003: \"`POST /api/v1/my/lists`, `PUT /api/v1/my/lists/{id}` and `PUT /api/v1/my/lists/{id}/sharing` return a ListAnswer.\" Phase 008: \"| `POST /api/v1/my/lists` | ... | `{\"list\": List}` |\", `PUT /api/v1/my/lists/{id}` and sharing also `{\"list\": List}`. Phase 004: \"`POST /api/v1/my/lists/{id}/items` returns an ItemAnswer\". Phase 007: \"`{ \"item\": { ... } }` or item fields directly\".",
+    "fix": "Keep phase 003 and phase 004 as the route owners. Change specs/007-f04-watchlist-and-lists/008-sharing-order-covers/plan.md lines 126 to 128 answers to bare ListAnswer, and change 007-add-titles-and-ticks/plan.md line 83 and 010-watchlist-ui-and-download/plan.md line 110 to bare ItemAnswer with the phase 004 field names."
+  },
+  {
+    "id": "R-015",
+    "topics": [1, 2],
+    "severity": "major",
+    "files": [
+      "specs/005-f02-title-page-buttons/006-mark-watched-sheet/plan.md:79",
+      "specs/005-f02-title-page-buttons/007-change-watched-date/plan.md:61",
+      "specs/005-f02-title-page-buttons/007-change-watched-date/plan.md:74",
+      "specs/005-f02-title-page-buttons/009-phone-bar-and-polish/plan.md:168",
+      "specs/004-f01-watched-history/004-personal-plays-api/plan.md:107",
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:102",
+      "specs/004-f01-watched-history/005-synced-join-and-dedupe/plan.md:122"
+    ],
+    "problem": "Feature 2 reads different play-route answers from feature 1: it expects DELETE /api/v1/my/plays/{id} to answer {deleted:true} instead of 204, PUT /api/v1/my/plays/{id} to answer {saved:true} instead of {id, watched_at}, and the per-title watched answer to carry an optional plays array of rows that feature 1's answer does not define (it carries episodes[].play_id). Phase 009 of feature 2 itself says PUT returns the updated play.",
+    "evidence": "Feature 2 phase 006: \"`DELETE /api/v1/my/plays/{id}` ... answer `{ \"deleted\": true }`\". Phase 007: \"`PUT /api/v1/my/plays/{id}` ... answer `{ \"saved\": true }`\" and \"optional `plays` list of `{ \"id\", \"watched_at\", \"source\" }` when feature 1 exposes rewatch rows\". Feature 1 phase 004: \"Answer 204 with no body.\" Phase 007: \"`id` | answer | int64 ... `watched_at` | answer | string\". Phase 005: only `episodes[].play_id`.",
+    "fix": "Update specs/005-f02-title-page-buttons/006-mark-watched-sheet/plan.md line 79 and 007-change-watched-date/plan.md line 74 to feature 1's contracts: DELETE answers 204 with no body and PUT answers {id, watched_at}. Change the rewatch capability check to read episodes[].play_id (or add a plays array to feature 1 phase 005 as the defining owner and update its answer contract and tests)."
+  },
+  {
+    "id": "R-016",
+    "topics": [1],
+    "severity": "major",
+    "files": [
+      "specs/004-f01-watched-history/004-personal-plays-api/plan.md:102",
+      "specs/004-f01-watched-history/004-personal-plays-api/spec.md:122",
+      "specs/004-f01-watched-history/007-dates-and-month-api/plan.md:114",
+      "specs/004-f01-watched-history/006-episode-tick/plan.md:96",
+      "specs/005-f02-title-page-buttons/006-mark-watched-sheet/plan.md:79",
+      "specs/006-f03-up-next/009-tick-moves-row/plan.md:128"
+    ],
+    "problem": "Phase 004 says POST /api/v1/my/plays answers 201 with id, title_id and watched_at. Phase 007 extends the same route and changes the answer to ids only, and every later caller (features 1, 2, 3 and 4) reads ids. Phase 004's acceptance test and answer table are not updated to the phase 007 contract.",
+    "evidence": "Phase 004: \"`POST /api/v1/my/plays` answer 201: `id` ... `title_id` ... `watched_at`\" and REQ-001 \"It answers 201 with `id`, `title_id` and `watched_at`.\" Phase 007: \"`ids` | answer | int64 array\". Phase 006 tick: \"`ids` array of created play ids\"; phase 009 tick: \"`{ \"ids\": [ 7 ] }`\".",
+    "fix": "Keep phase 007 as the extended contract and update specs/004-f01-watched-history/004-personal-plays-api/plan.md lines 102 to 105 and spec.md REQ-001 to state that POST returns ids in request order (with the movie case returning one id) and that the phase 004 test is updated in phase 007; or keep id, title_id and watched_at alongside ids and state both sides identically."
+  },
+  {
+    "id": "R-017",
+    "topics": [5],
+    "severity": "minor",
+    "files": [
+      "specs/008-f05-import-history/002-preview-api/plan.md:74",
+      "specs/008-f05-import-history/006-full-guided-page/plan.md:99",
+      "specs/008-f05-import-history/003-guided-preview-shell/plan.md:75"
+    ],
+    "problem": "Phase 006 says the preview answer has allowed and a per-part entry with available, count and library_matches for four parts. The defining phase 002 answer has source, signed_in, watch_history_on, partial and counts with watched_movies, watched_episodes, plantowatch, library_movies and library_shows, and phase 003 already types those exact fields.",
+    "evidence": "Phase 002: \"A `200` answer has `source` ... `signed_in` ... `watch_history_on` ... `partial` ... and `counts` with integer fields `watched_movies`, `watched_episodes`, `plantowatch`, `library_movies` and `library_shows`.\" Phase 006: \"The fields the page needs are `allowed`, `watch_history_on`, `source`, and a per-part entry with `available`, `count` and `library_matches` for the four parts.\"",
+    "fix": "Change specs/008-f05-import-history/006-full-guided-page/plan.md line 99 and its PreviewAnswer type to the phase 002 fields: source, signed_in, watch_history_on, partial and counts with the five named counts, matching phase 003's historyimport.ts. Build availableParts and defaultChoices from those counts and do not require allowed on the preview answer."
+  },
+  {
+    "id": "R-018",
+    "topics": [10],
+    "severity": "minor",
+    "files": [
+      "specs/013-f10-public-profiles/002-visibility-settings-api/plan.md:161",
+      "specs/013-f10-public-profiles/004-same-server-profiles/plan.md:67",
+      "specs/013-f10-public-profiles/008-following-feed/plan.md:99",
+      "specs/013-f10-public-profiles/013-public-profile-and-find/plan.md:116"
+    ],
+    "problem": "Handles may be any 3 to 32 lowercase letters, digits or hyphens, including following and find. Those two handles are shadowed by the literal routes GET /api/v1/profiles/following and GET /api/v1/profiles/find, which Go ServeMux prefers over GET /api/v1/profiles/{handle}, so a person who takes either handle cannot open their profile.",
+    "evidence": "Phase 002: \"The handle is lowercased, must be 3 to 32 characters of `a-z`, `0-9` or `-`\" and forbids only names matching the person's sign-in or display name. Routes: \"`GET /api/v1/profiles/following`\" and \"`GET /api/v1/profiles/find`\" alongside \"`GET /api/v1/profiles/{handle}`\".",
+    "fix": "In specs/013-f10-public-profiles/002-visibility-settings-api/plan.md line 161, reserve the literal path segments following and find (and any later literal under profiles) and reject them with 400 code bad_handle and exclude them from SuggestHandle in line 195."
+  },
+  {
+    "id": "R-019",
+    "topics": [8],
+    "severity": "minor",
+    "files": [
+      "specs/011-f08-personal-profile/007-profile-edit-view-api/plan.md:145",
+      "specs/011-f08-personal-profile/008-edit-profile-screen/plan.md:100",
+      "specs/011-f08-personal-profile/008-edit-profile-screen/spec.md:135"
+    ],
+    "problem": "GET /api/v1/users/{id}/cover returns 404 whenever the viewer is a Kid, including the Kid looking at their own cover. Phase 008 allows a Kid to upload a cover through PUT /api/v1/account/cover and says the saved cover shows on /profile after reload from the returned cover URL, so a Kid cover image cannot load.",
+    "evidence": "Phase 007: \"404 if viewer is a Kid (`KidMax(r).Max != \"\"`), target is a Kid ... Non-Kid self gets 200 even when private.\" Phase 008: \"`PUT /api/v1/account/cover` ... Own only, Kid allowed\" and \"`/profile` shows the saved cover after a reload ... sees the cover image from the returned `cover` URL.\"",
+    "fix": "Change the GET /api/v1/users/{id}/cover Kid rule in specs/011-f08-personal-profile/007-profile-edit-view-api/plan.md line 145 and spec.md REQ-005 to allow a Kid viewer to read their own cover when self and private, while still returning 404 for Kid viewers of other people and for Kid targets read by others."
+  }
+]

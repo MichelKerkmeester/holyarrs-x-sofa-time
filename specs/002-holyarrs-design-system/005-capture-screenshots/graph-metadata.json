@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "002-holyarrs-design-system/005-capture-screenshots",
+  "spec_folder": "002-holyarrs-design-system/005-capture-screenshots",
+  "parent_id": "002-holyarrs-design-system",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "capture screenshots",
+      "holyarrs design system pictures",
+      "process of taking page screenshots",
+      "phase 5 capture screenshots",
+      "capture screenshots plan",
+      "holyarrs screenshot pipeline implementation",
+      "pictures.json schema and capture script",
+      "phase 5 capture screenshots plan",
+      "capture screenshots tasks",
+      "holyarrs picture pipeline checklist",
+      "phase 5 capture screenshots tasks",
+      "packet goal"
+    ],
+    "key_topics": [
+      "capture",
+      "screenshots",
+      "holyarrs",
+      "design",
+      "system",
+      "pictures",
+      "process",
+      "taking",
+      "page",
+      "phase",
+      "plan",
+      "screenshot"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "scripts/README.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 has 89 route pages, but no pictures for the design system",
+    "created_at": "2026-12-29T17:45:06Z",
+    "last_save_at": "2026-12-30T07:00:21.581Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4d32a1292d9c791ca950be95c531cefbd54eedd2c2345d869560f8f055611ae8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ab560fbce0d4e3e93c7bd16df08a44b9ad764d45bbd4bbd1ef43a867e83c1f3d",
+      "plan.md": "ef9bb258d2fc731884a65e4794965bbe98397cbdbce73cb881a5f4743168e4fb",
+      "tasks.md": "1aea1b73ea31b419a770e0eb087f9096576a6190e5121682aed67a954569552b",
+      "implementation-summary.md": "5ed55c92724d761af49757bc6fe408b1dfc4d81d5af2ade10267f6f7a9aca477"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

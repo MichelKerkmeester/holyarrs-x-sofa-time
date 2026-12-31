@@ -1,0 +1,18 @@
+# Path patterns that never go public.
+# One grep -E pattern per line, matched against the repository path.
+# Lines that start with # are comments. Empty lines are skipped.
+^local/
+^(fork/)?sk-holyarrs-nas/local/
+^specs/z_personal/
+^ref/
+^\.skilled/
+^specs/context/library/.*\.(png|jpe?g|gif|webp|bmp|tiff?)
+^specs/context/holyarrs/.*\.(png|jpe?g|gif|webp|bmp|tiff?)
+^specs/context/library/other-apps/.*\.(png|jpe?g|gif|webp|bmp|tiff?)
+^specs/.*/context/inspiration/
+(^|/)\.env$
+\.db$
+\.pem$
+\.key$
+\.out$
+\.log$

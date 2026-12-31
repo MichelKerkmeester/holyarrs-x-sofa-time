@@ -499,9 +499,9 @@
 	.ap-r > span.ap-ok { background: var(--ok-fill); color: #fff; }
 	.ap-r :global(svg) { display: none; width: 14px; height: 14px; }
 	@container (max-width: 135px) { .ap-r em { display: none; } .ap-r :global(svg) { display: block; } }
-	/* Tile icons: two tones of the tile's colour, with no square behind. */
+	/* Tile icons: the tile's colour, with no square behind. */
 	.head :global(span.tile) { width: 22px; background: none; box-shadow: none; color: var(--tile); }
-	.head :global(span.tile svg) { width: 22px; height: 22px; fill: currentColor; fill-opacity: .28; stroke-width: 1.6; }
+	.head :global(span.tile svg) { width: 22px; height: 22px; }
 	/* Needs attention: broken, warnings and notices side by side. */
 	.urg { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 	.urg > span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 8px; border-radius: var(--r-sm); background: var(--well); font-size: 12px; color: var(--text-3); min-width: 0; }

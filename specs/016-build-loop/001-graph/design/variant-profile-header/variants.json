@@ -1,0 +1,72 @@
+{
+	"id": "profile-header",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Marquee",
+			"idea": "Your cover runs from edge to edge and melts into the page. Your picture and a large name sit where it fades out. There is no box around anything.",
+			"from": "Spotify artist page and YouTube channel page, wide art above the name",
+			"parts": [
+				"Avatar",
+				"Button",
+				"IconButton",
+				"RoleLine",
+				"HeaderActions"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Afterglow",
+			"idea": "Everything stands in the middle, with a large picture. The colours of your cover glow softly behind you. The cover gives colour only, you do not see it sharply.",
+			"from": "Apple Music profile page, centred picture and name",
+			"parts": [
+				"Avatar",
+				"Button",
+				"IconButton",
+				"RoleLine",
+				"HeaderActions"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Ticket",
+			"idea": "Your profile looks like a cinema ticket: the cover on one part, you on the stub, and a tear line with two notches between them.",
+			"from": "Paper cinema tickets; Fable profile cards for the card-as-object feel",
+			"parts": [
+				"Avatar",
+				"Button",
+				"IconButton",
+				"RoleLine",
+				"HeaderActions"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Ribbon",
+			"idea": "The shortest one. A slim band with your name, a slice of the cover that fades in and out, and the buttons. The rest of the page starts high up.",
+			"from": "TIDAL profile page, compact name row beside cover art",
+			"parts": [
+				"Avatar",
+				"Button",
+				"IconButton",
+				"RoleLine",
+				"HeaderActions"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Poster",
+			"idea": "Your name is very large, like a film title. Your cover stands beside it as a tilted poster with your picture on its corner.",
+			"from": "Letterboxd member page and Hypelist profile, the framed photo",
+			"parts": [
+				"Avatar",
+				"Button",
+				"IconButton",
+				"RoleLine",
+				"HeaderActions"
+			]
+		}
+	],
+	"pick": "A",
+	"why": "It gives your cover the most room and still keeps every word off the picture, so it reads well with any cover, on a phone and on a desktop."
+}

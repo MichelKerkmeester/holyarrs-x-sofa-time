@@ -1,0 +1,61 @@
+{
+	"id": "title-side-panel",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Grouped lists",
+			"idea": "Each kind sits in its own rounded group of rows: a mark or face at the start, name and detail beside it, and a sign of where a tap leads. See all is the last row of the cast.",
+			"from": "Apple TV movie detail, phone: How to Watch as stacked rows with a mark, a name and a detail.",
+			"parts": [
+				"PersonCircle",
+				"SegmentedControl",
+				"Icon"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Portrait wall",
+			"idea": "People are tall portraits, three across beside the top picture and four across on a phone, with See all as the last tile.",
+			"from": "Apple TV show detail, phone: large faces under Cast & Crew.",
+			"parts": [
+				"PersonCircle",
+				"SegmentedControl",
+				"Icon"
+			]
+		},
+		{
+			"k": "C",
+			"name": "End credits",
+			"idea": "No pictures and no boxes: role on one side and name on the other around a centre line, like the credits after a film.",
+			"from": "HBO Max movie detail, phone: the Details tab as plain headed text for the people.",
+			"parts": [
+				"Icon"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Drawers",
+			"idea": "One card with a row per kind. Closed, it shows overlapping faces and the link names; a tap opens the full rows.",
+			"from": "Untitled UI avatar group: overlapping faces that stand for a list.",
+			"parts": [
+				"PersonCircle",
+				"ArtPlaceholder",
+				"SegmentedControl",
+				"Icon"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Capsules",
+			"idea": "Services, people and links are rounded capsules that flow and fill each line, so a whole cast takes a few short rows.",
+			"from": "Fable book detail, phone: facts as small capsules that wrap.",
+			"parts": [
+				"PersonCircle",
+				"SegmentedControl",
+				"Icon"
+			]
+		}
+	],
+	"pick": "A",
+	"why": "A face, a service and a link are each found at a glance, the groups hold their shape with one item or many, and it looks the same narrow or wide."
+}

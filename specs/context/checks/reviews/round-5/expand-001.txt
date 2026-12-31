@@ -1,0 +1,38 @@
+The nine build phases (002 to 010) are refined, and each passes `validate.sh --strict` with 0 errors and 0 warnings. Nothing was built, and the status stays Draft.
+
+**One thing blocks other topics.** `core/parts` holds 22 non-test files and a structure test allows 25. The feature specs plan about 14 new `table_<name>.go` files there, so the fourth one would fail `TestCorePackageSize`.
+
+## Per phase
+- **002 Scaffold:** the surface probe now has an exact matching rule, two over-broad markers are gone, and a new test covers a HolyArrs clone and an empty folder.
+- **003 Backend references:** they now name every check a new route must pass, correct the Kid rule, and warn that removing a person never triggers a database cascade.
+- **004 Frontend references:** line ranges are corrected, and they add that each new page needs a screen owner and that CI runs none of the web checks.
+- **005 Build and repin references:** they add the AI key group snapshot, the `upstream` remote that `repin.sh` needs, and router intent names.
+- **006 Backend recipes:** the example table now follows the fork's data rules, and the route recipe covers Kids, two tabs, long lists and the file cap.
+- **007 Frontend recipes:** a new page must handle loading, empty and error states, retry and focus return.
+- **008 Build and release recipes:** they cover the web side of a held-back switch and the repin fetch.
+- **009 Checklists and playbook:** the repin conflict scenario now has steps that can actually run, and the scenarios name real router intents.
+- **010 Citation checker:** example tags in code and paths containing `[id]` no longer break it, and it uses the longest banned-word list.
+
+## Mistakes repaired
+- The check for the local repository in `fork/` passed with nothing done, because `git -C fork` reads the lab repository until `git init` has run.
+- One command in `phases.json` (phase 005) would fail, because `rg` read its pattern as a flag.
+- The specs said `KidGate` does not cover `/my/*` routes. It does block them when their part is hidden, but it never filters list rows.
+- The example table deleted a person's data when a title was removed, which contradicts shared decisions 3, 43 and 56.
+- The route steps left out the AI key groups (`route-groups.txt`) and the hand-written `openapi.json` summary.
+- The repin test would have stopped at "could not reach GitHub" on a fresh clone.
+- The checker would have failed on the skill's own example tags.
+
+## Ideas for the owner
+1. Add one script in `fork/` that runs all the new-route checks together, so a builder cannot skip one.
+2. Run the citation checker automatically after a successful `repin.sh`, so outdated line numbers show up at once.
+
+## For other topics
+- **File cap (004 to 013 and the shared decisions):** replace the per-feature `core/parts/table_<name>.go` files with one fork file, for example `table_fork.go`. Decision 10 should mention the 25-file cap. I left those specs unchanged, and 006 only tells the builder to use an existing fork file near the cap.
+- **AI key groups (every feature that adds a route):** I found no mention of `route-groups.txt` in their specs, plans or tasks. A POST or PUT under `/api/v1/my` falls into the Settings group by default, so something like marking an episode watched needs an explicit choice.
+- **Handwritten API text (same features):** check that each one includes writing the `openapi.json` summary and answers for its new routes. Feature 1's personal plays phase does.
+
+## Not checked
+- I ran no HolyArrs build or test, and none of the planned commands against a built skill.
+- I checked most cited files, counts and line ranges, but not every one. The builder still has to reopen each citation, as the specs require.
+- I did not open the concept pages, mockups or other apps, since this topic has no screens.
+- Git ignores `specs/` here, so `git status` does not show these edits.

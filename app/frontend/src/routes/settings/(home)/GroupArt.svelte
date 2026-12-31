@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	// One Settings home card's picture: this Library's posters, releases coming down, the people on this install, the apps it links to, a rack with a heartbeat. Where the install has no posters yet, the card draws the same idea in line art: one line weight, one red detail. Everything is sized from the art box itself (container units), and hover moves only the whole box (the card does that), never a piece inside it.
 	import jellyfin from 'simple-icons/icons/jellyfin.svg?raw';
 	import emby from 'simple-icons/icons/emby.svg?raw';
@@ -50,7 +51,7 @@
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
 	// Connected apps: every app HolyArrs really links to (downloaders, Source bridges, media servers, Alert apps, lists, data and subtitle sites, sign-in, AI apps, apps it imports from), as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2, Lingarr, most subtitle sites) are left off so no tile is blank; Overseerr, Jellyseerr and Seerr share one logo, so one tile. `bleed` logos bring their own square and fill the tile. The order mixes kinds so neighbours differ.
-	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string; bleed?: boolean };
+	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; icon?: IconName; bleed?: boolean };
 	const APP_LOGOS: AppLogo[] = [
 		{ k: 'plex', img: '/apps/plex.svg', bg: '#1f1f1f' },
 		{ k: 'qbittorrent', img: '/clients/qbittorrent.svg' },
@@ -92,13 +93,13 @@
 		{ k: 'ollama', path: d(ollama), fill: '#000', bg: '#fff' },
 		{ k: 'jackett', img: '/apps/jackett.png', bg: '#fff' },
 		{ k: 'tvmaze', img: '/apps/tvmaze.png' },
-		{ k: 'email', line: 'M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5' },
+		{ k: 'email', icon: 'mail' },
 		{ k: 'applemusic', path: d(applemusic), fill: '#fff', bg: '#FA243C' },
 		{ k: 'keycloak', path: d(keycloak), fill: '#fff', bg: '#4D4D4D' },
 		{ k: 'fanart', img: '/apps/fanart.png' },
 		{ k: 'lmstudio', img: '/apps/lmstudio.png', bleed: true },
 		{ k: 'wikidata', path: d(wikidata), fill: '#006699', bg: '#fff' },
-		{ k: 'webhook', line: 'M9 15.5a3.5 3.5 0 1 1-3-5.9M12 8.5a3.5 3.5 0 1 1 5.6 2.8M15 15.5h-6l3-6.5M18 15.5a3.5 3.5 0 1 1-3 3.4' },
+		{ k: 'webhook', icon: 'webhook' },
 		{ k: 'deezer', img: '/apps/deezer.png' },
 		{ k: 'anilist', path: d(anilist), fill: '#02A9FF', bg: '#152232' },
 		{ k: 'cursor', img: '/apps/cursor.svg', bleed: true }
@@ -206,7 +207,7 @@
 				<span class="qr" style="--r: {r}">
 					{#each [0, 1] as copy (copy)}
 						{#each row as b, i (b)}
-							<span class="bd" style="--n: {QLIT[r][i]}"><span class="tx" data-t={b}></span>{#if copy === 0}<span class="on"><span class="tx" data-t={b}></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>{/if}</span>
+							<span class="bd" style="--n: {QLIT[r][i]}"><span class="tx" data-t={b}></span>{#if copy === 0}<span class="on"><span class="tx" data-t={b}></span><Icon name="check" size={24} stroke={3} /></span>{/if}</span>
 						{/each}
 					{/each}
 				</span>
@@ -216,7 +217,7 @@
 		<span class="ntf">
 			{#each ALERTS as a, i (a.k)}
 				<span class="sk" style="--k: {i}">
-					<span class="lg">{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else if a.color}<b style="background: {a.color}">P</b>{:else}<svg class="st" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5" /></svg>{/if}</span>
+					<span class="lg">{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else if a.color}<b style="background: {a.color}">P</b>{:else}<Icon name="mail" size={24} />{/if}</span>
 					<span class="ln"><i></i><i></i></span>
 					<span class="nd"></span>
 				</span>
@@ -228,7 +229,7 @@
 			<span class="wal"><span class="wl" style="--loop: {LOOP * -56}px; animation-duration: {(LOOP * 60) / 13}s">
 				{#each WALL as l, i (i)}
 					<span class="t" class:full={l.bg} class:bleed={l.bleed} style="left: {30 + (i % 6) * 56}px; top: {30 + Math.floor(i / 6) * 56}px;{l.bg ? ` background: ${l.bg}` : ''}">
-						{#if l.img}<img src={src(l)} alt="" decoding="async" />{:else if l.path}<svg viewBox="0 0 24 24"><path fill={l.grad ? `url(#ga-${l.k})` : l.fill} d={l.path} /></svg>{:else if l.line}<svg class="st" viewBox="0 0 24 24"><path d={l.line} /></svg>{/if}
+						{#if l.img}<img src={src(l)} alt="" decoding="async" />{:else if l.path}<svg viewBox="0 0 24 24"><path fill={l.grad ? `url(#ga-${l.k})` : l.fill} d={l.path} /></svg>{:else if l.icon}<Icon name={l.icon} size={24} />{/if}
 					</span>
 				{/each}
 			</span></span>
@@ -307,8 +308,7 @@
 	.apps .t img { width: 64%; height: 64%; object-fit: contain; }
 	.apps .t.bleed { overflow: hidden; border-color: rgb(255 255 255 / 0.1); }
 	.apps .t.bleed img { width: 100%; height: 100%; }
-	.apps .t svg { width: 60%; height: 60%; }
-	.apps .t svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.apps .t :global(svg) { width: 60%; height: 60%; }
 	@keyframes a-wall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--loop), 0); } }
 
 	/* Server: a rack with a heartbeat at 72 a minute (three beats per 2.5 s sweep). */
@@ -357,7 +357,7 @@
 	.qual .tx::before { content: attr(data-t); }
 	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent); background: color-mix(in srgb, var(--text) 10%, transparent); opacity: 0; animation: q-on 30s linear calc(var(--n) * 1s - 30s) infinite; }
 	.qual .on .tx { color: var(--text); height: auto; }
-	.qual .on svg { flex: none; width: calc(var(--h) * 0.38); height: calc(var(--h) * 0.38); fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+	.qual .on :global(svg) { flex: none; width: calc(var(--h) * 0.38); height: calc(var(--h) * 0.38); color: var(--text); }
 	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 3.5px)); } }
 	@keyframes q-on { 0% { opacity: 0; } 1%, 3.3% { opacity: 1; } 4.7%, 100% { opacity: 0; } }
 
@@ -366,8 +366,7 @@
 	.ntf .sk { position: absolute; left: 16px; right: 16px; top: 18px; height: 62px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px; border-radius: 14px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 26px -16px rgb(0 0 0 / 0.42); transform-origin: 50% 0; animation: n-deck 12.5s calc(var(--k) * -2.5s - 1.5s) infinite; }
 	:global([data-theme='dark']) .ntf .sk { box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 26px -14px rgb(0 0 0 / 0.95); }
 	.ntf .lg { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 27%; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 1px rgb(0 0 0 / 0.05), 0 4px 10px -6px rgb(0 0 0 / 0.22); color: var(--text); }
-	.ntf .lg svg { width: 60%; height: 60%; }
-	.ntf .lg svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.ntf .lg :global(svg) { width: 60%; height: 60%; }
 	.ntf .lg b { display: grid; place-items: center; width: 64%; height: 64%; border-radius: 28%; color: #fff; font: 700 11.4px / 1 var(--font-ui); letter-spacing: -0.02em; }
 	.ntf .ln { flex: 1; display: grid; gap: 8px; min-width: 0; }
 	.ntf .ln i { display: block; height: 7px; border-radius: 4px; background: var(--line-strong, var(--line)); }

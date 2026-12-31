@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/002-ratings-table-store",
+  "spec_folder": "012-f07-personal-ratings/002-ratings-table-store",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "ratings table and store",
+      "user_ratings migration",
+      "personal rating store",
+      "ratings table and store plan",
+      "user_ratings schema plan",
+      "ratings table and store tasks",
+      "user_ratings store tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "ratings table store implementation summary"
+    ],
+    "key_topics": [
+      "ratings",
+      "table",
+      "store",
+      "migration",
+      "personal",
+      "rating",
+      "plan",
+      "schema",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs 1.4.26 keeps scores only from other places such as TMDB, OMDb and Trakt",
+    "created_at": "2026-12-29T18:23:46Z",
+    "last_save_at": "2026-12-30T07:01:04.599Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ccf77b1d881ac38b173b894060eac631a1f808e01f33ac34955ce9b1cdc7d154",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "dc9c3b673365e4433b8b6b175e345107657b2fe639916eacb0c0b362cf41fedd",
+      "plan.md": "9e243415772efe56f249dd3e0306678af4383fb926a5c47cad983bab24129bd7",
+      "tasks.md": "49f8d9f0686d127ab447164d4a2ffb4e99c7777f028c587e3deff2f2412c7577",
+      "implementation-summary.md": "e9f77b5b8f75a449c0e913455a221484d1ad24ccb4f4b25c521694a471d3a244"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,371 @@
+[
+  {
+    "slug": "scaffold-planned-list",
+    "title": "Scaffold folder and planned list",
+    "goal": "The design-system folder exists with a baseline version pin, empty manifests, folder READMEs and the separate planned concept-parts list that features can name early.",
+    "files": [
+      "design-system/README.md",
+      "design-system/START.md",
+      "design-system/DESIGN.md",
+      "design-system/version.json",
+      "design-system/components.json",
+      "design-system/pages/pages.json",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "design-system/components/README.md",
+      "design-system/components/tokens/README.md",
+      "design-system/components/atoms/README.md",
+      "design-system/components/molecules/README.md",
+      "design-system/components/organisms/README.md",
+      "design-system/tokens/README.md",
+      "design-system/guides/README.md",
+      "design-system/pages/README.md",
+      "design-system/scripts/README.md",
+      "design-system/assets/screenshots/.gitkeep",
+      "sk-code--holyarrs/references/frontend/traps-and-release-moves.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/frontend-references"
+    ],
+    "tests": [
+      "node -e \"const fs=require('node:fs')\nfor (const f of ['design-system/components.json','design-system/pages/pages.json','design-system/planned.json','design-system/version.json']) JSON.parse(fs.readFileSync(f,'utf8'))\nconsole.log('ok')\"",
+      "node -e \"const fs=require('node:fs')\nconst p=JSON.parse(fs.readFileSync('design-system/planned.json','utf8'))\nconst c=fs.readFileSync('design-system/components.json','utf8')\nconst pg=fs.readFileSync('design-system/pages/pages.json','utf8')\nfor(const x of p.parts) if(c.includes(x.id)||pg.includes(x.id)) throw new Error('planned id leaked '+x.id)\nconsole.log('ok')\"",
+      "go test -tags structure ./app/backend/tools/structurecheck"
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "token-export-and-guide",
+    "title": "Export tokens and write token guide",
+    "goal": "tokens.json is generated from tokens.css for light, dark, system-dark and look selectors and the token guide explains token use, aliases and theme overrides.",
+    "files": [
+      "design-system/scripts/tokens-export.mjs",
+      "design-system/scripts/test_tokens_export.mjs",
+      "design-system/tokens/tokens.json",
+      "design-system/tokens/README.md",
+      "design-system/guides/tokens.md",
+      "sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/scaffold-planned-list"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_tokens_export.mjs",
+      "node design-system/scripts/tokens-export.mjs --check",
+      "node design-system/scripts/tokens-export.mjs --diff"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "manifest-and-part-pages",
+    "title": "Manifest and generated part pages",
+    "goal": "components.json lists every lib/ui part and shared helper and every part README carries generated Props, Tokens, Where-used, folder-list and manifest-list blocks.",
+    "files": [
+      "design-system/scripts/build-manifest.mjs",
+      "design-system/scripts/test_build_manifest.mjs",
+      "design-system/scripts/component-pages.mjs",
+      "design-system/scripts/test_component_pages.mjs",
+      "design-system/components.json",
+      "design-system/components/<layer>/<part>/README.md",
+      "design-system/components/<layer>/README.md",
+      "design-system/README.md",
+      "design-system/scripts/README.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/token-export-and-guide",
+      "001/frontend-recipes"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_build_manifest.mjs design-system/scripts/test_component_pages.mjs",
+      "node design-system/scripts/build-manifest.mjs --check",
+      "node design-system/scripts/component-pages.mjs --check"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "capture-screenshots",
+    "title": "Capture screenshot pipeline",
+    "goal": "A Playwright script captures light, dark, desktop and phone pictures for every route from a throwaway demo install and records source hashes for staleness checks.",
+    "files": [
+      "design-system/scripts/capture-screenshots.mjs",
+      "design-system/scripts/test_capture_screenshots.mjs",
+      "design-system/pictures.json",
+      "app/tests/setups/design-system.mjs",
+      "design-system/pages/<route>/screenshots/*.png",
+      "design-system/scripts/README.md",
+      "sk-code--holyarrs/references/browser-tests.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/manifest-and-part-pages",
+      "001/build-test-repin-references"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_capture_screenshots.mjs",
+      "node design-system/scripts/capture-screenshots.mjs --only home --check",
+      "node design-system/scripts/capture-screenshots.mjs --check"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "links-and-pages",
+    "title": "Folder links and route coverage",
+    "goal": "Part and page folders hold real READMEs and pictures with code symlinks, and every one of the 89 routes is listed and checked in pages.json.",
+    "files": [
+      "design-system/scripts/component-links.mjs",
+      "design-system/scripts/test_component_links.mjs",
+      "design-system/scripts/check-pages.mjs",
+      "design-system/scripts/test_check_pages.mjs",
+      "design-system/pages/pages.json",
+      "design-system/pages/README.md",
+      "design-system/pages/<route>/README.md",
+      "design-system/pages/<route>/screenshots/README.md",
+      "design-system/pages/<route>/code/README.md",
+      "design-system/pages/<route>/code/<file>",
+      "design-system/components/<layer>/<part>/<part>.svelte",
+      "design-system/scripts/README.md",
+      "sk-code--holyarrs/references/generated-files.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/capture-screenshots",
+      "002/part-gallery-pictures"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_component_links.mjs design-system/scripts/test_check_pages.mjs",
+      "node design-system/scripts/component-links.mjs --check",
+      "node design-system/scripts/check-pages.mjs",
+      "node design-system/scripts/component-links.mjs --older"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "shape-words-and-driver",
+    "title": "Shape, words and one driver check",
+    "goal": "One command, node design-system/scripts/check.mjs, checks README shape, links, banned words and every other design system rule in order.",
+    "files": [
+      "design-system/scripts/check-readme-shape.mjs",
+      "design-system/scripts/test_check_readme_shape.mjs",
+      "design-system/scripts/check.mjs",
+      "design-system/scripts/README.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/links-and-pages"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_check_readme_shape.mjs",
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "part-docs-atoms",
+    "title": "Part docs: atoms and molecules",
+    "goal": "Every small shared part has a written README with use, states, sizes, words and accessibility.",
+    "files": [
+      "design-system/components/atoms/<part>/README.md",
+      "design-system/components/molecules/<part>/README.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/shape-words-and-driver",
+      "001/frontend-references"
+    ],
+    "tests": [
+      "node design-system/scripts/component-pages.mjs --check",
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "part-docs-organisms",
+    "title": "Part docs: larger parts",
+    "goal": "Every larger shared part has a written README with use, states, sizes, words and accessibility.",
+    "files": [
+      "design-system/components/organisms/<part>/README.md",
+      "design-system/components/skeletons/<part>/README.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/shape-words-and-driver"
+    ],
+    "tests": [
+      "node design-system/scripts/component-pages.mjs --check",
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "icons-guides-front-pages",
+    "title": "Icons, guides and front pages",
+    "goal": "The icon list is checked against the code, and DESIGN.md, START.md and the guides explain the visual system.",
+    "files": [
+      "design-system/scripts/check-icons.mjs",
+      "design-system/scripts/test_check_icons.mjs",
+      "design-system/assets/icons.md",
+      "design-system/guides/visual-language.md",
+      "design-system/guides/controls.md",
+      "design-system/guides/sizes-and-zoom.md",
+      "design-system/DESIGN.md",
+      "design-system/START.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/part-docs-organisms",
+      "002/part-docs-atoms"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_check_icons.mjs",
+      "node design-system/scripts/check-icons.mjs",
+      "node design-system/scripts/component-pages.mjs --check",
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "page-docs-main",
+    "title": "Page docs: main pages",
+    "goal": "Every page outside Settings has a README with real pictures on desktop and phone, light and dark.",
+    "files": [
+      "design-system/pages/<route>/README.md",
+      "design-system/pages/<route>/screenshots/",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/icons-guides-front-pages"
+    ],
+    "tests": [
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/component-links.mjs --check",
+      "node design-system/scripts/check-pages.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "page-docs-settings",
+    "title": "Page docs: Settings pages",
+    "goal": "Every Settings page has a README with real pictures, and the guides for themes, routes and pictures are written.",
+    "files": [
+      "design-system/pages/settings/<route>/README.md",
+      "design-system/guides/themes.md",
+      "design-system/guides/routes.md",
+      "design-system/guides/pictures.md",
+      "sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/page-docs-main"
+    ],
+    "tests": [
+      "node design-system/scripts/check-readme-shape.mjs",
+      "node design-system/scripts/component-links.mjs --check",
+      "node design-system/scripts/check-pages.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "maintenance-release-gate",
+    "title": "Maintenance loop and release gate",
+    "goal": "Written guides, version checks, a release diff report and the planned-list gate keep the folder true across code changes and newer HolyArrs releases.",
+    "files": [
+      "design-system/guides/keeping-it-true.md",
+      "design-system/guides/releases.md",
+      "design-system/scripts/check-version.mjs",
+      "design-system/scripts/test_check_version.mjs",
+      "design-system/scripts/release-diff.mjs",
+      "design-system/scripts/test_release_diff.mjs",
+      "design-system/scripts/check.mjs",
+      "design-system/scripts/build-manifest.mjs",
+      "design-system/scripts/check-pages.mjs",
+      "design-system/version.json",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "design-system/README.md",
+      "design-system/START.md",
+      "sk-code--holyarrs/references/frontend/traps-and-release-moves.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/page-docs-settings"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_check_version.mjs design-system/scripts/test_release_diff.mjs",
+      "node design-system/scripts/check-version.mjs",
+      "node design-system/scripts/check.mjs"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "part-gallery-pictures",
+    "title": "Pictures of all parts",
+    "goal": "A preview page draws all 91 parts with sample content, and every part has one picture with light and dark on desktop and phone.",
+    "files": [
+      "design-system/scripts/part-preview.mjs",
+      "design-system/scripts/test_part_preview.mjs",
+      "design-system/preview/index.html",
+      "design-system/preview/main.ts",
+      "design-system/preview/stubs/app-navigation.ts",
+      "design-system/preview/stubs/app-state.ts",
+      "design-system/preview/stubs/app-paths.ts",
+      "design-system/preview/fixtures/atoms.ts",
+      "design-system/preview/fixtures/molecules.ts",
+      "design-system/preview/fixtures/organisms.ts",
+      "design-system/preview/fixtures/skeletons.ts",
+      "design-system/scripts/capture-screenshots.mjs",
+      "design-system/scripts/test_capture_screenshots.mjs",
+      "design-system/pictures.json",
+      "design-system/components/<layer>/<part>/<gallery>.png",
+      "design-system/scripts/README.md",
+      "sk-code--holyarrs/references/browser-tests.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "002/capture-screenshots"
+    ],
+    "tests": [
+      "node --test design-system/scripts/test_part_preview.mjs design-system/scripts/test_capture_screenshots.mjs",
+      "node design-system/scripts/part-preview.mjs --list",
+      "node design-system/scripts/capture-screenshots.mjs --check"
+    ],
+    "size": "medium"
+  }
+]

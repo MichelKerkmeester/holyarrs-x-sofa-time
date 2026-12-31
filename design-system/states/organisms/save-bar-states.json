@@ -1,0 +1,259 @@
+{
+  "part": "SaveBar",
+  "file": "states/organisms/save-bar-states.png",
+  "columns": [
+    "rest",
+    "disabled",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, unsaved",
+          "kind": "states",
+          "props": {
+            "dirty": true,
+            "form": "demo-form",
+            "label": "Save changes"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 372,
+                "h": 120
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 68,
+                "w": 372,
+                "h": 120
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "saving": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 68,
+                "w": 372,
+                "h": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, unsaved",
+          "kind": "states",
+          "props": {
+            "dirty": true,
+            "form": "demo-form",
+            "label": "Save changes"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes"
+              },
+              "rect": {
+                "x": 164,
+                "y": 272,
+                "w": 372,
+                "h": 128
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 272,
+                "w": 372,
+                "h": 128
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "saving": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 272,
+                "w": 372,
+                "h": 128
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, unsaved",
+          "kind": "states",
+          "props": {
+            "dirty": true,
+            "form": "demo-form",
+            "label": "Save changes"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes"
+              },
+              "rect": {
+                "x": 164,
+                "y": 484,
+                "w": 372,
+                "h": 120
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 484,
+                "w": 372,
+                "h": 120
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "saving": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 484,
+                "w": 372,
+                "h": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, unsaved",
+          "kind": "states",
+          "props": {
+            "dirty": true,
+            "form": "demo-form",
+            "label": "Save changes"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes"
+              },
+              "rect": {
+                "x": 164,
+                "y": 688,
+                "w": 372,
+                "h": 128
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "disabled": true
+              },
+              "rect": {
+                "x": 556,
+                "y": 688,
+                "w": 372,
+                "h": 128
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "dirty": true,
+                "form": "demo-form",
+                "label": "Save changes",
+                "saving": true
+              },
+              "rect": {
+                "x": 948,
+                "y": 688,
+                "w": 372,
+                "h": 128
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

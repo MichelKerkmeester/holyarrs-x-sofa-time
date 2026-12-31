@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/005-movie-release-gate",
+  "spec_folder": "011-f06-calendar-download-status/005-movie-release-gate",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "movie release gate calendar",
+      "calendar gate words",
+      "phase 5 calendar release gate",
+      "movie release gate calendar plan",
+      "calendar gate words plan",
+      "movie release gate calendar tasks",
+      "calendar gate words tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "movie release gate implementation summary"
+    ],
+    "key_topics": [
+      "movie",
+      "release",
+      "gate",
+      "calendar",
+      "words",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "The Calendar API sends no movie release gate fields, so a movie date in List, Cards, Month or the details sheet cannot say when HolyArrs will search for that movie by itself",
+    "created_at": "2026-12-29T18:23:42Z",
+    "last_save_at": "2026-12-30T07:01:03.858Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:79e36e4a4ddd190beef747825d87d001f92a9f47169b9c2b59fadc4a841c9ed9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8e2808be95087ed0a6b80639f6b1be6a92cf3f99f84377237ec1587ba7744019",
+      "plan.md": "d8f315e66f191adf3b131d7f8af0a30e1c6805fb40320b68f478c4d2e62c5ec3",
+      "tasks.md": "a99c014d2c01e0f9af32242c774081e6f40f346f38ef052d24e64972e928d318",
+      "implementation-summary.md": "3db371eafd4e60bf7bd8f41ad10796f75261a828eddc592fc3c798b247d8b317"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "skill_id": "sk-holyarrs-nas",
+  "family": "sk-util",
+  "category": "utility",
+  "deprecated": false,
+  "edges": {
+    "depends_on": [],
+    "enhances": [],
+    "siblings": [],
+    "conflicts_with": [],
+    "prerequisite_for": []
+  },
+  "domains": [
+    "nas",
+    "synology",
+    "holyarrs",
+    "qbittorrent",
+    "gluetun",
+    "proton-vpn",
+    "wireguard",
+    "plex",
+    "docker-compose",
+    "media-server",
+    "dsm"
+  ],
+  "intent_signals": [
+    "holyarrs nas",
+    "nas status",
+    "is everything ok on the nas",
+    "check for new holyarrs update",
+    "update holyarrs",
+    "qbittorrent firewalled",
+    "vpn check",
+    "nas health check",
+    "send the to-do list",
+    "new vpn config",
+    "nas backups",
+    "holyarrs settings",
+    "plex not showing",
+    "nas troubleshooting",
+    "ssh to the nas",
+    "nas containers stopped"
+  ],
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs nas",
+      "nas status",
+      "is everything ok on the nas",
+      "check for new holyarrs update",
+      "update holyarrs",
+      "qbittorrent firewalled",
+      "vpn check",
+      "nas health check",
+      "send the to-do list",
+      "new vpn config",
+      "nas backups",
+      "holyarrs settings",
+      "plex not showing",
+      "nas troubleshooting",
+      "ssh to the nas",
+      "nas containers stopped",
+      "sk-holyarrs-nas"
+    ],
+    "key_topics": [
+      "nas",
+      "synology",
+      "holyarrs",
+      "qbittorrent",
+      "vpn",
+      "plex",
+      "docker",
+      "media-server",
+      "updates",
+      "backups",
+      "troubleshooting"
+    ],
+    "key_files": [
+      "sk-holyarrs-nas/SKILL.md",
+      "sk-holyarrs-nas/README.md",
+      "sk-holyarrs-nas/references/system-map.md",
+      "sk-holyarrs-nas/references/access.md",
+      "sk-holyarrs-nas/references/updates.md",
+      "sk-holyarrs-nas/references/vpn-and-privacy.md",
+      "sk-holyarrs-nas/references/automation.md",
+      "sk-holyarrs-nas/references/holyarrs-settings.md",
+      "sk-holyarrs-nas/references/backups-and-restore.md",
+      "sk-holyarrs-nas/references/troubleshooting.md",
+      "sk-holyarrs-nas/references/history-and-open-items.md",
+      "sk-holyarrs-nas/scripts/health-check.sh"
+    ],
+    "entities": [
+      {
+        "name": "sk-holyarrs-nas",
+        "kind": "skill",
+        "path": "sk-holyarrs-nas/SKILL.md",
+        "source": "derived"
+      }
+    ],
+    "source_docs": [
+      "SKILL.md",
+      "leaf-manifest.config.json"
+    ],
+    "causal_summary": "Operator skill for a home media NAS: a Synology running HolyArrs, qBittorrent and Proton VPN in Docker, with Plex and optional extra machines such as a Home Assistant VM. It routes each request topic to one reference under references/, always loads the system map first, and enforces safety rules around the VPN kill switch, secrets and irreversible changes. It matters because a non-specialist operator can hand the NAS to any AI session and get a safe, checked and recorded change instead of a guessed one. Own values live in the git-ignored local/ folder, which the agent reads first.",
+    "created_at": "2026-12-30T00:00:00Z",
+    "last_updated_at": "2026-12-30T00:00:00Z"
+  }
+}

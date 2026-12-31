@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/003-watch-page-list-view",
+  "description": "Phase 3: watch-page-list-view",
+  "keywords": [
+    "phase",
+    "watch-page-list-view"
+  ],
+  "lastUpdated": "2026-12-29T18:16:12.283Z",
+  "specId": "003",
+  "folderSlug": "watch-page-list-view",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

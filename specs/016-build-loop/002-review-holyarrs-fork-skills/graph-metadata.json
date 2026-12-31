@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "packet_id": "016-build-loop/002-review-holyarrs-fork-skills",
+  "spec_folder": "016-build-loop/002-review-holyarrs-fork-skills",
+  "parent_id": "016-build-loop",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "review holyarrs fork skills",
+      "phase 2 review holyarrs fork skills",
+      "review holyarrs fork skills plan",
+      "review holyarrs fork skills tasks",
+      "review holyarrs fork skills implementation summary"
+    ],
+    "key_topics": [
+      "review",
+      "holyarrs",
+      "fork",
+      "skills",
+      "phase",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "four",
+      "design",
+      "system"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "review/review-report.md",
+      "review/iterations/iteration-001.md",
+      "review/iterations/iteration-002.md",
+      "review/iterations/iteration-003.md",
+      "review/iterations/iteration-004.md",
+      "review/iterations/iteration-005.md"
+    ],
+    "entities": [],
+    "causal_summary": "The four skills and the design system pass their own checks",
+    "created_at": "2026-12-31T04:47:02Z",
+    "last_save_at": "2026-12-31T05:49:31.099Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b7ab1c875b45077b03f0e74a63b3a53dc6ca7217c42b4e88856bc6da15b40b5e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3b5f2b8cab1e2bb03d118ff046b6777be0a47d2cc2d7350f61bcc79a0aa76c2b",
+      "plan.md": "53cc368ba506a60e16762f0cf40f3703586e37b02ee550aa91b9bfc6f445597c",
+      "tasks.md": "6feb9c741ad2812ae468af80d71c4550da7c25511c60ca049363645b1c9fa2bf",
+      "implementation-summary.md": "037dc9de67fa0dc916b87a8db70ec0d995776f765e1973912e5abeb8b24a27df"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

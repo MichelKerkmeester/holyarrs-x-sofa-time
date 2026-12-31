@@ -1,0 +1,42 @@
+{
+	"id": "movies-to-watch",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Poster wall",
+			"idea": "A bare grid of posters with the name, year and state under each, and the action appears only on the poster you point at, so at rest no button shouts. Best when the posters should carry the shelf.",
+			"from": "Netflix, My List, desktop: the action appears only on the hovered title, and Letterboxd, Watchlist, phone: a bare poster grid with almost no chrome",
+			"parts": ["Poster", "IconButton", "ArtPill"]
+		},
+		{
+			"k": "B",
+			"name": "Big poster rows",
+			"idea": "Airy rows with a large poster, the name wrapping beside it and one quiet round button at the row end. Best when the shelf has room to breathe and each film deserves a moment.",
+			"from": "Prime Video, Watchlist, phone: a list row that holds the title, the year and a status line while the action stays at the end",
+			"parts": ["Poster", "IconButton"]
+		},
+		{
+			"k": "C",
+			"name": "Tight lines",
+			"idea": "The densest form: open rows divided by a hairline, the name and year on one line, and the state word stacked over one quiet action at the row end. Best in the narrow side column beside Up next.",
+			"from": "Untitled UI table rows: dense cells with their own padding, a hover on the whole row and the action placed at the end",
+			"parts": ["Poster", "Button"]
+		},
+		{
+			"k": "D",
+			"name": "Sideways shelf",
+			"idea": "One sideways strip of posters that scrolls with a cut-off edge that says there is more, and the action rides a quiet bar across the foot of its poster. Best on a phone, where a shelf can scroll sideways.",
+			"from": "Plex, Home, phone: a poster row that scrolls sideways with a cut-off poster at the edge",
+			"parts": ["Poster", "Icon"]
+		},
+		{
+			"k": "E",
+			"name": "Film cards",
+			"idea": "A two-up grid of filled cards, each holding its poster, name and facts with one quiet full-width button at the card foot. Best when every film should feel like its own object.",
+			"from": "Apple Books, Home: a shelf with a short line under each cover and a small menu beneath it",
+			"parts": ["Poster", "Button"]
+		}
+	],
+	"pick": "C",
+	"why": "It shows the name, year, state and one quiet action on a single calm line per film, so all six films fit the narrow side column beside Up next without a wall of buttons."
+}

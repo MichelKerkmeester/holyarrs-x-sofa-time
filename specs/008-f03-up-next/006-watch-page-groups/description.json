@@ -1,0 +1,18 @@
+{
+  "specFolder": "008-f03-up-next/006-watch-page-groups",
+  "description": "Phase 6: watch-page-groups",
+  "keywords": [
+    "phase",
+    "watch-page-groups"
+  ],
+  "lastUpdated": "2026-12-29T18:16:14.002Z",
+  "specId": "006",
+  "folderSlug": "watch-page-groups",
+  "parentChain": [
+    "fork",
+    "008-f03-up-next"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

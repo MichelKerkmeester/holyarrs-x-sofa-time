@@ -1,0 +1,1 @@
+../../../../app/frontend/src/routes/(home)/home-attention.svelte.ts

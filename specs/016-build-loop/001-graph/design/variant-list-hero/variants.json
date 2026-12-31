@@ -1,0 +1,42 @@
+{
+	"id": "list-hero",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Side panel",
+			"idea": "The head stands as its own panel beside the titles instead of a roof over them, so the titles start at the top. The eye sees the cover and the name as one object next to the list. Better on a wide screen, and on a phone it folds into one card with the picture on top.",
+			"from": "YouTube, Playlist detail desktop: the head is a tall panel beside the numbered rows, with cover, name, count and actions together in a column.",
+			"parts": ["Badge", "IconButton", "Menu", "ProgressBar"]
+		},
+		{
+			"k": "B",
+			"name": "Plain block",
+			"idea": "No word ever sits on a picture. A small square cover next to the name and the facts in one tight block on the plain page, the watched line under it, and the sort with the round menu in one quiet row. The eye reads the name first. Better when the picture is weak or missing, and on a wide screen the whole head becomes one thin line.",
+			"from": "SoundCloud, Playlist detail phone: square art, name, two facts and the maker in one tight block on plain ground, then icon actions.",
+			"parts": ["Badge", "IconButton", "Menu", "ProgressBar"]
+		},
+		{
+			"k": "C",
+			"name": "Soft colours",
+			"idea": "The cover melts into a soft ground of its own colours behind the whole head, and the words sit on that ground. The eye sees colour first, then the name. Better when the picture is busy, because the words get a calm ground that still belongs to this list, and with no cover the head sits quiet on the plain page.",
+			"from": "Spotify, Playlist detail phone: name and owner over a wash of the art's own colours, then actions offered in the open as labelled chips.",
+			"parts": ["Badge", "IconButton", "Menu", "ProgressBar"]
+		},
+		{
+			"k": "D",
+			"name": "Fading picture",
+			"idea": "The picture gets the top of the head to itself and fades into the page without a hard edge, and every word sits under it on plain ground. The eye sees the picture, then the title. Better when the cover is a good wide picture, and with no picture the words simply start at the top.",
+			"from": "Letterboxd, List detail phone: a full-width still fades into the page, then maker and badge, the big title, and the watched fact in plain sight.",
+			"parts": ["Badge", "IconButton", "Menu", "ProgressBar"]
+		},
+		{
+			"k": "E",
+			"name": "Centred cover",
+			"idea": "A centred cover page: the art large in the middle, then the name, the facts and one row of actions stacked under it. The eye sees the cover first, like an album. Better when the list deserves a pause before the titles, and a short name leaves symmetric air instead of a hole.",
+			"from": "Apple Music, Playlist detail phone: a centred stack of large art, name, owner, one line and two big buttons, then rows.",
+			"parts": ["Badge", "IconButton", "Menu", "ProgressBar"]
+		}
+	],
+	"pick": "D",
+	"why": "The picture gets the top to itself and fades into the page, every word sits on plain ground under it so the name reads over any cover or none, and the first title stays close on a phone."
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill/007-skill-standard",
+  "spec_folder": "004-holyarrs-git-skill/007-skill-standard",
+  "parent_id": "004-holyarrs-git-skill",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "git skill meets the skill standard",
+      "holyarrs git skill phase 7",
+      "git skill meets the skill standard plan",
+      "git skill meets the skill standard tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "git skill meets the skill standard implementation summary"
+    ],
+    "key_topics": [
+      "git",
+      "skill",
+      "meets",
+      "standard",
+      "holyarrs",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/check-skills.sh",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [],
+    "causal_summary": "`sk-git--holyarrs` was built with its own checks only",
+    "created_at": "2026-12-30T05:40:39Z",
+    "last_save_at": "2026-12-30T19:56:16.038Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d5c63a30fd5b74574c97971374732fb46cd34c434a57297def51aae9c90f001a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "23590ca7be86de822f5b715d06d587871e16fab1e7a741fb7ef22b943c766f70",
+      "plan.md": "097d99946484682be02263aeb5fb766518ae20b4743ab9d50b040164cf0cfd3d",
+      "tasks.md": "9fbea97f8b0ad28c0b2e0779812fffa022743dccbf2481eccf44e3fb3561d629",
+      "implementation-summary.md": "399b09824e22242db42b5034a43f7e656db9340de8038dc1c00e14a8d21fa64b"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

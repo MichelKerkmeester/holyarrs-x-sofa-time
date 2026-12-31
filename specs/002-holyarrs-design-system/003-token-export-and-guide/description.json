@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/003-token-export-and-guide",
+  "description": "Phase 3: token-export-and-guide",
+  "keywords": [
+    "phase",
+    "token-export-and-guide"
+  ],
+  "lastUpdated": "2026-12-29T17:45:05.024Z",
+  "specId": "003",
+  "folderSlug": "token-export-and-guide",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,377 @@
+# Places of the routes of the HolyArrs source, built into the program.
+# An api line names a module whose routes a key may call. A closed line
+# names one route a key may not call, with the file and line of the check
+# that closes it. A closed line wins over an api line. A route whose module
+# no line names has no place, and the test fails with its routes.
+# Routes outside /api/v1 take their module from their first path word.
+# A closed pattern that ends in / takes every path under it, the way the
+# server mounts the old app API under /sonarr/ and its siblings.
+
+api account
+api albums
+api alerts
+api app
+api artists
+api artwork
+api ask-limits
+api asked-by
+api asks
+api auth
+api backups
+api bridges
+api calendar
+api calendar.ics
+api collections
+api data-packs
+api discover
+api downloaders
+api downloads
+api episodes
+api events
+api explore
+api extras
+api files
+api followed-groups
+api health
+api healthz
+api held
+api hidden
+api holding
+api home
+api imports
+api jobs
+api languages
+api library
+api library-folders
+api links
+api live
+api logs
+api manual-import
+api media-servers
+api messages
+api metadata
+api metrics
+api migrate
+api music
+api music-trending
+api my
+api needs-decision
+api never-add
+api openapi.json
+api outside-lists
+api own-traits
+api parts
+api people
+api pick-rules
+api ping
+api plugin-images
+api plugin-pages
+api plugin-widgets
+api plugins
+api public
+api readyz
+api release-files
+api releases
+api rename
+api reports
+api schedules
+api search
+api searches
+api settings
+api shows
+api sources
+api stages
+api storage
+api storage-groups
+api subtitle-sites
+api subtitles
+api support
+api tags
+api theme-packs
+api titles
+api trailer
+api trash
+api turned-down
+api users
+api watch-services
+api wiki
+# closed:arr (136)
+closed:arr GET /artist  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /blocklist  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /blocklist/bulk  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /blocklist/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /calendar  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /command  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /command  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /command/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/downloadclient  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/downloadclient/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/mediamanagement  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /config/mediamanagement  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/mediamanagement/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /config/mediamanagement/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/naming  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /config/naming  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /config/naming/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /config/naming/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /customfilter  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /customformat  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /customformat  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /customformat/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /customformat/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /customformat/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /delayprofile  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /delayprofile  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /delayprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /delayprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /delayprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /diskspace  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /downloadclient  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /downloadclient/test  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /downloadclient/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /episode  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /episode/monitor  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /episode/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /episode/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /episodefile  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /episodefile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /episodefile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /exclusions/paged  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /health  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /history  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /history/failed/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /history/movie  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /history/series  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /importlistexclusion/paged  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /indexer  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /indexer  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /indexer/schema  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /indexer/test  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /indexer/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /indexer/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /indexer/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /language  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /language/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /languageprofile  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /lidarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /lidarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /lidarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /lidarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /log  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /mediacover/{id}/{file}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /movie  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /movie  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /movie  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /movie/editor  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /movie/editor  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /movie/import  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /movie/lookup  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /movie/lookup/imdb  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /movie/lookup/tmdb  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /movie/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /movie/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /movie/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /moviefile  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /moviefile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /moviefile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /notification  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /notification  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /notification  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /notification/schema  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /notification/test  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /notification/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /notification/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /parse  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /qualitydefinition  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /qualitydefinition/update  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /qualitydefinition/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /qualitydefinition/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /qualityprofile  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /qualityprofile  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /qualityprofile/schema  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /qualityprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /qualityprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /qualityprofile/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /queue  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /queue/bulk  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /queue/details  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /queue/status  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /queue/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /radarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /radarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /radarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /radarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /release  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /release  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /rootfolder  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /seasonpass  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /series  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /series  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /series  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /series/editor  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /series/editor  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /series/import  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /series/lookup  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /series/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /series/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /series/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /sonarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /sonarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /sonarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /sonarr/  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /system/status  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /system/task  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /system/task/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /tag  # app/backend/internal/accounts/middleware.go:36
+closed:arr POST /tag  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /tag  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /tag/detail  # app/backend/internal/accounts/middleware.go:36
+closed:arr DELETE /tag/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /tag/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr PUT /tag/{id}  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /update  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /wanted/cutoff  # app/backend/internal/accounts/middleware.go:36
+closed:arr GET /wanted/missing  # app/backend/internal/accounts/middleware.go:36
+# closed:browser (59)
+closed:browser GET /api/v1/ai/approvals  # app/backend/internal/ai/approvals.go:64
+closed:browser POST /api/v1/ai/approvals/{token}  # app/backend/internal/ai/approvals.go:64
+closed:browser POST /api/v1/auth/ai-connect  # app/backend/internal/accounts/ai_signin.go:477
+closed:browser POST /api/v1/auth/app-tokens  # app/backend/internal/accounts/app_tokens.go:88
+closed:browser POST /api/v1/auth/forward/link  # app/backend/internal/accounts/sso.go:214
+closed:browser PUT /api/v1/auth/keys/{id}  # app/backend/internal/accounts/keys_edit.go:25
+closed:browser DELETE /api/v1/auth/media-link/{kind}  # app/backend/internal/accounts/media_link.go:341
+closed:browser POST /api/v1/auth/media-link/{server}  # app/backend/internal/accounts/sso.go:214
+closed:browser POST /api/v1/auth/oidc/link  # app/backend/internal/accounts/sso.go:214
+closed:browser POST /api/v1/auth/oidc/link-finish  # app/backend/internal/accounts/sso.go:214
+closed:browser POST /api/v1/auth/password  # app/backend/internal/accounts/users.go:533
+closed:browser DELETE /api/v1/auth/plex/my-link  # app/backend/internal/accounts/plex_tokens.go:271
+closed:browser POST /api/v1/auth/plex/my-link/finish  # app/backend/internal/accounts/sso.go:214
+closed:browser POST /api/v1/auth/plex/my-link/start  # app/backend/internal/accounts/sso.go:214
+closed:browser GET /api/v1/auth/plex/servers  # app/backend/internal/accounts/plex_servers.go:32
+closed:browser POST /api/v1/auth/reauth  # app/backend/internal/accounts/assurance.go:178
+closed:browser DELETE /api/v1/auth/sessions  # app/backend/internal/accounts/sessions.go:148
+closed:browser PUT /api/v1/auth/setup/account  # app/backend/internal/accounts/setup_account.go:18
+closed:browser POST /api/v1/auth/setup/done  # app/backend/internal/accounts/assurance.go:260
+closed:browser POST /api/v1/auth/setup/link/{kind}  # app/backend/internal/accounts/setup_account.go:18
+closed:browser GET /api/v1/auth/sso  # app/backend/internal/accounts/sso_settings.go:187
+closed:browser PUT /api/v1/auth/sso  # app/backend/internal/accounts/sso_settings.go:187
+closed:browser POST /api/v1/auth/sso/test  # app/backend/internal/accounts/sso_settings.go:187
+closed:browser POST /api/v1/auth/sso/unlink  # app/backend/internal/accounts/sso_settings.go:593
+closed:browser POST /api/v1/auth/two-factor/enable  # app/backend/internal/accounts/two_factor.go:261
+closed:browser POST /api/v1/auth/two-factor/setup  # app/backend/internal/accounts/two_factor.go:261
+closed:browser GET /api/v1/media-servers/playback-sources  # app/backend/internal/mediaservers/routes_playback.go:38
+closed:browser DELETE /api/v1/media-servers/{id}/playback  # app/backend/internal/mediaservers/routes_playback.go:31
+closed:browser GET /api/v1/media-servers/{id}/playback  # app/backend/internal/mediaservers/routes_playback.go:38
+closed:browser PUT /api/v1/media-servers/{id}/playback  # app/backend/internal/mediaservers/routes_playback.go:31
+closed:browser POST /api/v1/media-servers/{id}/playback/tautulli  # app/backend/internal/mediaservers/routes_playback.go:31
+closed:browser GET /api/v1/media-servers/{id}/playback/{play}/poster  # app/backend/internal/mediaservers/routes_playback.go:38
+closed:browser DELETE /api/v1/my/calendar-feed  # app/backend/internal/accounts/calendar_link.go:40
+closed:browser POST /api/v1/my/calendar-feed  # app/backend/internal/accounts/calendar_link.go:40
+closed:browser POST /api/v1/my/plugin-links  # app/backend/internal/accounts/plugin_links.go:218
+closed:browser POST /api/v1/plugin-pages/{plugin}/call  # app/backend/internal/plugins/hooks/pages.go:198
+closed:browser POST /api/v1/plugin-pages/{plugin}/play  # app/backend/internal/plugins/hooks/pages.go:305
+closed:browser GET /api/v1/plugin-stream/{token}  # app/backend/internal/plugins/hooks/routes.go:459
+closed:browser PUT /api/v1/plugins/dev-mode  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/file-lock  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/net-lock  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/refresh  # app/backend/internal/plugins/routes.go:65
+closed:browser DELETE /api/v1/plugins/{id}  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/approve  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/dev-install  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/install  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/{id}/owner-hosts  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/{id}/pages/{page}  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/remote/funnel  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/remote/name  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/remote/signout  # app/backend/internal/plugins/routes.go:65
+closed:browser GET /api/v1/plugins/{id}/settings  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/{id}/settings  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/start  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/stop  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/plugins/{id}/test-event  # app/backend/internal/plugins/routes.go:65
+closed:browser PUT /api/v1/plugins/{id}/test-versions  # app/backend/internal/plugins/routes.go:65
+closed:browser POST /api/v1/system/key-kit  # app/backend/internal/backups/key_kit.go:99
+closed:browser POST /api/v1/users/{id}/sso/unlink  # app/backend/internal/accounts/sso_settings.go:187
+# closed:plugin (37)
+closed:plugin POST /api/v1/plugin-hooks/artwork  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/botcheck  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/botcheck  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/downloader  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/downloader  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/events  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin PUT /api/v1/plugin-hooks/home-widget  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/import-check  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/import-check  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/link  # app/backend/internal/accounts/plugin_links.go:138
+closed:plugin GET /api/v1/plugin-hooks/links  # app/backend/internal/accounts/plugin_links.go:165
+closed:plugin DELETE /api/v1/plugin-hooks/links/{user}  # app/backend/internal/accounts/plugin_links.go:181
+closed:plugin GET /api/v1/plugin-hooks/lists  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/lists  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/mediaserver  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/mediaserver  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/metadata  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/metadata  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/notify  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/pages  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/pages  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin PUT /api/v1/plugin-hooks/pages  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/process  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/process  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/release-policy  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/release-policy  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/releases  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/releases  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/sections  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/sections  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/stream  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/subtitles  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/subtitles  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/tools  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin POST /api/v1/plugin-hooks/tools  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin PUT /api/v1/plugin-hooks/tools  # app/backend/internal/plugins/hooks/routes.go:151
+closed:plugin GET /api/v1/plugin-hooks/users  # app/backend/internal/plugins/hooks/routes.go:151
+# closed:signin (25)
+closed:signin POST /api/v1/auth/forward/login  # app/backend/internal/accounts/middleware.go:195
+closed:signin GET /api/v1/auth/invites/{token}  # app/backend/internal/accounts/middleware.go:226
+closed:signin POST /api/v1/auth/invites/{token}  # app/backend/internal/accounts/middleware.go:226
+closed:signin POST /api/v1/auth/invites/{token}/media-server/{kind}  # app/backend/internal/accounts/middleware.go:231
+closed:signin POST /api/v1/auth/invites/{token}/plex/finish  # app/backend/internal/accounts/middleware.go:231
+closed:signin POST /api/v1/auth/invites/{token}/plex/start  # app/backend/internal/accounts/middleware.go:231
+closed:signin POST /api/v1/auth/login  # app/backend/internal/accounts/middleware.go:193
+closed:signin POST /api/v1/auth/login/two-factor  # app/backend/internal/accounts/middleware.go:193
+closed:signin POST /api/v1/auth/media-server/{kind}  # app/backend/internal/accounts/middleware.go:197
+closed:signin GET /api/v1/auth/oidc/callback  # app/backend/internal/accounts/middleware.go:194
+closed:signin POST /api/v1/auth/oidc/finish  # app/backend/internal/accounts/middleware.go:194
+closed:signin POST /api/v1/auth/oidc/start  # app/backend/internal/accounts/middleware.go:194
+closed:signin POST /api/v1/auth/owner-reset/check  # app/backend/internal/accounts/middleware.go:201
+closed:signin POST /api/v1/auth/owner-reset/code  # app/backend/internal/accounts/middleware.go:201
+closed:signin POST /api/v1/auth/owner-reset/finish  # app/backend/internal/accounts/middleware.go:201
+closed:signin POST /api/v1/auth/plex/finish  # app/backend/internal/accounts/middleware.go:196
+closed:signin POST /api/v1/auth/plex/start  # app/backend/internal/accounts/middleware.go:196
+closed:signin POST /api/v1/auth/setup  # app/backend/internal/accounts/middleware.go:193
+closed:signin GET /api/v1/auth/setup/discover  # app/backend/internal/accounts/middleware.go:200
+closed:signin DELETE /api/v1/auth/setup/language/{code}  # app/backend/internal/accounts/middleware.go:205
+closed:signin POST /api/v1/auth/setup/language/{code}  # app/backend/internal/accounts/middleware.go:205
+closed:signin POST /api/v1/auth/setup/media-server/{kind}  # app/backend/internal/accounts/middleware.go:199
+closed:signin POST /api/v1/auth/setup/plex/finish  # app/backend/internal/accounts/middleware.go:198
+closed:signin POST /api/v1/auth/setup/plex/start  # app/backend/internal/accounts/middleware.go:198
+closed:signin POST /api/v1/sources/handoff  # app/backend/internal/accounts/middleware.go:202
+# closed:ai (10)
+closed:ai GET /.well-known/oauth-authorization-server  # app/backend/internal/accounts/scope_routes.go:101
+closed:ai GET /.well-known/oauth-protected-resource  # app/backend/internal/accounts/scope_routes.go:99
+closed:ai GET /.well-known/oauth-protected-resource/{path...}  # app/backend/internal/accounts/scope_routes.go:100
+closed:ai GET /api/v1/mcp  # app/backend/internal/accounts/scope_routes.go:93
+closed:ai POST /api/v1/mcp  # app/backend/internal/accounts/scope_routes.go:92
+closed:ai GET /mcp  # app/backend/internal/accounts/scope_routes.go:95
+closed:ai POST /mcp  # app/backend/internal/accounts/scope_routes.go:94
+closed:ai GET /oauth/authorize  # app/backend/internal/accounts/scope_routes.go:103
+closed:ai POST /oauth/register  # app/backend/internal/accounts/scope_routes.go:102
+closed:ai POST /oauth/token  # app/backend/internal/accounts/scope_routes.go:104
+# closed:page (7)
+closed:page GET /  # app/backend/internal/accounts/middleware.go:176
+closed:page POST /  # app/backend/cmd/holyarrs/starting.go:332
+closed:page GET /api/v1/auth/state  # app/backend/internal/accounts/middleware.go:192
+closed:page GET /api/v1/plugin-page-files/{token}/{path...}  # app/backend/internal/accounts/middleware.go:218
+closed:page GET /live  # app/backend/internal/accounts/live.go:57
+closed:page GET /login  # app/backend/internal/accounts/middleware.go:192
+closed:page GET /plex-done  # app/backend/internal/accounts/middleware.go:192

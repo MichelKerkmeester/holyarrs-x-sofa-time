@@ -1,0 +1,323 @@
+{
+  "part": "ArtPill",
+  "file": "states/atoms/art-pill-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "plain",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "plain",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "ok",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "ok",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "ok",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 169,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "info",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "info",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 294,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "wait",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "wait",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "wait",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 419,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "fail",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "fail",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "fail",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 544,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "compact",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "compact": true,
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "compact": true,
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 669,
+                "w": 108,
+                "h": 109
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "plain",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "plain",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 838,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "ok",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "ok",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "ok",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 963,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "info",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "info",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1088,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "wait",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "wait",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "wait",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1213,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "fail",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "tone": "fail",
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "tone": "fail",
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1338,
+                "w": 134,
+                "h": 107
+              }
+            }
+          ]
+        },
+        {
+          "name": "compact",
+          "kind": "variant",
+          "props": {
+            "text": "4K",
+            "compact": true,
+            "icon": "check"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "text": "4K",
+                "compact": true,
+                "icon": "check"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1463,
+                "w": 108,
+                "h": 109
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

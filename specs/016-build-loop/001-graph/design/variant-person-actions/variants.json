@@ -1,0 +1,42 @@
+{
+	"id": "person-actions",
+	"variants": [
+		{
+			"k": "A",
+			"name": "One press holds all",
+			"idea": "One joined control: the state word acts in a single press, and its chevron opens a sheet that shows the person and every action as large rows with their second lines. Best when a list must stay calm and the safety actions should never sit visible on every row.",
+			"from": "Apple Music, Blocking a user, phone: Unfollow, Block, Remove Follower and Report sit in one menu behind one quiet press",
+			"parts": ["Button", "Icon", "Sheet", "Avatar", "PersonRow"]
+		},
+		{
+			"k": "B",
+			"name": "Words, not buttons",
+			"idea": "The state word, Block and Report profile stand as plain text in one wrapping line, with no fill and no menu, and the state word itself is the follow control. Best when every action should be visible at once without opening anything.",
+			"from": "SoundCloud, Messages, desktop: Block and Report sit as plain words beside the name, safety actions without taking over",
+			"parts": ["Icon", "Sheet", "Button"]
+		},
+		{
+			"k": "C",
+			"name": "The row opens inline",
+			"idea": "The state word acts in one press, and a chevron beside it unfolds a strip inside the component itself, holding Block and Report profile as two large halves with their second lines. Best when a floating menu would cover the rows around it.",
+			"from": "Own form drawn for this round: a chevron unfolds the safety actions as a strip inside the row, so nothing floats over the list",
+			"parts": ["Icon", "IconButton", "Sheet", "Button"]
+		},
+		{
+			"k": "D",
+			"name": "One pill, three faces",
+			"idea": "The state word, Block and Report profile are three segments of one joined pill divided by hairlines, so the whole relation reads as a single object at the row end and each segment is one press. Best when the relation should look like one thing, not three controls.",
+			"from": "Goodreads, Accepting a friend request, phone: answer controls stay quiet on a crowded row",
+			"parts": ["Icon", "Sheet", "Button"]
+		},
+		{
+			"k": "E",
+			"name": "A bar of equals",
+			"idea": "Three buttons with icon and word sit in one row with the same weight: the state word, Block and Report profile. On the profile it stretches as a full-width bar under the counts; on a row it stays a compact trio. Best when each action deserves the same weight and the header has room.",
+			"from": "Goodreads, Profile (friend), phone: counts, Friend, Follow and More sit in one row above the person's books",
+			"parts": ["Button", "Sheet"]
+		}
+	],
+	"pick": "D",
+	"why": "It keeps every word visible, reads as one calm object on a row of ten, and gives the follow state and the safety actions the same quiet weight without hiding anything behind a press."
+}

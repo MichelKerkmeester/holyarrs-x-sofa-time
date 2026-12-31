@@ -1,0 +1,6 @@
+[
+  {
+    "path": "app/frontend/package.json",
+    "requires": ["HOLYARRS"]
+  }
+]

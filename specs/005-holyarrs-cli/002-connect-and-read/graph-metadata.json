@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli/002-connect-and-read",
+  "spec_folder": "005-holyarrs-cli/002-connect-and-read",
+  "parent_id": "005-holyarrs-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "connect and read",
+      "phase 2 connect and read",
+      "connect and read plan",
+      "connect and read tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "connect and read implementation summary"
+    ],
+    "key_topics": [
+      "connect",
+      "read",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "HolyArrs can only be used through its web app, its phone apps and the held back AI connection, which allows 60 reads a minute and a few tools",
+    "created_at": "2026-12-30T05:28:48Z",
+    "last_save_at": "2026-12-30T07:00:32.856Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ddbf902a2e363aeb2f89dfb4d785e08da726bcffd18800d8e3648dc12bcdbb28",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "61bb192d731200625dfcdde6821b048a50698aac33b829aab83b34c4063ddb06",
+      "plan.md": "b29f6464d5278dd21fd421a99d7bad844d0c814ee65e1dc05202e286050c6dcf",
+      "tasks.md": "bcbcd607304a11730f51e2a8fefd9fc133bd3165d0ad9733382cd4d37ec7f7eb",
+      "implementation-summary.md": "7e05a22849676b95a80e39db822ad564cfa6d7869454cbb745699fef0c60ea64"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

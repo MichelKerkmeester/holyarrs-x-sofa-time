@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/013-public-profile-and-find",
+  "description": "Phase 13: public-profile-and-find",
+  "keywords": [
+    "phase",
+    "public-profile-and-find"
+  ],
+  "lastUpdated": "2026-12-29T18:31:12.518Z",
+  "specId": "013",
+  "folderSlug": "public-profile-and-find",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

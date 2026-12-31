@@ -1,0 +1,360 @@
+{
+  "part": "VersionRows",
+  "file": "states/molecules/version-rows-states.png",
+  "columns": [
+    "rest",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "id": "demo",
+            "rows": [
+              {
+                "id": 1,
+                "name": "1080p",
+                "mainTag": true,
+                "chip": "Any",
+                "facts": [
+                  [
+                    "Rules",
+                    "Any"
+                  ],
+                  [
+                    "Edition",
+                    "1080p"
+                  ],
+                  [
+                    "Audio",
+                    "Any"
+                  ],
+                  [
+                    "Folder",
+                    "Movies"
+                  ]
+                ]
+              },
+              {
+                "id": 2,
+                "name": "720p",
+                "chip": "Any",
+                "facts": [
+                  [
+                    "Rules",
+                    "Any"
+                  ],
+                  [
+                    "Edition",
+                    "720p"
+                  ],
+                  [
+                    "Folder",
+                    "Movies"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo",
+                "rows": [
+                  {
+                    "id": 1,
+                    "name": "1080p",
+                    "mainTag": true,
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "1080p"
+                      ],
+                      [
+                        "Audio",
+                        "Any"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  },
+                  {
+                    "id": 2,
+                    "name": "720p",
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "720p"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 237,
+                "h": 136
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo",
+                "rows": [
+                  {
+                    "id": 1,
+                    "name": "1080p",
+                    "mainTag": true,
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "1080p"
+                      ],
+                      [
+                        "Audio",
+                        "Any"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  },
+                  {
+                    "id": 2,
+                    "name": "720p",
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "720p"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 421,
+                "y": 68,
+                "w": 237,
+                "h": 136
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "id": "demo",
+            "rows": [
+              {
+                "id": 1,
+                "name": "1080p",
+                "mainTag": true,
+                "chip": "Any",
+                "facts": [
+                  [
+                    "Rules",
+                    "Any"
+                  ],
+                  [
+                    "Edition",
+                    "1080p"
+                  ],
+                  [
+                    "Audio",
+                    "Any"
+                  ],
+                  [
+                    "Folder",
+                    "Movies"
+                  ]
+                ]
+              },
+              {
+                "id": 2,
+                "name": "720p",
+                "chip": "Any",
+                "facts": [
+                  [
+                    "Rules",
+                    "Any"
+                  ],
+                  [
+                    "Edition",
+                    "720p"
+                  ],
+                  [
+                    "Folder",
+                    "Movies"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "id": "demo",
+                "rows": [
+                  {
+                    "id": 1,
+                    "name": "1080p",
+                    "mainTag": true,
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "1080p"
+                      ],
+                      [
+                        "Audio",
+                        "Any"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  },
+                  {
+                    "id": 2,
+                    "name": "720p",
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "720p"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 288,
+                "w": 237,
+                "h": 136
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "id": "demo",
+                "rows": [
+                  {
+                    "id": 1,
+                    "name": "1080p",
+                    "mainTag": true,
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "1080p"
+                      ],
+                      [
+                        "Audio",
+                        "Any"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  },
+                  {
+                    "id": 2,
+                    "name": "720p",
+                    "chip": "Any",
+                    "facts": [
+                      [
+                        "Rules",
+                        "Any"
+                      ],
+                      [
+                        "Edition",
+                        "720p"
+                      ],
+                      [
+                        "Folder",
+                        "Movies"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "rect": {
+                "x": 421,
+                "y": 288,
+                "w": 237,
+                "h": 136
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

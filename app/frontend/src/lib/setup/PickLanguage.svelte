@@ -160,7 +160,7 @@
 			</button>
 			{#if on}
 				<button type="button" class="star" aria-pressed={isMain} title={isMain ? t('welcome.lang.isDefault') : t('welcome.lang.makeDefault')} aria-label={`${t('welcome.lang.makeDefault')}: ${l.name}`} onclick={() => makeMain(l.code)}>
-					<Icon name="star" size={14} />
+					<Icon name="star" size={14} filled={isMain} />
 				</button>
 			{/if}
 		</li>
@@ -221,7 +221,6 @@
 	.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.star { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-inline-end: 2px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.55; cursor: pointer; }
 	li.main .star { color: var(--accent); opacity: 1; }
-	li.main .star :global(svg) { fill: currentColor; }
 	/* A 44px tap area on touch without changing the look (rows stay 30px so they all fit). */
 	@media (pointer: coarse) { .star::before { content: ''; position: absolute; inset-block: -2px; inset-inline: -9px; } }
 	.hint { margin-top: 8px; }

@@ -1,0 +1,10 @@
+# Picture paths that are allowed even under a forbidden folder.
+# One awk ERE pattern per line, matched against the lowercased
+# repository path. Lines that start with # are comments. Empty lines
+# are skipped.
+# Pictures of our own concept are allowed, also in subfolders. Other
+# pictures under specs/context/holyarrs/ stay forbidden.
+^specs/context/holyarrs/concept/
+# Pictures of our own designs with sample data. The owner chose on 2026-12-31
+# that they stand in the public repository. Look at each new one first.
+^specs/016-build-loop/001-graph/design/variant-up-next-hero/

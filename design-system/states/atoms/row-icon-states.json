@@ -1,0 +1,266 @@
+{
+  "part": "RowIcon",
+  "file": "states/atoms/row-icon-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, search",
+          "kind": "states",
+          "props": {
+            "icon": "search",
+            "label": "Look for it"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 248,
+                "y": 68,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 332,
+                "y": 68,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "search",
+                "label": "Look for it",
+                "disabled": true
+              },
+              "rect": {
+                "x": 416,
+                "y": 68,
+                "w": 64,
+                "h": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, search",
+          "kind": "states",
+          "props": {
+            "icon": "search",
+            "label": "Look for it"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 260,
+                "y": 216,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "search",
+                "label": "Look for it",
+                "disabled": true
+              },
+              "rect": {
+                "x": 356,
+                "y": 216,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, search",
+          "kind": "states",
+          "props": {
+            "icon": "search",
+            "label": "Look for it"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 164,
+                "y": 376,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 248,
+                "y": 376,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 332,
+                "y": 376,
+                "w": 64,
+                "h": 64
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "search",
+                "label": "Look for it",
+                "disabled": true
+              },
+              "rect": {
+                "x": 416,
+                "y": 376,
+                "w": 64,
+                "h": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, search",
+          "kind": "states",
+          "props": {
+            "icon": "search",
+            "label": "Look for it"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 164,
+                "y": 524,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "search",
+                "label": "Look for it"
+              },
+              "rect": {
+                "x": 260,
+                "y": 524,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "search",
+                "label": "Look for it",
+                "disabled": true
+              },
+              "rect": {
+                "x": 356,
+                "y": 524,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

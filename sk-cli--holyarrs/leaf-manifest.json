@@ -1,0 +1,38 @@
+{
+  "modes": [
+    {
+      "leaves": [
+        "feature-catalog/activity/calendar-and-history.md",
+        "feature-catalog/activity/downloads.md",
+        "feature-catalog/activity/jobs-and-health.md",
+        "feature-catalog/connect/routes-and-general-command.md",
+        "feature-catalog/connect/servers-and-status.md",
+        "feature-catalog/library/delete.md",
+        "feature-catalog/library/find-and-add.md",
+        "feature-catalog/library/requests.md",
+        "feature-catalog/safety/keys-and-secrets.md",
+        "feature-catalog/safety/plan-and-yes.md",
+        "manual-testing-playbook/activity/what-downloads.md",
+        "manual-testing-playbook/connect/key-in-chat.md",
+        "manual-testing-playbook/connect/status.md",
+        "manual-testing-playbook/library/add-a-movie.md",
+        "manual-testing-playbook/library/approve-a-request.md",
+        "manual-testing-playbook/library/delete-a-title.md",
+        "manual-testing-playbook/safety/instruction-in-a-report-note.md",
+        "manual-testing-playbook/safety/nas-work.md",
+        "manual-testing-playbook/safety/settings-change.md",
+        "references/README.md",
+        "references/add-feature-commands.md",
+        "references/care-and-yes.md",
+        "references/commands.md",
+        "references/errors-and-exit-codes.md",
+        "references/general-command.md",
+        "references/release-and-features.md",
+        "references/servers-and-keys.md"
+      ],
+      "packet": ".",
+      "workflowMode": "sk-cli-holyarrs"
+    }
+  ],
+  "resourceContractVersion": 1
+}

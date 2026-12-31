@@ -1,0 +1,1393 @@
+{
+  "part": "SegmentedControl",
+  "file": "states/molecules/segmented-control-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "chosen",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "sm",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 138,
+                "h": 66
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrap",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "posters",
+                "label": "Posters"
+              },
+              {
+                "value": "backdrops",
+                "label": "Backdrops"
+              },
+              {
+                "value": "compact",
+                "label": "Compact"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "wrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  },
+                  {
+                    "value": "posters",
+                    "label": "Posters"
+                  },
+                  {
+                    "value": "backdrops",
+                    "label": "Backdrops"
+                  },
+                  {
+                    "value": "compact",
+                    "label": "Compact"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "wrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 128,
+                "w": 415,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "fit": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "fit": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 214,
+                "w": 147,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 324,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 334,
+                "y": 324,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 504,
+                "y": 324,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "list",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 674,
+                "y": 324,
+                "w": 150,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar, disabled segment",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 434,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List",
+                    "disabled": true
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 334,
+                "y": 434,
+                "w": 150,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "sm",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 562,
+                "w": 130,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrap",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "posters",
+                "label": "Posters"
+              },
+              {
+                "value": "backdrops",
+                "label": "Backdrops"
+              },
+              {
+                "value": "compact",
+                "label": "Compact"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "wrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  },
+                  {
+                    "value": "posters",
+                    "label": "Posters"
+                  },
+                  {
+                    "value": "backdrops",
+                    "label": "Backdrops"
+                  },
+                  {
+                    "value": "compact",
+                    "label": "Compact"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "wrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 652,
+                "w": 360,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "fit": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "fit": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 746,
+                "w": 128,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 864,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 314,
+                "y": 864,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "list",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 464,
+                "y": 864,
+                "w": 130,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar, disabled segment",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 982,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List",
+                    "disabled": true
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 314,
+                "y": 982,
+                "w": 130,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "sm",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1118,
+                "w": 138,
+                "h": 66
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrap",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "posters",
+                "label": "Posters"
+              },
+              {
+                "value": "backdrops",
+                "label": "Backdrops"
+              },
+              {
+                "value": "compact",
+                "label": "Compact"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "wrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  },
+                  {
+                    "value": "posters",
+                    "label": "Posters"
+                  },
+                  {
+                    "value": "backdrops",
+                    "label": "Backdrops"
+                  },
+                  {
+                    "value": "compact",
+                    "label": "Compact"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "wrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1202,
+                "w": 415,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "fit": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "fit": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1288,
+                "w": 147,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1398,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 334,
+                "y": 1398,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 504,
+                "y": 1398,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "list",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 674,
+                "y": 1398,
+                "w": 150,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar, disabled segment",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1508,
+                "w": 150,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List",
+                    "disabled": true
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 334,
+                "y": 1508,
+                "w": 150,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "sm",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1636,
+                "w": 130,
+                "h": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrap",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "posters",
+                "label": "Posters"
+              },
+              {
+                "value": "backdrops",
+                "label": "Backdrops"
+              },
+              {
+                "value": "compact",
+                "label": "Compact"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "wrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  },
+                  {
+                    "value": "posters",
+                    "label": "Posters"
+                  },
+                  {
+                    "value": "backdrops",
+                    "label": "Backdrops"
+                  },
+                  {
+                    "value": "compact",
+                    "label": "Compact"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "wrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1726,
+                "w": 360,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "kind": "variant",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md",
+            "fit": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md",
+                "fit": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1820,
+                "w": 128,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1938,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 314,
+                "y": 1938,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "list",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 464,
+                "y": 1938,
+                "w": 130,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, bar, disabled segment",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "grid",
+                "label": "Grid"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "value": "grid",
+            "label": "View",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List"
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2056,
+                "w": 130,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "options": [
+                  {
+                    "value": "grid",
+                    "label": "Grid"
+                  },
+                  {
+                    "value": "list",
+                    "label": "List",
+                    "disabled": true
+                  }
+                ],
+                "value": "grid",
+                "label": "View",
+                "size": "md"
+              },
+              "rect": {
+                "x": 314,
+                "y": 2056,
+                "w": 130,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

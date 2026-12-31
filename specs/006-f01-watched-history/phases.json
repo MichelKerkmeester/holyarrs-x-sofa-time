@@ -1,0 +1,378 @@
+[
+  {
+    "slug": "fork-migration-series",
+    "title": "Fork migration series",
+    "goal": "Fork SQL files run in their own series on holyarrs.db after the main migrations, with their own bookkeeping table, checks and a backup before the first run on a database that held data.",
+    "files": [
+      "app/backend/internal/core/database/forkmigrate.go",
+      "app/backend/internal/core/database/forkmigrate_test.go",
+      "app/backend/internal/core/database/migrations/fork/0001_fork_schema.sql",
+      "app/backend/internal/core/database/store.go",
+      "app/backend/internal/core/database/migrate_rules_test.go",
+      "app/backend/internal/core/database/migrate.go",
+      "app/backend/internal/backups/fork_copy_test.go",
+      "app/backend/internal/core/parts/table_fork.go"
+    ],
+    "tables": [
+      "fork_schema_migrations"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "001/citation-checker-and-final-pass",
+      "002/maintenance-release-gate",
+      "005/fork-feature-commands"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/core/database/...)",
+      "(go test ./app/backend/internal/backups/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "small"
+  },
+  {
+    "slug": "plays-and-hidden-tables",
+    "title": "Plays and hidden play tables",
+    "goal": "Both personal tables, their stores, person delete and title re-match handlers exist, a mark links to its title when saved or when the title is added, and the owner's watched_local marks are copied once.",
+    "files": [
+      "app/backend/internal/core/database/migrations/fork/<next>_user_plays.sql",
+      "app/backend/internal/mediaservers/store_plays.go",
+      "app/backend/internal/mediaservers/store_plays_test.go",
+      "app/backend/internal/accounts/store_delete_person.go",
+      "app/backend/internal/accounts/delete_person_test.go",
+      "app/backend/internal/mediaservers/store_change_match.go",
+      "app/backend/tools/structurecheck/allow.go"
+    ],
+    "tables": [
+      "user_plays",
+      "user_unwatched"
+    ],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/fork-migration-series"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/... ./app/backend/internal/accounts/...)",
+      "(go test ./app/backend/internal/core/database/...)",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "personal-plays-api",
+    "title": "Minimal personal plays API",
+    "goal": "A signed-in person can add and delete their own plays, read one title's episode state and hide a synced play, with Kids filtered.",
+    "files": [
+      "app/backend/internal/mediaservers/routes_plays.go",
+      "app/backend/internal/mediaservers/routes_plays_test.go",
+      "app/backend/internal/accounts/scopes_plays.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "fork/holyarrs-cli/route-places.txt",
+      "fork/holyarrs-cli/cmd_marks.go",
+      "fork/holyarrs-cli/cmd_history.go",
+      "fork/holyarrs-cli/group.go",
+      "fork/holyarrs-cli/commandroutes.go",
+      "fork/holyarrs-cli/main.go",
+      "fork/holyarrs-cli/standin_test.go",
+      "fork/holyarrs-cli/marks_test.go",
+      "sk-cli--holyarrs/references/commands.md",
+      "sk-cli--holyarrs/commands/holyarrs/watched.md",
+      "sk-cli--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-cli--holyarrs/feature-catalog/mine/watched-and-up-next.md",
+      "sk-cli--holyarrs/manual-testing-playbook/library/mark-watched.md",
+      "sk-cli--holyarrs/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "tables": [],
+    "routes": [
+      "POST /api/v1/my/plays",
+      "DELETE /api/v1/my/plays/{id}",
+      "GET /api/v1/my/watched/{kind}/{key}",
+      "PUT /api/v1/my/unwatched"
+    ],
+    "screens": [],
+    "depends_on": [
+      "006/plays-and-hidden-tables",
+      "006/fork-migration-series"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "synced-join-and-dedupe",
+    "title": "Synced join and dedupe",
+    "goal": "Own plays merge with server, Kodi, Trakt and Simkl plays by the join rules, one reader lists everything a person watched, and personal marks stay readable when watch history is off.",
+    "files": [
+      "app/backend/internal/mediaservers/plays_merge.go",
+      "app/backend/internal/mediaservers/plays_merge_test.go",
+      "app/backend/internal/mediaservers/watched_mine.go",
+      "app/backend/internal/mediaservers/watched_mine_test.go",
+      "app/backend/internal/mediaservers/store_watched_local.go",
+      "app/backend/internal/mediaservers/store_watched_when.go",
+      "app/backend/internal/mediaservers/watch_history.go",
+      "app/backend/internal/mediaservers/routes_plays.go",
+      "app/backend/internal/mediaservers/store_plays.go",
+      "app/backend/internal/core/database/migrations/fork/<next>_watch_indexes.sql",
+      "app/backend/internal/mediaservers/routes_plays_test.go",
+      "app/backend/internal/mediaservers/routes_watched_local.go",
+      "fork/holyarrs-cli/cmd_marks.go",
+      "fork/holyarrs-cli/marks_test.go",
+      "sk-cli--holyarrs/references/commands.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/plays-and-hidden-tables",
+      "006/personal-plays-api"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(go test ./app/backend/internal/core/database/...)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "episode-tick",
+    "title": "Episode tick on show cards",
+    "goal": "A signed-in person ticks an episode on a Library show card with today's date and Undo, and the mark survives reload. It also tells listeners when a movie or a season was just finished.",
+    "files": [
+      "app/frontend/src/lib/mediafiles/plays.ts",
+      "app/frontend/src/lib/mediafiles/plays.svelte.ts",
+      "app/frontend/src/lib/mediafiles/PlayTick.svelte",
+      "app/frontend/src/lib/mediafiles/plays.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/shows/SeasonFolds.svelte",
+      "app/frontend/src/lib/shows/ShowPage.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/mediafiles.json",
+      "app/tests/mediafiles/plays.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "design-system/pages/library/[id]/README.md",
+      "design-system/pages/title/[kind]/[tmdb]/README.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/plays-and-hidden-tables",
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=plays)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "dates-and-month-api",
+    "title": "Play dates and month history API",
+    "goal": "A person can change a play date, add a season in one request and read a month of own and synced plays in their own time zone. It also lists plays without a date and refuses dates before 1900.",
+    "files": [
+      "app/backend/internal/mediaservers/routes_plays.go",
+      "app/backend/internal/mediaservers/routes_plays_test.go",
+      "app/backend/internal/mediaservers/store_plays.go",
+      "app/backend/internal/mediaservers/store_plays_test.go",
+      "app/backend/internal/mediaservers/plays_merge.go",
+      "app/backend/internal/mediaservers/plays_merge_test.go",
+      "app/backend/internal/accounts/scopes_plays.go",
+      "app/backend/internal/core/parts/table_fork.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "docs/dev/api-routes.md",
+      "app/backend/internal/ai/mcpkeys/testdata/route-groups.txt",
+      "app/backend/internal/ai/mcpkeys/groups.go",
+      "app/frontend/src/lib/core/i18n/messages/en/server-lines.json",
+      "fork/holyarrs-cli/route-places.txt",
+      "sk-cli--holyarrs/references/commands.md",
+      "fork/holyarrs-cli/fork_routes_test.go"
+    ],
+    "tables": [],
+    "routes": [
+      "PUT /api/v1/my/plays/{id}",
+      "GET /api/v1/my/plays"
+    ],
+    "screens": [],
+    "depends_on": [
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(go test ./app/backend/internal/accounts -run TestEveryRouteMappedOrClosedForPlugins)",
+      "(go test ./app/backend/cmd/holyarrs -run 'TestOpenAPIGenerated|TestNoHiddenRoutes')",
+      "(go test -tags structure ./app/backend/tools/structurecheck)"
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "mark-controls-and-sheets",
+    "title": "Season tick and date sheets",
+    "goal": "Show cards in the Library offer season ticks, the question about earlier episodes, a date sheet with release date and earlier day, and a rewatch, built as parts that feature 2 uses on the title page. The date sheet reaches any month since 1900 in a few presses.",
+    "files": [
+      "app/frontend/src/lib/mediafiles/SeasonTick.svelte",
+      "app/frontend/src/lib/mediafiles/DateSheet.svelte",
+      "app/frontend/src/lib/mediafiles/MarkPlayedSheet.svelte",
+      "app/frontend/src/lib/mediafiles/PlayTick.svelte",
+      "app/frontend/src/lib/mediafiles/plays.ts",
+      "app/frontend/src/lib/mediafiles/plays.svelte.ts",
+      "app/frontend/src/lib/mediafiles/plays.test.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/shows/SeasonFolds.svelte",
+      "app/frontend/src/lib/shows/ShowPage.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/mediafiles.json",
+      "app/tests/mediafiles/plays.spec.ts",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "design-system/pages/library/[id]/README.md",
+      "design-system/pages/title/[kind]/[tmdb]/README.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "app/frontend/src/lib/mediafiles/DayGrid.svelte",
+      "app/frontend/src/lib/mediafiles/MonthPicker.svelte",
+      "app/frontend/src/lib/mediafiles/month-picker.ts",
+      "app/frontend/src/lib/mediafiles/month-picker.test.ts"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/dates-and-month-api",
+      "006/episode-tick"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=plays)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  },
+  {
+    "slug": "watched-history-page",
+    "title": "Watched history page",
+    "goal": "The Watched history page at /settings/watched-history shows plays by local day with counts, filters, sources, entry actions, the date sheet and a show progress panel.",
+    "files": [
+      "app/frontend/src/routes/settings/watched-history/+page.svelte",
+      "app/frontend/src/lib/mediafiles/HistoryDay.svelte",
+      "app/frontend/src/lib/mediafiles/HistoryEntry.svelte",
+      "app/frontend/src/lib/mediafiles/EntryMenu.svelte",
+      "app/frontend/src/lib/mediafiles/plays.ts",
+      "app/frontend/src/lib/mediafiles/plays.svelte.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/settings.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/mediafiles.json",
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/frontend/src/structure-graph.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "app/tests/mediafiles/watched-history.spec.ts",
+      "app/frontend/playwright.config.ts",
+      "design-system/pages/pages.json",
+      "design-system/pages/settings/watched-history/README.md",
+      "design-system/pages/settings/watched-history/screenshots/",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "sk-code--holyarrs/references/frontend/i18n-and-messages.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "app/frontend/src/lib/mediafiles/HistoryShowPanel.svelte",
+      "app/frontend/src/lib/mediafiles/history.ts",
+      "app/frontend/src/lib/mediafiles/history.test.ts"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [
+      "Watched history",
+      "Press the dots on an entry",
+      "Change the date"
+    ],
+    "depends_on": [
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe",
+      "006/episode-tick",
+      "006/dates-and-month-api",
+      "006/mark-controls-and-sheets"
+    ],
+    "tests": [
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=plays)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .",
+      "(go test ./app/backend/internal/core/parts)"
+    ],
+    "size": "large"
+  },
+  {
+    "slug": "marks-outside-library",
+    "title": "Marks outside the Library",
+    "goal": "A person can mark movies and shows before they are in the Library, shows without a TMDB id use ref keys, and copied owner marks are verified.",
+    "files": [
+      "app/frontend/src/lib/discover/TargetPlays.svelte",
+      "app/frontend/src/lib/discover/title-page.test.ts",
+      "app/frontend/src/lib/shows/ShowPage.svelte",
+      "app/frontend/src/lib/mediafiles/plays.ts",
+      "app/frontend/src/lib/mediafiles/plays.test.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/mediafiles.json",
+      "app/backend/internal/mediaservers/routes_plays.go",
+      "app/backend/internal/mediaservers/routes_plays_test.go",
+      "app/backend/internal/mediaservers/store_plays_test.go",
+      "app/tests/mediafiles/plays.spec.ts",
+      "design-system/planned.json",
+      "design-system/planned.md",
+      "design-system/pages/title/[kind]/[tmdb]/README.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "fork/holyarrs-cli/marks_test.go",
+      "sk-cli--holyarrs/references/commands.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "006/plays-and-hidden-tables",
+      "006/personal-plays-api",
+      "006/synced-join-and-dedupe",
+      "006/episode-tick",
+      "006/dates-and-month-api",
+      "006/mark-controls-and-sheets"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/mediaservers/...)",
+      "(npm --prefix app/frontend run check)",
+      "(npm --prefix app/frontend run lint)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=plays)",
+      "(node design-system/scripts/check.mjs)",
+      "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
+    ],
+    "size": "medium"
+  }
+]

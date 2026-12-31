@@ -1,0 +1,457 @@
+{
+  "part": "ProgressBar",
+  "file": "states/atoms/progress-bar-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "accent",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "sm",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "sm",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 110,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "info",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "info",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 176,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "ok",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "ok",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "ok",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 242,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "neutral",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "neutral",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "neutral",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 308,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "art",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "accent",
+            "on": "art"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "accent",
+                "on": "art"
+              },
+              "rect": {
+                "x": 164,
+                "y": 374,
+                "w": 252,
+                "h": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "done",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 100,
+            "size": "md",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 100,
+                "size": "md",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 488,
+                "w": 252,
+                "h": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "accent",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 598,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "sm",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "sm",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 664,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "info",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "info",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 730,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "ok",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "ok",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "ok",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 796,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "neutral",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "neutral",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "neutral",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 862,
+                "w": 252,
+                "h": 48
+              }
+            }
+          ]
+        },
+        {
+          "name": "art",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 64,
+            "size": "md",
+            "tone": "accent",
+            "on": "art"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 64,
+                "size": "md",
+                "tone": "accent",
+                "on": "art"
+              },
+              "rect": {
+                "x": 164,
+                "y": 928,
+                "w": 252,
+                "h": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "done",
+          "kind": "variant",
+          "props": {
+            "label": "Downloading",
+            "showValue": true,
+            "value": 100,
+            "size": "md",
+            "tone": "accent",
+            "on": "surface"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Downloading",
+                "showValue": true,
+                "value": 100,
+                "size": "md",
+                "tone": "accent",
+                "on": "surface"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1042,
+                "w": 252,
+                "h": 50
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

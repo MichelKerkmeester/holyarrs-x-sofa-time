@@ -1,0 +1,42 @@
+{
+	"id": "season-card",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Panorama",
+			"idea": "A wide still fades into the season title. The watched circle sits at the start and the controls stay clear of the words.",
+			"from": "Apple TV show detail and the shaded title area in the Netflix episode guide.",
+			"parts": ["Icon", "Menu", "IconButton", "TickCircle", "ProgressBar", "ArtPlaceholder", "EpisodeList"]
+		},
+		{
+			"k": "B",
+			"name": "Quick list",
+			"idea": "Follow the circles down the left edge to find where you stopped. Thin lines separate the seasons and leave room for more rows.",
+			"from": "The simple chapter list in Audible and the episode actions in Apple Podcasts.",
+			"parts": ["Icon", "Menu", "IconButton", "TickCircle", "ProgressBar", "EpisodeList"]
+		},
+		{
+			"k": "C",
+			"name": "Photo index",
+			"idea": "Each small still carries its watched circle in the corner. The season name, dates and server status sit alongside it.",
+			"from": "The small stills and progress marks in the Disney+ episode list.",
+			"parts": ["Icon", "Menu", "IconButton", "TickCircle", "ProgressBar", "ArtPlaceholder", "EpisodeList"]
+		},
+		{
+			"k": "D",
+			"name": "Watch tracker",
+			"idea": "A strip fills as you watch. The exact count sits beside the watched circle, and a separate blue bar shows download progress.",
+			"from": "The progress lines in Disney+ and the progress indicators in Untitled UI.",
+			"parts": ["Icon", "Menu", "IconButton", "TickCircle", "ProgressBar", "EpisodeList"]
+		},
+		{
+			"k": "E",
+			"name": "Season guide",
+			"idea": "The picture sits above a clear caption on a phone. On a wide screen the cover stays beside the episodes as you scroll.",
+			"from": "The two columns in the Paramount+ episode guide and the picture captions in Apple TV.",
+			"parts": ["Icon", "Menu", "IconButton", "TickCircle", "ProgressBar", "ArtPlaceholder", "EpisodeList"]
+		}
+	],
+	"pick": "C",
+	"why": "The picture helps you recognise the season and the circle shows where you left off. Even on a phone there is room to compare several seasons and read the first few episodes."
+}

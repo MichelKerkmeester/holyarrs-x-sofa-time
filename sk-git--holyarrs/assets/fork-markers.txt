@@ -1,0 +1,17 @@
+# Words that name our fork. They never go into a contribution.
+# check-contribution.sh and check-text.sh match them without regard to
+# case, in added lines, file names, commit messages, the branch name
+# and texts. Table names of migrations/fork/ are added automatically.
+# The marker specs/ carries its slash, so the bare word specs in
+# upstream code does not match. No finding can be cleared. The owner
+# reads each finding and repairs the text or stops the work.
+sofa-time
+sofa time
+sofatime
+holyarrs-x
+sk-git--holyarrs
+sk-git-holyarrs
+specs/
+migrations/fork
+table_fork
+design-system

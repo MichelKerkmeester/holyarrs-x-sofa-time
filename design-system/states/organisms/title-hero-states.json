@@ -1,0 +1,565 @@
+{
+  "part": "TitleHero",
+  "file": "states/organisms/title-hero-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "kind": "movie",
+            "tmdb": "693134",
+            "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg",
+              "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/dune-part-two.jpg",
+            "logo": "/design-system/preview/art/dune-part-two-logo.png",
+            "meta": [
+              "2024",
+              "2 hr 47 min",
+              "Science Fiction",
+              "Adventure"
+            ],
+            "certification": "PG-13",
+            "score": 8.1,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "Long live the fighters.",
+            "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "kind": "movie",
+                "tmdb": "693134",
+                "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                  "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/dune-part-two.jpg",
+                "logo": "/design-system/preview/art/dune-part-two-logo.png",
+                "meta": [
+                  "2024",
+                  "2 hr 47 min",
+                  "Science Fiction",
+                  "Adventure"
+                ],
+                "certification": "PG-13",
+                "score": 8.1,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "Long live the fighters.",
+                "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 372,
+                "h": 776
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "title": "Severance",
+            "kind": "show",
+            "tmdb": "95396",
+            "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/severance-backdrop.jpg",
+              "/design-system/preview/art/severance-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/severance.jpg",
+            "logo": "/design-system/preview/art/severance-logo.png",
+            "meta": [
+              "2022",
+              "Drama",
+              "Mystery"
+            ],
+            "certification": "TV-MA",
+            "score": 8.4,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "There's more to work than life.",
+            "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Severance",
+                "kind": "show",
+                "tmdb": "95396",
+                "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/severance-backdrop.jpg",
+                  "/design-system/preview/art/severance-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/severance.jpg",
+                "logo": "/design-system/preview/art/severance-logo.png",
+                "meta": [
+                  "2022",
+                  "Drama",
+                  "Mystery"
+                ],
+                "certification": "TV-MA",
+                "score": 8.4,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "There's more to work than life.",
+                "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+              },
+              "rect": {
+                "x": 164,
+                "y": 838,
+                "w": 372,
+                "h": 751
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "kind": "movie",
+            "tmdb": "693134",
+            "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg",
+              "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/dune-part-two.jpg",
+            "logo": "/design-system/preview/art/dune-part-two-logo.png",
+            "meta": [
+              "2024",
+              "2 hr 47 min",
+              "Science Fiction",
+              "Adventure"
+            ],
+            "certification": "PG-13",
+            "score": 8.1,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "Long live the fighters.",
+            "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "kind": "movie",
+                "tmdb": "693134",
+                "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                  "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/dune-part-two.jpg",
+                "logo": "/design-system/preview/art/dune-part-two-logo.png",
+                "meta": [
+                  "2024",
+                  "2 hr 47 min",
+                  "Science Fiction",
+                  "Adventure"
+                ],
+                "certification": "PG-13",
+                "score": 8.1,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "Long live the fighters.",
+                "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+              },
+              "rect": {
+                "x": 164,
+                "y": 1649,
+                "w": 372,
+                "h": 620
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "title": "Severance",
+            "kind": "show",
+            "tmdb": "95396",
+            "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/severance-backdrop.jpg",
+              "/design-system/preview/art/severance-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/severance.jpg",
+            "logo": "/design-system/preview/art/severance-logo.png",
+            "meta": [
+              "2022",
+              "Drama",
+              "Mystery"
+            ],
+            "certification": "TV-MA",
+            "score": 8.4,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "There's more to work than life.",
+            "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Severance",
+                "kind": "show",
+                "tmdb": "95396",
+                "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/severance-backdrop.jpg",
+                  "/design-system/preview/art/severance-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/severance.jpg",
+                "logo": "/design-system/preview/art/severance-logo.png",
+                "meta": [
+                  "2022",
+                  "Drama",
+                  "Mystery"
+                ],
+                "certification": "TV-MA",
+                "score": 8.4,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "There's more to work than life.",
+                "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+              },
+              "rect": {
+                "x": 164,
+                "y": 2287,
+                "w": 372,
+                "h": 595
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "kind": "movie",
+            "tmdb": "693134",
+            "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg",
+              "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/dune-part-two.jpg",
+            "logo": "/design-system/preview/art/dune-part-two-logo.png",
+            "meta": [
+              "2024",
+              "2 hr 47 min",
+              "Science Fiction",
+              "Adventure"
+            ],
+            "certification": "PG-13",
+            "score": 8.1,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "Long live the fighters.",
+            "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "kind": "movie",
+                "tmdb": "693134",
+                "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                  "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/dune-part-two.jpg",
+                "logo": "/design-system/preview/art/dune-part-two-logo.png",
+                "meta": [
+                  "2024",
+                  "2 hr 47 min",
+                  "Science Fiction",
+                  "Adventure"
+                ],
+                "certification": "PG-13",
+                "score": 8.1,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "Long live the fighters.",
+                "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+              },
+              "rect": {
+                "x": 164,
+                "y": 2942,
+                "w": 372,
+                "h": 776
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "title": "Severance",
+            "kind": "show",
+            "tmdb": "95396",
+            "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/severance-backdrop.jpg",
+              "/design-system/preview/art/severance-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/severance.jpg",
+            "logo": "/design-system/preview/art/severance-logo.png",
+            "meta": [
+              "2022",
+              "Drama",
+              "Mystery"
+            ],
+            "certification": "TV-MA",
+            "score": 8.4,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "There's more to work than life.",
+            "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Severance",
+                "kind": "show",
+                "tmdb": "95396",
+                "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/severance-backdrop.jpg",
+                  "/design-system/preview/art/severance-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/severance.jpg",
+                "logo": "/design-system/preview/art/severance-logo.png",
+                "meta": [
+                  "2022",
+                  "Drama",
+                  "Mystery"
+                ],
+                "certification": "TV-MA",
+                "score": 8.4,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "There's more to work than life.",
+                "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+              },
+              "rect": {
+                "x": 164,
+                "y": 3736,
+                "w": 372,
+                "h": 751
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "title": "Dune: Part Two",
+            "kind": "movie",
+            "tmdb": "693134",
+            "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg",
+              "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/dune-part-two.jpg",
+            "logo": "/design-system/preview/art/dune-part-two-logo.png",
+            "meta": [
+              "2024",
+              "2 hr 47 min",
+              "Science Fiction",
+              "Adventure"
+            ],
+            "certification": "PG-13",
+            "score": 8.1,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "Long live the fighters.",
+            "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Dune: Part Two",
+                "kind": "movie",
+                "tmdb": "693134",
+                "backdrop": "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg",
+                  "/design-system/preview/art/dune-part-two-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/dune-part-two.jpg",
+                "logo": "/design-system/preview/art/dune-part-two-logo.png",
+                "meta": [
+                  "2024",
+                  "2 hr 47 min",
+                  "Science Fiction",
+                  "Adventure"
+                ],
+                "certification": "PG-13",
+                "score": 8.1,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "Long live the fighters.",
+                "description": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family."
+              },
+              "rect": {
+                "x": 164,
+                "y": 4547,
+                "w": 372,
+                "h": 620
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "title": "Severance",
+            "kind": "show",
+            "tmdb": "95396",
+            "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+            "backdrops": [
+              "/design-system/preview/art/severance-backdrop.jpg",
+              "/design-system/preview/art/severance-backdrop-2.jpg"
+            ],
+            "poster": "/design-system/preview/art/severance.jpg",
+            "logo": "/design-system/preview/art/severance-logo.png",
+            "meta": [
+              "2022",
+              "Drama",
+              "Mystery"
+            ],
+            "certification": "TV-MA",
+            "score": 8.4,
+            "badges": [
+              "4K"
+            ],
+            "status": "in_library",
+            "tagline": "There's more to work than life.",
+            "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Severance",
+                "kind": "show",
+                "tmdb": "95396",
+                "backdrop": "/design-system/preview/art/severance-backdrop.jpg",
+                "backdrops": [
+                  "/design-system/preview/art/severance-backdrop.jpg",
+                  "/design-system/preview/art/severance-backdrop-2.jpg"
+                ],
+                "poster": "/design-system/preview/art/severance.jpg",
+                "logo": "/design-system/preview/art/severance-logo.png",
+                "meta": [
+                  "2022",
+                  "Drama",
+                  "Mystery"
+                ],
+                "certification": "TV-MA",
+                "score": 8.4,
+                "badges": [
+                  "4K"
+                ],
+                "status": "in_library",
+                "tagline": "There's more to work than life.",
+                "description": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives."
+              },
+              "rect": {
+                "x": 164,
+                "y": 5185,
+                "w": 372,
+                "h": 595
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

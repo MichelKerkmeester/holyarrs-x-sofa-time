@@ -1,0 +1,96 @@
+# Library parts guide
+
+This guide shows where each redrawn part comes from and how to bring in the next one. The parts are a design today. They are not in the app until the owner approves them.
+
+## When to use it
+
+Read this guide before you redraw a shared part or take a form from Untitled UI or HeroUI. The [visual language guide](visual-language.md) explains why these two are the base.
+
+## Where things stand
+
+- The design files stand in `specs/016-build-loop/001-graph/design/variant-up-next-hero/src/app/lib/` on the design branch.
+- They have the same paths as the files in `app/frontend/src/lib/`, so each one can replace its released file.
+- Untitled UI was read at commit `f5d49de` of `untitleduico/react`.
+- HeroUI was read at version 3.2.9, commit `ed313eb` of `heroui-inc/heroui`.
+
+## Part map
+
+Paths of Untitled UI start in `components/`. Paths of HeroUI start in `packages/styles/components/`.
+
+| Our part | Untitled UI | HeroUI | What we took |
+|----------|-------------|--------|--------------|
+| `Button` | `base/buttons/button.tsx` | `button.css` | Order of the variants, sizes, quiet icon, pill and soft button |
+| `IconButton`, `ActionButton` | `base/buttons/button.tsx` | `button.css` | Same height as the button beside it, round form |
+| `Popover`, `Menu` | `base/dropdown/dropdown.tsx` | `dropdown.css`, `menu-item.css` | Even inset, round panel and rows, rose row for taking away |
+| `SegmentedControl` | `base/button-group/button-group.tsx` | `tabs.css`, `button-group.css` | See-through track with a raised pill. `icons` shows icons alone, `look` picks a quiet or bright form |
+| `.ui-bar` | `base/button-group/button-group.tsx` | `button-group.css` | Sort and view on one line with a hairline between them |
+| `TitleTabs` | `application/tabs/tabs.tsx` | `tabs.css` | Count beside the word, pill tabs |
+| `StatusPill`, `StatusLabel` | `base/badges/badges.tsx` | `chip.css` | Dot with words, soft field in the same hue |
+| `ProgressBar` | `base/progress-indicators/progress-indicators.tsx` | `progress-bar.css` | Two heights, round ends |
+
+## The three layers
+
+1. `core/tokens.css` holds every raw colour. Each hue has a base, a `-fill`, a `-soft` and a `-text` form.
+2. `ui/controls.css` turns tokens into control values, such as `--ctl-fill` and `--ctl-track`. It also maps `data-hue` to one hue.
+3. A part reads only control values and the hue. It never names a raw colour.
+
+A row over a picture sets `data-on="art"`. The control values turn to glass there, so no part needs a second form.
+
+## Colour meanings
+
+| Hue | Token | Meaning | Not for |
+|-----|-------|---------|---------|
+| Red | `--accent` | Gets something | Failures or deleting |
+| White, black on a light page | `--inverse` | Watch it now | Download |
+| Green | `--ok` | Done or on the server | Something still running |
+| Blue | `--info` | Running now | Links |
+| Amber | `--wait` | Waits for something | Failures |
+| Violet | `--soon` | Not out yet | Decoration |
+| Rose | `--fail` | Went wrong or takes something away | Download |
+
+The hues share one lightness and one strength in OKLCH, so no hue shouts over another. A new hue takes the same two values:
+
+- Solid: lightness 0.50 with strength 0.115. Red may be stronger, because it leads.
+- Base on dark: lightness 0.72 with strength 0.11. Words on dark: lightness 0.82 with strength 0.075.
+- Amber is the exception. It is a light gold with dark words, because a dark amber turns brown.
+
+A page has one solid red button at most. Repeated downloads in a list use `variant="soft"`.
+
+## Icons with a word
+
+`ControlGroup` with `labels` gives every icon button in it a second form: see-through, with one word under the icon. Its base is the action row of Disney+.
+
+- The first button leads and keeps its own form. On a phone it fills the row and the icons share the row under it.
+- `ActionButton`, `IconButton`, `Popover` and `Menu` take the form by themselves. Set `short` to one word, such as Plex or Watched.
+- The full label stays for screen readers.
+- The icons stand close to the leading button. The empty sides of an icon field are the space between the icons, so the row adds almost none.
+- The look stands once, as `.ui-stack` in `controls.css`. It covers the mouse, the keyboard, a press, switched on, busy and off.
+- Use it for the main actions of a title. Keep round icon buttons in list rows.
+
+## Icons
+
+Every icon is from Phosphor, in the app and in the designs. [The icon list](../assets/icons.md) maps each name and says how to add one. The solid form is for play and for things that are switched on.
+
+## Add or redraw a part
+
+1. Look for a part of ours that already does the job. Add a variant there before you make a new part.
+2. Read the form in both libraries at the commits above. Take structure and spacing, never code or raw colours.
+3. Keep the name and the props of our part. Add an optional prop with a default when you need more.
+4. Use control values only. Add a new one to `controls.css` when two parts need it.
+5. Show it before and after on the part sheet, in light and dark, on desktop and phone.
+6. Check that words reach a contrast of 4.5 to 1 on their field, with the mouse on it too.
+7. Wait for the yes of the owner. Then move the file into the app.
+8. Change the part page, its picture and the row in this guide in the same commit.
+
+## What to check when the parts move into the app
+
+- `ActionButton` with `primary` is red now. Callers that get nothing need `bright` or `pill`, such as Trailer, In library, Open artist and Filmography.
+- The classic and tint themes hold their own rules for `.ui-btn` and `.ui-act`.
+- A theme that sets `--fail` or `--ok` keeps its own colour, and the soft forms follow it.
+- `PillButton`, `Chip` and `FilterChips` still have the old form. Redraw them before the pages that use them.
+
+## Related
+
+- [The visual language guide](visual-language.md) explains modes, tiers and flags.
+- [The controls guide](controls.md) explains the released controls.
+- [The token guide](tokens.md) explains tiers, aliases and overrides.

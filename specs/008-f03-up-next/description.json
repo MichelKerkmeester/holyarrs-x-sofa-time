@@ -1,0 +1,16 @@
+{
+  "specFolder": "008-f03-up-next",
+  "description": "Up next",
+  "keywords": [
+    "next"
+  ],
+  "lastUpdated": "2026-12-29T17:12:05.353Z",
+  "specId": "006",
+  "folderSlug": "f03-up-next",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

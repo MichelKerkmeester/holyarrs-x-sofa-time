@@ -1,0 +1,474 @@
+{
+  "part": "SettingRow",
+  "file": "states/molecules/setting-row-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "ltr",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay trailers when a title page opens",
+            "tip": "Saved to /media/Movies",
+            "dir": "ltr"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay trailers when a title page opens",
+                "tip": "Saved to /media/Movies",
+                "dir": "ltr"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 422,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "rtl",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay trailers when a title page opens",
+            "tip": "Saved to /media/Movies",
+            "dir": "rtl"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay trailers when a title page opens",
+                "tip": "Saved to /media/Movies",
+                "dir": "rtl"
+              },
+              "rect": {
+                "x": 164,
+                "y": 166,
+                "w": 422,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrapped tip",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover, and keep the sound low when another title plays",
+            "dir": "auto",
+            "tipWrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover, and keep the sound low when another title plays",
+                "dir": "auto",
+                "tipWrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 288,
+                "w": 556,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "stacked",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto",
+            "stack": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "stack": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 410,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 532,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, row",
+          "kind": "states",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 164,
+                "y": 678,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 441,
+                "y": 678,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 718,
+                "y": 678,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, row, disabled",
+          "kind": "states",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 164,
+                "y": 824,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "disabled": true
+              },
+              "rect": {
+                "x": 441,
+                "y": 824,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "ltr",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay trailers when a title page opens",
+            "tip": "Saved to /media/Movies",
+            "dir": "ltr"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay trailers when a title page opens",
+                "tip": "Saved to /media/Movies",
+                "dir": "ltr"
+              },
+              "rect": {
+                "x": 164,
+                "y": 988,
+                "w": 422,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "rtl",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay trailers when a title page opens",
+            "tip": "Saved to /media/Movies",
+            "dir": "rtl"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay trailers when a title page opens",
+                "tip": "Saved to /media/Movies",
+                "dir": "rtl"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1110,
+                "w": 422,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "wrapped tip",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover, and keep the sound low when another title plays",
+            "dir": "auto",
+            "tipWrap": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover, and keep the sound low when another title plays",
+                "dir": "auto",
+                "tipWrap": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1232,
+                "w": 556,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "stacked",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto",
+            "stack": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "stack": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1354,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 1476,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, row",
+          "kind": "states",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1622,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 441,
+                "y": 1622,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 718,
+                "y": 1622,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, row, disabled",
+          "kind": "states",
+          "props": {
+            "label": "Autoplay",
+            "tip": "Play trailers on hover",
+            "dir": "auto"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1768,
+                "w": 257,
+                "h": 104
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "label": "Autoplay",
+                "tip": "Play trailers on hover",
+                "dir": "auto",
+                "disabled": true
+              },
+              "rect": {
+                "x": 441,
+                "y": 1768,
+                "w": 257,
+                "h": 104
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+	"id": "dropped-shows",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Counted poster group",
+			"idea": "A plain heading with the count folds open the same poster grid Up next uses, so dropped shows look like normal library items and browse best by poster.",
+			"from": "Fable, Library, phone: Did Not Finish as a named, counted group beside the other reading states",
+			"parts": ["Poster", "Menu", "Button", "LoadError", "Skeleton", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "Filter chip",
+			"idea": "A chip with the count reveals the dropped rows right where it sits, so the list stays compact and dropping feels like filtering the page.",
+			"from": "Netflix, My List, phone: Haven't Started and Started chips above sort and rows",
+			"parts": ["Chip", "IconButton", "Poster", "Button", "LoadError", "Skeleton"]
+		},
+		{
+			"k": "C",
+			"name": "Sideways strip",
+			"idea": "The dropped shows wait in a sideways strip of wide cards that carry the poster, the date and Bring back, so many shows cost one row of height, best on a phone.",
+			"from": "Hulu, My Stuff, desktop: each card opens with a plain-word status before the title and episode",
+			"parts": ["Shelf", "DropMenu", "Poster", "Button", "LoadError", "Skeleton", "Icon"]
+		},
+		{
+			"k": "D",
+			"name": "Quiet sheet",
+			"idea": "A quiet bar with the count opens the app's own sheet over the page, so dropped shows stay out of the way until one press brings them forward, best when the page should stay clean.",
+			"from": "Apple Books, Continue, phone: Remove from Continue kept as its own quiet step, separate from deleting",
+			"parts": ["Sheet", "DropMenu", "IconButton", "Poster", "Button", "LoadError", "Skeleton", "Icon"]
+		},
+		{
+			"k": "E",
+			"name": "Poster deck",
+			"idea": "A folded bar keeps a small deck of the dropped posters beside the count and opens into a list, so a set-aside show stays recognisable at a glance without any hunting.",
+			"from": "Own form drawn for this round: a small deck of the dropped posters that stays visible while the list is folded",
+			"parts": ["Poster", "IconButton", "Button", "LoadError", "Skeleton", "Icon"]
+		}
+	],
+	"pick": "A",
+	"why": "Dropped shows keep the Up next poster grid under one counted heading, so the state feels normal rather than shameful, and the drop menu shows the poster and name before the Drop show item."
+}

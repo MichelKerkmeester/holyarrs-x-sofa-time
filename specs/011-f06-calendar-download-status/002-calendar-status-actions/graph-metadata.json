@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "011-f06-calendar-download-status/002-calendar-status-actions",
+  "spec_folder": "011-f06-calendar-download-status/002-calendar-status-actions",
+  "parent_id": "011-f06-calendar-download-status",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "visible calendar words",
+      "calendar download and keep actions",
+      "phase 2 calendar status actions",
+      "visible calendar words plan",
+      "calendar download keep action plan",
+      "phase 2 calendar status actions plan",
+      "visible calendar words tasks",
+      "calendar download keep tasks",
+      "phase 2 calendar status actions checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "visible",
+      "calendar",
+      "words",
+      "download",
+      "keep",
+      "actions",
+      "phase",
+      "status",
+      "plan",
+      "action",
+      "tasks",
+      "checklist"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "List rows hide the date status in a dot tooltip and screen-reader text",
+    "created_at": "2026-12-29T18:23:37Z",
+    "last_save_at": "2026-12-30T07:01:01.669Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:185b969a7c55f5ebcf01a7fa653e736fc1b0f54d4bf6f6386ce665ec275e80f0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "078c8096767c288f917a31b99672dbc1d432af344bf0d718ec4cee51a187d1d1",
+      "plan.md": "51cfd58a77711ffc440d13f6399b65fc6fe54e782edab7a6eda96861de95c145",
+      "tasks.md": "a4f292d3db20aae01e783292b15160ad33b4d38f605f23d09995c01c2f6555a9",
+      "implementation-summary.md": "baa3efff8e828443120e41bcfa2b5868b13309c1975fa9d55010927d14f9e944"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

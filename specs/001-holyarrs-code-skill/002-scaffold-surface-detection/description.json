@@ -1,0 +1,18 @@
+{
+  "specFolder": "001-holyarrs-code-skill/002-scaffold-surface-detection",
+  "description": "Phase 2: scaffold-surface-detection",
+  "keywords": [
+    "phase",
+    "scaffold-surface-detection"
+  ],
+  "lastUpdated": "2026-12-29T17:44:50.893Z",
+  "specId": "002",
+  "folderSlug": "scaffold-surface-detection",
+  "parentChain": [
+    "fork",
+    "001-holyarrs-code-skill"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

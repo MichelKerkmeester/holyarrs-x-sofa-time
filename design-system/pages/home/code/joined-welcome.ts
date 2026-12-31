@@ -1,0 +1,1 @@
+../../../../app/frontend/src/routes/(home)/joined-welcome.ts

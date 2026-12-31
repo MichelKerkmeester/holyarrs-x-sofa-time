@@ -1,0 +1,42 @@
+{
+	"id": "follow-request",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Quiet lines",
+			"idea": "The request is a flat row in the list and the answer is words, not buttons, so a page with many waiting people stays calm. Best when several people wait at once.",
+			"from": "Hypelist notifications phone: a face, one line of reason and an action on the row; Goodreads requests tab phone: requests living inside a list",
+			"parts": ["Avatar", "Button", "Icon"]
+		},
+		{
+			"k": "B",
+			"name": "The reply slip",
+			"idea": "The person sits large on top and the answer waits in its own strip under a hairline, so the yes is easy to find without a red button on every row. Best when each request deserves its own moment.",
+			"from": "SoundCloud messages desktop: a person with context and choices close together; Apple Music approving a follow request phone: two named actions belonging to one row",
+			"parts": ["Avatar", "Button"]
+		},
+		{
+			"k": "C",
+			"name": "One control",
+			"idea": "Decline and Accept are joined into one two-half control at the end of the row, so the eye reads one decision, not two buttons. Best when the answer should feel like one press.",
+			"from": "Goodreads accepting a friend request phone: a cross and a tick balanced as one pair on the row",
+			"parts": ["Avatar", "Button"]
+		},
+		{
+			"k": "D",
+			"name": "The ticket stub",
+			"idea": "A vertical hairline splits the card and the two answers stack in a narrow stub at the end, like the part of a ticket you tear off. Best on wide screens where the column has room.",
+			"from": "Apple Music approving a follow request phone: approve and refuse sitting on each row beside the asker",
+			"parts": ["Avatar", "Button"]
+		},
+		{
+			"k": "E",
+			"name": "The invitation",
+			"idea": "Everything centers like a small invitation, and the yes is a solid green button, the colour the app uses for approve, so the page keeps no red. Best when a request should feel like meeting someone.",
+			"from": "Airbuds widget accepting a friend phone: the asker shown large and centered with a quiet ignore",
+			"parts": ["Avatar", "Button"]
+		}
+	],
+	"pick": "B",
+	"why": "The person is large enough to know at a glance, the answer waits in its own strip under a line, and the yes is a wide tinted target, so the page stays calm even when several people wait."
+}

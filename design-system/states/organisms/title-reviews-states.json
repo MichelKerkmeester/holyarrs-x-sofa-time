@@ -1,0 +1,248 @@
+{
+  "part": "TitleReviews",
+  "file": "states/organisms/title-reviews-states.png",
+  "columns": [
+    "rest",
+    "hover"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "kind": "show",
+            "tmdb": "95396"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "show",
+                "tmdb": "95396"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 372,
+                "h": 401
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "kind": "movie",
+            "tmdb": "693134"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 164,
+                "y": 487,
+                "w": 372,
+                "h": 411
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 556,
+                "y": 487,
+                "w": 372,
+                "h": 411
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "kind": "show",
+            "tmdb": "95396"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "show",
+                "tmdb": "95396"
+              },
+              "rect": {
+                "x": 164,
+                "y": 958,
+                "w": 372,
+                "h": 401
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "kind": "movie",
+            "tmdb": "693134"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1401,
+                "w": 372,
+                "h": 411
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "kind": "show",
+            "tmdb": "95396"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "show",
+                "tmdb": "95396"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1872,
+                "w": 372,
+                "h": 401
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "kind": "movie",
+            "tmdb": "693134"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2315,
+                "w": 372,
+                "h": 411
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 556,
+                "y": 2315,
+                "w": 372,
+                "h": 411
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "kind": "show",
+            "tmdb": "95396"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "show",
+                "tmdb": "95396"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2786,
+                "w": 372,
+                "h": 401
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, movie",
+          "kind": "states",
+          "props": {
+            "kind": "movie",
+            "tmdb": "693134"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "movie",
+                "tmdb": "693134"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3229,
+                "w": 372,
+                "h": 411
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

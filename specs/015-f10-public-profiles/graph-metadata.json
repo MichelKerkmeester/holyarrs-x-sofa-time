@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles",
+  "spec_folder": "015-f10-public-profiles",
+  "parent_id": null,
+  "children_ids": [
+    "015-f10-public-profiles/001-research-public-profiles",
+    "015-f10-public-profiles/002-visibility-settings-api",
+    "015-f10-public-profiles/003-visibility-settings-screen",
+    "015-f10-public-profiles/004-same-server-profiles",
+    "015-f10-public-profiles/005-maker-pages",
+    "015-f10-public-profiles/006-hide-title",
+    "015-f10-public-profiles/007-follow-requests-and-privacy",
+    "015-f10-public-profiles/008-following-feed",
+    "015-f10-public-profiles/009-recommend-title",
+    "015-f10-public-profiles/010-hosted-copy-and-outbox",
+    "015-f10-public-profiles/011-public-lists-screen",
+    "015-f10-public-profiles/012-profile-preview",
+    "015-f10-public-profiles/013-public-profile-and-find",
+    "015-f10-public-profiles/014-follow-details",
+    "015-f10-public-profiles/015-profile-messages"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "f10 public profiles phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "f10",
+      "public",
+      "profiles",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-public-profiles/goal.md",
+      "002-visibility-settings-api/goal.md",
+      "003-visibility-settings-screen/goal.md",
+      "004-same-server-profiles/goal.md",
+      "005-maker-pages/goal.md",
+      "006-hide-title/goal.md",
+      "007-follow-requests-and-privacy/goal.md",
+      "008-following-feed/goal.md",
+      "009-recommend-title/goal.md",
+      "010-hosted-copy-and-outbox/goal.md",
+      "011-public-lists-screen/goal.md",
+      "012-profile-preview/goal.md",
+      "013-public-profile-and-find/goal.md",
+      "014-follow-details/goal.md",
+      "015-profile-messages/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "People cannot share what they watch, and any sharing brings privacy risks",
+    "created_at": "2026-12-29T17:12:24Z",
+    "last_save_at": "2026-12-30T07:01:32.841Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:1f96be6fe48118b6b6cfbd894471e640866d4b489d6b3fb9381a634dd809b614",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7fc1afb509acec8ca743183e02f68cf749519f07d23a571323f77eff2da1c930"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

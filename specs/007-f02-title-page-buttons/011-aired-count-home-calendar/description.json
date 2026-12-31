@@ -1,0 +1,18 @@
+{
+  "specFolder": "007-f02-title-page-buttons/011-aired-count-home-calendar",
+  "description": "Phase 11: aired-count-home-calendar",
+  "keywords": [
+    "phase",
+    "aired-count-home-calendar"
+  ],
+  "lastUpdated": "2026-12-30T05:27:52.513Z",
+  "specId": "011",
+  "folderSlug": "aired-count-home-calendar",
+  "parentChain": [
+    "fork",
+    "007-f02-title-page-buttons"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

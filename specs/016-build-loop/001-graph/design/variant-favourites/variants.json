@@ -1,0 +1,42 @@
+{
+	"id": "favourites",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Liked rows",
+			"idea": "Every favourite is one quiet row: a small poster, the name and year, the server mark in its own column and the heart at the row end. Best for a long list, where rows stay calm and easy to scan.",
+			"from": "Spotify, Liked Songs, desktop: a long liked list kept calm as rows, with the filled heart in one small column at the right",
+			"parts": ["Poster", "SegmentedControl", "Button", "IconButton", "EmptyState", "LoadError", "Skeleton"]
+		},
+		{
+			"k": "B",
+			"name": "Chosen slots",
+			"idea": "Favourites sit in equal framed slots like a small picked set, each with its own heart on the art and its mark inside the frame. Best for a handful of titles shown as a chosen set rather than a list.",
+			"from": "Letterboxd, Adding four favorite films, phone: favourites as a small chosen set of fixed slots, each poster carrying its own remove mark",
+			"parts": ["Poster", "FilterChips", "Button", "IconButton", "EmptyState", "LoadError", "Skeleton"]
+		},
+		{
+			"k": "C",
+			"name": "Kind sections",
+			"idea": "No tab control: TV shows and Movies stand as two headed sections with their counts in one scroll, each a plain poster grid. Best when someone keeps both kinds and wants to see them together.",
+			"from": "Deezer, Favorites, phone: cover and name rows under counted headings, one heading per kind",
+			"parts": ["Poster", "Button", "IconButton", "EmptyState", "LoadError", "Skeleton"]
+		},
+		{
+			"k": "D",
+			"name": "Lead card",
+			"idea": "The newest favourite leads as one wide card with a larger poster, and the rest follow as a compact grid under the chips. Best when the latest pick should stand out from the set.",
+			"from": "Deezer, Favorites, desktop: the newest favourite leads as one wide row above the rest",
+			"parts": ["Poster", "FilterChips", "Button", "IconButton", "EmptyState", "LoadError", "Skeleton"]
+		},
+		{
+			"k": "E",
+			"name": "Catalogue cards",
+			"idea": "Each favourite is a small bordered card with the poster at the start and the name, year and mark stacked beside it. Best when names and marks should be read at a glance.",
+			"from": "Deezer, Favorites, phone: each favourite a row with the cover at the start and the facts beside it",
+			"parts": ["Poster", "Shelf", "FilterChips", "Button", "IconButton", "EmptyState", "LoadError", "Skeleton"]
+		}
+	],
+	"pick": "B",
+	"why": "It reads as a chosen set rather than a list, keeps the mark inside each slot without a field of buttons, and the same slots hold both the profile strip and the full page."
+}

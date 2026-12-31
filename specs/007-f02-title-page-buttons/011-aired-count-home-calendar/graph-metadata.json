@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/011-aired-count-home-calendar",
+  "spec_folder": "007-f02-title-page-buttons/011-aired-count-home-calendar",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "aired count home calendar",
+      "phase 11 aired count home calendar",
+      "aired count home calendar plan",
+      "aired count home calendar tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "aired count home calendar implementation summary"
+    ],
+    "key_topics": [
+      "aired",
+      "count",
+      "home",
+      "calendar",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The home TV tile counts every listed episode, so its bar never fills while a season is still airing",
+    "created_at": "2026-12-30T05:27:51Z",
+    "last_save_at": "2026-12-30T07:00:44.970Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:367460a48dd23cf05566590f4d7f0683bd7c1b0a9b6cc69c6d5e2425c4fdf8e4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8d9a535f4cd33a86ceb8494b6f6ea8b98a03db281e63fde629ed8f7082a7df04",
+      "plan.md": "f151c0160eecf0613d763e653ea74a5767a64d15f536f79b08408895b4fcef23",
+      "tasks.md": "def7bfd87f74c1c200bc33437c0ead53e82c96962551b769c532d1f2d2c48616",
+      "implementation-summary.md": "e9957afa0e46d65615a8cc9533187b85571e88e1b54b8ec5052f7cfa74bfccd0"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

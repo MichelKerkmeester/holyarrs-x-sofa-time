@@ -1,0 +1,8 @@
+{
+	"variantparts.match.picked": "Two chosen, one left for later",
+	"variantparts.match.saving": "Saving, the choices locked",
+	"variantparts.match.failed": "A save that stopped halfway, the picks kept",
+	"variantparts.match.empty": "Nothing waiting",
+	"variantparts.match.longName": "A long source name",
+	"variantparts.match.sharedLabel": "Two candidates with the same label"
+}

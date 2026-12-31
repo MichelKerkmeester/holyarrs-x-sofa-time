@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "014-f09-activity-and-wrapped/002-month-read-api",
+  "spec_folder": "014-f09-activity-and-wrapped/002-month-read-api",
+  "parent_id": "014-f09-activity-and-wrapped",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "personal month read api",
+      "get my month api",
+      "month grid data endpoint",
+      "phase 2 month read api",
+      "personal month read api plan",
+      "my month route plan",
+      "month buckets and summary plan",
+      "personal month read api tasks",
+      "month read api tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "personal",
+      "month",
+      "read",
+      "api",
+      "get",
+      "grid",
+      "data",
+      "endpoint",
+      "phase",
+      "plan",
+      "route",
+      "buckets"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "No personal month read exists in HolyArrs 1.4.26",
+    "created_at": "2026-12-29T18:16:31Z",
+    "last_save_at": "2026-12-30T07:01:13.632Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:39f5c7460d367a8cb436e0cfe59138bc48bfc7941c409a5d7a24a4a9730ab635",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9a421d81d6b224eddb238e2ddfe7a8d76db90a9235cda8aa6fb966c51189120b",
+      "plan.md": "8cbbcc7be031a856f4d9306d731f397e382523c47b5a1675260de18ac3b01d4d",
+      "tasks.md": "e7f4b1246f479d5c50cf822932a19c783aeeb27076baddae7926699f365beb43",
+      "implementation-summary.md": "ae7cff4a835521231679d0f711d00a191a0e77011444589e132e13f7bdbfb86e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

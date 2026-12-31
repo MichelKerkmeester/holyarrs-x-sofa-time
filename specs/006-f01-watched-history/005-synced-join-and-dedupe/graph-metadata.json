@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/005-synced-join-and-dedupe",
+  "spec_folder": "006-f01-watched-history/005-synced-join-and-dedupe",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "synced join and dedupe",
+      "personal plays merge",
+      "watch history off own plays",
+      "phase 5 watched history",
+      "synced join and dedupe plan",
+      "personal plays merge plan",
+      "phase 5 watched history plan",
+      "synced join and dedupe tasks",
+      "personal plays merge tasks",
+      "phase 5 watched history tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "synced",
+      "join",
+      "dedupe",
+      "personal",
+      "plays",
+      "merge",
+      "watch",
+      "history",
+      "own",
+      "phase",
+      "watched",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "Today `WatchedBy` returns before reading anything when Read watch history is off (`app/backend/internal/mediaservers/watchedmine.go:31-34`)",
+    "created_at": "2026-12-29T18:16:06Z",
+    "last_save_at": "2026-12-30T07:00:38.358Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:aea1455a801e257e11520d4eb82bab55240a0d3c4fdf4e8416c8e70ecfb09e73",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b5c39277473f686c0da3f1b7f18697f064e1e0a5f839a990dafa5195e75a83b7",
+      "plan.md": "cef76afebfb459f97e1c9fca0a79678d76051c923d7b7ca6a4e782792323c882",
+      "tasks.md": "58162fe9f960b5a10100e360b6ad4b549bf5bb3c1723c17dc3195faf3a42ae41",
+      "implementation-summary.md": "68b811e43fc0b033e24b0bb7d788867470234c3a8460b0d0a032b0cdfb000c8a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

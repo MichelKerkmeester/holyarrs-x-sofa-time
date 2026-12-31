@@ -1,0 +1,18 @@
+{
+  "specFolder": "013-f08-personal-profile/007-profile-edit-view-api",
+  "description": "Phase 7: profile-edit-view-api",
+  "keywords": [
+    "phase",
+    "profile-edit-view-api"
+  ],
+  "lastUpdated": "2026-12-29T18:24:05.795Z",
+  "specId": "007",
+  "folderSlug": "profile-edit-view-api",
+  "parentChain": [
+    "fork",
+    "013-f08-personal-profile"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

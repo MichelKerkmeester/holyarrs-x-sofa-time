@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/009-phone-bar-and-polish",
+  "spec_folder": "007-f02-title-page-buttons/009-phone-bar-and-polish",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "phone bar and polish",
+      "title page phone download bar",
+      "where to watch title page",
+      "phone bar and polish plan",
+      "title page phone bar implementation",
+      "where to watch title page plan",
+      "phone bar and polish tasks",
+      "title page phone bar tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "phone",
+      "bar",
+      "polish",
+      "title",
+      "page",
+      "download",
+      "watch",
+      "plan",
+      "implementation",
+      "tasks",
+      "packet",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "On a phone the title page keeps the main tab bar at the bottom and the labelled title actions scroll out of reach",
+    "created_at": "2026-12-29T18:16:39Z",
+    "last_save_at": "2026-12-30T07:00:44.633Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9fe67ed910dcc9930da2dced8f9bcc0c9c2441efa28ffd2d85dda20d63995646",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d5bfbfbce73a13604d5e66882f344b4ef8edde39c3aeb191efd8ea329970588f",
+      "plan.md": "ba98977a76a4d7b735b4fc5fde7dfda9f296a10ceef0b31a05f22ae37ab5401e",
+      "tasks.md": "c4563db281966b441954c2f4ca7f670d11a65742c793d2532a3a1d9921267ef4",
+      "implementation-summary.md": "ceb53b8e79c1695c865413fe77128e9297227e17c4f8baee6cd730f646ed8d82"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

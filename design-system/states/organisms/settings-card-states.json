@@ -1,0 +1,237 @@
+{
+  "part": "SettingsCard",
+  "file": "states/organisms/settings-card-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "title": "Playback",
+            "description": "How trailers play on a title page.",
+            "id": "demo-playback",
+            "advancedName": "Cache"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 556,
+                "y": 68,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 948,
+                "y": 68,
+                "w": 372,
+                "h": 263
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "title": "Playback",
+            "description": "How trailers play on a title page.",
+            "id": "demo-playback",
+            "advancedName": "Cache"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 164,
+                "y": 415,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 556,
+                "y": 415,
+                "w": 372,
+                "h": 263
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "title": "Playback",
+            "description": "How trailers play on a title page.",
+            "id": "demo-playback",
+            "advancedName": "Cache"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 164,
+                "y": 762,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 556,
+                "y": 762,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 948,
+                "y": 762,
+                "w": 372,
+                "h": 263
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, card",
+          "kind": "states",
+          "props": {
+            "title": "Playback",
+            "description": "How trailers play on a title page.",
+            "id": "demo-playback",
+            "advancedName": "Cache"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1109,
+                "w": 372,
+                "h": 263
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "title": "Playback",
+                "description": "How trailers play on a title page.",
+                "id": "demo-playback",
+                "advancedName": "Cache"
+              },
+              "rect": {
+                "x": 556,
+                "y": 1109,
+                "w": 372,
+                "h": 263
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

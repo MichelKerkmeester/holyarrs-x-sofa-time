@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/ai/approve/+page.svelte

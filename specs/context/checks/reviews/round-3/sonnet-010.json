@@ -1,0 +1,194 @@
+[
+ {
+  "id": "S010-01",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:162",
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/spec.md:116",
+   "specs/010-f07-personal-ratings/006-rating-prompt/plan.md:101",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:94",
+   "specs/010-f07-personal-ratings/001-research-personal-ratings/research/research.md:176",
+   "specs/context/holyarrs/concept/shots/r-after-d.jpg:1"
+  ],
+  "problem": "A season score never shows on the title page. The prompt and Still to rate save show scores as season 1 or higher. The tile always reads and writes season 0. After the person saves 8 in the season 1 prompt, the tile still says Rate. The season row leaves Still to rate, so no screen can show, change or delete it.",
+  "evidence": "004 plan: \"Pass no season.\" 004 spec: \"A season picker on the title page - the title page has no selected season today.\" 005 plan: season candidates use \"season, skip season == 0\". Concept: \"Your 8 joins the row of scores.\" Research: \"the title-page tile saves to the selected season when a season is in view\" (no phase builds that).",
+  "fix": "004: define what the show tile displays and edits when season rows exist, for example the newest season score with its season named, and a season choice in RatingSheet. 006: after a season save the tile must show that score. Add a browser test: prompt save, then tile shows it, reload, edit and delete."
+ },
+ {
+  "id": "S010-02",
+  "topics": [
+   10,
+   4
+  ],
+  "severity": "major",
+  "kind": "synthesis",
+  "files": [
+   "specs/010-f07-personal-ratings/001-research-personal-ratings/research/research.md:137",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:92",
+   "fork/holyarrs/app/backend/internal/mediaservers/watched_mine.go:23",
+   "specs/004-f01-watched-history/005-synced-join-and-dedupe/plan.md:62",
+   "specs/004-f01-watched-history/005-synced-join-and-dedupe/spec.md:139"
+  ],
+  "problem": "Still to rate and the prompt see only Library titles. A movie or season marked watched or imported for a title outside the Library never appears, although shared decision 3 keys tracking by TMDB id for exactly this case. A title removed from the Library drops out too.",
+  "evidence": "Research: \"Imported watched titles without a rating stay in Still to rate.\" 004/005: \"Own plays of Library titles count in movies and shows\". WatchedBy returns \"Movies are the ids of the movies watched\" (Library ids). 005 maps them only through LiveTitleIDs. MergeListPlays takes (kind, TMDB id) keys, so it cannot list unknown ones.",
+  "fix": "005: also read own plays of titles outside the Library. Either use the exported month read of 004/dates-and-month-api over the full range, or request from feature 1 an exported list of a person's watched titles keyed by kind and TMDB id. Add the dependency and a test with a title outside the Library. Correct research line 137."
+ },
+ {
+  "id": "S010-03",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:94",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:96",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:97",
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:92",
+   "fork/holyarrs/app/backend/internal/mediafiles/store_title_ids.go:11"
+  ],
+  "problem": "The still builder as written gives movies no name and costs far too much. Details is called only for shows, and LiveTitleIDs has no name, so movie rows fall back to the TMDB number. Show lookups run for every watched show and season before the kind/tmdb_id filter and before paging, so limit bounds nothing. The prompt (006) calls this on every title page and the profile page (011/003) calls it with limit=1.",
+  "evidence": "Step 4 maps a movie with no Details call. Step 5: \"For each watched show id ... Call Details once for the show name and SeasonEpisodes once for each season\". Step 7: \"keep the TMDB id as the name fallback\". Step 8: \"Apply optional kind and tmdb_id filters\" after building. TitleIDs struct has ID, Kind, TMDB, TVDB, MBID only.",
+  "fix": "005 plan: apply kind and tmdb_id to the watched ids first. Take movie names (and posters) from the Library title rows or from Details, and say which. Do not call TMDB for every candidate on each request: use stored Library data or a bounded cache, and make the count cheap. Test a movie name and that a one-title query does no other lookups."
+ },
+ {
+  "id": "S010-04",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:94",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:208",
+   "specs/010-f07-personal-ratings/006-rating-prompt/plan.md:90",
+   "specs/context/decisions/shared-decisions.md:94",
+   "specs/context/holyarrs/concept/shots/r-ask-d.jpg:1"
+  ],
+  "problem": "A season that is still airing counts as finished. Somebody who is up to date with a weekly show gets \"You finished season N\" and a Still to rate row after episode 1, and a Skip then silences the real finale.",
+  "evidence": "005: \"A candidate needs aired count > 0 and watched >= aired count\"; future and undated episodes are not counted. Concept: \"After a season or movie, HolyArrs asks once\". Shared decision 34 is about counting episodes, not about when a season has ended.",
+  "fix": "005 plan and spec: a season is finished only when it has no episode with a future or unknown air date (or TMDB marks it ended) and watched >= aired. Test a half-aired season. Clarify shared decision 34 to say this."
+ },
+ {
+  "id": "S010-05",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/006-rating-prompt/spec.md:94",
+   "specs/010-f07-personal-ratings/006-rating-prompt/plan.md:101",
+   "specs/context/holyarrs/concept/shots/r-ask-d.jpg:1",
+   "specs/context/holyarrs/concept/shots/r-ask-p.jpg:1",
+   "specs/context/decisions/shared-decisions.md:83"
+  ],
+  "problem": "Phase 006 does not build the concept screen it is assigned. The concept shows a dialog on desktop and a bottom sheet on phone, with poster, \"You finished season 1\", ten score buttons, note, Skip and Save score. The plan builds an inline box with Rate and Skip that opens a second sheet without Skip.",
+  "evidence": "006 spec: \"an inline, non-modal prompt\". 006 plan: \"The prompt is not a Sheet\". Shared decision 29: \"The concept page wins over a simpler build.\"",
+  "fix": "006: open the rating sheet itself in a prompt mode (finished line, question, poster, Skip beside Save score, close button) once per candidate. It stays dismissible, so it does not block the page. Give RatingSheet that mode in 004 or 006."
+ },
+ {
+  "id": "S010-06",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/005-still-to-rate/plan.md:81",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:208",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:161",
+   "specs/context/holyarrs/concept/shots/r-todo-d.jpg:1",
+   "specs/context/holyarrs/concept/shots/r-todo-p.jpg:1"
+  ],
+  "problem": "The Still to rate page differs from the concept in behaviour. Concept: newest watched first, a date line (Finished 13 Dec 2026, Watched again 20 Dec 2026), posters, and on desktop ten score buttons per row where one press saves. Plan: movies then shows by name, no date or poster in StillItem, and a sheet for every score.",
+  "evidence": "Screen: \"30 titles you finished. One press saves the score.\" 005 spec: \"movies first, then shows, then name in case-folded order\"; REQ-005 \"opens RatingSheet to score an item\". StillItem: kind, tmdb_id, season, name, watched, episodes.",
+  "fix": "005: add watched_at and poster to StillItem (WatchedWhen or the feature 1 read for dates), sort newest first, and put inline 1-10 buttons on desktop rows that save at once, Rate opening the sheet on phone."
+ },
+ {
+  "id": "S010-07",
+  "topics": [
+   10
+  ],
+  "severity": "major",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:185",
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:146",
+   "specs/context/holyarrs/concept/shots/r-after-d.jpg:1",
+   "specs/context/holyarrs/concept/shots/r-after-p.jpg:1",
+   "specs/context/holyarrs/concept/shots/r-ask-d.jpg:1"
+  ],
+  "problem": "Saving a score has no Undo and does not say it is private. The sheet also lacks the \"Only you see it\" line by the note.",
+  "evidence": "Screen toast: \"Score saved. Only you can see it.\" with Undo; sheet: \"Only you see it\". 004 plan: saved = \"Score saved\", no Undo action anywhere.",
+  "fix": "004: toast with the privacy words and Undo (restore the previous row, or delete a new one), and the lock line in RatingSheet. Add both to the message keys and the browser test."
+ },
+ {
+  "id": "S010-08",
+  "topics": [
+   10
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/006-rating-prompt/plan.md:90",
+   "specs/010-f07-personal-ratings/006-rating-prompt/spec.md:94",
+   "fork/holyarrs/app/backend/internal/accounts/saved_views.go:20"
+  ],
+  "problem": "Skip is forgotten after about 17 titles. The ring drops the oldest keys, so skipped questions come back, against the goal that Skip keeps them away.",
+  "evidence": "006: \"drops keys from the front until ... at most 256 bytes\". Handoff: \"Skip keeps it away on later visits\". Keys such as \"show:1399:1\" take about 14 bytes each.",
+  "fix": "006: give ratings.skipped its own larger cap in saved_views.go, or a fork table of skips."
+ },
+ {
+  "id": "S010-09",
+  "topics": [
+   10
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/005-still-to-rate/tasks.md:58",
+   "specs/010-f07-personal-ratings/005-still-to-rate/spec.md:162",
+   "fork/holyarrs/app/frontend/src/structure-graph.ts:79"
+  ],
+  "problem": "The Verify of 005 T017 and the check of REQ-006 cannot pass. ROUTES holds regex literals with escaped slashes, which neither pattern matches.",
+  "evidence": "Rule to add: /^routes\\/profile\\/ratings\\b/. T017: rg 'profile.ratings' expects 1 line (the text is profile\\/ratings, two characters between). REQ-006: rg 'routes/profile/ratings' expects 1 line.",
+  "fix": "005: search with rg -F 'profile\\/ratings'."
+ },
+ {
+  "id": "S010-10",
+  "topics": [
+   10
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/002-ratings-table-store/plan.md:36",
+   "specs/010-f07-personal-ratings/002-ratings-table-store/tasks.md:48",
+   "fork/holyarrs/app/backend/internal/accounts/delete_person_test.go:90"
+  ],
+  "problem": "The delete check can pass without testing anything. The plan seeds inside the existing test, while the task runs a test name that nothing creates; go test -run with no match prints PASS and ok.",
+  "evidence": "plan: \"seed row in TestDeletedPersonCannotComeBack\". T007: -run TestDeletedPersonRatingsAreRemoved \"prints PASS and ok\".",
+  "fix": "002: either add a new test TestDeletedPersonRatingsAreRemoved, or point T007 and REQ-006 at TestDeletedPersonCannotComeBack."
+ },
+ {
+  "id": "S010-11",
+  "topics": [
+   10
+  ],
+  "severity": "minor",
+  "kind": "spec",
+  "files": [
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:132",
+   "specs/010-f07-personal-ratings/004-score-tile-and-sheet/plan.md:162",
+   "fork/holyarrs/app/frontend/src/lib/discover/TitleScores.svelte:17"
+  ],
+  "problem": "The route snippet passes a four-value variant into a two-value prop, so npm run check fails.",
+  "evidence": "004: YourScore \"variant?: 'mono' | 'list'\"; snippet receives \"'chips' | 'tiles' | 'list' | 'mono'\" and renders <YourScore ... {variant} />.",
+  "fix": "004: type YourScore's variant with all four values."
+ }
+]

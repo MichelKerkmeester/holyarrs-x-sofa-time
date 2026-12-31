@@ -1,0 +1,367 @@
+{
+  "part": "FormActions",
+  "file": "states/molecules/form-actions-states.png",
+  "columns": [
+    "rest",
+    "busy",
+    "disabled"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 349,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, actions",
+          "kind": "states",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel"
+              },
+              "rect": {
+                "x": 164,
+                "y": 154,
+                "w": 373,
+                "h": 68
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "busy": true
+              },
+              "rect": {
+                "x": 557,
+                "y": 154,
+                "w": 373,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "disabled": true
+              },
+              "rect": {
+                "x": 950,
+                "y": 154,
+                "w": 373,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 282,
+                "w": 349,
+                "h": 101
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, actions",
+          "kind": "states",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel"
+              },
+              "rect": {
+                "x": 164,
+                "y": 425,
+                "w": 373,
+                "h": 101
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "busy": true
+              },
+              "rect": {
+                "x": 557,
+                "y": 425,
+                "w": 373,
+                "h": 101
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "disabled": true
+              },
+              "rect": {
+                "x": 950,
+                "y": 425,
+                "w": 373,
+                "h": 101
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 586,
+                "w": 349,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, actions",
+          "kind": "states",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel"
+              },
+              "rect": {
+                "x": 164,
+                "y": 696,
+                "w": 373,
+                "h": 68
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "busy": true
+              },
+              "rect": {
+                "x": 557,
+                "y": 696,
+                "w": 373,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "disabled": true
+              },
+              "rect": {
+                "x": 950,
+                "y": 696,
+                "w": 373,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "danger",
+          "kind": "variant",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel",
+            "danger": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "danger": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 824,
+                "w": 349,
+                "h": 101
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, actions",
+          "kind": "states",
+          "props": {
+            "save": "Save changes",
+            "form": "demo-form",
+            "cancelLabel": "Cancel"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel"
+              },
+              "rect": {
+                "x": 164,
+                "y": 967,
+                "w": 373,
+                "h": 101
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "busy": true
+              },
+              "rect": {
+                "x": 557,
+                "y": 967,
+                "w": 373,
+                "h": 101
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "save": "Save changes",
+                "form": "demo-form",
+                "cancelLabel": "Cancel",
+                "disabled": true
+              },
+              "rect": {
+                "x": 950,
+                "y": 967,
+                "w": 373,
+                "h": 101
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

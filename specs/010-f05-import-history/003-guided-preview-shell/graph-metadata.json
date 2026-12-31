@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "010-f05-import-history/003-guided-preview-shell",
+  "spec_folder": "010-f05-import-history/003-guided-preview-shell",
+  "parent_id": "010-f05-import-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "import history page",
+      "guided import preview",
+      "phase 3 guided preview shell",
+      "import history page plan",
+      "guided import preview plan",
+      "phase 3 guided preview shell plan",
+      "import history page tasks",
+      "guided import preview tasks",
+      "phase 3 guided preview shell tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "import",
+      "history",
+      "page",
+      "guided",
+      "preview",
+      "phase",
+      "shell",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A person who comes from Simkl or Trakt cannot open one page to sign in and see what history was found before saving it",
+    "created_at": "2026-12-29T18:16:24Z",
+    "last_save_at": "2026-12-30T07:00:58.058Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:89212e8933f97b864450a34d392068feb89f7845cbf621ce4b3f6729b2b71916",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9c39101d16abdb72cd42ad56d7841ddb9e0f40a3fe351e1c0c2705cb2b4609de",
+      "plan.md": "6e2e6bd795e27d21d16bf1f74cd4d1fd8800269ed9e59c51f3f86ac5f08a537e",
+      "tasks.md": "fd1acd3ffd65af7232e1ea2f7e6e122a374d68e7410d7c169145225ea2d737f5",
+      "implementation-summary.md": "305be2a36f770e8f73e5b8b6ccbd4feb43063e93339365a6132a3f8bb91cec63"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

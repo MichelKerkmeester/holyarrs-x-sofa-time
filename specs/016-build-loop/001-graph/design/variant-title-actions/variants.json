@@ -1,0 +1,59 @@
+{
+	"id": "title-actions",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Cinema",
+			"idea": "The heart sits beside the bright main button. Trailer, watched and lists have named shortcuts below. More opens the remaining choices.",
+			"from": "Disney+ movie detail on phone, with a bright main button and names under the icons.",
+			"parts": [
+				"ActionButton",
+				"Icon",
+				"Menu"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Pocket controls",
+			"idea": "Download gets a full row. Trailer and watched share the next one. A single rounded bar holds the list count and familiar icons.",
+			"from": "Apple TV uses wide rounded buttons. Prime Video keeps familiar actions together as icons.",
+			"parts": [
+				"ActionButton",
+				"Icon"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Action card",
+			"idea": "Every action stays in view. Names line up in two columns on a phone and up to three on desktop. A dark background lets the artwork show through.",
+			"from": "Untitled UI button groups share a border. Apple TV uses aligned rows for viewing choices.",
+			"parts": [
+				"ActionButton",
+				"Icon"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Side by side",
+			"idea": "A tall download button sits beside a short stack of actions. A strip underneath gives the heart, bell and other controls room for their names.",
+			"from": "Google TV movie detail groups personal actions below the main choices. The two columns keep them close on a phone.",
+			"parts": [
+				"ActionButton",
+				"Icon"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Split button",
+			"idea": "The three dots beside Download open Trailer and other actions. The heart, watched and lists stay together in a separate bar.",
+			"from": "Untitled UI connected buttons and the compact menu on Apple Podcasts show details.",
+			"parts": [
+				"ActionButton",
+				"Icon",
+				"Menu"
+			]
+		}
+	],
+	"pick": "A",
+	"why": "The heart and the three named shortcuts take one tap each. The dark backing keeps the words clear over artwork, and the white button leaves the red phone bar easy to spot."
+}

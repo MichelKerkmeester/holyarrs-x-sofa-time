@@ -1,0 +1,1687 @@
+{
+  "part": "IconButton",
+  "file": "states/atoms/icon-button-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "pressed",
+    "focused",
+    "disabled",
+    "chosen",
+    "open"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "tinted",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 130,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "filled",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "filled",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "filled",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "glass",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "glass",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "glass",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 302,
+                "w": 116,
+                "h": 116
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "sm",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "sm",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 436,
+                "w": 64,
+                "h": 64
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "lg",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "lg",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 518,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, plain",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 636,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 332,
+                "y": 636,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 500,
+                "y": 636,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 668,
+                "y": 636,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tinted",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 826,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "disabled": true
+              },
+              "rect": {
+                "x": 252,
+                "y": 826,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-pressed": "true"
+              },
+              "rect": {
+                "x": 340,
+                "y": 826,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-expanded": "true"
+              },
+              "rect": {
+                "x": 428,
+                "y": 826,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip above",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "above"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 164,
+                "y": 936,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 332,
+                "y": 936,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip below-end",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "below-end"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1126,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 332,
+                "y": 1126,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip right",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "right"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1316,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 332,
+                "y": 1316,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1524,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "tinted",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1618,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "filled",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "filled",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "filled",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1712,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "glass",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "glass",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "glass",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1806,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "sm",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "sm",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1948,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "lg",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "lg",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2042,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, plain",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2160,
+                "w": 156,
+                "h": 156
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 340,
+                "y": 2160,
+                "w": 156,
+                "h": 156
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tinted",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2358,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "disabled": true
+              },
+              "rect": {
+                "x": 260,
+                "y": 2358,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-pressed": "true"
+              },
+              "rect": {
+                "x": 356,
+                "y": 2358,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-expanded": "true"
+              },
+              "rect": {
+                "x": 452,
+                "y": 2358,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip above",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "above"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2476,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip below-end",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "below-end"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2594,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip right",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "right"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2712,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2848,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "tinted",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2934,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "filled",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "filled",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "filled",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3020,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "glass",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "glass",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "glass",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3106,
+                "w": 116,
+                "h": 116
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "sm",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "sm",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3240,
+                "w": 64,
+                "h": 64
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "lg",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "lg",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3322,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, plain",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3440,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 332,
+                "y": 3440,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 500,
+                "y": 3440,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 668,
+                "y": 3440,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tinted",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3630,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "disabled": true
+              },
+              "rect": {
+                "x": 252,
+                "y": 3630,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-pressed": "true"
+              },
+              "rect": {
+                "x": 340,
+                "y": 3630,
+                "w": 68,
+                "h": 68
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-expanded": "true"
+              },
+              "rect": {
+                "x": 428,
+                "y": 3630,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip above",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "above"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3740,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 332,
+                "y": 3740,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip below-end",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "below-end"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3930,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 332,
+                "y": 3930,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip right",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "right"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4120,
+                "w": 148,
+                "h": 148
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 332,
+                "y": 4120,
+                "w": 148,
+                "h": 148
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4328,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "tinted",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4422,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "filled",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "filled",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "filled",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4516,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "glass",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "glass",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "glass",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4610,
+                "w": 124,
+                "h": 124
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "sm",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "sm",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4752,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "lg",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "lg",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4846,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, plain",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "plain",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4964,
+                "w": 156,
+                "h": 156
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "plain",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 340,
+                "y": 4964,
+                "w": 156,
+                "h": 156
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tinted",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "variant": "tinted",
+            "size": "md",
+            "tipSide": "below"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below"
+              },
+              "rect": {
+                "x": 164,
+                "y": 5162,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "disabled": true
+              },
+              "rect": {
+                "x": 260,
+                "y": 5162,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-pressed": "true"
+              },
+              "rect": {
+                "x": 356,
+                "y": 5162,
+                "w": 76,
+                "h": 76
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "variant": "tinted",
+                "size": "md",
+                "tipSide": "below",
+                "aria-expanded": "true"
+              },
+              "rect": {
+                "x": 452,
+                "y": 5162,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip above",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "above"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "above"
+              },
+              "rect": {
+                "x": 164,
+                "y": 5280,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip below-end",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "below-end"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "below-end"
+              },
+              "rect": {
+                "x": 164,
+                "y": 5398,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, tip right",
+          "kind": "states",
+          "props": {
+            "icon": "plus",
+            "label": "Add",
+            "tipSide": "right"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "icon": "plus",
+                "label": "Add",
+                "tipSide": "right"
+              },
+              "rect": {
+                "x": 164,
+                "y": 5516,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

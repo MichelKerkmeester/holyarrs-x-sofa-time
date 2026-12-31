@@ -1,0 +1,42 @@
+{
+	"id": "share-sheet",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Bar and faces",
+			"idea": "A bar chooses Private or Shared with the current one raised, the line under it says who gets access, and the people show as a grid of faces with a tick on each picked one, best when picking people should stay quick and visual.",
+			"from": "Hypelist phone, Changing sharing settings: each choice gets one sentence that explains who sees the list, kept as the line under the bar. Plex phone, Sharing with a friend: people are picked by their avatar, kept as the grid of faces.",
+			"parts": ["SegmentedControl", "Avatar", "Icon", "Button", "Sheet"]
+		},
+		{
+			"k": "B",
+			"name": "Switch rows",
+			"idea": "Private and Shared sit as two switch rows in one card and turn each other off, and the people follow as check rows in a second card, best when the sheet should read like the settings the owner already knows.",
+			"from": "Deezer phone, Creating a playlist: Collaborative and Private asked as two switches right under the name. Deezer desktop, Creating a playlist: turning one switch on greys out the other, so the two choices cannot clash.",
+			"parts": ["Avatar", "Icon", "Button", "Sheet"]
+		},
+		{
+			"k": "C",
+			"name": "Two tabs",
+			"idea": "Two tabs at the top, Private and Shared, and each tab is its own view with its own sentence, the people held as a plain divided list under Shared, best when the two answers should feel like two places rather than one control.",
+			"from": "SoundCloud desktop, Sharing a playlist: a share dialog that separates its ways with tabs. Apple Music phone, Playlist collaborators: the people as a plain list with a line between each.",
+			"parts": ["Avatar", "Icon", "Button", "Sheet"]
+		},
+		{
+			"k": "D",
+			"name": "Big tiles",
+			"idea": "Each answer is a large tile with its icon, its name and its sentence, and the picked tile fills with soft red while people are picked by their avatar row below, best when the choice itself must carry the most weight.",
+			"from": "Letterboxd phone, Updating list visibility settings: each level says who gets access, with the weight of the title against the explanation. Plex phone, Sharing with a friend: identity leads and the settings follow.",
+			"parts": ["Avatar", "Icon", "Button", "Sheet"]
+		},
+		{
+			"k": "E",
+			"name": "One field",
+			"idea": "The answer sits in one labeled field that shows the current choice with its sentence and a chevron, and a press opens both choices as rows with a tick on the current one, best when the sheet should stay short while the answer already stands.",
+			"from": "YouTube desktop, Creating a new playlist: a visibility field with a chevron that opens a menu explaining each choice in one line, with a tick on the current one. Hypelist phone, Changing sharing settings: each choice carries its meaning in one sentence.",
+			"parts": ["Avatar", "Icon", "Button", "Sheet"]
+		}
+	],
+	"pick": "A",
+	"why": "The bar shows both answers at once with the current one raised, the line under it says who gets access, and the faces make people quick to pick, so the owner understands in one breath and never wonders where Private went."
+}

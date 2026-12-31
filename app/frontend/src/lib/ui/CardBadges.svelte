@@ -29,11 +29,11 @@
 		{:else if owned.state === 'available'}
 			<Icon name="check" size={14} stroke={3} />
 		{:else if owned.state === 'partial'}
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+			<Icon name="dash" size={14} stroke={3} />
 		{:else if owned.state === 'requested'}
 			<Icon name="clock" size={14} stroke={2.4} />
 		{:else}
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" /></svg>
+			<Icon name="x" size={14} stroke={2.8} />
 		{/if}
 	</span>
 {/if}

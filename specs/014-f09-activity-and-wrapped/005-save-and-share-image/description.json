@@ -1,0 +1,18 @@
+{
+  "specFolder": "014-f09-activity-and-wrapped/005-save-and-share-image",
+  "description": "Phase 5: save-and-share-image",
+  "keywords": [
+    "phase",
+    "save-and-share-image"
+  ],
+  "lastUpdated": "2026-12-29T18:16:33.610Z",
+  "specId": "005",
+  "folderSlug": "save-and-share-image",
+  "parentChain": [
+    "fork",
+    "014-f09-activity-and-wrapped"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

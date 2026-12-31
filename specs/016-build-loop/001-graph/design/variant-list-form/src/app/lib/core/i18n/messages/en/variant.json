@@ -1,0 +1,9 @@
+{
+	"variant.listForm.partTitle": "The list sheet, five forms",
+	"variant.listForm.statePrivate": "Private chosen",
+	"variant.listForm.stateNobody": "Shared, nobody picked yet",
+	"variant.listForm.stateKid": "A Kid account, name and Create list only",
+	"variant.listForm.stateLongName": "A long name takes two lines",
+	"variant.listForm.stateBusy": "A save in flight",
+	"variant.listForm.stateFailed": "A save that failed, the sheet keeps what was typed"
+}

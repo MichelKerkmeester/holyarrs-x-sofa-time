@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "015-f10-public-profiles/006-hide-title",
+  "spec_folder": "015-f10-public-profiles/006-hide-title",
+  "parent_id": "015-f10-public-profiles",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "hide a title",
+      "hide title from profile",
+      "phase 6 hide title",
+      "hide title plan",
+      "phase 6 hide title plan",
+      "hide title tasks",
+      "phase 6 hide title tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "hide title implementation summary"
+    ],
+    "key_topics": [
+      "hide",
+      "title",
+      "profile",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "Today a person who opens watched history to other people on the same server has no way to keep one title out of what they see",
+    "created_at": "2026-12-29T18:31:07Z",
+    "last_save_at": "2026-12-30T07:01:20.074Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:41b41ec1853ea5531cd75778c284e465a87b650b58950c4b0f0d3651689267d4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c31959f87b375419b558c50612dba9234803419ce2139af685f6e41d9749fc99",
+      "plan.md": "0e9b02769f3df2ebee3af4000c2f996c673f67be264ff66e6a6bb1b661bbaa1d",
+      "tasks.md": "229212709ab1fc4adcf774d8535d6b454999091416a8f53c207bfd545ab43040",
+      "implementation-summary.md": "008f049c0b2384b59f87538f033ce31e13bcd5287440c83e1b8ee865cad0e3aa"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

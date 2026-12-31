@@ -1,0 +1,326 @@
+{
+  "part": "ArtPlaceholder",
+  "file": "states/atoms/art-placeholder-states.png",
+  "columns": [
+    "rest",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "circle",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "circle"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "circle"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 128,
+                "h": 128
+              }
+            }
+          ]
+        },
+        {
+          "name": "square",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "square"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "square"
+              },
+              "rect": {
+                "x": 164,
+                "y": 190,
+                "w": 128,
+                "h": 128
+              }
+            }
+          ]
+        },
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 336,
+                "w": 128,
+                "h": 176
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 530,
+                "w": 128,
+                "h": 86
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, poster",
+          "kind": "states",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 658,
+                "w": 128,
+                "h": 176
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster",
+                "loading": true
+              },
+              "rect": {
+                "x": 312,
+                "y": 658,
+                "w": 128,
+                "h": 176
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "circle",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "circle"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "circle"
+              },
+              "rect": {
+                "x": 164,
+                "y": 894,
+                "w": 128,
+                "h": 128
+              }
+            }
+          ]
+        },
+        {
+          "name": "square",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "square"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "square"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1040,
+                "w": 128,
+                "h": 128
+              }
+            }
+          ]
+        },
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1186,
+                "w": 128,
+                "h": 176
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1380,
+                "w": 128,
+                "h": 86
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, poster",
+          "kind": "states",
+          "props": {
+            "name": "Dune: Part Two",
+            "inline": true,
+            "size": "96px",
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1508,
+                "w": 128,
+                "h": 176
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "name": "Dune: Part Two",
+                "inline": true,
+                "size": "96px",
+                "shape": "poster",
+                "loading": true
+              },
+              "rect": {
+                "x": 312,
+                "y": 1508,
+                "w": 128,
+                "h": 176
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

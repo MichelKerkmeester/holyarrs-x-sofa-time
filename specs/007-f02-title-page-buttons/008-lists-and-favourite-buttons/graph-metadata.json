@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/008-lists-and-favourite-buttons",
+  "spec_folder": "007-f02-title-page-buttons/008-lists-and-favourite-buttons",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "lists and favourite buttons",
+      "title page lists and heart",
+      "watched movie off watchlist",
+      "lists and favourite buttons plan",
+      "title page lists heart implementation",
+      "watched movie off watchlist plan",
+      "lists and favourite buttons tasks",
+      "title page lists heart tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "lists",
+      "favourite",
+      "buttons",
+      "title",
+      "page",
+      "heart",
+      "watched",
+      "movie",
+      "watchlist",
+      "plan",
+      "implementation",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "A signed-in person cannot put a title on any of their lists, tick which lists it belongs on, or mark it as a favourite from the title page",
+    "created_at": "2026-12-29T18:16:38Z",
+    "last_save_at": "2026-12-30T07:00:44.546Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a3deeeb7cc895e2009b0d016917fe0568788ed66d8d7cb595b10eac30fa6bb67",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "25e6eb7f93769e41ca12696ff219324e7873133907eee36d9eaf0419295a4e8c",
+      "plan.md": "e408e6350ddf43b4128702d8d7fd4b6a4f3e9695384886fc48320db3c1a1d440",
+      "tasks.md": "8f1574ab68e4cc3dee67221a563f3068448eceb71298af4e829f7b5440e915bf",
+      "implementation-summary.md": "a30bd42360efba45ed57d7552f72834e3fca5c6b8ccc37785eeff60bb8d25d1e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

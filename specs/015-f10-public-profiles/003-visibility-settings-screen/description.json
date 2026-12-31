@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/003-visibility-settings-screen",
+  "description": "Phase 3: visibility-settings-screen",
+  "keywords": [
+    "phase",
+    "visibility-settings-screen"
+  ],
+  "lastUpdated": "2026-12-29T18:31:05.327Z",
+  "specId": "003",
+  "folderSlug": "visibility-settings-screen",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

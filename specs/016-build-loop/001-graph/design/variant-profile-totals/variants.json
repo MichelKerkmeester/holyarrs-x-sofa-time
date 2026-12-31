@@ -1,0 +1,42 @@
+{
+	"id": "profile-totals",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Calm rows",
+			"idea": "Each total is one row with its label at the start and its count at the end, so the block reads like the lists around it. Best on a phone, where the whole page is rows.",
+			"from": "Letterboxd, Member profile, phone: totals as calm rows, label left and count right",
+			"parts": ["Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "B",
+			"name": "Time leads",
+			"idea": "The total time stands alone as one large figure with the two counts small under a thin rule, so the eye feels the stretch of watching first. Best when the feeling of the time matters more than the counts.",
+			"from": "Audible, Listening time, phone: one total given all the room, a huge figure over its label",
+			"parts": ["Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "C",
+			"name": "Count tiles",
+			"idea": "Each figure sits in its own quiet filled tile with its label above it, so the three stand apart as three things. Best when the counts and the time should not blur into one row.",
+			"from": "IMDb, Profile, phone: counts as small tiles, each label over its number",
+			"parts": ["Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "D",
+			"name": "Hairline grid",
+			"idea": "The two counts stand side by side as large figures divided by a thin rule, and the time spans a band under them, so each kind of number keeps its own place. Best when all three figures should read at the same strength.",
+			"from": "Letterboxd, Member stats, phone: big figures with small labels and hairlines between them",
+			"parts": ["Skeleton", "LoadError", "EmptyState"]
+		},
+		{
+			"k": "E",
+			"name": "One reading line",
+			"idea": "The numbers and their labels flow as one wrapped line of text, so the block reads like a sentence and not a panel. Best when the block should stay quiet among louder neighbours.",
+			"from": "Apple Music, Replay monthly, desktop: the total as one plain sentence, words carrying a number",
+			"parts": ["Skeleton", "LoadError", "EmptyState"]
+		}
+	],
+	"pick": "A",
+	"why": "It reads like the lists around it instead of a dashboard panel, stays calm from zero to a long history in any language, and lets estimate sit quiet beside the words it belongs to."
+}

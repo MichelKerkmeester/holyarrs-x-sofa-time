@@ -1,0 +1,42 @@
+{
+	"id": "score-tile",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Heart and score",
+			"idea": "A single heart sits beside your number. The two scores line up so you can compare them at a glance.",
+			"from": "IMDb, Rating a movie 05, and the public scores on the title page",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "B",
+			"name": "Ten marks",
+			"idea": "One short mark lights up for each point. You can see how close a score is to ten before you read the number.",
+			"from": "Apple Podcasts, Rating and reviewing a show 02, and the ten steps in the rating sheet",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "C",
+			"name": "Heart button",
+			"idea": "A compact pill keeps the heart, label and score on one line. The whole button takes on a soft tint when you rate a title.",
+			"from": "Apple TV, Movie detail 01, and Netflix, Rating a show 05",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "D",
+			"name": "Heart dial",
+			"idea": "A ring fills around the heart as the score rises. The number sits beside it, with room for a full ten.",
+			"from": "Untitled UI rating badge and the first draft’s circular score",
+			"parts": ["Icon", "Skeleton"]
+		},
+		{
+			"k": "E",
+			"name": "Cinema ticket",
+			"idea": "The heart and the word You sit on a little ticket stub. A dotted tear line leads the eye to the large score.",
+			"from": "A cinema ticket with a tear-off stub",
+			"parts": ["Icon", "Skeleton"]
+		}
+	],
+	"pick": "B",
+	"why": "The ten marks show exactly what one point means. The heart and number stay together above them, and the whole strip gives you a generous place to tap."
+}

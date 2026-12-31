@@ -1,0 +1,12 @@
+{
+	"variant.titleActions.pageTitle": "Title actions",
+	"variant.titleActions.mainLabel": "The row as it stands",
+	"variant.titleActions.downloadingLabel": "Downloading",
+	"variant.titleActions.onServerLabel": "On server and watched",
+	"variant.titleActions.failedLabel": "Download failed",
+	"variant.titleActions.memberLabel": "A member who may ask",
+	"variant.titleActions.longNameLabel": "A long name",
+	"variant.titleActions.moreLabel": "More",
+	"variant.titleActions.nowLabel": "Present",
+	"variant.titleActions.variantLabel": "Variant {v}"
+}

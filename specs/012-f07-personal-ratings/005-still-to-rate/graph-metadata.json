@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "012-f07-personal-ratings/005-still-to-rate",
+  "spec_folder": "012-f07-personal-ratings/005-still-to-rate",
+  "parent_id": "012-f07-personal-ratings",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "still to rate",
+      "phase 5 still to rate",
+      "profile ratings page",
+      "still to rate plan",
+      "profile ratings page plan",
+      "still to rate tasks",
+      "phase 5 still to rate checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "still to rate implementation summary"
+    ],
+    "key_topics": [
+      "still",
+      "rate",
+      "phase",
+      "profile",
+      "ratings",
+      "page",
+      "plan",
+      "tasks",
+      "checklist",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "ROUTER.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "A signed-in person can score a title only after opening its title page",
+    "created_at": "2026-12-29T18:23:51Z",
+    "last_save_at": "2026-12-30T07:01:06.483Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4c81d3b64f17152d3056e47f597ffeaa66a04d26edc061e63a3f6fba59ade2bd",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f2e6441cf1bf8ff42e1a1d2e1f9e884c842f43bd0253a61f6296bbb7d1c38b02",
+      "plan.md": "af45a2d46cafc69d79ee0b9c5313020333706253bafedce21dfacf21d5e219dd",
+      "tasks.md": "e86f6218cc21e1c7734bafe8cd3f558db6db2370aedeba72e1e1636665f9e0ea",
+      "implementation-summary.md": "654bd0c1dec98de46b5387e85f97815e0cc67ddf5380c7de6c2541b682949809"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

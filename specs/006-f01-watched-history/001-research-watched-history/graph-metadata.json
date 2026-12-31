@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "packet_id": "006-f01-watched-history/001-research-watched-history",
+  "spec_folder": "006-f01-watched-history/001-research-watched-history",
+  "parent_id": "006-f01-watched-history",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research watched history",
+      "phase 1 research watched history",
+      "research watched history plan",
+      "research watched history tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "research watched history implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "watched",
+      "history",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/context/decisions/review-notes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "research/deep-research-config.json",
+      "fork/repin.sh",
+      "research/iterations/iteration-005.md"
+    ],
+    "entities": [],
+    "causal_summary": "Most people cannot mark an episode or movie as watched in HolyArrs, and nobody can see a dated history",
+    "created_at": "2026-12-29T17:12:00Z",
+    "last_save_at": "2026-12-30T07:00:36.171Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:580e124db3d725731f2a93226f19ced091945870d4a014bbecb7bcb2aba54f8c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ab0d19e54eaff050d624356d9ad5799ec8deacb48af94484169cf623e6b1c0f7",
+      "plan.md": "cfc571632e9463a5bb51d1cf40681b534beaf50eac70487bb3fe523fe50cd75f",
+      "tasks.md": "861d79e334cd1b313c24bab671510ccdb57f968a93c0c0722f2c043fa1926be8",
+      "implementation-summary.md": "9d30264ab7c90084a21e02e3fb5182400b535a6abd8e180a7a1631e5e12398fe",
+      "research/research.md": "421c51cd61ba9bbcab21c406c6e56e7de62c33e0fb7b62041af9514066a9c81e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

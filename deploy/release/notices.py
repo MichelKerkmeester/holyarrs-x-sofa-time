@@ -246,6 +246,9 @@ def other_parts(go: list[dict]) -> list[dict]:
         {"name": "Mozilla CA certificate list (Debian ca-certificates)", "version": "", "licence": "MPL-2.0", "in": "the Docker image",
          "used": "Trusted certificate authorities for HTTPS, copied unchanged from the build image.",
          "files": [mpl] if mpl else [], "missing": "" if mpl else "NO MPL-2.0 TEXT"},
+        {"name": "Phosphor Icons", "version": "2.1.1", "licence": "MIT", "in": "the web app",
+         "used": "The shapes of the icons, copied into app/frontend/src/lib/ui/Icon.svelte.",
+         "files": [("LICENSE", read(ROOT / "app/frontend/src/lib/ui/phosphor-licence.txt"))]},
     ]
 
 

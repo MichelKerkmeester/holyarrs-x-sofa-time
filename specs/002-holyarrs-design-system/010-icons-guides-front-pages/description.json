@@ -1,0 +1,18 @@
+{
+  "specFolder": "002-holyarrs-design-system/010-icons-guides-front-pages",
+  "description": "Phase 10: icons-guides-front-pages",
+  "keywords": [
+    "phase",
+    "icons-guides-front-pages"
+  ],
+  "lastUpdated": "2026-12-29T17:45:12.061Z",
+  "specId": "010",
+  "folderSlug": "icons-guides-front-pages",
+  "parentChain": [
+    "fork",
+    "002-holyarrs-design-system"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "skill_id": "sk-code-holyarrs",
+  "family": "sk-code",
+  "category": "app",
+  "surface_detection": {
+    "label": "HOLYARRS",
+    "role": "specific",
+    "pathMarkers": [
+      "fork/repin.sh",
+      "app/backend/tools/structurecheck/",
+      "app/frontend/src/structure-graph.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/"
+    ],
+    "fileMarkers": [
+      "structure-graph.ts",
+      "repin.sh"
+    ],
+    "contentMarkers": [
+      "holyarrs",
+      "tools/structurecheck"
+    ]
+  },
+  "edges": {
+    "depends_on": [],
+    "enhances": [],
+    "siblings": [
+      {
+        "target": "sk-code",
+        "weight": 0.5,
+        "context": "HolyArrs fork evidence applied by the generic code implementation workflow"
+      }
+    ],
+    "conflicts_with": [],
+    "prerequisite_for": []
+  },
+  "domains": [
+    "holyarrs",
+    "holyarrs-fork",
+    "app",
+    "go",
+    "svelte",
+    "backend",
+    "frontend",
+    "structure-checks",
+    "docs-alignment",
+    "citation-checks"
+  ],
+  "intent_signals": [
+    "HolyArrs fork",
+    "HolyArrs backend module",
+    "HolyArrs frontend page",
+    "HolyArrs migration",
+    "HolyArrs route permission",
+    "HolyArrs message file",
+    "fork repin",
+    "structurecheck run",
+    "structure-graph.ts change",
+    "HolyArrs docs alignment",
+    "HolyArrs surface detection",
+    "HolyArrs",
+    "HolyArrs citation check",
+    "HolyArrs final check"
+  ],
+  "derived": {
+    "trigger_phrases": [
+      "sk-code-holyarrs",
+      "holyarrs sk-code surface",
+      "HolyArrs fork backend",
+      "HolyArrs fork frontend",
+      "HolyArrs structure check",
+      "holyarrs surface mode",
+      "holyarrs citation check",
+      "holyarrs final check"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "sk-code",
+      "fork",
+      "go",
+      "svelte",
+      "structure-checks",
+      "docs-alignment"
+    ],
+    "intent_signals": [
+      "implement a HolyArrs backend module change",
+      "change a HolyArrs Svelte page and its message file",
+      "add a numbered migration and run the structure checks",
+      "repin the fork to a newer HolyArrs release",
+      "verify a HolyArrs change and check docs alignment",
+      "run the HolyArrs citation checker before a skill release"
+    ],
+    "key_files": [
+      "sk-code--holyarrs/SKILL.md",
+      "sk-code--holyarrs/ROUTER.md",
+      "sk-code--holyarrs/README.md",
+      "sk-code--holyarrs/graph-metadata.json",
+      "sk-code--holyarrs/scripts/detect-workspace-surface.cjs",
+      "sk-code--holyarrs/scripts/check-file-labels.cjs",
+      "sk-code--holyarrs/scripts/check-citations.cjs"
+    ],
+    "source_docs": [
+      "SKILL.md",
+      "README.md",
+      "ROUTER.md"
+    ],
+    "entities": [
+      {
+        "name": "sk-code-holyarrs",
+        "kind": "skill",
+        "path": "sk-code--holyarrs/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README",
+        "kind": "reference",
+        "path": "sk-code--holyarrs/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "detect_workspace_surface",
+        "kind": "script",
+        "path": "sk-code--holyarrs/scripts/detect-workspace-surface.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "check_file_labels",
+        "kind": "script",
+        "path": "sk-code--holyarrs/scripts/check-file-labels.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "check_citations",
+        "kind": "script",
+        "path": "sk-code--holyarrs/scripts/check-citations.cjs",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "HolyArrs fork evidence for the Go backend, the Svelte frontend, structure checks and docs work, detected as the HOLYARRS specific surface ahead of the SKILLED fallback.",
+    "created_at": "2026-12-30T00:00:00Z",
+    "last_updated_at": "2026-12-30T15:01:58Z",
+    "sanitizer_version": "sanitizeSkillLabel:v2"
+  }
+}

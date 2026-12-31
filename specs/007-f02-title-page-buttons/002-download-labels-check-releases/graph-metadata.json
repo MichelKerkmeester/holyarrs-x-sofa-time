@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/002-download-labels-check-releases",
+  "spec_folder": "007-f02-title-page-buttons/002-download-labels-check-releases",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "title page download label",
+      "download missing seasons",
+      "check releases beside trailer",
+      "download when released",
+      "download labels check releases plan",
+      "title hero action row plan",
+      "missing seasons label implementation",
+      "download labels check releases tasks",
+      "title page buttons phase 2 checklist",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "title",
+      "page",
+      "download",
+      "label",
+      "missing",
+      "seasons",
+      "check",
+      "releases",
+      "beside",
+      "trailer",
+      "released",
+      "labels"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The show title page button says `In library`, `N of M episodes` or `Not downloaded yet` and never names the seasons that are missing",
+    "created_at": "2026-12-29T18:16:35Z",
+    "last_save_at": "2026-12-30T07:00:41.309Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:06bba74b74b1455f8b6a635e9cf2154c15b41b2c3ebd351c6b890d8362ca77f5",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "76ab67628c4f10e2ecbcab9cc9e2a9ecab657e5298f368a41cc00d983fb59ffa",
+      "plan.md": "0b638bf7aef72400f374499db3cb2380cc9098b022d91739d11f6cf887b3552a",
+      "tasks.md": "b467cd2c8bd034181ea36aaedffb375d405a1761ba4f27cfabe5a0472b2b07b6",
+      "implementation-summary.md": "51226b8458dc01c16af9722b11b8d8d4b8f2688bd79419b94eb7cfe6b019fd78"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "part": "LoadError",
+  "file": "states/molecules/load-error-states.png",
+  "columns": [
+    "rest",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "inline",
+          "kind": "variant",
+          "props": {
+            "hasData": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 509,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "kind": "variant",
+          "props": {
+            "hasData": false,
+            "network": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": false,
+                "network": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 138,
+                "w": 333,
+                "h": 309
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, full",
+          "kind": "states",
+          "props": {
+            "hasData": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 489,
+                "w": 254,
+                "h": 309
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "hasData": false,
+                "busy": true
+              },
+              "rect": {
+                "x": 438,
+                "y": 489,
+                "w": 254,
+                "h": 309
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "inline",
+          "kind": "variant",
+          "props": {
+            "hasData": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 858,
+                "w": 509,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "kind": "variant",
+          "props": {
+            "hasData": false,
+            "network": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": false,
+                "network": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 952,
+                "w": 333,
+                "h": 309
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, full",
+          "kind": "states",
+          "props": {
+            "hasData": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "hasData": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1303,
+                "w": 254,
+                "h": 309
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "hasData": false,
+                "busy": true
+              },
+              "rect": {
+                "x": 438,
+                "y": 1303,
+                "w": 254,
+                "h": 309
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

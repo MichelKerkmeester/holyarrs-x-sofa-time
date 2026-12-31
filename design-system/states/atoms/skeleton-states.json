@@ -1,0 +1,279 @@
+{
+  "part": "Skeleton",
+  "file": "states/atoms/skeleton-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "line",
+          "kind": "variant",
+          "props": {
+            "shape": "line"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "line"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 252,
+                "h": 44
+              }
+            }
+          ]
+        },
+        {
+          "name": "block",
+          "kind": "variant",
+          "props": {
+            "shape": "block"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "block"
+              },
+              "rect": {
+                "x": 164,
+                "y": 106,
+                "w": 252,
+                "h": 112
+              }
+            }
+          ]
+        },
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 236,
+                "w": 152,
+                "h": 212
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "shape": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 466,
+                "w": 252,
+                "h": 156
+              }
+            }
+          ]
+        },
+        {
+          "name": "circle",
+          "kind": "variant",
+          "props": {
+            "shape": "circle"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "circle"
+              },
+              "rect": {
+                "x": 164,
+                "y": 640,
+                "w": 96,
+                "h": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "lines",
+          "kind": "variant",
+          "props": {
+            "shape": "line",
+            "lines": 3
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "line",
+                "lines": 3
+              },
+              "rect": {
+                "x": 164,
+                "y": 754,
+                "w": 252,
+                "h": 116
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "line",
+          "kind": "variant",
+          "props": {
+            "shape": "line"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "line"
+              },
+              "rect": {
+                "x": 164,
+                "y": 930,
+                "w": 252,
+                "h": 44
+              }
+            }
+          ]
+        },
+        {
+          "name": "block",
+          "kind": "variant",
+          "props": {
+            "shape": "block"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "block"
+              },
+              "rect": {
+                "x": 164,
+                "y": 992,
+                "w": 252,
+                "h": 112
+              }
+            }
+          ]
+        },
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "shape": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1122,
+                "w": 152,
+                "h": 212
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "shape": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1352,
+                "w": 252,
+                "h": 156
+              }
+            }
+          ]
+        },
+        {
+          "name": "circle",
+          "kind": "variant",
+          "props": {
+            "shape": "circle"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "circle"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1526,
+                "w": 96,
+                "h": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "lines",
+          "kind": "variant",
+          "props": {
+            "shape": "line",
+            "lines": 3
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "shape": "line",
+                "lines": 3
+              },
+              "rect": {
+                "x": 164,
+                "y": 1640,
+                "w": 252,
+                "h": 116
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "part": "KeepTick",
+  "file": "states/atoms/keep-tick-states.png",
+  "columns": [
+    "rest",
+    "focused",
+    "disabled",
+    "chosen"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "on",
+          "kind": "variant",
+          "props": {
+            "look": "on",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "on",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "off",
+          "kind": "variant",
+          "props": {
+            "look": "off",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 118,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "look": "part",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "part",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 192,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "look": "on",
+            "label": "Keep",
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "on",
+                "label": "Keep",
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 266,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, off",
+          "kind": "states",
+          "props": {
+            "look": "off",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 364,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 240,
+                "y": 364,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "look": "off",
+                "label": "Keep",
+                "disabled": true
+              },
+              "rect": {
+                "x": 316,
+                "y": 364,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "look": "on",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 392,
+                "y": 364,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "on",
+          "kind": "variant",
+          "props": {
+            "look": "on",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "on",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 480,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "off",
+          "kind": "variant",
+          "props": {
+            "look": "off",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 554,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "part",
+          "kind": "variant",
+          "props": {
+            "look": "part",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "part",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 628,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "look": "on",
+            "label": "Keep",
+            "small": true
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "on",
+                "label": "Keep",
+                "small": true
+              },
+              "rect": {
+                "x": 164,
+                "y": 702,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, off",
+          "kind": "states",
+          "props": {
+            "look": "off",
+            "label": "Keep"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 164,
+                "y": 800,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "look": "off",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 240,
+                "y": 800,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "look": "off",
+                "label": "Keep",
+                "disabled": true
+              },
+              "rect": {
+                "x": 316,
+                "y": 800,
+                "w": 56,
+                "h": 56
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "look": "on",
+                "label": "Keep"
+              },
+              "rect": {
+                "x": 392,
+                "y": 800,
+                "w": 56,
+                "h": 56
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

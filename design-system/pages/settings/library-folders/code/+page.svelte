@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/settings/library-folders/+page.svelte

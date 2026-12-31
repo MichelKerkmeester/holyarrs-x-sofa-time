@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { pixelTrail } from './pixel-trail.ts';
 	import type { Way } from './signin-art.ts';
@@ -24,7 +25,7 @@
 	{#each setupTiles as w (w)}
 		<button class="prov" type="button" use:pixelTrail={{ busy: false, fail: lastWay === w ? failN : 0 }} data-way={w} disabled={busy} onclick={() => onsetup?.(w)}>
 			{#if w === 'password'}
-				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" stroke-linecap="round" /></svg>
+				<Icon name="lock" size={24} />
 			{:else if w === 'plex'}
 				<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1f1f1f" /><path d="M8 5h4.6l5 7-5 7H8l5-7z" fill="#E5A00D" /></svg>
 			{:else if w === 'jellyfin'}
@@ -51,9 +52,9 @@
 				<!-- Silo's own icon, unchanged, as its trademark rules ask. -->
 				<img src={to('/apps/silo.svg')} alt="" />
 			{:else if tl.way === 'oidc'}
-				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="4" /><path d="M12 12h9M18 12v3M21 12v2" /></svg>
+				<Icon name="key" size={24} />
 			{:else}
-				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /></svg>
+				<Icon name="shield" size={24} />
 			{/if}
 			<span>{tl.label}</span>
 		</button>
@@ -71,7 +72,8 @@
 	:global(.gl-wait) .provs { animation-play-state: paused; }
 	:global(.light) .prov { background: rgb(255 255 255 / 0.45); border-color: rgb(255 255 255 / 0.6); color: #1d1d1f; }
 	:global(.light) .provs[data-n='1'] .prov { color: #111; }
-	:global(.light) .prov svg[stroke='#f5f5f7'] { stroke: #1d1d1f; }
+	.prov :global(svg.icon) { color: #f5f5f7; }
+	:global(.light) .prov :global(svg.icon) { color: #1d1d1f; }
 	@media (hover: hover) { :global(.light) .prov:not(:disabled):hover { background: rgb(255 255 255 / 0.65); color: #111; }
 }
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {

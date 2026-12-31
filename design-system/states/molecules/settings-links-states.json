@@ -1,0 +1,426 @@
+{
+  "part": "SettingsLinks",
+  "file": "states/molecules/settings-links-states.png",
+  "columns": [
+    "rest",
+    "hover"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "with ok chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "ok"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "ok"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 258,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "with wait chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "wait"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "wait"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 203,
+                "w": 278,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "with problem chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "fail"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "fail"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 362,
+                "w": 289,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, links",
+          "kind": "states",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 545,
+                "w": 217,
+                "h": 141
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 401,
+                "y": 545,
+                "w": 217,
+                "h": 141
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "with ok chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "ok"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "ok"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 746,
+                "w": 258,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "with wait chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "wait"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "wait"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 905,
+                "w": 278,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "with problem chip",
+          "kind": "variant",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in",
+                "tone": "fail"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in",
+                    "tone": "fail"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1064,
+                "w": 289,
+                "h": 141
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, links",
+          "kind": "states",
+          "props": {
+            "links": [
+              {
+                "href": "/settings/account",
+                "label": "Account",
+                "note": "Name and sign-in"
+              },
+              {
+                "href": "/settings/library",
+                "label": "Library",
+                "note": "Folders and scanning"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1247,
+                "w": 217,
+                "h": 141
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "links": [
+                  {
+                    "href": "/settings/account",
+                    "label": "Account",
+                    "note": "Name and sign-in"
+                  },
+                  {
+                    "href": "/settings/library",
+                    "label": "Library",
+                    "note": "Folders and scanning"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 401,
+                "y": 1247,
+                "w": 217,
+                "h": 141
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

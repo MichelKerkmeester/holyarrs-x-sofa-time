@@ -1,0 +1,161 @@
+{
+  "part": "SkGrid",
+  "file": "states/skeletons/sk-grid-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 672,
+                "h": 740
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 802,
+                "w": 672,
+                "h": 322
+              }
+            }
+          ]
+        },
+        {
+          "name": "person",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "person"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "person"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1142,
+                "w": 672,
+                "h": 316
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "poster",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "poster"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "poster"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1518,
+                "w": 672,
+                "h": 740
+              }
+            }
+          ]
+        },
+        {
+          "name": "wide",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "wide"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "wide"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2276,
+                "w": 672,
+                "h": 322
+              }
+            }
+          ]
+        },
+        {
+          "name": "person",
+          "kind": "variant",
+          "props": {
+            "count": 6,
+            "kind": "person"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "count": 6,
+                "kind": "person"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2616,
+                "w": 672,
+                "h": 316
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

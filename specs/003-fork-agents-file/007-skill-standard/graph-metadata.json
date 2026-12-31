@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "packet_id": "003-fork-agents-file/007-skill-standard",
+  "spec_folder": "003-fork-agents-file/007-skill-standard",
+  "parent_id": "003-fork-agents-file",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "one standard for all skills",
+      "fork agents file phase 7",
+      "one standard for all skills plan",
+      "one standard for all skills tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "one standard for all skills implementation summary"
+    ],
+    "key_topics": [
+      "one",
+      "standard",
+      "skills",
+      "fork",
+      "agents",
+      "file",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/check-skills.sh",
+      "fork/AGENTS.md",
+      "fork/check-skill-links.py",
+      "fork/README.md",
+      "fork/write-tool-rules.cjs",
+      "sk-holyarrs-nas/SKILL.md",
+      "sk-holyarrs-nas/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [],
+    "causal_summary": "`sk-holyarrs-nas` was built with its own checks only",
+    "created_at": "2026-12-30T05:40:39Z",
+    "last_save_at": "2026-12-30T19:56:16.036Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ce1a5862c68c6bc6903931eb4f800a2677d6e4aaf233c0dcf6845d9ea387c1cf",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0b211335fbd3a8c4c65f7ff3af15a233eeed4489f2a2fe85780a3284ac85cfcc",
+      "plan.md": "0353491826df28a86803784b64272155ee7ef9e36f931eb06f21f6611dab9db2",
+      "tasks.md": "81f507df6d5ee91f455a2899a5ae07d9a43f75c96201199c9fa1b157c9a28a6d",
+      "implementation-summary.md": "56f2a54f50b996fa7d948e0f09d94849fddd5062d4370263717f06a330ae9f24"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

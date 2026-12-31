@@ -1,0 +1,18 @@
+{
+  "specFolder": "012-f07-personal-ratings/005-still-to-rate",
+  "description": "Phase 5: still-to-rate",
+  "keywords": [
+    "phase",
+    "still-to-rate"
+  ],
+  "lastUpdated": "2026-12-29T18:23:52.359Z",
+  "specId": "005",
+  "folderSlug": "still-to-rate",
+  "parentChain": [
+    "fork",
+    "012-f07-personal-ratings"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

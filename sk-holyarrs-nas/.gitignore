@@ -1,0 +1,7 @@
+# The real addresses, history and compose file of one home network. Never commit them
+/local/
+
+# Throwaway output of test runs and tools
+*.out
+*.log
+__pycache__/

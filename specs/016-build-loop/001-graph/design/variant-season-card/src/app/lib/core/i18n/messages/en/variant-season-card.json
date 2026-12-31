@@ -1,0 +1,8 @@
+{
+	"variant.seasonCard.pageTitle": "Season card",
+	"variant.seasonCard.mainLabel": "Three seasons as they stand",
+	"variant.seasonCard.failedLabel": "Download failed",
+	"variant.seasonCard.openLabel": "Open with episodes",
+	"variant.seasonCard.notOutYetLabel": "Not out yet",
+	"variant.seasonCard.memberLabel": "A member without the actions"
+}

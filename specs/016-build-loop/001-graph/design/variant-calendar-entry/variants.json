@@ -1,0 +1,77 @@
+{
+  "id": "calendar-entry",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Pocket list",
+      "idea": "Small posters and fine dividers keep a busy day easy to scan. On a wide screen the status and buttons line up at the end of the row.",
+      "from": "Apple Music, Radio schedule and Apple Podcasts, Latest episodes",
+      "parts": [
+        "CalThumb",
+        "Icon",
+        "IconButton",
+        "Button",
+        "FollowWho",
+        "CalWindow"
+      ]
+    },
+    {
+      "k": "B",
+      "name": "Screening room",
+      "idea": "A scene fills the entry, two side by side on a wide screen. The title sits in the shade and the bell sits on dark glass. Amber words flag a title that is not kept up to date.",
+      "from": "Netflix, Coming soon and Peacock, Olympics schedule",
+      "parts": [
+        "CalThumb",
+        "Icon",
+        "IconButton",
+        "Button",
+        "FollowWho",
+        "CalWindow"
+      ]
+    },
+    {
+      "k": "C",
+      "name": "Poster shelf",
+      "idea": "A large poster sits beside the name. The bell has its own space beside the title and Download stands out in red.",
+      "from": "Spotify, Live events and Google TV, Downloading a movie",
+      "parts": [
+        "CalThumb",
+        "Icon",
+        "IconButton",
+        "Button",
+        "FollowWho",
+        "CalWindow"
+      ]
+    },
+    {
+      "k": "D",
+      "name": "Status strip",
+      "idea": "A still helps you recognize the episode. A tinted strip underneath puts the status and any action together, starting at the same edge every time.",
+      "from": "Disney+, Downloads and Untitled UI, Badges",
+      "parts": [
+        "CalThumb",
+        "Icon",
+        "IconButton",
+        "Button",
+        "FollowWho",
+        "CalWindow"
+      ]
+    },
+    {
+      "k": "E",
+      "name": "By the hour",
+      "idea": "Read down the times to see what airs next. On a phone the poster sits under the time. A release without a time leaves its place empty, so every title lines up.",
+      "from": "Paramount+, News schedule and Apple Music, Radio schedule",
+      "parts": [
+        "CalThumb",
+        "Icon",
+        "IconButton",
+        "Button",
+        "FollowWho",
+        "CalWindow"
+      ]
+    }
+  ],
+  "pick": "D",
+  "why": "I can recognize the episode by its picture, then look in one place to see whether it needs my help. Even a long episode name leaves the full width for the next action."
+}

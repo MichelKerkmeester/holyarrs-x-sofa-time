@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "packet_id": "007-f02-title-page-buttons/005-watched-progress-episode-ticks",
+  "spec_folder": "007-f02-title-page-buttons/005-watched-progress-episode-ticks",
+  "parent_id": "007-f02-title-page-buttons",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "watched progress episode ticks",
+      "title page watched progress",
+      "watched and server progress",
+      "phase 5 title page buttons",
+      "watched progress episode ticks plan",
+      "title page watched progress plan",
+      "watched and server progress plan",
+      "watched progress episode ticks tasks",
+      "title page watched progress tasks",
+      "watched and server progress tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "watched",
+      "progress",
+      "episode",
+      "ticks",
+      "title",
+      "page",
+      "server",
+      "phase",
+      "buttons",
+      "plan",
+      "tasks",
+      "packet"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The title page shows no progress at all",
+    "created_at": "2026-12-29T18:16:37Z",
+    "last_save_at": "2026-12-30T07:00:41.970Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5b75be1a5411240071befd24400270be75bd210c332c556e09eae65fb45bfac5",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "91e07892074f07a855ad1b18eef4f85c9c3a285aeb3013d21683a55b59ea5443",
+      "plan.md": "94a749033c5872186b7be8cf35701f6a102dcac88ee1060d3e231ec9526f1e8e",
+      "tasks.md": "5af21f2a02061415d637e98a92b2e6f977bbdebd957eb7493e674c0757bb45e1",
+      "implementation-summary.md": "4ad18b4e086a338c67e35a519c777471838d2e9156abd0146be4ca5839e03bd2"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

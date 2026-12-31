@@ -1,0 +1,12 @@
+{
+	"variant.sidePanel.pageTitle": "Title side panel",
+	"variant.sidePanel.threeTitlesLabel": "Three titles",
+	"variant.sidePanel.phoneTopLabel": "On a phone, near the top",
+	"variant.sidePanel.phoneLinksLabel": "On a phone, near the foot",
+	"variant.sidePanel.longNameLabel": "A long name",
+	"variant.sidePanel.longRoleLabel": "A long role",
+	"variant.sidePanel.noStreamingLabel": "No streaming service",
+	"variant.sidePanel.manyServicesLabel": "Many services",
+	"variant.sidePanel.onlyLinksLabel": "Only related links",
+	"variant.sidePanel.noPeopleLabel": "No cast or crew"
+}

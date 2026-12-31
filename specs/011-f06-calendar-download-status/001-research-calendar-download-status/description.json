@@ -1,0 +1,18 @@
+{
+  "specFolder": "011-f06-calendar-download-status/001-research-calendar-download-status",
+  "description": "Phase 1: research-calendar-download-status",
+  "keywords": [
+    "phase",
+    "research-calendar-download-status"
+  ],
+  "lastUpdated": "2026-12-29T17:12:14.551Z",
+  "specId": "001",
+  "folderSlug": "research-calendar-download-status",
+  "parentChain": [
+    "fork",
+    "011-f06-calendar-download-status"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

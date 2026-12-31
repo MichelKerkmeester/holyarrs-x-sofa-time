@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "packet_id": "013-f08-personal-profile/005-open-favourites-screen",
+  "spec_folder": "013-f08-personal-profile/005-open-favourites-screen",
+  "parent_id": "013-f08-personal-profile",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "open favourites screen",
+      "profile favourites page",
+      "hearted titles with on-server badge",
+      "phase 5 open favourites screen",
+      "open favourites screen plan",
+      "profile favourites page plan",
+      "phase 5 open favourites screen plan",
+      "open favourites screen tasks",
+      "profile favourites page tasks",
+      "phase 5 open favourites screen tasks",
+      "packet goal",
+      "durable directive"
+    ],
+    "key_topics": [
+      "open",
+      "favourites",
+      "screen",
+      "profile",
+      "page",
+      "hearted",
+      "titles",
+      "on-server",
+      "badge",
+      "phase",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh",
+      "specs/016-build-loop/001-graph/design/decisions.json"
+    ],
+    "entities": [],
+    "causal_summary": "After phase 004 a signed-in person can add a heart to movies and shows, but nothing lists the hearted titles",
+    "created_at": "2026-12-29T18:24:01Z",
+    "last_save_at": "2026-12-30T07:01:09.667Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e585ead0e5de46f62d278a2dce97fb9e8481316a72b52f8c76518bd9115adb6c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fbb9d0132c9cb3857e0b2754f2603f069f4856c0062dd6c84d5c7b5d129ca0fb",
+      "plan.md": "abd5c6cebaaafebb80595200012fd737857ab26ceb66dfad82da2d95e8f096c5",
+      "tasks.md": "67749688fa4e41a81ef1674204f73ff720def4b5de7b5cd6376fbf2179d1a3d5",
+      "implementation-summary.md": "1d57ca6d0d92ad609a7cc6d63483991db1750e748fc5a76560a3c961312ea2d4"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

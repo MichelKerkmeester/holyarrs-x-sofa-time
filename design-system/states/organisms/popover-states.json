@@ -1,0 +1,835 @@
+{
+  "part": "Popover",
+  "file": "states/organisms/popover-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "open",
+    "pressed",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "button, above, end",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "button",
+            "align": "end",
+            "placement": "above",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "button",
+                "align": "end",
+                "placement": "above",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 169,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "row, listbox, dialog",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "row",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "listbox",
+            "panelRole": "dialog",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "row",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "listbox",
+                "panelRole": "dialog",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 130,
+                "w": 232,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain panel, dialog popup",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "dialog",
+            "panelRole": "none",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "dialog",
+                "panelRole": "none",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 224,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, icon",
+          "kind": "states",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 334,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 460,
+                "y": 334,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "none",
+                "width": 140,
+                "portal": false,
+                "open": true
+              },
+              "rect": {
+                "x": 756,
+                "y": 334,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 1052,
+                "y": 334,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 1348,
+                "y": 334,
+                "w": 276,
+                "h": 276
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "button, above, end",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "button",
+            "align": "end",
+            "placement": "above",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "button",
+                "align": "end",
+                "placement": "above",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 670,
+                "w": 169,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "row, listbox, dialog",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "row",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "listbox",
+            "panelRole": "dialog",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "row",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "listbox",
+                "panelRole": "dialog",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 764,
+                "w": 232,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain panel, dialog popup",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "dialog",
+            "panelRole": "none",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "dialog",
+                "panelRole": "none",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 858,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, icon",
+          "kind": "states",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 976,
+                "w": 92,
+                "h": 92
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 276,
+                "y": 976,
+                "w": 92,
+                "h": 92
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "button, above, end",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "button",
+            "align": "end",
+            "placement": "above",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "button",
+                "align": "end",
+                "placement": "above",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1128,
+                "w": 169,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "row, listbox, dialog",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "row",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "listbox",
+            "panelRole": "dialog",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "row",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "listbox",
+                "panelRole": "dialog",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1214,
+                "w": 232,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain panel, dialog popup",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "dialog",
+            "panelRole": "none",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "dialog",
+                "panelRole": "none",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1308,
+                "w": 68,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, icon",
+          "kind": "states",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1418,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 460,
+                "y": 1418,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "none",
+                "width": 140,
+                "portal": false,
+                "open": true
+              },
+              "rect": {
+                "x": 756,
+                "y": 1418,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 1052,
+                "y": 1418,
+                "w": 276,
+                "h": 276
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 1348,
+                "y": 1418,
+                "w": 276,
+                "h": 276
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "button, above, end",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "button",
+            "align": "end",
+            "placement": "above",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "button",
+                "align": "end",
+                "placement": "above",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1754,
+                "w": 169,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "row, listbox, dialog",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "row",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "listbox",
+            "panelRole": "dialog",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "row",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "listbox",
+                "panelRole": "dialog",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1848,
+                "w": 232,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain panel, dialog popup",
+          "kind": "variant",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "dialog",
+            "panelRole": "none",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "dialog",
+                "panelRole": "none",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 1942,
+                "w": 76,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, icon",
+          "kind": "states",
+          "props": {
+            "label": "More info",
+            "icon": "more",
+            "variant": "icon",
+            "align": "start",
+            "placement": "below",
+            "haspopup": "menu",
+            "panelRole": "menu",
+            "width": 180,
+            "portal": false
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 164,
+                "y": 2060,
+                "w": 92,
+                "h": 92
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "More info",
+                "icon": "more",
+                "variant": "icon",
+                "align": "start",
+                "placement": "below",
+                "haspopup": "menu",
+                "panelRole": "menu",
+                "width": 180,
+                "portal": false
+              },
+              "rect": {
+                "x": 276,
+                "y": 2060,
+                "w": 92,
+                "h": 92
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

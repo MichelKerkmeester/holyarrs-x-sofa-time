@@ -1,0 +1,5 @@
+# Throwaway output of test runs and tools
+*.out
+*.log
+node_modules/
+__pycache__/

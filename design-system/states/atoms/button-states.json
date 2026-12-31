@@ -1,0 +1,902 @@
+{
+  "part": "Button",
+  "file": "states/atoms/button-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "pressed",
+    "focused",
+    "disabled",
+    "busy"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 130,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 302,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 388,
+                "w": 116,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 482,
+                "w": 92,
+                "h": 64
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, primary",
+          "kind": "states",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 313,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 462,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 611,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "disabled": true
+              },
+              "rect": {
+                "x": 760,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "busy": true
+              },
+              "rect": {
+                "x": 909,
+                "y": 588,
+                "w": 129,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 716,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 810,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 904,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 998,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1092,
+                "w": 116,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1186,
+                "w": 98,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, primary",
+          "kind": "states",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1304,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 313,
+                "y": 1304,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "disabled": true
+              },
+              "rect": {
+                "x": 462,
+                "y": 1304,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "busy": true
+              },
+              "rect": {
+                "x": 611,
+                "y": 1304,
+                "w": 129,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1440,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1526,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1612,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1698,
+                "w": 105,
+                "h": 68
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1784,
+                "w": 116,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1878,
+                "w": 92,
+                "h": 64
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, primary",
+          "kind": "states",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 313,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 462,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 611,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "disabled": true
+              },
+              "rect": {
+                "x": 760,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "busy": true
+              },
+              "rect": {
+                "x": 909,
+                "y": 1984,
+                "w": 129,
+                "h": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "primary",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2112,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "secondary",
+          "kind": "variant",
+          "props": {
+            "variant": "secondary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "secondary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2206,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "plain",
+          "kind": "variant",
+          "props": {
+            "variant": "plain",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "plain",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2300,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "destructive",
+          "kind": "variant",
+          "props": {
+            "variant": "destructive",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "destructive",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2394,
+                "w": 105,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "large",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "lg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2488,
+                "w": 116,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "small",
+          "kind": "variant",
+          "props": {
+            "variant": "primary",
+            "size": "sm"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "sm"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2582,
+                "w": 98,
+                "h": 76
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, primary",
+          "kind": "states",
+          "props": {
+            "variant": "primary",
+            "size": "md"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2700,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "variant": "primary",
+                "size": "md"
+              },
+              "rect": {
+                "x": 313,
+                "y": 2700,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "disabled",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "disabled": true
+              },
+              "rect": {
+                "x": 462,
+                "y": 2700,
+                "w": 129,
+                "h": 76
+              }
+            },
+            {
+              "column": "busy",
+              "props": {
+                "variant": "primary",
+                "size": "md",
+                "busy": true
+              },
+              "rect": {
+                "x": 611,
+                "y": 2700,
+                "w": 129,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

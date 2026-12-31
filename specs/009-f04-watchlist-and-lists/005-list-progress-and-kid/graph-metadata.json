@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "009-f04-watchlist-and-lists/005-list-progress-and-kid",
+  "spec_folder": "009-f04-watchlist-and-lists/005-list-progress-and-kid",
+  "parent_id": "009-f04-watchlist-and-lists",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "list progress and kid",
+      "list counts watched total",
+      "kid filter lists",
+      "phase 5 watchlist lists",
+      "list progress and kid plan",
+      "list counts watcher plan",
+      "kid filter lists plan",
+      "phase 5 watchlist lists plan",
+      "list progress and kid tasks",
+      "list counts watched tasks",
+      "kid filter lists tasks",
+      "phase 5 watchlist lists tasks"
+    ],
+    "key_topics": [
+      "list",
+      "progress",
+      "kid",
+      "counts",
+      "watched",
+      "total",
+      "filter",
+      "lists",
+      "phase",
+      "watchlist",
+      "plan",
+      "watcher"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "specs/context/decisions/shared-decisions.md",
+      "fork/repin.sh"
+    ],
+    "entities": [],
+    "causal_summary": "The list routes from phases 3 and 4 return list membership and item keys only",
+    "created_at": "2026-12-29T18:16:19Z",
+    "last_save_at": "2026-12-30T07:00:52.710Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7455f4b77c86a03aa21b7e219ea9de8c86abcb27a0c0fdddc400dd067f119682",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "1ccdaf1eafa4ade02b345fe0de5c29878a802c8fb236428f801d09d41116555e",
+      "plan.md": "415b85d21f114d892107af25a3a26f4a5e6686aca3bbaa91c35c8971e99aa034",
+      "tasks.md": "ed97c75e61e2505408c4ac59a5cf33c921b55eb8124a5cf94a4bd0c25dc5c819",
+      "implementation-summary.md": "b664495d8e927c9ddc8d39180983d5dd50c5dbd79523524d155efc50ba4f4b11"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

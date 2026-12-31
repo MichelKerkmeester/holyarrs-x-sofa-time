@@ -1,0 +1,17 @@
+{
+  "specFolder": "009-f04-watchlist-and-lists",
+  "description": "Watchlist and lists",
+  "keywords": [
+    "watchlist",
+    "lists"
+  ],
+  "lastUpdated": "2026-12-29T17:12:08.014Z",
+  "specId": "007",
+  "folderSlug": "f04-watchlist-and-lists",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

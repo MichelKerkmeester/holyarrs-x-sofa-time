@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/library/copies/+page.svelte

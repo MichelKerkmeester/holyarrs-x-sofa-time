@@ -1,0 +1,224 @@
+{
+  "part": "PersonCircle",
+  "file": "states/molecules/person-circle-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "pressed"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "initials",
+          "kind": "variant",
+          "props": {
+            "name": "Timothée Chalamet",
+            "role": "Paul Atreides",
+            "href": "",
+            "image": null
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "",
+                "image": null
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 144,
+                "h": 189
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, link",
+          "kind": "states",
+          "props": {
+            "name": "Timothée Chalamet",
+            "role": "Paul Atreides",
+            "href": "/people/1190668",
+            "image": "/design-system/preview/art/timothee-chalamet.jpg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 275,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 328,
+                "y": 275,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 492,
+                "y": 275,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 656,
+                "y": 275,
+                "w": 144,
+                "h": 189
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "initials",
+          "kind": "variant",
+          "props": {
+            "name": "Timothée Chalamet",
+            "role": "Paul Atreides",
+            "href": "",
+            "image": null
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "",
+                "image": null
+              },
+              "rect": {
+                "x": 164,
+                "y": 524,
+                "w": 144,
+                "h": 189
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, link",
+          "kind": "states",
+          "props": {
+            "name": "Timothée Chalamet",
+            "role": "Paul Atreides",
+            "href": "/people/1190668",
+            "image": "/design-system/preview/art/timothee-chalamet.jpg"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 164,
+                "y": 755,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 328,
+                "y": 755,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 492,
+                "y": 755,
+                "w": 144,
+                "h": 189
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "name": "Timothée Chalamet",
+                "role": "Paul Atreides",
+                "href": "/people/1190668",
+                "image": "/design-system/preview/art/timothee-chalamet.jpg"
+              },
+              "rect": {
+                "x": 656,
+                "y": 755,
+                "w": 144,
+                "h": 189
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

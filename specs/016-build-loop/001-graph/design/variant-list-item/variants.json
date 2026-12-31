@@ -1,0 +1,72 @@
+{
+	"id": "list-item",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Widescreen",
+			"idea": "A wide still from the movie or show leads each row, with the name beside it and the state in its own place. You recognise a title by its scene. Calm, and it stays easy to read in a long list.",
+			"from": "YouTube, Playlist detail: each row leads with a wide picture, the name beside it.",
+			"parts": [
+				"Button",
+				"PlayTick",
+				"ProgressBar",
+				"ArtPlaceholder",
+				"Icon"
+			]
+		},
+		{
+			"k": "B",
+			"name": "Banner",
+			"idea": "The picture is the row: name, facts and button stand on the artwork. The most cinematic form. Better for short lists, since few titles fit on a screen.",
+			"from": "Hypelist, View a list: a large picture with the name set on it.",
+			"parts": [
+				"Button",
+				"PlayTick",
+				"ProgressBar",
+				"ArtPlaceholder",
+				"Icon"
+			]
+		},
+		{
+			"k": "C",
+			"name": "Ticket",
+			"idea": "Each title is a cinema ticket: the poster at one end and the tick on a tear-off stub at the other. A watched ticket gets a green stub. The most playful form, and the tick is very easy to find.",
+			"from": "Hypelist, Marking an item as watched: each title is its own card with the mark at its end.",
+			"parts": [
+				"Button",
+				"PlayTick",
+				"ProgressBar",
+				"ArtPlaceholder",
+				"Icon"
+			]
+		},
+		{
+			"k": "D",
+			"name": "Table",
+			"idea": "Thin ruled lines and small posters. On a computer the facts stand in neat columns, on a phone they run under the name. Fits the most titles on a screen.",
+			"from": "Spotify, Playlist: a ruled table with one column per fact.",
+			"parts": [
+				"Button",
+				"PlayTick",
+				"ProgressBar",
+				"ArtPlaceholder",
+				"Icon"
+			]
+		},
+		{
+			"k": "E",
+			"name": "Poster tile",
+			"idea": "Large posters side by side, the tick on the corner and the words underneath. You pick by the cover. The order of the list reads left to right, then down, and the page sets the tiles in a grid.",
+			"from": "Letterboxd, List detail phone: the titles of a list as a wall of posters.",
+			"parts": [
+				"Button",
+				"PlayTick",
+				"ProgressBar",
+				"ArtPlaceholder",
+				"Icon"
+			]
+		}
+	],
+	"pick": "A",
+	"why": "It looks clearly richer than the list of today, keeps every word whole, and still works when a list grows long."
+}

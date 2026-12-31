@@ -1,0 +1,38 @@
+I've tightened eight of the nine build phases (002 to 007, 009 and 010), the parent spec and `phases.json`. 008 needed no change. Every changed folder and the parent pass `validate.sh --strict` with 0 errors and 0 warnings. Nothing was built, boxes are unticked and status stays Draft. Git doesn't track `specs/` here, so there is no diff to review.
+
+**Per phase**
+- **002 Backend:** an episode with an air day but no air time now counts as aired. The order of the answer is now defined.
+- **003 List:** one function now decides "on server", "being fetched" or "missing". I added exact English texts, what a Download press can answer, live refresh, and keyboard and screen reader rules.
+- **004 Posters:** added grid sizes, one tab stop per card, loading placeholders and texts.
+- **005 Split days:** corrected what the sign-in check does, and added the server message file the new error line needs.
+- **006 Groups and Up next page:** the phone page gets its own back button. The featured show stays put during a visit, and filter, search, empty results and saving are spelled out with texts.
+- **007 Download, Ask, panel:** the panel shows the show name. Progress updates no longer reload the whole page, and every Ask and bulk Download outcome has a text.
+- **008 Own marks:** unchanged.
+- **009 Tick:** covers half-failed marks, a failed refresh after a saved mark, a live refresh arriving mid-mark, where focus goes, and ticking several episodes at once.
+- **010 Movies and header:** it now reuses the Lists topic's add and ask dialogs instead of building a second set.
+
+**Mistakes repaired**
+- Download would have shown for an episode already searching or downloading (003).
+- The panel could have shown release file names as show names (007).
+- The spec claimed the owner setting needs a recent password. It only refuses people let in by the local network rule (005).
+- A planned `episodeCode` clashed with an existing function that formats differently. It is now `watchCode` (003).
+- The same words had two sets of message keys (003 and 007).
+- Movies would have made one extra lookup per unreleased film, although the list item already says whether it is in cinemas (010).
+- The "Movies" heading could have stood over nothing on a phone (010).
+
+**Ideas for the owner**
+1. Let a rewatch show up in Up next. Today a finished show you start again never returns, because the highest watched episode wins.
+2. Add "Hide from Up next" for shows someone has dropped.
+3. When Download finds nothing to search for, offer "Keep up to date" right there.
+4. Show the episode name in the watched message, so people can tell they ticked the right one.
+5. Split phase 006 into the Watch page header and groups, and the separate Up next page.
+
+**For other topics**
+- **Profile, "My TV shows" (011/006):** use `nextKind` from 006/003 for "on server", not a second list of states.
+- **Watched history (004):** two open tabs can tick the same episode and save two plays. Decide whether the server or the tick should guard against that.
+
+**Not checked**
+- I ran no build or tests. The `rg` line counts in the task checks were worked out by hand.
+- Parts from other topics, such as `PlayTick` and `ListDownload`, exist only as specs, so I relied on their wording.
+- I did not check that the server-words script picks up the new error line, or that `Sheet` returns focus when it closes.
+- I looked at a sample of the inspiration screens, not all of them.

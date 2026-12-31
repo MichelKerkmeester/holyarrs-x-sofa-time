@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "packet_id": "005-holyarrs-cli",
+  "spec_folder": "005-holyarrs-cli",
+  "parent_id": null,
+  "children_ids": [
+    "005-holyarrs-cli/001-research-holyarrs-cli",
+    "005-holyarrs-cli/002-connect-and-read",
+    "005-holyarrs-cli/003-care-and-writes",
+    "005-holyarrs-cli/004-route-places-check",
+    "005-holyarrs-cli/005-everyday-library",
+    "005-holyarrs-cli/006-everyday-activity",
+    "005-holyarrs-cli/007-skill-and-commands",
+    "005-holyarrs-cli/008-catalog-and-playbook",
+    "005-holyarrs-cli/009-fork-feature-commands"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs cli phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "cli",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "001-research-holyarrs-cli/goal.md",
+      "002-connect-and-read/goal.md",
+      "003-care-and-writes/goal.md",
+      "004-route-places-check/goal.md",
+      "005-everyday-library/goal.md",
+      "006-everyday-activity/goal.md",
+      "007-skill-and-commands/goal.md",
+      "008-catalog-and-playbook/goal.md",
+      "009-fork-feature-commands/goal.md"
+    ],
+    "entities": [],
+    "causal_summary": "An AI that helps with HolyArrs has only the web app and the held back AI connection, which offers a few tools with tight limits",
+    "created_at": "2026-12-30T05:23:50Z",
+    "last_save_at": "2026-12-30T07:01:27.491Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:81a5f660930f2f280c16a9425f2db83d5113394b2a2a330cef3d6d0d16e27edc",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7fd9c4b3de56928432c36316c55f8c5ddafc4a45e2df5c8b55975517c48080af"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

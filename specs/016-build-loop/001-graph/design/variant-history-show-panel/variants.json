@@ -1,0 +1,42 @@
+{
+	"id": "history-show-panel",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Standing totals",
+			"idea": "No backdrop: a poster and the name open the panel, and a tinted band carries the watched count big with the next episode beside it, so the person sees where the show stands first. The open season is one attached block with its episodes inside. Better beside a long list, where the panel should stay quiet.",
+			"from": "Plex watch history, the totals row above the list",
+			"parts": ["button", "progress-bar", "skeleton", "play-tick", "season-tick", "sheet"]
+		},
+		{
+			"k": "B",
+			"name": "Art hero",
+			"idea": "The art carries the whole summary: the name, the count, the next episode as a chip and the mark button on the art, with the bar at the bottom edge of the art. Below, every season hangs on a numbered rail and the open season's episodes run along the same rail. Better when the show's art should lead and the seasons read as one story.",
+			"from": "Apple Music Replay, the headline and the short ranked set",
+			"parts": ["button", "progress-bar", "skeleton", "play-tick", "season-tick", "sheet"]
+		},
+		{
+			"k": "C",
+			"name": "Dense folds",
+			"idea": "No backdrop and one compact line for the show; each season folds its episodes into a dense row whose second line is a strip of one segment per aired episode, green when watched and red for the next one. The open season folds out under its row in the same tinted block. Better for a show with many seasons, where every row must stay scannable.",
+			"from": "Prime Video watch history, a season folded into one row",
+			"parts": ["button", "progress-bar", "skeleton", "play-tick", "season-tick", "sheet"]
+		},
+		{
+			"k": "D",
+			"name": "Ring and grid",
+			"idea": "One ring carries the completion measure with the same words beside it, and the seasons stand in a two-column grid of cells; the open season spans the width and holds its episodes inside the same cell. Better when the count should read at a glance and many seasons should fit without a long scroll.",
+			"from": "Letterboxd member stats, one completion ring per list",
+			"parts": ["button", "skeleton", "play-tick", "season-tick", "sheet"]
+		},
+		{
+			"k": "E",
+			"name": "Next up first",
+			"idea": "The art carries the next episode: the Next up chip, the episode code big and the name under it, and the mark button stands directly under the art as the natural next step. The count stays a quiet line beside the bar and the seasons are compact rows. Better when the next action matters more than the summary.",
+			"from": "YouTube history, the list and its fixed companion column",
+			"parts": ["button", "progress-bar", "icon", "skeleton", "play-tick", "season-tick", "sheet"]
+		}
+	],
+	"pick": "A",
+	"why": "It answers where the show stands in one glance and stays quiet beside the history list, which is what a companion panel should do."
+}

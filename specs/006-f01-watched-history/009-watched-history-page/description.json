@@ -1,0 +1,18 @@
+{
+  "specFolder": "006-f01-watched-history/009-watched-history-page",
+  "description": "Phase 9: watched-history-page",
+  "keywords": [
+    "phase",
+    "watched-history-page"
+  ],
+  "lastUpdated": "2026-12-29T18:16:09.271Z",
+  "specId": "009",
+  "folderSlug": "watched-history-page",
+  "parentChain": [
+    "fork",
+    "006-f01-watched-history"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

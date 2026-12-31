@@ -221,7 +221,7 @@
 						<p class="es-langs">{#if fileFacts.audio.length}<span class="muted">{t('shows.sheet.audio')}</span>{#each fileFacts.audio as l (l)}<span class="es-lang">{l}</span>{/each}{/if}{#if fileFacts.subs.length}<span class="muted">{t('shows.sheet.subtitles')}</span><SubtitleChips chips={fileFacts.subs} />{/if}</p>
 					{/if}
 					{#if manage && slot}<FilePoints {titleId} slotId={slot.id} />{/if}
-					<p class="es-name" title={fileFacts.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{fileFacts.name}</span></p>
+					<p class="es-name" title={fileFacts.name}><Icon name="file" size={15} /><span>{fileFacts.name}</span></p>
 					{#if save}<p><a class="es-btn" href={save} download onclick={saveClick} data-testid="episode-save"><Icon name="download" size={15} />{t('shows.sheet.saveToDevice')}</a></p>{/if}
 				</article>
 			{/if}
@@ -314,7 +314,7 @@
 	.es-tiles > div { display: grid; gap: 2px; min-width: 0; padding: 9px 12px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.es-tiles span { color: var(--text-muted); font: 500 11.5px/1.2 var(--font-ui); }
 	.es-tiles b { font: 600 14px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.es-name svg { flex: none; width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+	.es-name :global(svg) { flex: none; width: 15px; height: 15px; }
 	.es-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.es-name { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
 	.es-rows { display: grid; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); overflow: hidden; }

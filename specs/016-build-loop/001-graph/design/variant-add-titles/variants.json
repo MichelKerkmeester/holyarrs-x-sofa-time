@@ -1,0 +1,42 @@
+{
+	"id": "add-titles",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Quiet rows",
+			"idea": "Flat rows with thin lines between them and a small grey Add that turns into a check in place, the better choice when a person adds many titles in one visit.",
+			"from": "Deezer, adding songs to a playlist",
+			"parts": ["Button", "Poster", "Icon", "EmptyState", "LoadError"]
+		},
+		{
+			"k": "B",
+			"name": "Best match first",
+			"idea": "The first result grows into one large card that carries the only red Add of the page while the rest stay small, the better choice when the first result is usually the one wanted.",
+			"from": "Spotify, filtering search results on desktop",
+			"parts": ["Button", "Poster", "EmptyState", "LoadError"]
+		},
+		{
+			"k": "C",
+			"name": "Poster wall",
+			"idea": "The results become a wall of posters with a round add button on each cover that turns into a check, the better choice when people pick a title by its picture.",
+			"from": "Letterboxd, searching Letterboxd",
+			"parts": ["Poster", "Button", "Icon", "EmptyState", "LoadError"]
+		},
+		{
+			"k": "D",
+			"name": "Yours apart",
+			"idea": "A title already on the list moves out of the results into an Added panel of its own, the better choice when a person is not sure what the list already holds.",
+			"from": "Apple Books, searching Apple Books",
+			"parts": ["Button", "Poster", "Icon", "EmptyState", "LoadError"]
+		},
+		{
+			"k": "E",
+			"name": "One panel",
+			"idea": "The field and its results share one bordered panel in a single narrow column, the better choice on a wide screen and next to the top bar search.",
+			"from": "Apple TV, searching Apple TV",
+			"parts": ["Button", "Poster", "EmptyState", "LoadError"]
+		}
+	],
+	"pick": "D",
+	"why": "What is already on the list stands in its own panel at a glance, no row carries a red press, and the extra width on desktop gets a job."
+}

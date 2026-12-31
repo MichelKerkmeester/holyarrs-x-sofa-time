@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "packet_id": "004-holyarrs-git-skill",
+  "spec_folder": "004-holyarrs-git-skill",
+  "parent_id": null,
+  "children_ids": [
+    "004-holyarrs-git-skill/001-research-holyarrs-git-skill",
+    "004-holyarrs-git-skill/002-skill-skeleton-and-modes",
+    "004-holyarrs-git-skill/003-private-details-check",
+    "004-holyarrs-git-skill/004-fork-mode",
+    "004-holyarrs-git-skill/005-contribute-mode",
+    "004-holyarrs-git-skill/006-playbook-and-final-pass",
+    "004-holyarrs-git-skill/007-skill-standard"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "holyarrs git skill phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "holyarrs",
+      "git",
+      "skill",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "specs/context/decisions/shared-decisions.md",
+      "sk-git--holyarrs/SKILL.md",
+      "sk-git--holyarrs/ROUTER.md",
+      "sk-git--holyarrs/README.md",
+      "sk-git--holyarrs/graph-metadata.json",
+      "sk-git--holyarrs/changelog/v0.1.0.0.md",
+      "sk-git--holyarrs/scripts/lib.sh",
+      "sk-git--holyarrs/scripts/check-private.sh",
+      "sk-git--holyarrs/assets/private-patterns.tsv",
+      "sk-git--holyarrs/assets/forbidden-paths.txt",
+      "sk-git--holyarrs/assets/private-allow.tsv",
+      "sk-git--holyarrs/references/recipes/check-private.md",
+      "sk-git--holyarrs/tests/test-check-private.sh",
+      "sk-git--holyarrs/references/mode-fork.md",
+      "sk-git--holyarrs/references/recipes/start-work.md",
+      "sk-git--holyarrs/references/recipes/commit.md",
+      "sk-git--holyarrs/references/recipes/push.md",
+      "sk-git--holyarrs/references/recipes/repin.md"
+    ],
+    "entities": [],
+    "causal_summary": "Our fork becomes public as one repository that holds code, tools and specs, and some fixes may go to HolyArrs",
+    "created_at": "2026-12-30T05:35:14Z",
+    "last_save_at": "2026-12-30T19:55:58.184Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:e53542e0bf13d9339697d3e3502926db350c2cbab37edfc63ff854553cc5fc59",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "93c3981dc4c3a913f05b630dcabd167260348ff9974ed1d3d379c04b18d54028"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

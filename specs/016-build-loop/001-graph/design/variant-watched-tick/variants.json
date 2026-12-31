@@ -1,0 +1,42 @@
+{
+	"id": "watched-tick",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Square check",
+			"idea": "An empty box turns green and shows a check when you finish an episode. A dash means you have watched some of the season.",
+			"from": "Untitled UI checkbox, especially the dash for a partly checked group",
+			"parts": ["icon", "sheet", "button"]
+		},
+		{
+			"k": "B",
+			"name": "Eye and badge",
+			"idea": "An open eye gains a little check when watched. A clock in the same corner means the season is under way.",
+			"from": "Apple Podcasts episode rows and the small completion mark in Hypelist",
+			"parts": ["icon", "sheet", "button"]
+		},
+		{
+			"k": "C",
+			"name": "In words",
+			"idea": "Each row says Mark watched, Partly watched or Watched. The labels line up so you can scan down the list.",
+			"from": "Google TV movie details and the written action in the Apple TV episode menu",
+			"parts": ["icon", "sheet", "button"]
+		},
+		{
+			"k": "D",
+			"name": "Finish line",
+			"idea": "A plus sits at the start of a short line. A dot shows how far you are through a season. A check at the far end means finished.",
+			"from": "Disney+ episode thumbnails with a playback line",
+			"parts": ["icon", "sheet", "button"]
+		},
+		{
+			"k": "E",
+			"name": "Season dial",
+			"idea": "A plus becomes a check when watched. A dash marks a season in progress. The ring fills one step per aired episode. Long seasons use a smooth ring.",
+			"from": "Hypelist completion circles and the current HolyArrs season ring",
+			"parts": ["icon", "sheet", "button"]
+		}
+	],
+	"pick": "E",
+	"why": "The check is easy to spot in a long list. The gaps in the season ring show how many episodes are left without repeating the count or squeezing the title."
+}

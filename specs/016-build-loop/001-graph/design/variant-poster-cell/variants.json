@@ -1,0 +1,42 @@
+{
+	"id": "poster-cell",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Percent on the poster",
+			"idea": "A frosted percent badge sits on the poster and one thin bar under it carries the progress, so the eye reads how far in you are before any word. Best in a dense grid where every card must stay quiet.",
+			"from": "Hulu, My stuff, phone: a count badge on the artwork with a thin bar on its bottom edge",
+			"parts": ["ArtPill", "Poster", "ProgressBar", "IconButton", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "B",
+			"name": "Wide row",
+			"idea": "A landscape thumbnail stands at the start and every fact sits beside it in three short lines, so three shows fit in the height one poster card takes. Best in a list where vertical space is precious.",
+			"from": "HBO Max, My stuff, phone: a landscape thumb with the name and episode code on one line and a thin bar under the picture",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "C",
+			"name": "Name on the art",
+			"idea": "The name and the episode code live on the artwork over a scrim at its foot, and one bar on the poster edge carries the progress. Best when the poster itself should say what is next.",
+			"from": "Netflix, continue watching, phone: the title and episode over a scrim on the artwork with the actions in a row under the bar",
+			"parts": ["Poster", "PlayTick", "DropMenu", "IconButton"]
+		},
+		{
+			"k": "D",
+			"name": "Labeled fact card",
+			"idea": "A framed card holds the poster and a grid of labeled facts under it, each fact in its own small cell with a caption. Best when a person wants to read every number at once.",
+			"from": "Own form drawn for this round: a spec-sheet card where every fact carries its own label",
+			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+		},
+		{
+			"k": "E",
+			"name": "Progress ring",
+			"idea": "A circular ring around the play tick shows the progress, and no linear bar appears anywhere on the card. Best when one glance should say how far in you are.",
+			"from": "Own form drawn for this round: a circular progress ring wrapped around the mark-watched tick on the artwork",
+			"parts": ["Poster", "PlayTick", "DropMenu", "IconButton"]
+		}
+	],
+	"pick": "A",
+	"why": "It keeps every fact, stays calm among ten neighbours, and the percent badge answers how far in you are before you read a word."
+}

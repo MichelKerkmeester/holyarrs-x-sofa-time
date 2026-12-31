@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/settings/download-apps/+page.svelte

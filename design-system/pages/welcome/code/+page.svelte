@@ -1,0 +1,1 @@
+../../../../app/frontend/src/routes/welcome/+page.svelte

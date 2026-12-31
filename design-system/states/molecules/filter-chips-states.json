@@ -1,0 +1,658 @@
+{
+  "part": "FilterChips",
+  "file": "states/molecules/filter-chips-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "chosen"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, chips",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "all",
+                "label": "All"
+              },
+              {
+                "value": "failed",
+                "label": "Failed"
+              },
+              {
+                "value": "imported",
+                "label": "Imported"
+              },
+              {
+                "value": "progress",
+                "label": "In progress"
+              },
+              {
+                "value": "done",
+                "label": "Done"
+              }
+            ],
+            "value": "all",
+            "label": "Filter"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 594,
+                "y": 68,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 1024,
+                "y": 68,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "failed",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 1454,
+                "y": 68,
+                "w": 410,
+                "h": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, chips",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "all",
+                "label": "All"
+              },
+              {
+                "value": "failed",
+                "label": "Failed"
+              },
+              {
+                "value": "imported",
+                "label": "Imported"
+              },
+              {
+                "value": "progress",
+                "label": "In progress"
+              },
+              {
+                "value": "done",
+                "label": "Done"
+              }
+            ],
+            "value": "all",
+            "label": "Filter"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 164,
+                "y": 216,
+                "w": 370,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 554,
+                "y": 216,
+                "w": 370,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "failed",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 944,
+                "y": 216,
+                "w": 370,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, chips",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "all",
+                "label": "All"
+              },
+              {
+                "value": "failed",
+                "label": "Failed"
+              },
+              {
+                "value": "imported",
+                "label": "Imported"
+              },
+              {
+                "value": "progress",
+                "label": "In progress"
+              },
+              {
+                "value": "done",
+                "label": "Done"
+              }
+            ],
+            "value": "all",
+            "label": "Filter"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 164,
+                "y": 376,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 594,
+                "y": 376,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 1024,
+                "y": 376,
+                "w": 410,
+                "h": 64
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "failed",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 1454,
+                "y": 376,
+                "w": 410,
+                "h": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, chips",
+          "kind": "states",
+          "props": {
+            "options": [
+              {
+                "value": "all",
+                "label": "All"
+              },
+              {
+                "value": "failed",
+                "label": "Failed"
+              },
+              {
+                "value": "imported",
+                "label": "Imported"
+              },
+              {
+                "value": "progress",
+                "label": "In progress"
+              },
+              {
+                "value": "done",
+                "label": "Done"
+              }
+            ],
+            "value": "all",
+            "label": "Filter"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 164,
+                "y": 524,
+                "w": 370,
+                "h": 76
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "all",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 554,
+                "y": 524,
+                "w": 370,
+                "h": 76
+              }
+            },
+            {
+              "column": "chosen",
+              "props": {
+                "options": [
+                  {
+                    "value": "all",
+                    "label": "All"
+                  },
+                  {
+                    "value": "failed",
+                    "label": "Failed"
+                  },
+                  {
+                    "value": "imported",
+                    "label": "Imported"
+                  },
+                  {
+                    "value": "progress",
+                    "label": "In progress"
+                  },
+                  {
+                    "value": "done",
+                    "label": "Done"
+                  }
+                ],
+                "value": "failed",
+                "label": "Filter"
+              },
+              "rect": {
+                "x": 944,
+                "y": 524,
+                "w": 370,
+                "h": 76
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "part": "StatusCard",
+  "file": "states/molecules/status-card-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "have",
+          "kind": "variant",
+          "props": {
+            "kind": "have",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "have",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 299,
+                "h": 219
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "title": "Dune: Part Two",
+            "sub": "Downloading now",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "pct": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "title": "Dune: Part Two",
+                "sub": "Downloading now",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "pct": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 281,
+                "w": 299,
+                "h": 235
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "warn": "The download failed."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "warn": "The download failed."
+              },
+              "rect": {
+                "x": 164,
+                "y": 534,
+                "w": 299,
+                "h": 245
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "title": "Dune: Part Two",
+            "sub": "Not in your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "title": "Dune: Part Two",
+                "sub": "Not in your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 797,
+                "w": 299,
+                "h": 219
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "have",
+          "kind": "variant",
+          "props": {
+            "kind": "have",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "have",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1076,
+                "w": 295,
+                "h": 215
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "title": "Dune: Part Two",
+            "sub": "Downloading now",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "pct": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "title": "Dune: Part Two",
+                "sub": "Downloading now",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "pct": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 1309,
+                "w": 295,
+                "h": 231
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "warn": "The download failed."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "warn": "The download failed."
+              },
+              "rect": {
+                "x": 164,
+                "y": 1558,
+                "w": 295,
+                "h": 241
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "title": "Dune: Part Two",
+            "sub": "Not in your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "title": "Dune: Part Two",
+                "sub": "Not in your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1817,
+                "w": 295,
+                "h": 215
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "have",
+          "kind": "variant",
+          "props": {
+            "kind": "have",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "have",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2092,
+                "w": 299,
+                "h": 219
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "title": "Dune: Part Two",
+            "sub": "Downloading now",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "pct": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "title": "Dune: Part Two",
+                "sub": "Downloading now",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "pct": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 2329,
+                "w": 299,
+                "h": 235
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "warn": "The download failed."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "warn": "The download failed."
+              },
+              "rect": {
+                "x": 164,
+                "y": 2582,
+                "w": 299,
+                "h": 245
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "title": "Dune: Part Two",
+            "sub": "Not in your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "title": "Dune: Part Two",
+                "sub": "Not in your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 2845,
+                "w": 299,
+                "h": 219
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "have",
+          "kind": "variant",
+          "props": {
+            "kind": "have",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "have",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 3124,
+                "w": 295,
+                "h": 215
+              }
+            }
+          ]
+        },
+        {
+          "name": "downloading",
+          "kind": "variant",
+          "props": {
+            "kind": "downloading",
+            "title": "Dune: Part Two",
+            "sub": "Downloading now",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "pct": 42
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "downloading",
+                "title": "Dune: Part Two",
+                "sub": "Downloading now",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "pct": 42
+              },
+              "rect": {
+                "x": 164,
+                "y": 3357,
+                "w": 295,
+                "h": 231
+              }
+            }
+          ]
+        },
+        {
+          "name": "failed",
+          "kind": "variant",
+          "props": {
+            "kind": "failed",
+            "title": "Dune: Part Two",
+            "sub": "In your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ],
+            "warn": "The download failed."
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "failed",
+                "title": "Dune: Part Two",
+                "sub": "In your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ],
+                "warn": "The download failed."
+              },
+              "rect": {
+                "x": 164,
+                "y": 3606,
+                "w": 295,
+                "h": 241
+              }
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "kind": "variant",
+          "props": {
+            "kind": "missing",
+            "title": "Dune: Part Two",
+            "sub": "Not in your library",
+            "facts": [
+              {
+                "k": "edition",
+                "v": "1080p"
+              },
+              {
+                "k": "audio",
+                "v": "Any"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "kind": "missing",
+                "title": "Dune: Part Two",
+                "sub": "Not in your library",
+                "facts": [
+                  {
+                    "k": "edition",
+                    "v": "1080p"
+                  },
+                  {
+                    "k": "audio",
+                    "v": "Any"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 3865,
+                "w": 295,
+                "h": 215
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

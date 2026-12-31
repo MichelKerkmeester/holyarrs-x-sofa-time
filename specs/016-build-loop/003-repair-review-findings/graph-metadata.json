@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "packet_id": "016-build-loop/003-repair-review-findings",
+  "spec_folder": "016-build-loop/003-repair-review-findings",
+  "parent_id": "016-build-loop",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "repair review findings",
+      "phase 3 repair review findings",
+      "repair review findings plan",
+      "repair review findings tasks",
+      "repair review findings implementation summary"
+    ],
+    "key_topics": [
+      "repair",
+      "review",
+      "findings",
+      "phase",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "found",
+      "faults",
+      "feature",
+      "specification"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "design-system/components/README.md",
+      "fork/check-skills.sh",
+      "fork/test-check-skills.sh",
+      "design-system/guides/README.md",
+      "design-system/scripts/check.mjs",
+      "sk-code--holyarrs/ROUTER.md"
+    ],
+    "entities": [],
+    "causal_summary": "The review found 31 faults",
+    "created_at": "2026-12-31T05:43:53Z",
+    "last_save_at": "2026-12-31T07:10:32.431Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:3fcf70734794b28a211352d83ddda05578a2cceeb01a84aadbd3dc4aff707ee7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "05f0ef3eb577aa1f0bb60c3408a6d1a16ec0dfcf24d53386e2672fa4ef240989",
+      "plan.md": "46b945551bfd5a33ff875312c4cb2392cfd9ac38a56c89b5570fca81218a2e9d",
+      "tasks.md": "818f8858e2b9b0947cb6f04304477ad595953221f9de42be4cb00ba667289276",
+      "implementation-summary.md": "656c5de80fb2554167a79665af6163fc9e883a604afbaaedb25121c30ec5a0c9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

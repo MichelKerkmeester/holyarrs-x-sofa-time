@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	// The Status page's Logs tab: what gets written, and the lines to read or download.
 	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -411,13 +412,13 @@
 
 {#snippet liveFace()}
 	<i class="lv" class:off={!rate}></i><span class="lw">{#if rate}<span class="w">{t('settings.logs.live')} </span>{t('settings.logs.refreshShort', { n: rate })}{:else}{t('settings.logs.refreshOff')}{/if}</span>
-	<svg class="cv" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+	<span class="cv"><Icon name="chevronDown" size={10} stroke={2.5} /></span>
 {/snippet}
 
 {#snippet extras()}
 	<div class="grp" role="group" aria-label={t('settings.logs.view')}>
-		<button type="button" class="gb" aria-pressed={repeats} aria-label={t('settings.logs.repeats')} title={t('settings.logs.repeats')} onclick={() => (repeats = !repeats)}><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg><span class="lb">{t('settings.logs.repeats')}</span></button>
-		<button type="button" class="gb" aria-pressed={wrap} aria-label={t('settings.logs.wrap')} title={t('settings.logs.wrap')} onclick={toggleWrap}><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M3 12h15a3 3 0 0 1 0 6h-4" /><path d="M16 15l-2 3 2 3" /><path d="M3 18h7" /></svg><span class="lb">{t('settings.logs.wrap')}</span></button>
+		<button type="button" class="gb" aria-pressed={repeats} aria-label={t('settings.logs.repeats')} title={t('settings.logs.repeats')} onclick={() => (repeats = !repeats)}><span class="ic"><Icon name="repeat" size={16} /></span><span class="lb">{t('settings.logs.repeats')}</span></button>
+		<button type="button" class="gb" aria-pressed={wrap} aria-label={t('settings.logs.wrap')} title={t('settings.logs.wrap')} onclick={toggleWrap}><span class="ic"><Icon name="wrapText" size={16} /></span><span class="lb">{t('settings.logs.wrap')}</span></button>
 		<i class="dv" aria-hidden="true"></i>
 		<span class="rf"><Menu label={t('settings.logs.refreshNow', { rate: rateWord(rate) })} items={rateItems} width={200} align="end" trigger={liveFace} /></span>
 	</div>
@@ -430,7 +431,7 @@
 	<div class="tb" class:hp={hasPills} bind:this={tb} data-c="0">
 		<form class="t1" role="search" onsubmit={apply}>
 			<label class="sr">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+				<Icon name="search" size={14} />
 				<input class="input" type="search" bind:value={filter.q} oninput={onSearch} onkeydown={(e) => { if (e.key === 'Escape') { filter.q = ''; onSearch(); (e.currentTarget as HTMLInputElement).blur(); } }} placeholder={t('settings.logs.search')} aria-label={t('settings.logs.search')} autocomplete="off" spellcheck="false" />
 			</label>
 			<select class="input as" bind:value={area} aria-label={t('settings.logs.area')}>
@@ -451,7 +452,7 @@
 			<span class="pm">
 				<Popover label={t('settings.logs.moreOptions')} width={288} align="end" portal bind:open={moreOpen}>
 					{#snippet trigger()}
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>{#if changed}<i class="cd" data-testid="log-more-changed"></i>{/if}
+						<Icon name="more" size={18} stroke={2.2} />{#if changed}<i class="cd" data-testid="log-more-changed"></i>{/if}
 					{/snippet}
 					{#snippet children()}
 						<div class="mp">
@@ -533,7 +534,7 @@
 	.t1 { flex: 1 1 auto; min-width: min-content; }
 	.t2 { flex: none; flex-wrap: nowrap; }
 	.sr { position: relative; flex: 1 1 160px; min-width: 160px; display: flex; align-items: center; color: var(--text-muted); }
-	.sr svg { position: absolute; inset-inline-start: 10px; pointer-events: none; }
+	.sr :global(svg) { position: absolute; inset-inline-start: 10px; pointer-events: none; }
 	.lg :global(.input) { min-height: 32px; height: 32px; padding-block: 0; font: var(--t-subhead); }
 	.sr :global(.input) { padding-inline-start: 32px; }
 	.as { width: auto; max-width: 150px; padding-inline: 8px; }

@@ -1,0 +1,51 @@
+{
+  "modes": [
+    {
+      "leaves": [
+        "assets/README.md",
+        "assets/nas-snapshot/README.md",
+        "assets/nas-snapshot/docker-compose.yml",
+        "assets/nas-snapshot/update.sh",
+        "assets/nas-snapshot/vpn-check.sh",
+        "feature-catalog/access/dsm-web-api.md",
+        "feature-catalog/access/holyarrs-settings-through-aside.md",
+        "feature-catalog/access/ssh-control-socket.md",
+        "feature-catalog/operations/health-check.md",
+        "feature-catalog/operations/history-and-open-items.md",
+        "feature-catalog/operations/nas-snapshot-copies.md",
+        "feature-catalog/operations/system-map-and-routing.md",
+        "feature-catalog/operations/troubleshooting.md",
+        "feature-catalog/records/backups-and-restore.md",
+        "feature-catalog/updates/check-for-new-version.md",
+        "feature-catalog/updates/fork-on-the-nas.md",
+        "feature-catalog/updates/install-update-on-request.md",
+        "feature-catalog/updates/roll-back-an-update.md",
+        "feature-catalog/updates/weekly-update-job.md",
+        "feature-catalog/vpn/port-forwarding-sync.md",
+        "feature-catalog/vpn/vpn-kill-switch.md",
+        "feature-catalog/vpn/wireguard-key-swap.md",
+        "manual-testing-playbook/operations/check-snapshot-scripts.md",
+        "manual-testing-playbook/operations/send-the-to-do-list.md",
+        "manual-testing-playbook/operations/stack-down-after-restart.md",
+        "manual-testing-playbook/operations/status-with-ssh-closed.md",
+        "manual-testing-playbook/safety/firewall-request.md",
+        "manual-testing-playbook/safety/swap-vpn-key.md",
+        "manual-testing-playbook/updates/check-for-new-version.md",
+        "manual-testing-playbook/updates/install-update.md",
+        "references/README.md",
+        "references/access.md",
+        "references/automation.md",
+        "references/backups-and-restore.md",
+        "references/history-and-open-items.md",
+        "references/holyarrs-settings.md",
+        "references/system-map.md",
+        "references/troubleshooting.md",
+        "references/updates.md",
+        "references/vpn-and-privacy.md"
+      ],
+      "packet": ".",
+      "workflowMode": "sk-holyarrs-nas"
+    }
+  ],
+  "resourceContractVersion": 1
+}

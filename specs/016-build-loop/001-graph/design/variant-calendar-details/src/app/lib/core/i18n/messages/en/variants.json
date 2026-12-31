@@ -1,0 +1,11 @@
+{
+	"variants.part.forms": "Calendar details forms",
+	"variants.part.inList": "In a list",
+	"variants.part.details": "The details sheet",
+	"variants.part.done": "Done",
+	"variants.part.failed": "Failed",
+	"variants.part.waiting": "A waiting show",
+	"variants.part.longName": "A long name",
+	"variants.part.album": "An album",
+	"variants.part.movie": "A movie date"
+}

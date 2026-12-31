@@ -50,7 +50,7 @@
 		/** Draw the dropdowns as one full-width row of labelled fields, with a count line, and always show the page's own list (as the indexers website does). */
 		fields?: { count: (shown: number, total: number) => string };
 		/** Labelled dropdowns shown instead of the chips; each starts at 'all'. `seg` draws it as a row of buttons; `pill` as the compact open-pill track (all drops must set it). */
-		drops?: { id: string; label: string; seg?: boolean; pill?: boolean; few?: number; icon?: IconName; options: { id: string; label: string; icon?: IconName; flag?: string; path?: string; sq?: string; n?: number }[] }[];
+		drops?: { id: string; label: string; seg?: boolean; pill?: boolean; few?: number; icon?: IconName; options: { id: string; label: string; icon?: IconName; flag?: string; sq?: string; n?: number }[] }[];
 		dropFits?: (item: T, picked: Record<string, string>) => boolean;
 		/** The Sort menu's pick: 'first', 'name', or anything else when the page sorts some other way. */
 		sortBy?: string;
@@ -199,7 +199,7 @@
 				{@const now = picked[d.id] ?? 'all'}
 				{#if d.seg}
 					{@const opts = [{ id: 'all', label: t('plugins.tabAll') } as (typeof d.options)[number], ...d.options]}
-					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg addon-seg" role="group" aria-label={d.label}>{#each opts as o (o.id)}<button type="button" class:on={now === o.id} class:ic={o.icon || o.flag || o.path || o.sq} title={o.label} aria-label={o.label} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{#if o.icon}<Icon name={o.icon} size={15} />{:else if o.flag}<svg class="sflag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.path}<svg class="spath" viewBox="0 0 24 24" aria-hidden="true">{@html o.path}</svg>{:else if o.sq}<span class="ssq {o.sq}" aria-hidden="true"></span>{/if}<span class="slabel">{o.label}</span></button>{/each}</span><span class="pick seg-pick"><select aria-label={d.label} value={now} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></span>
+					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg addon-seg" role="group" aria-label={d.label}>{#each opts as o (o.id)}<button type="button" class:on={now === o.id} class:ic={o.icon || o.flag || o.sq} title={o.label} aria-label={o.label} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{#if o.icon}<Icon name={o.icon} size={15} />{:else if o.flag}<svg class="sflag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.sq}<span class="ssq {o.sq}" aria-hidden="true"></span>{/if}<span class="slabel">{o.label}</span></button>{/each}</span><span class="pick seg-pick"><select aria-label={d.label} value={now} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></span>
 				{:else}
 				<span class="drop"><span class="dlabel" aria-hidden="true">{d.label}</span><Menu label={d.label} variant="button" align="start" width={200} text={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].find((o) => o.id === now)?.label} items={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].map((o) => ({ label: o.label, checked: now === o.id, onselect: () => (picked = { ...picked, [d.id]: o.id }) }))} /></span>
 				{/if}
@@ -257,7 +257,6 @@
 	.dlabel { color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
 	.seg :global(svg) { flex: none; }
 	.sflag { width: 18px; height: 12px; border-radius: 2px; }
-	.spath { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 	.ssq { width: 10px; height: 10px; border-radius: 2px; background: #b7b0a2; }
 	.ssq.up { background: #2fbf71; } .ssq.limited { background: #e0a91b; } .ssq.down { background: var(--red, #d22f25); }
 	/* Step 2: options that have a picture show only it; the name stays as title and aria-label. */

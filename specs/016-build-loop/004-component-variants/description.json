@@ -1,0 +1,17 @@
+{
+  "specFolder": "016-build-loop/004-component-variants",
+  "description": "Phase 4: component-variants",
+  "keywords": [
+    "phase",
+    "component-variants"
+  ],
+  "lastUpdated": "2026-12-31T07:10:15Z",
+  "specId": "004",
+  "folderSlug": "component-variants",
+  "parentChain": [
+    "016-build-loop"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

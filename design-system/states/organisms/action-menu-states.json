@@ -1,0 +1,553 @@
+{
+  "part": "ActionMenu",
+  "file": "states/organisms/action-menu-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "open",
+    "pressed",
+    "focused"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "label": "Actions",
+            "caption": "Actions",
+            "items": [
+              {
+                "label": "Edit",
+                "icon": "pencil"
+              },
+              {
+                "kind": "separator"
+              },
+              {
+                "label": "Remove",
+                "icon": "trash",
+                "destructive": true
+              }
+            ],
+            "width": 180,
+            "align": "start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 516,
+                "y": 68,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 150,
+                "align": "end",
+                "open": true
+              },
+              "rect": {
+                "x": 868,
+                "y": 68,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 1220,
+                "y": 68,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 1572,
+                "y": 68,
+                "w": 332,
+                "h": 332
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "label": "Actions",
+            "caption": "Actions",
+            "items": [
+              {
+                "label": "Edit",
+                "icon": "pencil"
+              },
+              {
+                "kind": "separator"
+              },
+              {
+                "label": "Remove",
+                "icon": "trash",
+                "destructive": true
+              }
+            ],
+            "width": 180,
+            "align": "start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 484,
+                "w": 204,
+                "h": 204
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 388,
+                "y": 484,
+                "w": 204,
+                "h": 204
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "label": "Actions",
+            "caption": "Actions",
+            "items": [
+              {
+                "label": "Edit",
+                "icon": "pencil"
+              },
+              {
+                "kind": "separator"
+              },
+              {
+                "label": "Remove",
+                "icon": "trash",
+                "destructive": true
+              }
+            ],
+            "width": 180,
+            "align": "start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 772,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 516,
+                "y": 772,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 150,
+                "align": "end",
+                "open": true
+              },
+              "rect": {
+                "x": 868,
+                "y": 772,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "pressed",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 1220,
+                "y": 772,
+                "w": 332,
+                "h": 332
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 1572,
+                "y": 772,
+                "w": 332,
+                "h": 332
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, round",
+          "kind": "states",
+          "props": {
+            "label": "Actions",
+            "caption": "Actions",
+            "items": [
+              {
+                "label": "Edit",
+                "icon": "pencil"
+              },
+              {
+                "kind": "separator"
+              },
+              {
+                "label": "Remove",
+                "icon": "trash",
+                "destructive": true
+              }
+            ],
+            "width": 180,
+            "align": "start"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1188,
+                "w": 204,
+                "h": 204
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Actions",
+                "caption": "Actions",
+                "items": [
+                  {
+                    "label": "Edit",
+                    "icon": "pencil"
+                  },
+                  {
+                    "kind": "separator"
+                  },
+                  {
+                    "label": "Remove",
+                    "icon": "trash",
+                    "destructive": true
+                  }
+                ],
+                "width": 180,
+                "align": "start"
+              },
+              "rect": {
+                "x": 388,
+                "y": 1188,
+                "w": 204,
+                "h": 204
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

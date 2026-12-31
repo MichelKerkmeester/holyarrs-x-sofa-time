@@ -1,0 +1,42 @@
+{
+	"id": "watch-filter",
+	"variants": [
+		{
+			"k": "A",
+			"name": "Named filter chips",
+			"idea": "Every active filter stands on the line as a named chip with an x, and a Clear chip undoes them all, so the line itself says whether the list is narrowed and by what. Best when people filter often and forget what they picked.",
+			"from": "Plex phone and IMDb phone, a picked filter becomes a named chip with a remove cross; YouTube Music phone, a picked chip carries a clear cross",
+			"parts": ["Chip", "Popover", "Sheet", "Menu", "SegmentedControl", "IconButton"]
+		},
+		{
+			"k": "B",
+			"name": "One quiet menu",
+			"idea": "One button, labeled with the current sort word, opens one flat panel that holds the view, the sort, the server states, every genre, every list and the owner's days. Best when the toolbar must stay quiet and one extra press is acceptable.",
+			"from": "Apple Music phone and Spotify desktop, one menu holds the view and the sort fields; Disney+ desktop, a long genre menu drops from one pill",
+			"parts": ["Popover", "Sheet", "Icon", "Button", "Field"]
+		},
+		{
+			"k": "C",
+			"name": "Open filter bar",
+			"idea": "No hidden panel: the server states stand as chips, the genre and list as picks that show their current value, and the sort, view and days share one open bar that wraps on every screen so no choice hides behind a scroll. Best when the choices are few and change often.",
+			"from": "Prime Video desktop, kind chips left and sort right read as one toolbar; Netflix desktop, a list and grid switch beside a sort menu on one quiet line",
+			"parts": ["FilterChips", "SettingPick", "Menu", "SegmentedControl", "Popover", "Sheet"]
+		},
+		{
+			"k": "D",
+			"name": "Sort in the open",
+			"idea": "The sort becomes direct controls in the open bar, two field chips with a direction toggle beside them, so the field and its direction read at a glance without opening anything. The filter button and the owner's days stay where the present form puts them. Best when people re-sort often.",
+			"from": "TIDAL desktop, the sort direction shows as an arrow beside the field; Plex phone, the sort sheet marks the current field with a direction icon",
+			"parts": ["FilterChips", "IconButton", "SegmentedControl", "Popover", "Sheet", "SplitDaysControl"]
+		},
+		{
+			"k": "E",
+			"name": "Folded form",
+			"idea": "One button opens a panel that reads like a settings list: each row names a choice and shows its current value on the right, and rows fold open into their options, with Clear filters on top. Best when there are many choices and people want every current value in one look.",
+			"from": "Letterboxd phone, filter rows show the current value per row; Audible phone, folded groups with Reset on top",
+			"parts": ["Popover", "Sheet", "FilterChips", "SegmentedControl", "Button", "Field", "Icon"]
+		}
+	],
+	"pick": "A",
+	"why": "The named chips answer in one look whether the list is narrowed, by what, and one press undoes any part, which is the question the page exists to answer."
+}

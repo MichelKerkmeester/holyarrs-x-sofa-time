@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/015-profile-messages",
+  "description": "Phase 15: profile-messages",
+  "keywords": [
+    "phase",
+    "profile-messages"
+  ],
+  "lastUpdated": "2026-12-30T05:23:14.352Z",
+  "specId": "015",
+  "folderSlug": "profile-messages",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Part preview</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+			}
+			/* The page keeps a margin around the part, so no capture cuts it
+				and every view shows the part clear of its edges. */
+			body {
+				padding: 24px;
+			}
+			#part {
+				/* Normal flow, like a page: inline content stays on one line
+					instead of stacking the way a flex column would stack it. */
+				display: block;
+				width: fit-content;
+				min-width: 200px;
+				max-width: 100%;
+				/* The title page sets this on its own wrapper, and the shelves
+					under a title read it for their card width. The preview has no
+					wrapper, so it gives the variable the page's own value. */
+				--title-item: max(200px, calc((100vw - 96px) / 5.16));
+			}
+			body.frame-viewport {
+				padding: 0;
+			}
+			body.frame-viewport #part {
+				display: block;
+				width: 100vw;
+				height: 100vh;
+				min-width: 0;
+			}
+			/* A part that belongs on a picture draws on this made-up backdrop,
+				the same gradient family the art placeholder uses. */
+			.backdrop {
+				display: inline-grid;
+				place-items: center;
+				padding: 40px;
+				border-radius: 18px;
+				background: linear-gradient(145deg, hsl(210 28% 30%), hsl(235 30% 18%));
+			}
+			/* Variants sit side by side, each under its name. */
+			.variants {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px 28px;
+				align-items: flex-start;
+			}
+			.variant {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				align-items: flex-start;
+			}
+			.vname {
+				font: 12px/1.2 system-ui, sans-serif;
+				color: var(--text-muted);
+			}
+			.vbox {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 8px;
+				min-width: 0;
+			}
+			/* The line a part shows instead of a blank view when it draws
+				nothing by itself. */
+			.empty-note {
+				margin: 0;
+				padding: 12px 16px;
+				max-width: 420px;
+				border-radius: 10px;
+				background: var(--surface-2);
+				color: var(--text-muted);
+				font: 14px/1.4 system-ui, sans-serif;
+			}
+			/* The states table: rows of cells, each cell holding one mounted
+				part. The capture measures the boxes and shoots one cell at a
+				time, so cells keep wide padding for the margins a state needs,
+				such as a tooltip that opens outside the part. */
+			#states {
+				display: flex;
+				flex-direction: column;
+				gap: 48px;
+				padding: 48px;
+				width: fit-content;
+			}
+			.st-row {
+				display: flex;
+				gap: 48px;
+				align-items: flex-start;
+			}
+			.st-cell {
+				padding: 96px;
+			}
+			.st-box {
+				display: block;
+				width: fit-content;
+				min-width: 0;
+			}
+			/* A states cell that belongs on a picture draws the same gradient
+				with a smaller padding, so a row of cells stays narrow enough
+				to read where GitHub scales the picture down. Inline content
+				centers; a block root still fills the width it needs. The
+				backdrop's place-items would otherwise shrink-wrap a block
+				root through justify-items, and a track that grows to fill
+				its parent would collapse. */
+			.st-box.backdrop {
+				padding: 24px;
+				border-radius: 14px;
+				text-align: center;
+				justify-items: normal;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="part"></div>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "rating-prompt",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Star scale",
+      "idea": "The ten scores become ten stars that fill up to the picked one, with its word centered under them and the poster above the question, so the answer costs one glance. Best when one tap should say it all.",
+      "from": "IMDb rating a movie from the profile, Letterboxd rating a film in carousel mode",
+      "parts": ["sheet", "poster", "icon", "icon-button", "button", "skeleton"]
+    },
+    {
+      "k": "B",
+      "name": "One drag",
+      "idea": "One slider with ten stops answers the whole scale, and the picked score shows as a big number with its word, so a drag beats ten taps. Best on a phone held in one hand.",
+      "from": "Fable adding a book review",
+      "parts": ["sheet", "poster", "icon", "icon-button", "button", "skeleton"]
+    },
+    {
+      "k": "C",
+      "name": "Card in the page",
+      "idea": "The question joins the page as a closable card under the hero, with the ten scores in one joined bar, so the page behind stays readable and usable while it asks. Best when asking should block nothing.",
+      "from": "YouTube rating a video recommendation",
+      "parts": ["poster", "icon", "icon-button", "button", "skeleton", "ask"]
+    },
+    {
+      "k": "D",
+      "name": "Word scale",
+      "idea": "The ten scores become ten word rows in two columns with the number small beside each word, so the answer is picked by its word and not its digit. Best when the word is the part people remember.",
+      "from": "YouTube rating a video recommendation, Netflix removing a show from Continue Watching",
+      "parts": ["sheet", "poster", "icon", "icon-button", "button", "skeleton"]
+    },
+    {
+      "k": "E",
+      "name": "Art takeover",
+      "idea": "The poster becomes a banner with the finished line and the question written over the art, full screen on a phone and a wide window on desktop, so the moment feels like the title itself asking. Best when the title should carry the question.",
+      "from": "Letterboxd rating a film in carousel mode, Netflix watching a show",
+      "parts": ["sheet", "icon", "icon-button", "art-placeholder", "button", "skeleton"]
+    }
+  ],
+  "pick": "A",
+  "why": "It keeps the one sheet that serves both moments, makes the scale the single glanceable thing, and says the choice back in stars and its word."
+}

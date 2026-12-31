@@ -1,0 +1,42 @@
+{
+  "id": "add-movie-sheet",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Value rows",
+      "idea": "Every setting is one row with its name at the start and its current value at the end, and a press opens the app's own list of choices, so the sheet reads like a list of facts and each change is two taps. Best when the person wants to check what is set at a glance.",
+      "from": "YouTube, Downloading a video (phone): the quality choices as rows with the value at the end of each line",
+      "parts": ["Menu", "Button", "TagInput", "Icon", "Words"]
+    },
+    {
+      "k": "B",
+      "name": "Poster band",
+      "idea": "The sheet opens with a tinted band that holds the poster, the title and the line that says the film is in, so the art says what the sheet is about before the first action, and Undo stands apart in its own zone under the choices. Best when the person comes from the film's page and wants to see the film.",
+      "from": "Fable, Book options (phone): the cover and the name before the first action, then plain rows, and the one last action standing apart",
+      "parts": ["Poster", "IconButton", "Button", "TagInput", "Words"]
+    },
+    {
+      "k": "C",
+      "name": "Choice rows",
+      "idea": "No dropdowns anywhere: every choice is its own row with its consequence line under it, and the chosen row carries a check on a soft fill, so one tap changes a setting. Best when there are few choices and the person should see them all without opening anything.",
+      "from": "YouTube, Changing video quality (phone): each choice a name with a short line under it and the chosen one marked at the side",
+      "parts": ["Button", "TagInput", "Icon", "Words"]
+    },
+    {
+      "k": "D",
+      "name": "Pill choices",
+      "idea": "A choice whose names are short becomes a row of pills with the chosen one filled, and a choice whose names are long keeps the app's select, so the common sheet stays short and the short names take one tap. Best when the quality names are short.",
+      "from": "Hulu, Turning on subtitles (phone): unlike controls kept in one calm column with hairlines",
+      "parts": ["SegmentedControl", "Button", "TagInput", "Words"]
+    },
+    {
+      "k": "E",
+      "name": "Full page on phone",
+      "idea": "On the phone the sheet takes the whole screen as a page with its own top bar, a back chevron and a bottom bar that holds the actions, and on desktop it stays a centred dialog with a cross. Best when the full form is long and the person should scroll a page rather than a sheet.",
+      "from": "Prime Video, Downloading a TV series (phone): the choice explained first, then one wide action in a bar at the bottom",
+      "parts": ["IconButton", "Button", "TagInput", "Words"]
+    }
+  ],
+  "pick": "A",
+  "why": "It keeps the one-tap sheet short, shows every value at a glance without opening anything, saves each change the moment it is made, and the full form keeps all its facts with the three actions in one row on the phone."
+}

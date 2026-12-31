@@ -1,0 +1,17 @@
+{
+  "specFolder": "010-f05-import-history",
+  "description": "Import history",
+  "keywords": [
+    "import",
+    "history"
+  ],
+  "lastUpdated": "2026-12-29T17:12:10.697Z",
+  "specId": "008",
+  "folderSlug": "f05-import-history",
+  "parentChain": [
+    "fork"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

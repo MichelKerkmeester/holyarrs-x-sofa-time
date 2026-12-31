@@ -1,0 +1,696 @@
+{
+  "part": "AddChoices",
+  "file": "states/molecules/add-choices-states.png",
+  "columns": [
+    "rest",
+    "hover",
+    "focused",
+    "open"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 68,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 68,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 782,
+                "y": 68,
+                "w": 289,
+                "h": 162
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, rows, open",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 272,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library",
+                    "expanded": true
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 272,
+                "w": 289,
+                "h": 162
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 518,
+                "w": 289,
+                "h": 166
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 518,
+                "w": 289,
+                "h": 166
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, rows, open",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 726,
+                "w": 289,
+                "h": 166
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library",
+                    "expanded": true
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 726,
+                "w": 289,
+                "h": 166
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 976,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "hover",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 976,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 782,
+                "y": 976,
+                "w": 289,
+                "h": 162
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, rows, open",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1180,
+                "w": 289,
+                "h": 162
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library",
+                    "expanded": true
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 1180,
+                "w": 289,
+                "h": 162
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "states, rows",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1426,
+                "w": 289,
+                "h": 166
+              }
+            },
+            {
+              "column": "focused",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 1426,
+                "w": 289,
+                "h": 166
+              }
+            }
+          ]
+        },
+        {
+          "name": "states, rows, open",
+          "kind": "states",
+          "props": {
+            "label": "Add to",
+            "items": [
+              {
+                "id": "movies",
+                "icon": "film",
+                "title": "Movies",
+                "body": "Films in your library"
+              },
+              {
+                "id": "shows",
+                "icon": "tv",
+                "title": "Shows",
+                "body": "Episodes and their seasons"
+              }
+            ]
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library"
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 164,
+                "y": 1634,
+                "w": 289,
+                "h": 166
+              }
+            },
+            {
+              "column": "open",
+              "props": {
+                "label": "Add to",
+                "items": [
+                  {
+                    "id": "movies",
+                    "icon": "film",
+                    "title": "Movies",
+                    "body": "Films in your library",
+                    "expanded": true
+                  },
+                  {
+                    "id": "shows",
+                    "icon": "tv",
+                    "title": "Shows",
+                    "body": "Episodes and their seasons"
+                  }
+                ]
+              },
+              "rect": {
+                "x": 473,
+                "y": 1634,
+                "w": 289,
+                "h": 166
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

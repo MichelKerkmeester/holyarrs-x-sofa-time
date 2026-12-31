@@ -1,0 +1,18 @@
+{
+  "specFolder": "014-f09-activity-and-wrapped/007-year-and-past-cards",
+  "description": "Phase 7: year-and-past-cards",
+  "keywords": [
+    "phase",
+    "year-and-past-cards"
+  ],
+  "lastUpdated": "2026-12-29T20:23:35.194Z",
+  "specId": "007",
+  "folderSlug": "year-and-past-cards",
+  "parentChain": [
+    "fork",
+    "014-f09-activity-and-wrapped"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

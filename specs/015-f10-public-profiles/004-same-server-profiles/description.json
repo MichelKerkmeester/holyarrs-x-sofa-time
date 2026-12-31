@@ -1,0 +1,18 @@
+{
+  "specFolder": "015-f10-public-profiles/004-same-server-profiles",
+  "description": "Phase 4: same-server-profiles",
+  "keywords": [
+    "phase",
+    "same-server-profiles"
+  ],
+  "lastUpdated": "2026-12-29T18:31:06.125Z",
+  "specId": "004",
+  "folderSlug": "same-server-profiles",
+  "parentChain": [
+    "fork",
+    "015-f10-public-profiles"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -1,0 +1,1 @@
+../../../../../app/frontend/src/routes/settings/tmdb/+page.svelte

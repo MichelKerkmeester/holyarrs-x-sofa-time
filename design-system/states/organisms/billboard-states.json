@@ -1,0 +1,301 @@
+{
+  "part": "Billboard",
+  "file": "states/organisms/billboard-states.png",
+  "columns": [
+    "rest"
+  ],
+  "views": [
+    {
+      "mode": "light",
+      "phone": false,
+      "label": "Desktop, light",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Dune: Part Two",
+            "pictures": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "movie"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Dune: Part Two",
+                "pictures": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "movie"
+              },
+              "rect": {
+                "x": 164,
+                "y": 44,
+                "w": 372,
+                "h": 656
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Severance",
+            "pictures": [
+              "/design-system/preview/art/severance-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "show"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Severance",
+                "pictures": [
+                  "/design-system/preview/art/severance-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "show"
+              },
+              "rect": {
+                "x": 164,
+                "y": 718,
+                "w": 372,
+                "h": 656
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "phone": true,
+      "label": "Phone, light",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Dune: Part Two",
+            "pictures": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "movie"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Dune: Part Two",
+                "pictures": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "movie"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1434,
+                "w": 372,
+                "h": 500
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Severance",
+            "pictures": [
+              "/design-system/preview/art/severance-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "show"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Severance",
+                "pictures": [
+                  "/design-system/preview/art/severance-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "show"
+              },
+              "rect": {
+                "x": 164,
+                "y": 1952,
+                "w": 372,
+                "h": 500
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": false,
+      "label": "Desktop, dark",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Dune: Part Two",
+            "pictures": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "movie"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Dune: Part Two",
+                "pictures": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "movie"
+              },
+              "rect": {
+                "x": 164,
+                "y": 2512,
+                "w": 372,
+                "h": 656
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Severance",
+            "pictures": [
+              "/design-system/preview/art/severance-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "show"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Severance",
+                "pictures": [
+                  "/design-system/preview/art/severance-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "show"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3186,
+                "w": 372,
+                "h": 656
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "phone": true,
+      "label": "Phone, dark",
+      "rows": [
+        {
+          "name": "movie",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Dune: Part Two",
+            "pictures": [
+              "/design-system/preview/art/dune-part-two-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "movie"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Dune: Part Two",
+                "pictures": [
+                  "/design-system/preview/art/dune-part-two-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "movie"
+              },
+              "rect": {
+                "x": 164,
+                "y": 3902,
+                "w": 372,
+                "h": 500
+              }
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "kind": "variant",
+          "props": {
+            "label": "Featured",
+            "title": "Severance",
+            "pictures": [
+              "/design-system/preview/art/severance-backdrop.jpg"
+            ],
+            "position": "70% 30%",
+            "kind": "show"
+          },
+          "cells": [
+            {
+              "column": "rest",
+              "props": {
+                "label": "Featured",
+                "title": "Severance",
+                "pictures": [
+                  "/design-system/preview/art/severance-backdrop.jpg"
+                ],
+                "position": "70% 30%",
+                "kind": "show"
+              },
+              "rect": {
+                "x": 164,
+                "y": 4420,
+                "w": 372,
+                "h": 500
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

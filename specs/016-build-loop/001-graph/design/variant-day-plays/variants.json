@@ -1,0 +1,42 @@
+{
+  "id": "day-plays",
+  "variants": [
+    {
+      "k": "A",
+      "name": "Day ledger",
+      "idea": "The day reads as one plain ledger: hairline rows, the count words aligned in an end column across every row, and the play count under the date so it stays while the list scrolls. Best when a busy day should read like one calm list.",
+      "from": "YouTube Music history, many rows aligned under one heading, and Netflix viewing activity, a plain date and title table",
+      "parts": ["button", "icon", "icon-button", "load-error", "poster", "sheet", "skeleton"]
+    },
+    {
+      "k": "B",
+      "name": "Poster cards",
+      "idea": "Every title stands as a soft card with a larger poster, the name and calm fact lines beside it, and a show's episodes under a hairline rail, with the quiet notes in one block at the foot. Best when the posters should carry the day.",
+      "from": "Plex watch history, two lines of facts beside a picture, and Letterboxd diary, a poster with a name and a quiet fact line on a phone",
+      "parts": ["button", "icon", "icon-button", "load-error", "poster", "sheet", "skeleton"]
+    },
+    {
+      "k": "C",
+      "name": "Folded episodes",
+      "idea": "A show keeps one row: its first three episodes flow as a single wrapped line, Show all opens them into one line each, and the notes close as one calm paragraph. Best on a phone, where a busy day should still fit one glance.",
+      "from": "Prime Video deleting a watch history, a show row that folds its episodes into one line and opens them",
+      "parts": ["button", "icon", "icon-button", "load-error", "poster", "sheet", "skeleton"]
+    },
+    {
+      "k": "D",
+      "name": "Side notes",
+      "idea": "The play count opens the body as one soft band, and on desktop the quiet notes and the one link stand in their own end column beside the list and stay in view while it scrolls. Best when the notes should stay beside a long list.",
+      "from": "YouTube watch history on desktop, a list column with a fixed tools column at its side",
+      "parts": ["button", "icon", "icon-button", "load-error", "poster", "sheet", "skeleton"]
+    },
+    {
+      "k": "E",
+      "name": "Words first",
+      "idea": "Rows read words first, the way a plain activity table does: the name and its facts at the start, the small poster trailing at the row end, the notes closing the body and the one link alone in the foot bar. Best when a short list should feel finished without decoration.",
+      "from": "Netflix viewing activity, a plain date and title table with almost no chrome",
+      "parts": ["button", "icon", "icon-button", "load-error", "poster", "sheet", "skeleton"]
+    }
+  ],
+  "pick": "C",
+  "why": "It keeps a busy day on one phone screen, folds each show's episodes into one line until they are wanted, and closes the day with the quiet notes as one calm paragraph."
+}
