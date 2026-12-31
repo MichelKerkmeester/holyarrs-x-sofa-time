@@ -429,7 +429,7 @@ export default (run) => {
 	// screen, so a phone picture shows the top of the page instead.
 	const pageState = (v) => ({
 		...(v === 'F' ? { full: '[data-testid="watch-hero"]' } : {}),
-		path: `/watch?variant=${v}`,
+		path: `/watch?variant=${v}${v === 'F' ? '&marked' : ''}`,
 		answers: watchAnswers(),
 		steps: async (page, view) => {
 			if (view.phone || v === 'F') {
@@ -457,6 +457,9 @@ export default (run) => {
 		'page-D': pageState('D'),
 		'page-E': pageState('E'),
 		'page-F': pageState('F'),
+		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked' },
+		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]').waitFor(); } },
+		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
 		'ready-F': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } }))) }) }
 	};
 };

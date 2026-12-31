@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "016-build-loop/004-component-variants"
     last_updated_at: "2026-12-31T15:34:21Z"
     last_updated_by: "claude"
-    recent_action: "The owner approved the large card, the redrawn parts and their colours"
-    next_safe_action: "Improve the row of a show in the Up next list and show it to the owner"
+    recent_action: "The owner approved the show row and its state buttons"
+    next_safe_action: "Draw the poster cell from the shared parts and show it to the owner"
     blockers: []
     key_files: []
     session_dedup:

@@ -2,7 +2,7 @@
 	// Small coloured pill that names a title or request state.
 	import { statusLabel } from './title-status.ts';
 	export type StatusKind = 'in_library' | 'downloading' | 'missing' | 'requested' | 'approved' | 'turned_down' | 'failed' | 'coming_soon';
-	const tones: Record<StatusKind, 'ok' | 'wait' | 'fail' | 'info' | 'soon' | 'idle'> = {
+	export const tones: Record<StatusKind, 'ok' | 'wait' | 'fail' | 'info' | 'soon' | 'idle'> = {
 		in_library: 'ok',
 		downloading: 'info',
 		missing: 'wait',

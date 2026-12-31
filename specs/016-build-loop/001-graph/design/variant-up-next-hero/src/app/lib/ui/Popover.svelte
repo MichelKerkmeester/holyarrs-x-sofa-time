@@ -16,6 +16,8 @@
 		trigger,
 		variant = 'icon',
 		raised = false,
+		hue,
+		size = 'md',
 		align = 'start',
 		placement = 'below',
 		open = $bindable(false),
@@ -39,6 +41,10 @@
 		variant?: 'icon' | 'button' | 'row';
 		/** Gives the icon form the field and the size of a small round button, for a row where it stands beside one. */
 		raised?: boolean;
+		/** Colours the button form like a soft button of that meaning. */
+		hue?: 'get' | 'ok' | 'info' | 'wait' | 'soon' | 'fail';
+		/** The size of the button form. */
+		size?: 'sm' | 'md';
 		align?: 'start' | 'end';
 		placement?: 'below' | 'above';
 		open?: boolean;
@@ -161,10 +167,11 @@
 <div class="ui-pop" bind:this={root} onfocusout={leave}>
 	<button
 		bind:this={button}
-		class={stack ? 'ui-stack' : `trigger ${variant}${raised ? ' raised' : ''}`}
+		class={stack ? 'ui-stack' : `trigger ${variant}${raised ? ' raised' : ''}${hue ? ' soft' : ''} ${size}`}
+		data-hue={hue}
 		type="button"
 		{tabindex}
-		aria-label={variant === 'icon' || trigger ? label : undefined}
+		aria-label={variant === 'icon' || trigger || (text && text !== label) ? label : undefined}
 		title={variant === 'icon' && !trigger ? label : undefined}
 		aria-haspopup={haspopup}
 		aria-expanded={open}
@@ -208,6 +215,10 @@
 	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 .75rem 0 var(--ctl-pad, var(--ctl-md-pad)); border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, var(--ctl-md-type)); letter-spacing: -0.01em; }
 	.button > :global(svg:last-child) { color: var(--ctl-ink-soft); }
 	.button:hover, .button[aria-expanded='true'] { background: var(--ctl-fill-hover); }
+	.button.sm { position: relative; min-height: var(--ctl-h, var(--ctl-sm)); padding: 0 .625rem 0 var(--ctl-pad, var(--ctl-sm-pad)); font-size: var(--ctl-type, var(--ctl-sm-type)); }
+	.button.soft { justify-content: center; border-color: transparent; background: var(--tone-soft); box-shadow: none; color: var(--tone-text); }
+	.button.soft > :global(svg:last-child) { color: inherit; }
+	.button.soft:hover, .button.soft[aria-expanded='true'] { background: var(--tone-soft-hover); }
 	.row { width: 100%; min-height: 2.75rem; padding: .375rem .5rem; border-radius: var(--r-btn); text-align: start; }
 	.row:hover, .row[aria-expanded='true'] { background: var(--surface-3); }
 	/* Fixed so scroll containers cannot clip it. */
@@ -225,5 +236,6 @@
 	:global(html[data-tint]) .panel { background: color-mix(in srgb, var(--tint-bg, #1d1d22) 86%, #fff); color: #fff; }
 	.icon.raised { position: relative; width: var(--ctl-sm); height: var(--ctl-sm); background: var(--ctl-fill); border-color: var(--ctl-line); box-shadow: var(--ctl-drop); color: var(--ctl-ink); }
 	.icon.raised:hover, .icon.raised[aria-expanded='true'] { background: var(--ctl-fill-hover); }
-	@media (pointer: coarse) { .icon.raised { width: 2.25rem; height: 2.25rem; } .icon.raised::before { content: ''; position: absolute; inset: -.3125rem; } .icon:not(.raised) { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); } .button { min-height: 2.75rem; } }
+	@media (max-width: 767px) { .button.sm { min-height: 2.25rem; } }
+	@media (pointer: coarse) { .button.sm::after { content: ''; position: absolute; inset: -.3125rem 0; } .icon.raised { width: 2.25rem; height: 2.25rem; } .icon.raised::before { content: ''; position: absolute; inset: -.3125rem; } .icon:not(.raised) { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); } .button:not(.sm) { min-height: 2.75rem; } }
 </style>

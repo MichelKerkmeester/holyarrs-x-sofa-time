@@ -24,6 +24,7 @@ Paths of Untitled UI start in `components/`. Paths of HeroUI start in `packages/
 | `Popover`, `Menu` | `base/dropdown/dropdown.tsx` | `dropdown.css`, `menu-item.css` | Even inset, round panel and rows, rose row for taking away |
 | `SegmentedControl` | `base/button-group/button-group.tsx` | `tabs.css`, `button-group.css` | See-through track with a raised pill. `icons` shows icons alone, `look="bright"` marks the picked one with a solid circle |
 | `.ui-bar` | `base/button-group/button-group.tsx` | `button-group.css` | Sort and view on one line with a hairline between them |
+| `StateButton` | `base/buttons/button.tsx`, `base/badges/badges.tsx` | `button.css`, `chip.css` | The state of a title as a button, in the soft colour of its label |
 | `TitleTabs` | `application/tabs/tabs.tsx` | `tabs.css` | Count beside the word, pill tabs |
 | `StatusPill`, `StatusLabel` | `base/badges/badges.tsx` | `chip.css` | Dot with words, soft field in the same hue |
 | `ProgressBar` | `base/progress-indicators/progress-indicators.tsx` | `progress-bar.css` | Two heights, round ends |
@@ -73,6 +74,22 @@ Download is solid red (`variant="primary"`) in every place. Its icon shows in th
 
 Watch it now is soft green with a solid play icon (`variant="watch"`), in the look of the label On server.
 
+## The state of a title
+
+A list shows a state as a button, never as a label beside buttons. Use `StateButton` for that. It takes the colour from the same table as `StatusPill`.
+
+| What a press can do | Set | Looks like |
+|---------------------|-----|------------|
+| Choose, such as pause or cancel | `items` | Soft button with an arrow down |
+| Play the title | `watch` and `href` | Soft green with a solid play icon |
+| Open the title | `href` | Soft button with the word alone |
+
+- A menu entry that stops something has `destructive`. It is rose and stands last.
+- Give the buttons of one list the same width, so they stand in line.
+- Keep the word short: Stalled, not Download stalled. `aria` holds the full sentence.
+- Keep `StatusPill` for a place where a press does nothing.
+- `Menu` takes `hue` and `size` too, for another coloured button with a menu.
+
 ## Icons with a word
 
 `ControlGroup` with `labels` gives every icon button in it a second form: see-through, with one word under the icon. Its base is the action row of Disney+.
@@ -90,7 +107,7 @@ Every icon is from Phosphor, in the app and in the designs. [The icon list](../a
 
 A thing that is not set is an outline in the bold weight. A thing that is set has the fill weight, such as a favourite, a list or a watched title.
 
-The star of a rating and the button that plays a title are filled too.
+The star of a rating is filled too, and so is the play icon on every button, such as Plex and Trailer.
 
 Watched is a check in a circle, so it can fill. It stays white when it is set. Download is a cloud with an arrow.
 

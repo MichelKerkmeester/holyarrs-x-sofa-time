@@ -8,6 +8,7 @@ const IN_LIBRARY = [10, 10, 10, 8, 9, 3];
 export default () => ({
 	home: { path: '/' },
 	account: { path: '/account' },
+	'shows-list': { path: '/library?kind=show&layout=rows' },
 	'calendar-list': { path: '/calendar?view=list' },
 	title: {
 		path: '/library/12',

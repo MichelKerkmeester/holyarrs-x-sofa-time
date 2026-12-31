@@ -35,6 +35,7 @@
 	import HeroD from '#lib/variants/up-next-hero/D.svelte';
 	import HeroE from '#lib/variants/up-next-hero/E.svelte';
 	import HeroF from '#lib/variants/up-next-hero/F.svelte';
+	import RowF from '#lib/variants/up-next-row/F.svelte';
 	import {
 		DownloadingPanel,
 		PosterCell,
@@ -105,6 +106,10 @@
 	const HeroForm = $derived(heroForms[page.url.searchParams.get('variant') ?? ''] ?? UpNextHero);
 	// Form F fills the page to its edges, carries the page title and stands on the phone too.
 	const cinema = $derived(HeroForm === HeroF);
+	// The chosen list row leads. ?row=now shows the row of the released app.
+	// The pictures show the large card right after a press on Watched, so the set icon can be judged.
+	const marked = $derived(page.url.searchParams.has('marked'));
+	const RowForm = $derived(page.url.searchParams.get('row') === 'now' ? UpNextRow : RowF);
 	const sortWord = $derived(sort.startsWith('last') ? t('watch.sortLast') : t('watch.sortName'));
 	const sortItems = $derived<MenuItem[]>([
 		{ label: t('watch.sortLast'), checked: sort === 'last' || sort === 'last-asc', onselect: () => pickSort('last') },
@@ -376,7 +381,7 @@
 </PageHeader>
 	{#if answer && (wide || cinema) && hero}
 		<div class="hero-wrap">
-			<HeroForm show={hero} pending={pending.has(hero.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(hero.title_id)}>
+			<HeroForm show={hero} pending={marked || pending.has(hero.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(hero.title_id)}>
 				{#snippet actions(s)}
 					<UpNextHeroActions show={s} part="actions" downloadingSeasons={heroSeasons} releases={!cinema} lead={!cinema || nextKind(s.next.state) !== 'on_server'}>
 						{#snippet fallback()}
@@ -490,7 +495,7 @@
 					{:else}
 						<div class="list">
 							{#each rows as show (show.title_id)}
-								<UpNextRow {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+								<RowForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 							{/each}
 						</div>
 					{/if}
@@ -585,7 +590,7 @@
 	}
 	.off-note :global(.icon) { flex: none; }
 	/* With the space of a row this makes the same 16px above and below as beside it. */
-	.list { padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
+	.list { container-type: inline-size; padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.125rem 1rem; }
 	.group + .group { margin-top: var(--s-3); }
 	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: var(--s-5); }

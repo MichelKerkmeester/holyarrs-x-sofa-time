@@ -38,7 +38,7 @@ The letters are the forms. A to E are the first five, F is the new design made w
 | Sheet to mark as watched | `variant-mark-watched-sheet` | A, B, C, D, E | First draft, waits for its round |
 | Pick the day you watched it | `variant-date-sheet` | A, B, C, D, E | First draft, waits for its round |
 | Panel with your plays of one show | `variant-history-show-panel` | A, B, C, D, E | First draft, waits for its round |
-| Show in the Watch list | `variant-up-next-row` | A, B, C, D, E | Improved, waits for its round |
+| Show in the Watch list | `variant-up-next-row`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Large card of the show you watched last | `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Poster with its next episode | `variant-poster-cell` | A, B, C, D, E | First draft, waits for its round |
 | Sort, filter and view switch | `variant-watch-filter` | A, B, C, D, E | First draft, waits for its round |

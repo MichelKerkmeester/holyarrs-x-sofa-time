@@ -6,37 +6,109 @@
 			"name": "Cinema strip",
 			"idea": "A scene fills each row, with the poster in front and progress across the bottom. When there’s no scene, the poster fills the space.",
 			"from": "Hulu Continue Watching and the Watch page’s featured show",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "B",
 			"name": "Book jacket",
 			"idea": "The poster fills one edge of a short card. A grey line beside the aired count shows how close you are to catching up.",
 			"from": "HolyArrs poster shelf and Untitled UI progress bars",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "C",
 			"name": "Quick scan",
 			"idea": "Small posters and aligned columns let you compare shows. On a phone the count and bar tuck under the episode, leaving one line for actions.",
 			"from": "Untitled UI compact tables and the existing Watch list",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "D",
 			"name": "Watch dial",
 			"idea": "A ring around the next episode number shows how much you’ve watched. The tick sits with the other actions.",
 			"from": "Untitled UI progress circles and Apple Podcasts played controls",
-			"parts": ["Poster", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "E",
 			"name": "Episode ticket",
 			"idea": "The episode number and how many are left sit on a ticket stub. Read down that column to find a show you can finish tonight.",
 			"from": "Cinema tickets and the episode codes on the Watch page",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		}
 	],
 	"pick": "B",
-	"why": "The poster makes each show easy to find, even when there’s no scene available. The name gets room to wrap and the bar shows which series are nearly finished. Blue draws your eye to a running download."
+	"why": "The poster makes each show easy to find, even when there’s no scene available. The name gets room to wrap and the bar shows which series are nearly finished. Blue draws your eye to a running download.",
+	"three": {
+		"new": {
+			"k": "F",
+			"folder": "variant-up-next-hero",
+			"state": "page-row",
+			"name": "One line per show",
+			"idea": "The bar fills the middle, with the words of the large card above it. The name of the next episode is new. Every state is a button of the same size, in the colour of its label. On a phone the poster is larger, and the button, the check and the dots share the last line.",
+			"from": [
+				"Audible, Library on the phone: the bar and what is left stand together under the title",
+				"Netflix, All episodes: every bar starts and ends in line",
+				"Spotify, New episodes: a plain check marks an episode as played"
+			],
+			"why": "You read a row from left to right: which show, which episode, how far, what now. All bars stand in line, so you see at once which show is nearly done."
+		},
+		"best": {
+			"k": "B",
+			"phone": "alone",
+			"idea": "Loose cards with a poster along one edge. The posters are large, but a card takes more room and the buttons still have the old look."
+		},
+		"today": {
+			"mockup": "holyarrs-today",
+			"state": "shows-list",
+			"idea": "There is no list of shows to watch yet. The closest page is TV shows as rows. It shows what is on the server, not which episode is next or how far you are."
+		},
+		"states": {
+			"folder": "variant-up-next-hero",
+			"state": "part-row",
+			"name": "Every state of a row",
+			"idea": "Download starts a download. Searching, Downloading, Waiting and Stalled open a menu to cancel or go on. Watch plays the episode. Automatic is what someone sees without the right to download. The check turns into a filled check in a circle when you press it."
+		},
+		"menu": {
+			"folder": "variant-up-next-hero",
+			"state": "menu-row",
+			"name": "The menu of a running download",
+			"idea": "One press on Downloading shows what you can do. Cancelling takes a second press, so nobody stops a download by accident."
+		},
+		"parts": {
+			"folder": "variant-up-next-hero",
+			"state": "parts",
+			"name": "The shared parts",
+			"idea": "The buttons now include one for the state of a title: Downloading, Waiting, Stalled, Watch and Not out yet. New on the left, today on the right."
+		}
+	}
 }
