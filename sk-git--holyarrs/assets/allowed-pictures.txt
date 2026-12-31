@@ -8,3 +8,6 @@
 # Pictures of our own designs with sample data. The owner chose on 2026-12-31
 # that they stand in the public repository. Look at each new one first.
 ^specs/016-build-loop/001-graph/design/variant-up-next-hero/
+# Approved screens and components with sample data. The owner chose on 2027-01-01
+# that this folder is allowed. Look at each new picture first.
+^approved-designs/
