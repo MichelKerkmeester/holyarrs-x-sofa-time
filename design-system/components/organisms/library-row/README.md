@@ -84,9 +84,9 @@ The open body shows the children snippet under a hairline. The actions list also
 <!-- component-pages:tokens:start -->
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--count-font` | `600 11px / 1 var(--font-ui)` | `600 11px / 1 var(--font-ui)` |
-| `--count-h` | `18px` | `18px` |
-| `--count-pad` | `0 5px` | `0 5px` |
+| `--count-font` | `600 .6875rem / 1 var(--font-ui)` | `600 .6875rem / 1 var(--font-ui)` |
+| `--count-h` | `1.125rem` | `1.125rem` |
+| `--count-pad` | `0 .3125rem` | `0 .3125rem` |
 | `--count-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--dur-fast` | `150ms` | `150ms` |
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |

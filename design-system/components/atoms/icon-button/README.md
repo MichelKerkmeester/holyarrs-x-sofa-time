@@ -93,9 +93,9 @@ Tab reaches the part and Enter or Space activates it. The `label` is always read
 | `--accent-fill` | `#d42d24` | `#d42d24` |
 | `--accent-fill-hover` | `#c42a21` | `#c42a21` |
 | `--bg` | `#ffffff` | `#0b0b0c` |
-| `--count-font` | `600 11px / 1 var(--font-ui)` | `600 11px / 1 var(--font-ui)` |
-| `--count-h` | `18px` | `18px` |
-| `--count-pad` | `0 5px` | `0 5px` |
+| `--count-font` | `600 .6875rem / 1 var(--font-ui)` | `600 .6875rem / 1 var(--font-ui)` |
+| `--count-h` | `1.125rem` | `1.125rem` |
+| `--count-pad` | `0 .3125rem` | `0 .3125rem` |
 | `--count-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--disabled-opacity` | `.6` | `.55` |
 | `--dur-fast` | `150ms` | `150ms` |
@@ -108,7 +108,7 @@ Tab reaches the part and Enter or Space activates it. The `label` is always read
 | `--r-sm` | `calc(6px * var(--radius-scale))` | `calc(6px * var(--radius-scale))` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--text-on-red` | `#ffffff` | `#ffffff` |

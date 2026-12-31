@@ -64,8 +64,8 @@ The part has no keyboard handling of its own. The action is a shared button, so 
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-body` | `400 15px / 1.5 var(--font-ui)` | `400 15px / 1.5 var(--font-ui)` |
-| `--t-title3` | `600 19px / 1.25 var(--font-title, var(--font-display))` | `600 19px / 1.25 var(--font-title, var(--font-display))` |
+| `--t-body` | `400 .9375rem / 1.5 var(--font-ui)` | `400 .9375rem / 1.5 var(--font-ui)` |
+| `--t-title3` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` |
 | `--t-title3-track` | `-0.014em` | `-0.014em` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 <!-- component-pages:tokens:end -->

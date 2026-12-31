@@ -167,7 +167,7 @@
 </script>
 
 {#snippet tick(on: boolean, round = false)}
-	<span class="bx" class:round aria-hidden="true">{#if on}{#if round}<i></i>{:else}<Icon name="check" size={13} stroke={2.4} />{/if}{/if}</span>
+	<span class="bx" class:round aria-hidden="true">{#if on}{#if round}<i></i>{:else}<Icon name="check" size={13} />{/if}{/if}</span>
 {/snippet}
 
 <Sheet bind:open title={t('downloads.hpage.filter')} description={active ? t('downloads.hf.active', { count: active }) : undefined} size="lg" placement={phone ? 'bottom' : 'center'}>

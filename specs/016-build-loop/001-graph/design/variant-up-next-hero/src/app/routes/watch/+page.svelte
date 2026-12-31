@@ -432,26 +432,29 @@
 	{/if}
 
 	<div class="watch-body" class:with-side={side && hasSide}>
+		<!-- The heading has a row of its own, so the panels beside the list start level with the list. -->
+		{#if (!foldShows || wide) && rows.length > 0}
+			<div class="head">
+				<h2 class="up-next">
+					<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}<span class="n">{tn('watch.shows', rows.length)}</span></a>
+					{#if !wide}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
+				</h2>
+				<div class="ui-bar">
+					<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} variant="button" width={200} align="end" items={sortItems}>
+						{#snippet trigger()}
+							<span>{sortWord}</span>
+							<Icon name="chevronDown" size={14} />
+						{/snippet}
+					</Menu>
+					{#if wide}
+						<div><SegmentedControl label={t('watch.viewLabel')} options={viewOptions} icons look="bright" bind:value={view} onchange={pickView} /></div>
+					{/if}
+				</div>
+			</div>
+		{/if}
 		<div class="watch-main">
 			{#if !foldShows || wide}
 				{#if rows.length > 0}
-					<div class="head">
-						<h2 class="up-next">
-							<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}<span class="n">{tn('watch.shows', rows.length)}</span></a>
-							{#if !wide}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
-						</h2>
-						<div class="ui-bar">
-							<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} variant="button" width={200} align="end" items={sortItems}>
-								{#snippet trigger()}
-									<span>{sortWord}</span>
-									<Icon name="chevronDown" size={14} />
-								{/snippet}
-							</Menu>
-							{#if wide}
-								<div><SegmentedControl label={t('watch.viewLabel')} options={viewOptions} icons look="quiet" bind:value={view} onchange={pickView} /></div>
-							{/if}
-						</div>
-					</div>
 					{#if !answer.enabled}
 						<p class="off-note"><Icon name="info" size={16} /><span>{t('watch.watchHistoryOffText')}</span></p>
 					{/if}
@@ -527,7 +530,7 @@
 
 	{#if !wide}
 		{#if movieCount > 0}
-			<div class="section-head">
+			<div class="section-head next">
 				<h2 class="section-title">{t('watch.section.movies')}</h2>
 				<IconButton icon={foldMovies ? 'chevronDown' : 'chevronUp'} label={t('watch.section.fold', { name: t('watch.section.movies') })} variant="tinted" tooltip={false} aria-expanded={!foldMovies} onclick={() => (foldMovies = !foldMovies)} />
 			</div>
@@ -543,7 +546,7 @@
 {/if}
 
 <style>
-	.hero-wrap { margin-bottom: 20px; }
+	.hero-wrap { margin-bottom: 1.25rem; }
 	/* The scene runs under the page title to the edges of the page. */
 	.cinema { position: relative; margin: calc(var(--s-6) * -1) calc(var(--gutter) * -1) var(--s-6); }
 	.cinema .hero-wrap { margin: 0; }
@@ -552,50 +555,58 @@
 		.cinema { margin-block-start: calc(var(--s-4) * -1); }
 		.cinema :global(.ui-head) { inset-block-start: var(--s-4); }
 	}
-	.section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 10px; }
-	.section-title { font: var(--t-large-title); font-size: 30px; letter-spacing: var(--t-large-title-track); font-weight: 700; }
-	.watch-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-	.watch-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-	.watch-side { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+	.section-head { display: flex; align-items: center; justify-content: space-between; gap: .625rem; margin: 1.125rem 0 var(--s-5); }
+	/* A new section starts well clear of the one above it. */
+	.section-head.next { margin-block-start: var(--s-12); }
+	/* The space under a heading is always 1.25rem, counted from its words. Taller buttons beside it do not add to it. */
+	.section-head > :global(.ui-ibtn), .head > .ui-bar { margin-block: -.5rem; }
+
+	.section-title { font: var(--t-large-title); font-size: 1.875rem; letter-spacing: var(--t-large-title-track); font-weight: 700; }
+	.watch-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+	.watch-main { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+	.watch-side { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side.hidden { display: none; }
-	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
-	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
+	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .625rem 1rem; }
+	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
+	.section-title, .up-next { line-height: 1.2; }
 	.up-link { color: var(--text); text-decoration: none; }
 	.up-link:hover { text-decoration: underline; }
-	.n { margin-inline-start: 10px; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
+	.n { margin-inline-start: .625rem; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
 	.view-all { color: var(--text-muted); font: var(--t-subhead); font-weight: 400; }
 	.off-note {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		margin-bottom: 12px;
-		padding: 10px 14px;
+		gap: .5rem;
+		padding: .625rem .875rem;
 		border-radius: var(--r-btn);
 		background: var(--surface-2);
 		color: var(--text-muted);
 		font: var(--t-subhead);
 	}
 	.off-note :global(.icon) { flex: none; }
-	.list { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
-	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 18px 16px; }
-	.group { margin-top: 22px; }
-	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: 12px; }
-	.sk-row { display: flex; align-items: center; gap: 16px; padding: 12px 16px; }
+	/* With the space of a row this makes the same 16px above and below as beside it. */
+	.list { padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.125rem 1rem; }
+	.group + .group { margin-top: var(--s-3); }
+	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: var(--s-5); }
+	.sk-row { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; }
 	.sk-row + .sk-row { border-top: 1px solid var(--line); }
-	.sk-pic { flex: none; width: 48px; }
+	.sk-pic { flex: none; width: 3rem; }
 	.sk-main { flex: 1; min-width: 0; }
-	.sk-cell { display: flex; flex-direction: column; gap: 8px; }
-	.dropped-link { margin-top: 16px; }
+	.sk-cell { display: flex; flex-direction: column; gap: .5rem; }
+	.dropped-link { margin-top: 1rem; }
 	.dropped-link a { color: var(--text-muted); font: var(--t-subhead); }
 	.dropped-link a:hover { color: var(--text); text-decoration: underline; }
 	@media (min-width: 1024px) {
 		/* The side column exists only while a panel shows. Without it the list
 		   takes the full width. */
-		.watch-body.with-side { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-4); align-items: start; }
+		.watch-body.with-side { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--s-4); align-items: start; }
+		.with-side > :is(.head, .watch-main) { grid-column: 1; }
+		.with-side > .watch-side { grid-column: 2; }
 	}
 	.tab-clear { display: none; }
 	@media (max-width: 767px) {
-		.grid { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
-		.tab-clear { display: block; height: calc(var(--tabbar) + var(--tabbar-pad) + env(safe-area-inset-bottom, 0px) + 16px); }
+		.grid { grid-template-columns: repeat(3, 1fr); gap: .875rem .625rem; }
+		.tab-clear { display: block; height: calc(var(--tabbar) + var(--tabbar-pad) + env(safe-area-inset-bottom, 0px) + 1rem); }
 	}
 </style>

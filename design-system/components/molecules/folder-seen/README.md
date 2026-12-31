@@ -62,7 +62,7 @@ There is nothing to focus here, and no key does anything. The line carries the s
 | --- | --- | --- |
 | `--fail-text` | `#b3000f` | `var(--fail)` |
 | `--ok-text` | `#1a6e2e` | `#55b074` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

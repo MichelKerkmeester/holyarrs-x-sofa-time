@@ -72,10 +72,10 @@ Enter, a comma or a blur commits the typed words, so a half typed tag is never l
 | --- | --- | --- |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--radius-scale` | `1` | `1` |
-| `--shadow-lift` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
+| `--shadow-lift` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 
 Set in the part or at run time: `--tint-bg`

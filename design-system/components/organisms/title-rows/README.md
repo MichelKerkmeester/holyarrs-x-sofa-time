@@ -72,7 +72,7 @@ Each row loads its own data and cancels the old request when the title changes. 
 | `--r-pill` | `999px` | `999px` |
 | `--radius-scale` | `1` | `1` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
 
 Set in the part or at run time: `--title-item`
 <!-- component-pages:tokens:end -->

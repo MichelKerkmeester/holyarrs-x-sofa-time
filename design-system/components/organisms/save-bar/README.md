@@ -73,9 +73,9 @@ A navigation away from the page is cancelled and the Sheet asks first. Closing t
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--line-strong` | `rgb(0 0 0 / 16%)` | `rgb(255 255 255 / 18%)` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
-| `--shadow-lift` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
+| `--shadow-lift` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
 | `--surface-1` | `#ffffff` | `#161618` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
 | `--wait` | `#b25000` | `#ffb340` |
 
 Set in the part or at run time: `--tabbar`

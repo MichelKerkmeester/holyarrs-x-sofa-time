@@ -90,15 +90,15 @@ Deferred rows mount once they are within 1.5 screens of the view or the browser 
 | `--accent-text` | `#cf2c23` | `var(--accent)` |
 | `--dur-fast` | `150ms` | `150ms` |
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
-| `--gutter` | `clamp(16px, 3vw, 40px)` | `clamp(16px, 3vw, 40px)` |
+| `--gutter` | `clamp(1rem, 3vw, 2.5rem)` | `clamp(1rem, 3vw, 2.5rem)` |
 | `--r-card` | `calc(12px * var(--radius-scale))` | `calc(12px * var(--radius-scale))` |
 | `--r-sm` | `calc(6px * var(--radius-scale))` | `calc(6px * var(--radius-scale))` |
-| `--shadow-lift` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
-| `--shelf-gap` | `16px` | `16px` |
+| `--shadow-lift` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
+| `--shelf-gap` | `1rem` | `1rem` |
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-title2` | `700 22px / 1.2 var(--font-title, var(--font-display))` | `700 22px / 1.2 var(--font-title, var(--font-display))` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-title2` | `700 1.375rem / 1.2 var(--font-title, var(--font-display))` | `700 1.375rem / 1.2 var(--font-title, var(--font-display))` |
 | `--t-title2-track` | `-0.018em` | `-0.018em` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |

@@ -75,8 +75,8 @@ While any loader is busy, the main element keeps aria-busy. When data arrives, t
 | `--dur-fast` | `150ms` | `150ms` |
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--text-on-red` | `#ffffff` | `#ffffff` |
 

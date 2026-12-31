@@ -13,7 +13,7 @@
 	{#if look === 'bar'}
 		<span class="wbar" aria-hidden="true"><i style:width="{share}%"></i></span>
 	{:else if mark.state === 'watched'}
-		<span class="wm done" aria-hidden="true"><Icon name="check" size={15} stroke={3} /></span>
+		<span class="wm done" aria-hidden="true"><Icon name="check" size={15} /></span>
 	{:else}
 		<span class="wm part" aria-hidden="true">
 			<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.75" /><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" transform="rotate(-90 12 12)" pathLength="100" stroke-dasharray="{share} 100" /></svg>

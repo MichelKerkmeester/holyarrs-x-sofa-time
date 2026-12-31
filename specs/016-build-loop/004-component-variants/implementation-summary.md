@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "016-build-loop/004-component-variants"
     last_updated_at: "2026-12-31T15:34:21Z"
     last_updated_by: "claude"
-    recent_action: "Phosphor icons, tighter Watch card and whole page pictures are ready"
-    next_safe_action: "Get the answer of the owner on the Watch page and the row with sort and view"
+    recent_action: "The owner approved the large card, the redrawn parts and their colours"
+    next_safe_action: "Improve the row of a show in the Up next list and show it to the owner"
     blockers: []
     key_files: []
     session_dedup:
@@ -46,9 +46,11 @@ _memory:
 ## What Was Built
 All 58 components have source, 57 of them with all five forms. A stronger designer improved 13 of them before the owner stopped the batch. Since then the owner goes through them one at a time.
 
-The first one is the large card of the Watch page. Its shared parts are redrawn from Untitled UI and HeroUI, with a wider palette. The card has one leading button and see-through icons with a word. The row with sort and view has three forms to choose from.
+The first one is the large card of the Watch page. Its shared parts are redrawn from Untitled UI and HeroUI, with a wider palette. The card has one leading button and see-through icons with a word. The owner chose a picture that runs to the edges of the page, and a bright circle for the picked view.
 
-Every icon of the app comes from Phosphor now. This is the first own change under `app/`.
+Every icon of the app comes from Phosphor now, all in the bold weight. This is the first own change under `app/`.
+
+Every size is in rem, except line widths and corners. The build does it for the files of HolyArrs. Twenty pages were compared before and after at the normal text size, and no pixel changed.
 
 ### Files Changed
 
@@ -56,7 +58,9 @@ Every icon of the app comes from Phosphor now. This is the first own change unde
 |------|--------|---------|
 | `specs/016-build-loop/001-graph/design/preview/shoot.mjs` | Modified | A picture of one part or a whole page, and several states in one run |
 | `specs/016-build-loop/001-graph/design/variant-*/` | Created | The source of each component |
-| `app/frontend/src/lib/ui/Icon.svelte` | Modified | 104 names with Phosphor shapes |
+| `app/frontend/src/lib/ui/Icon.svelte` | Modified | 104 names with the bold Phosphor shapes |
+| `app/frontend/px-to-rem.ts` | Created | The build gives every size in rem |
+| `design-system/scripts/px-to-rem.mjs` | Created | Rewrites and checks our own files |
 | `design-system/assets/icons.md` | Modified | The Phosphor name of each icon |
 | `design-system/guides/library-parts.md` | Created | Where each redrawn part comes from |
 <!-- /ANCHOR:what-built -->
@@ -97,8 +101,8 @@ Ten lanes drew side by side, each in its own copy. The source of all of them sta
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-1. **No form is chosen yet.** Only the owner chooses.
-2. **The redrawn parts are a design.** They are not in the app until the owner says yes. The icons are.
+1. **One component has a chosen form.** It is the large card of the Watch page. The other 57 wait for their round.
+2. **The redrawn parts are a design.** The owner approved them on 2026-12-31. They move into the app when the Watch page is built. The icons are in the app.
 3. **The pictures of the design system still show the old icons.** They are taken again with the next picture run.
 <!-- /ANCHOR:limitations -->
 

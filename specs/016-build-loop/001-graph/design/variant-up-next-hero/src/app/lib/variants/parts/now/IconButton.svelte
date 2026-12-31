@@ -34,37 +34,37 @@
 
 <style>
 	.ui-ibtn { position: relative; display: inline-grid; place-items: center; flex: none; border-radius: 50%; border: 0; color: var(--text-muted); background: transparent; cursor: pointer; }
-	.sm { width: 32px; height: 32px; }
-	.md { width: 36px; height: 36px; }
-	.lg { width: 44px; height: 44px; }
+	.sm { width: 2rem; height: 2rem; }
+	.md { width: 2.25rem; height: 2.25rem; }
+	.lg { width: 2.75rem; height: 2.75rem; }
 	.plain:hover { background: var(--surface-3); color: var(--text); }
 	.tinted { background: var(--surface-2); color: var(--text); }
 	.tinted:hover { background: var(--surface-3); }
 	.filled { background: var(--accent-fill); color: var(--text-on-red); }
 	.filled:hover { background: var(--accent-fill-hover); }
 	/* Blur keeps the button readable over artwork. */
-	.glass { background: var(--on-art-fill); color: var(--on-art); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 0 0 1px var(--on-art-ring); }
+	.glass { background: var(--on-art-fill); color: var(--on-art); -webkit-backdrop-filter: blur(1rem) saturate(160%); backdrop-filter: blur(1rem) saturate(160%); box-shadow: inset 0 0 0 1px var(--on-art-ring); }
 	.glass:hover { background: var(--on-art-fill-hover); }
 	.ui-ibtn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.ui-ibtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.ui-ibtn[aria-pressed='true'], .ui-ibtn[aria-expanded='true'] { background: var(--surface-3); color: var(--text); }
-	.count { position: absolute; top: -3px; right: -4px; display: grid; place-items: center; background: var(--accent-fill); color: var(--text-on-red); box-shadow: 0 0 0 2px var(--bg); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
+	.count { position: absolute; top: -.1875rem; right: -.25rem; display: grid; place-items: center; background: var(--accent-fill); color: var(--text-on-red); box-shadow: 0 0 0 2px var(--bg); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	/* Tooltip is drawn in CSS so it needs no extra element. */
 	[data-tip]::after {
-		content: attr(data-tip); position: absolute; z-index: 60; left: 50%; top: calc(100% + 6px);
-		translate: -50% -2px; padding: 4px 8px; border-radius: var(--r-sm); white-space: nowrap; pointer-events: none;
+		content: attr(data-tip); position: absolute; z-index: 60; left: 50%; top: calc(100% + .375rem);
+		translate: -50% -.125rem; padding: .25rem .5rem; border-radius: var(--r-sm); white-space: nowrap; pointer-events: none;
 		background: var(--text); color: var(--bg); font: var(--t-footnote); opacity: 0;
 		transition: opacity var(--dur-fast) var(--ease-out) 0ms, translate var(--dur-fast) var(--ease-out) 0ms;
 	}
-	.tip-above[data-tip]::after { top: auto; bottom: calc(100% + 6px); }
-	.tip-below-end[data-tip]::after { left: auto; right: 0; translate: 0 -2px; }
+	.tip-above[data-tip]::after { top: auto; bottom: calc(100% + .375rem); }
+	.tip-below-end[data-tip]::after { left: auto; right: 0; translate: 0 -.125rem; }
 	:global([dir='rtl']) .tip-below-end[data-tip]::after { right: auto; left: 0; }
 	.tip-below-end[data-tip]:hover::after, .tip-below-end[data-tip]:focus-visible::after { translate: 0 0; }
-	.tip-right[data-tip]::after { left: calc(100% + 8px); top: 50%; translate: -2px -50%; }
+	.tip-right[data-tip]::after { left: calc(100% + .5rem); top: 50%; translate: -.125rem -50%; }
 	[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 500ms; }
 	.tip-right[data-tip]:hover::after, .tip-right[data-tip]:focus-visible::after { translate: 0 -50%; }
 	/* Touch screens have no hover, so skip tooltips. */
 	@media (hover: none) { [data-tip]::after { display: none; } }
 	/* Minimum touch target size. */
-	@media (pointer: coarse) { .sm, .md { width: 44px; height: 44px; } }
+	@media (pointer: coarse) { .sm, .md { width: 2.75rem; height: 2.75rem; } }
 </style>

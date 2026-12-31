@@ -189,26 +189,26 @@
 
 <style>
 	.ui-pop { position: relative; display: inline-flex; }
-	.trigger { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+	.trigger { display: inline-flex; align-items: center; gap: .375rem; color: var(--text); }
 	.trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.icon { width: 36px; height: 36px; justify-content: center; border-radius: 50%; color: var(--text-muted); }
+	.icon { width: 2.25rem; height: 2.25rem; justify-content: center; border-radius: 50%; color: var(--text-muted); }
 	.icon:hover, .icon[aria-expanded='true'] { background: var(--surface-3); color: var(--text); }
-	.button { flex: none; white-space: nowrap; min-height: 36px; padding: 0 12px 0 14px; border-radius: var(--r-btn); background: var(--surface-2); font: var(--t-headline); font-size: 15px; }
+	.button { flex: none; white-space: nowrap; min-height: 2.25rem; padding: 0 .75rem 0 .875rem; border-radius: var(--r-btn); background: var(--surface-2); font: var(--t-headline); font-size: .9375rem; }
 	.button:hover { background: var(--surface-3); }
-	.row { width: 100%; min-height: 44px; padding: 6px 8px; border-radius: var(--r-btn); text-align: start; }
+	.row { width: 100%; min-height: 2.75rem; padding: .375rem .5rem; border-radius: var(--r-btn); text-align: start; }
 	.row:hover, .row[aria-expanded='true'] { background: var(--surface-3); }
 	/* Fixed so scroll containers cannot clip it. */
 	.panel {
-		position: fixed; z-index: 70; max-width: calc(100vw - 24px); max-height: min(70dvh, 480px); overflow: auto; overscroll-behavior: contain;
+		position: fixed; z-index: 70; max-width: calc(100vw - 1.5rem); max-height: min(70dvh, 30rem); overflow: auto; overscroll-behavior: contain;
 		--menu-r: calc(10px * var(--radius-scale, 1));
-		padding: 4px; border-radius: var(--menu-r); color: var(--text); border: 1px solid var(--line);
+		padding: .25rem; border-radius: var(--menu-r); color: var(--text); border: 1px solid var(--line);
 		/* Solid even when a theme's surfaces are see-through: the surface sits on the page colour. */
 		background: linear-gradient(var(--surface-1), var(--surface-1)), var(--bg, Canvas);
-		box-shadow: 0 8px 24px -8px rgb(0 0 0 / .35), 0 2px 6px -2px rgb(0 0 0 / .2);
+		box-shadow: 0 .5rem 1.5rem -.5rem rgb(0 0 0 / .35), 0 .125rem .375rem -.125rem rgb(0 0 0 / .2);
 	}
 	.panel:focus { outline: none; }
 	/* The popover attribute is added at run time, so the selector is global. */
 	.panel:global([popover]) { margin: 0; inset: auto; }
 	:global(html[data-tint]) .panel { background: color-mix(in srgb, var(--tint-bg, #1d1d22) 86%, #fff); color: #fff; }
-	@media (pointer: coarse) { .icon { width: 44px; height: 44px; } .button { min-height: 44px; } }
+	@media (pointer: coarse) { .icon { width: 2.75rem; height: 2.75rem; } .button { min-height: 2.75rem; } }
 </style>

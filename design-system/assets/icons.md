@@ -1,6 +1,6 @@
 # Icons
 
-Every icon in the app comes from one set in `app/frontend/src/lib/ui/Icon.svelte`. The shapes are [Phosphor Icons](https://phosphoricons.com) 2.1.1 in the regular weight. This page lists all 104 names.
+Every icon in the app comes from one set in `app/frontend/src/lib/ui/Icon.svelte`. The shapes are [Phosphor Icons](https://phosphoricons.com) 2.1.1 in the bold weight. This page lists all 104 names.
 
 Two shapes are HolyArrs' own, because Phosphor has no equal: `bellOn` and `folderMove`. They join a Phosphor shape with a tick or an arrow, so they match the rest.
 
@@ -71,7 +71,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `chevronUp` | `caret-up` | no |  |
 | `chevronUpDown` | `caret-up-down` | no | Two chevrons. Does not flip. |
 | `more` | `dots-three` | no |  |
-| `play` | `play` | no | Has a solid form. |
+| `play` | `play` | no |  |
 | `pause` | `pause` | no |  |
 | `inbox` | `tray` | no |  |
 | `requests` | `list-checks` | no |  |
@@ -83,8 +83,8 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `list` | `list-bullets` | no |  |
 | `compact` | `rows` | no |  |
 | `large` | `columns` | no |  |
-| `star` | `star` | no | Has a solid form. |
-| `heart` | `heart` | no | Has a solid form. |
+| `star` | `star` | no | Can be on or solid. |
+| `heart` | `heart` | no | Can be on or solid. |
 | `coffee` | `coffee` | no |  |
 | `coin` | `currency-btc` | no |  |
 | `mail` | `envelope-simple` | no |  |
@@ -102,7 +102,7 @@ These drawings stay outside the set: the HolyArrs mark, logos of other apps, fla
 | `soundOff` | `speaker-x` | no | Pair with `sound`. |
 | `replay` | `arrow-counter-clockwise` | no |  |
 | `expand` | `arrows-out-simple` | no |  |
-| `bookmark` | `bookmark-simple` | no | Has a solid form. |
+| `bookmark` | `bookmark-simple` | no | Can be on or solid. |
 | `watch` | `monitor-play` | no |  |
 | `trophy` | `trophy` | no |  |
 | `file` | `file` | no |  |
@@ -121,20 +121,25 @@ The check `node design-system/scripts/check-icons.mjs` reads the names from the 
 
 Four names flip in right-to-left text. They are `chevronLeft`, `chevronRight`, `arrow` and `back`. The `flip` class mirrors them with `scaleX(-1)` under `[dir='rtl']`. No other name flips.
 
-`filled` picks the solid form of a name that has one. Use it for a thing that is switched on, such as a favourite. Other names keep their outline.
+Every icon is an outline, so icons in one row look equally heavy.
+
+- `on` keeps the outline and tints the inside. Use it for a thing that is switched on, such as a favourite.
+- `solid` fills the whole shape and is only for the star of a rating.
+
+Both work for `heart`, `star` and `bookmark`.
 
 A `label` prop gives the svg the role `img` and reads the label aloud. Without a `label` the svg stays hidden from screen readers, so an icon beside a word needs no label.
 
 The part page for [Icon](../components/atoms/icon/README.md) lists the props. The check script lives in [scripts](../scripts/README.md).
 
-## Sizes and stroke
+## Sizes and weight
 
-- The `size` prop sets the width and height in pixels. The default is 20.
-- The `stroke` prop sets the weight of the line on a 24 grid. The default is 1.5, the regular weight of Phosphor. A higher number makes the lines heavier.
+- The `size` prop sets the width and height. The default is 20, and 16 is 1rem.
+- There is one weight and no prop for it. The bold weight stays readable from 12 pixels and matches the semibold words beside it.
 
 ## Add an icon
 
-1. Look for the shape on the Phosphor site. Use the regular weight.
+1. Look for the shape on the Phosphor site. Use the bold weight.
 2. Copy the `d` of its path from version 2.1.1 into `paths` in `Icon.svelte`.
 3. Add its row to the table above in the same commit.
 4. Draw an own shape only when Phosphor has no equal. Build it from Phosphor shapes on the 256 grid.

@@ -92,13 +92,13 @@
 </Sheet>
 
 <style>
-	.panel { display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+	.panel { display: flex; flex-direction: column; gap: .5rem; padding: .25rem; }
 	/* FilterChips right-aligns its pills for toolbars. In this panel the choices
 	   start at the left under their label, as the genre pick does. */
 	.panel :global(.chips) { justify-content: flex-start; }
 	.lbl { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-	.split { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
-	.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-fill); }
+	.split { margin-top: .375rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+	.dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--accent-fill); }
 	.wide-only { display: none; }
 	@media (min-width: 768px) {
 		.wide-only { display: inline-flex; }

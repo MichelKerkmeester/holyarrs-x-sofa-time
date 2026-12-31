@@ -76,9 +76,9 @@ Nothing here takes focus, and no key does anything. The dot is hidden, and the w
 | `--info` | `#0071e3` | `#409cff` |
 | `--ok` | `#248a3d` | `#2d8449` |
 | `--ok-text` | `#1a6e2e` | `#55b074` |
-| `--pill-font` | `600 12px / 1 var(--font-ui)` | `600 12px / 1 var(--font-ui)` |
-| `--pill-h` | `24px` | `24px` |
-| `--pill-pad` | `0 10px` | `0 10px` |
+| `--pill-font` | `600 .75rem / 1 var(--font-ui)` | `600 .75rem / 1 var(--font-ui)` |
+| `--pill-h` | `1.5rem` | `1.5rem` |
+| `--pill-pad` | `0 .625rem` | `0 .625rem` |
 | `--pill-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |

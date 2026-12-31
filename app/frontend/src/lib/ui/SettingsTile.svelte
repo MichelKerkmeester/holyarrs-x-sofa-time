@@ -8,7 +8,7 @@
 	const px = $derived(size === 'xs' ? 12 : size === 'sm' ? 14 : size === 'lg' ? 19 : 16);
 </script>
 
-<span class="tile {tint} {size}" aria-hidden="true"><Icon name={icon} size={px} stroke={2.1} /></span>
+<span class="tile {tint} {size}" aria-hidden="true"><Icon name={icon} size={px} /></span>
 
 <style>
 	.tile {

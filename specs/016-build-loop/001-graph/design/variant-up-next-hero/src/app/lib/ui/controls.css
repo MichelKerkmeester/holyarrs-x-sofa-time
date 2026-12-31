@@ -3,11 +3,9 @@
    which swaps these values for glass, and a sheet or a menu opened from such a row
    gets the values of the page back. */
 :root {
-	--ctl-xl: 48px; --ctl-lg: var(--tap); --ctl-md: 36px; --ctl-sm: 32px;
+	--ctl-xl: 3rem; --ctl-lg: var(--tap); --ctl-md: 2.25rem; --ctl-sm: 2rem;
 	/* A soft light along the top of a filled button and a short shade under it. */
-	--ctl-edge: inset 0 1px 1px rgb(255 255 255 / 14%), 0 1px 2px rgb(0 0 0 / 18%);
-	/* The icon stands back a little, so the words lead. */
-	--ctl-icon-soft: .82;
+	--ctl-edge: inset 0 1px 1px rgb(255 255 255 / 14%), 0 1px .125rem rgb(0 0 0 / 18%);
 }
 :root, [data-theme], dialog, [data-on='page'] {
 	--ctl-h: initial; --ctl-pad: initial; --ctl-type: initial;
@@ -16,7 +14,7 @@
 	--ctl-fill: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 9%, transparent));
 	--ctl-fill-hover: light-dark(var(--surface-2), color-mix(in srgb, var(--text) 15%, transparent));
 	--ctl-line: light-dark(color-mix(in srgb, var(--text) 13%, transparent), color-mix(in srgb, var(--text) 5%, transparent));
-	--ctl-drop: 0 1px 2px light-dark(rgb(0 0 0 / 6%), transparent);
+	--ctl-drop: 0 1px .125rem light-dark(rgb(0 0 0 / 6%), transparent);
 	/* A sunk field: see-through, so it makes the same step on the page and on a card. */
 	--ctl-track: light-dark(color-mix(in srgb, var(--text) 6%, transparent), color-mix(in srgb, var(--text) 8%, transparent));
 	--ctl-thumb: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 18%, transparent));
@@ -32,7 +30,7 @@
 	--ctl-ink: var(--on-art); --ctl-ink-soft: var(--on-art-soft);
 	--ctl-bright: var(--on-art); --ctl-bright-hover: var(--on-art-fill-strong); --ctl-bright-ink: var(--on-art-ink);
 	--ctl-done: var(--ok-on-art);
-	--ctl-blur: blur(20px) saturate(160%);
+	--ctl-blur: blur(1.25rem) saturate(160%);
 }
 /* One hue, four values. A soft button and a status pill read only these. */
 [data-hue] { --tone: var(--text-faint); --tone-soft: var(--ctl-track); --tone-soft-hover: var(--ctl-fill-hover); --tone-text: var(--text); }
@@ -45,12 +43,12 @@
 /* An icon with its word under it, see-through until the mouse, a finger or the keyboard is on it.
    Every icon control takes this form inside a group with labels. */
 .ui-stack {
-	position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex: none;
-	min-width: 64px; min-height: 52px; padding: 6px 6px 5px; border: 0; border-radius: var(--r-card); background: none;
-	color: var(--ctl-ink); font: 600 12px/1.25 var(--font-ui); text-align: center; text-decoration: none; cursor: pointer;
+	position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: .25rem; flex: none;
+	min-width: 4rem; min-height: 3.25rem; padding: .375rem .375rem .3125rem; border: 0; border-radius: var(--r-card); background: none;
+	color: var(--ctl-ink); font: 600 .75rem/1.25 var(--font-ui); text-align: center; text-decoration: none; cursor: pointer;
 	transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.ui-stack > svg { width: 24px; height: 24px; }
+.ui-stack > svg { width: 1.375rem; height: 1.375rem; }
 .ui-stack > .word { max-width: 100%; color: var(--ctl-ink-soft); overflow-wrap: break-word; transition: color var(--dur-fast) var(--ease-out); }
 @media (hover: hover) { .ui-stack:hover { background: var(--ctl-track); } .ui-stack:hover > .word { color: var(--ctl-ink); } }
 .ui-stack:is(:active, [aria-expanded='true']) { background: var(--ctl-track); }
@@ -61,12 +59,10 @@
 .ui-stack[aria-busy='true'] { cursor: progress; }
 /* Sort and view on one line: no field of their own, a hairline between them. */
 .ui-bar { display: inline-flex; align-items: center; --ctl-line: transparent; --ctl-drop: 0 0 transparent; }
-.ui-bar:not(.joined) { --ctl-fill: transparent; --ctl-fill-hover: var(--ctl-track); }
-.ui-bar > * + *::before { content: ''; width: 1px; height: 16px; margin-inline: 6px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.ui-bar { --ctl-fill: transparent; --ctl-fill-hover: var(--ctl-track); }
+.ui-bar > * + *::before { content: ''; width: 1px; height: 1rem; margin-inline: .375rem; background: color-mix(in srgb, var(--text) 16%, transparent); }
 .ui-bar > * + * { display: inline-flex; align-items: center; }
 /* Words and icons line up with the edge of the content, not with their empty sides. */
-.ui-bar:not(.joined) { margin-inline-end: -8px; }
-@media (max-width: 767px) { .ui-bar:not(.joined) { margin-inline: -14px 0; } }
-.ui-bar.joined { border-radius: var(--r-ctl); background: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 9%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent); --ctl-fill: transparent; --ctl-fill-hover: transparent; }
+@media (max-width: 767px) { .ui-bar { margin-inline: -.875rem 0; } }
 /* A phone shares the row evenly, so the words stand under each other's middle at any count. */
 @media (max-width: 767px) { :is(.ui-stack, .ui-pop:has(> .ui-stack)) { flex: 1 1 0; min-width: 0; } }

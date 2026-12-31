@@ -98,7 +98,7 @@ The [visual language guide](guides/visual-language.md) lists what each token ser
 
 `--poster-ratio` and `--wide-ratio` set the artwork shapes. The app treats a window under 768px wide as a phone.
 
-The [sizes guide](guides/sizes-and-zoom.md) explains the width rules.
+Every size is in rem, except lines, corners and the widths in media queries. The [sizes guide](guides/sizes-and-zoom.md) explains the unit and the width rules.
 
 ## Theme rules
 

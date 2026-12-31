@@ -260,7 +260,7 @@
 	<div class="pbar" data-testid="dl-phonebar">
 		{#if addAct && !watch}<button type="button" class="pbn add" onclick={() => addAct.run?.()} aria-label={actionName(addAct)} data-testid="dl-phone-add"><Icon name="plus" size={18} /><span>{t('downloads.bar.add')}</span></button>{/if}
 		<button type="button" class="pbn" class:has={fCount > 0} aria-haspopup="dialog" aria-label={fCount ? t('downloads.bar.filtersOn', { count: fCount }) : t('downloads.bar.filters')} onclick={() => (fOpen = true)} data-testid="dl-filters-btn">
-			<Icon name="sliders" size={18} stroke={2} />
+			<Icon name="sliders" size={18} />
 			<span>{t('downloads.bar.filters')}</span>{#if fCount}<b class="fc" data-testid="dl-filters-count">{fCount}</b>{/if}
 		</button>
 		{#if matchBar.count}<button type="button" class="pbn mt" aria-label={matchBar.words} onclick={() => matchBar.open?.()} data-testid="dl-phone-match"><Icon name="tag" size={18} /><span>{t('downloads.cm.match')}</span><b class="fc">{matchBar.count}</b></button>{/if}

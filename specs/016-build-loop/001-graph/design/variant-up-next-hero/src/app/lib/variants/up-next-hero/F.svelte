@@ -129,7 +129,7 @@
 
 	/* The phone: a tall scene with everything centred at its foot. */
 	@media (max-width: 767px) {
-		.hero { min-height: 74svh; padding: var(--s-16) var(--gutter) var(--s-6); }
+		.hero { min-height: 80svh; padding: var(--s-16) var(--gutter) var(--s-6); }
 		.noart { min-height: 52svh; }
 		.scene { width: 100%; height: 84%; inset-block-end: auto; object-position: 50% 0; mask-image: linear-gradient(to bottom, black 55%, transparent); }
 		.shade { background: linear-gradient(to top, var(--stage) 12%, transparent 65%), linear-gradient(to bottom, var(--on-art-scrim-mid), transparent 22%); }

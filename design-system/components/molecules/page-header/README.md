@@ -71,13 +71,13 @@ There is no own key handling, and the actions come from the caller. The main tit
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--sidebar-bg` | `rgb(246 246 247 / 86%)` | `rgb(22 22 24 / 86%)` |
-| `--t-body` | `400 15px / 1.5 var(--font-ui)` | `400 15px / 1.5 var(--font-ui)` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
-| `--t-large-title` | `var(--title-weight, 700) 34px / 1.12 var(--font-title, var(--font-display))` | `var(--title-weight, 700) 34px / 1.12 var(--font-title, var(--font-display))` |
+| `--t-body` | `400 .9375rem / 1.5 var(--font-ui)` | `400 .9375rem / 1.5 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
+| `--t-large-title` | `var(--title-weight, 700) 2.125rem / 1.12 var(--font-title, var(--font-display))` | `var(--title-weight, 700) 2.125rem / 1.12 var(--font-title, var(--font-display))` |
 | `--t-large-title-track` | `-0.022em` | `-0.022em` |
-| `--t-title1` | `var(--title-weight, 700) 28px / 1.15 var(--font-title, var(--font-display))` | `var(--title-weight, 700) 28px / 1.15 var(--font-title, var(--font-display))` |
+| `--t-title1` | `var(--title-weight, 700) 1.75rem / 1.15 var(--font-title, var(--font-display))` | `var(--title-weight, 700) 1.75rem / 1.15 var(--font-title, var(--font-display))` |
 | `--t-title1-track` | `-0.02em` | `-0.02em` |
-| `--t-title3` | `600 19px / 1.25 var(--font-title, var(--font-display))` | `600 19px / 1.25 var(--font-title, var(--font-display))` |
+| `--t-title3` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 <!-- component-pages:tokens:end -->

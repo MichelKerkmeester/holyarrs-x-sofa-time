@@ -297,7 +297,7 @@
 				<section>
 					<span class="wtag stk">{t('health.why.now')}</span>
 					<p class="big typed">{t('health.why.built')}</p>
-					<div class="onerow"><button bind:this={label} type="button" class="wone stk" onclick={sayName} aria-label={t('health.why.hear')} data-testid="why-hear"><Icon name="sound" size={16} stroke={2} />{t('health.why.one')}</button><button type="button" class="wone alt stk" onclick={askPirate} aria-pressed={talking} data-testid="why-pirate"><Icon name={talking ? 'pause' : 'play'} size={16} stroke={2} />{t('health.why.pirate')}</button><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span>{#if heard}<p class="yarn" lang="en" dir="ltr" data-testid="why-yarn">{#each PIRATE as [, word], i}<span class:lit={i < heard}>{word}</span>{' '}{/each}</p>{/if}</div>
+					<div class="onerow"><button bind:this={label} type="button" class="wone stk" onclick={sayName} aria-label={t('health.why.hear')} data-testid="why-hear"><Icon name="sound" size={16} />{t('health.why.one')}</button><button type="button" class="wone alt stk" onclick={askPirate} aria-pressed={talking} data-testid="why-pirate"><Icon name={talking ? 'pause' : 'play'} size={16} />{t('health.why.pirate')}</button><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span>{#if heard}<p class="yarn" lang="en" dir="ltr" data-testid="why-yarn">{#each PIRATE as [, word], i}<span class:lit={i < heard}>{word}</span>{' '}{/each}</p>{/if}</div>
 					<p class="say typed">{t('health.why.asks')}</p>
 				</section>
 				<section>
@@ -317,7 +317,7 @@
 						<p class="say typed">{t('health.support.line2')}<span class="cur" aria-hidden="true"></span></p>
 						<div class="give-row">
 							{#each supportLinks as l, i (l.id)}
-								<a href={l.href} target={l.newTab ? '_blank' : undefined} rel={l.newTab ? 'noopener' : undefined} class="sponsor stk" class:alt={l.id !== 'sponsor'} style="--r0:{i % 2 ? -10 : 12}deg" data-testid="why-{l.id}"><Icon name={l.icon} size={16} stroke={2} />{t(`health.support.${l.id}`)}</a>
+								<a href={l.href} target={l.newTab ? '_blank' : undefined} rel={l.newTab ? 'noopener' : undefined} class="sponsor stk" class:alt={l.id !== 'sponsor'} style="--r0:{i % 2 ? -10 : 12}deg" data-testid="why-{l.id}"><Icon name={l.icon} size={16} />{t(`health.support.${l.id}`)}</a>
 							{/each}
 						</div>
 					</div>

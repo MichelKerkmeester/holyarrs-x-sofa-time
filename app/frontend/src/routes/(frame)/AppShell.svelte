@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
-	import { reducedMotion } from '#lib/core/motion.ts';
+	import { reducedMotion, cssPx } from '#lib/core/motion.ts';
 	import type { TopbarState } from './topbar-state.ts';
 
 	// Page frame: sidebar (tablet and desktop), sticky top bar, content, and the phone tab bar. The content margin follows the sidebar width; on tablets an expanded sidebar floats over the content with a scrim.
@@ -63,7 +63,7 @@
 		if (Math.abs(dx) < 1 || ms <= 1 || window.innerWidth < 768 || reducedMotion()) return gliding(el, false);
 		// A reversed glide takes as long as the distance left, like the sidebar's own width transition does, so the two stay in step.
 		const css = getComputedStyle(el);
-		const full = Math.abs(parseFloat(css.getPropertyValue('--sidebar-expanded')) - parseFloat(css.getPropertyValue('--sidebar-collapsed'))) || Math.abs(dx);
+		const full = Math.abs(cssPx(css.getPropertyValue('--sidebar-expanded')) - cssPx(css.getPropertyValue('--sidebar-collapsed'))) || Math.abs(dx);
 		gliding(el, true);
 		const easing = sideCss?.transitionTimingFunction.split(/,(?![^(]*\))/)[0].trim() || 'ease-out';
 		const a = el.animate([{ left: `${dx}px` }, { left: '0px' }], { duration: ms * Math.min(1, Math.abs(dx) / full), easing, id: 'fold' });

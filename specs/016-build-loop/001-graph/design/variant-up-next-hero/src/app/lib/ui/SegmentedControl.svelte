@@ -28,8 +28,8 @@
 		fit?: boolean;
 		/** Icons alone: the word moves to the tooltip and the screen reader. Every option needs an icon. */
 		icons?: boolean;
-		/** track: a raised pill in a sunk field. quiet: no field, the picked one is bright. bright: the picked one is a solid circle. */
-		look?: 'track' | 'quiet' | 'bright';
+		/** track: a raised pill in a sunk field. bright: no field, the picked one is a solid circle. */
+		look?: 'track' | 'bright';
 		announce?: (label: string) => string;
 		onchange?: (v: T) => void;
 	} = $props();
@@ -128,12 +128,12 @@
 {#if announce}<span class="sr-only" aria-live="polite">{said}</span>{/if}
 
 <style>
-	.ui-seg { --seg-pad: 3px; position: relative; flex: none; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--seg-pad); border-radius: var(--r-ctl); background: var(--ctl-track); isolation: isolate; max-width: 100%; }
-	.thumb { position: absolute; z-index: -1; top: var(--seg-pad); bottom: var(--seg-pad); inset-inline-start: var(--seg-pad); width: calc((100% - var(--seg-pad) * 2) / var(--n)); border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); background: var(--ctl-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 10%); transform: translateX(calc(100% * var(--i) * var(--dir, 1))); transition: transform var(--dur) var(--ease-spring); }
+	.ui-seg { --seg-pad: .1875rem; position: relative; flex: none; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--seg-pad); border-radius: var(--r-ctl); background: var(--ctl-track); isolation: isolate; max-width: 100%; }
+	.thumb { position: absolute; z-index: -1; top: var(--seg-pad); bottom: var(--seg-pad); inset-inline-start: var(--seg-pad); width: calc((100% - var(--seg-pad) * 2) / var(--n)); border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); transform: translateX(calc(100% * var(--i) * var(--dir, 1))); transition: transform var(--dur) var(--ease-spring); }
 	.measured:not(.ready) .thumb { transition: none; }
 	.measured.ready .thumb { transition: transform var(--dur) var(--ease-spring), width var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring); }
-	button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 4px 14px; border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); color: var(--ctl-ink-soft); font: var(--t-subhead); font-weight: 600; font-size: 14px; line-height: 1.2; text-align: center; white-space: normal; transition: color var(--dur-fast) var(--ease-out); }
-	.sm button { min-height: 28px; padding: 3px 12px; font-size: 13px; }
+	button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 1.875rem; padding: .25rem .875rem; border-radius: max(0px, calc(var(--r-ctl) - var(--seg-pad))); color: var(--ctl-ink-soft); font: var(--t-subhead); font-weight: 600; font-size: .875rem; line-height: 1.2; text-align: center; white-space: normal; transition: color var(--dur-fast) var(--ease-out); }
+	.sm button { min-height: 1.75rem; padding: .1875rem .75rem; font-size: .8125rem; }
 	/* Each segment is as wide as its words; when space runs out the words wrap to a second line, never cut off with dots. */
 	button { min-width: min-content; }
 	.none .thumb { opacity: 0; }
@@ -144,14 +144,13 @@
 	.ui-seg:not(.wrap) button span { white-space: nowrap; }
 	.fit { display: inline-flex; }
 	.fit button { flex: 1 0 auto; }
-	@media (max-width: 420px) { button { padding: 4px 10px; font-size: 13px; } .sm button { padding: 3px 10px; font-size: 13px; } }
+	@media (max-width: 420px) { button { padding: .25rem .625rem; font-size: .8125rem; } .sm button { padding: .1875rem .625rem; font-size: .8125rem; } }
 	/* Wrapping bar: no sliding thumb, the picked segment carries the fill itself. */
-	.wrap { display: flex; flex-wrap: wrap; gap: 4px 0; }
+	.wrap { display: flex; flex-wrap: wrap; gap: .25rem 0; }
 	.wrap .thumb { display: none; }
 	.wrap button { flex: 1 0 auto; max-width: 100%; }
-	.wrap button[aria-checked='true'] { background: var(--ctl-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }
+	.wrap button[aria-checked='true'] { background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); }
 	button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
-	button > :global(svg) { opacity: var(--ctl-icon-soft); }
 	button[aria-checked='true'] { color: var(--ctl-ink); }
 	/* Unpicked segments lighten under the mouse, like the other tab bars. */
 	@media (hover: hover) { button:not([aria-checked='true'], [aria-disabled='true']):hover { color: var(--ctl-ink); } }
@@ -159,22 +158,18 @@
 	/* A fit bar may scroll sideways, which cuts off anything outside it: its ring is drawn inside the segment. */
 	.fit button:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	/* Only the picked segment takes focus in a wrapping bar: it shows the ring over its own fill. */
-	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 12%); }
+	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px .125rem rgb(0 0 0 / 12%); }
 	/* Icons alone: round fields of the height of the button beside them. */
 	.icons button { width: var(--ctl-h, var(--ctl-md)); min-height: var(--ctl-h, var(--ctl-md)); padding: 0; }
-	:is(.quiet, .bright) { --seg-pad: 0px; background: none; }
-	.quiet .thumb { display: none; }
-	.quiet button { transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
-	.quiet button[aria-checked='true'] > :global(svg), .bright button[aria-checked='true'] > :global(svg) { opacity: 1; }
-	.quiet button:not([aria-checked='true']) > :global(svg) { opacity: .7; }
-	@media (hover: hover) { .quiet button:hover { background: var(--ctl-track); } }
-	.bright { gap: 4px; }
+	.bright { --seg-pad: 0px; background: none; }
+	.bright button[aria-checked='true'] > :global(svg) { opacity: 1; }
+	.bright { gap: .25rem; }
 	.bright .thumb { background: var(--ctl-bright); box-shadow: none; }
 	.bright button[aria-checked='true'] { color: var(--ctl-bright-ink); }
-	@media (pointer: coarse) { button { min-height: 38px; } .sm button { min-height: 34px; } :is(.wrap, .fit) button { min-width: 44px; } }
+	@media (pointer: coarse) { button { min-height: 2.375rem; } .sm button { min-height: 2.125rem; } :is(.wrap, .fit) button { min-width: 2.75rem; } }
 	/* Larger invisible hit area for touch. */
 	@media (max-width: 767px) and (pointer: coarse) {
 		button { position: relative; }
-		button::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: var(--seg-hit, 44px); transform: translateY(-50%); }
+		button::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: var(--seg-hit, 2.75rem); transform: translateY(-50%); }
 	}
 </style>

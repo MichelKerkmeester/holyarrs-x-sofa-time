@@ -83,7 +83,7 @@ Only one player runs at a time, claimed through the shared player lock. The star
 | `--dur-fast` | `150ms` | `150ms` |
 | `--dur-slow` | `360ms` | `360ms` |
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
-| `--gutter` | `clamp(16px, 3vw, 40px)` | `clamp(16px, 3vw, 40px)` |
+| `--gutter` | `clamp(1rem, 3vw, 2.5rem)` | `clamp(1rem, 3vw, 2.5rem)` |
 | `--on-art` | `#fff` | `#fff` |
 | `--radius-scale` | `1` | `1` |
 <!-- component-pages:tokens:end -->

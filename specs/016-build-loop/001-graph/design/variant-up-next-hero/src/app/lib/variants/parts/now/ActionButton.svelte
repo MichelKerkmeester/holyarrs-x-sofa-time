@@ -55,15 +55,15 @@
 
 <style>
 	.ui-act {
-		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 44px; padding: 0 20px 0 16px;
+		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; min-width: 2.75rem; padding: 0 1.25rem 0 1rem;
 		border-radius: var(--r-btn); border: 1px solid rgb(255 255 255 / 22%); background: rgb(255 255 255 / 14%); color: #fff;
-		-webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
-		font: 600 15px/1 var(--font-ui); letter-spacing: -0.005em; white-space: nowrap; cursor: pointer;
+		-webkit-backdrop-filter: blur(1.25rem) saturate(170%); backdrop-filter: blur(1.25rem) saturate(170%);
+		font: 600 .9375rem/1 var(--font-ui); letter-spacing: -0.005em; white-space: nowrap; cursor: pointer;
 		transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 	}
 	.ui-act:hover { background: rgb(255 255 255 / 24%); border-color: rgb(255 255 255 / 34%); }
-	.round { width: 44px; padding: 0; }
-	.primary { background: #fff; border-color: #fff; color: #111; padding: 0 24px 0 20px; box-shadow: 0 6px 20px color-mix(in srgb, var(--shade, #000) 22%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+	.round { width: 2.75rem; padding: 0; }
+	.primary { background: #fff; border-color: #fff; color: #111; padding: 0 1.5rem 0 1.25rem; box-shadow: 0 .375rem 1.25rem color-mix(in srgb, var(--shade, #000) 22%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
 	.primary:hover { background: rgb(255 255 255 / 88%); border-color: transparent; }
 	.round[aria-pressed='true'] { background: rgb(255 255 255 / 92%); border-color: transparent; color: #111; }
 	.round[aria-pressed='true']:hover { background: #fff; }
@@ -74,13 +74,13 @@
 	.ui-act[aria-busy='true'] { animation: ui-act-busy 1.2s var(--ease-in-out) infinite; }
 	/* Hover label for the icon-only form. */
 	.tip {
-		position: absolute; left: 50%; top: calc(100% + 8px); z-index: 5; translate: -50% -4px; padding: 5px 9px; border-radius: calc(7px * var(--radius-scale, 1));
-		background: color-mix(in srgb, var(--inverse) 92%, transparent); color: var(--inverse-text); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
-		opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out); box-shadow: 0 6px 18px color-mix(in srgb, var(--shade, #000) 30%, transparent);
+		position: absolute; left: 50%; top: calc(100% + .5rem); z-index: 5; translate: -50% -.25rem; padding: .3125rem .5625rem; border-radius: calc(7px * var(--radius-scale, 1));
+		background: color-mix(in srgb, var(--inverse) 92%, transparent); color: var(--inverse-text); font: 600 .75rem/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
+		opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out); box-shadow: 0 .375rem 1.125rem color-mix(in srgb, var(--shade, #000) 30%, transparent);
 	}
 	/* Delay so the label shows on rest, not on a pass-over. */
 	.round:hover .tip, .round:focus-visible .tip { opacity: 1; translate: -50% 0; transition-delay: 500ms; }
-	.tip.above-start { left: 0; top: auto; bottom: calc(100% + 8px); translate: 0 4px; }
+	.tip.above-start { left: 0; top: auto; bottom: calc(100% + .5rem); translate: 0 .25rem; }
 	.round:hover .tip.above-start, .round:focus-visible .tip.above-start { translate: 0 0; }
 	@keyframes ui-act-busy { 50% { opacity: .6; } }
 	@media (prefers-reduced-motion: reduce) { .ui-act[aria-busy='true'] { animation: none; opacity: .75; } .tip { transition: none; } }

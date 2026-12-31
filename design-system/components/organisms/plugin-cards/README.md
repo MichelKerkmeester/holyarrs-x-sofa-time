@@ -69,8 +69,8 @@ Nothing renders when the cards list is empty. Links come from the card data, che
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--r-modal` | `calc(20px * var(--radius-scale))` | `calc(20px * var(--radius-scale))` |
 | `--r-sm` | `calc(6px * var(--radius-scale))` | `calc(6px * var(--radius-scale))` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 

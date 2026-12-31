@@ -76,8 +76,7 @@
 		{#if download}
 			<Button
 				size="sm"
-				variant="soft"
-				icon="download"
+				variant="primary"
 				{busy}
 				aria-disabled={searching || undefined}
 				aria-label={t('watch.action.downloadAria', { name: show.name, code })}
@@ -103,7 +102,7 @@
 			/>
 		{/if}
 		{#if ondrop}
-			<DropMenu name={show.name} busy={dropping} ondrop={() => ondrop(show)} />
+			<DropMenu raised name={show.name} busy={dropping} ondrop={() => ondrop(show)} />
 		{/if}
 	</div>
 </article>
@@ -114,21 +113,21 @@
 		grid-template-columns: auto minmax(0, 1fr) auto auto;
 		grid-template-areas: 'pic main progress end';
 		align-items: center;
-		gap: 4px 16px;
-		padding: 12px 16px;
+		gap: .25rem 1rem;
+		padding: .75rem 1rem;
 		content-visibility: auto;
 	}
 	/* One card holds the list, so a row draws the divider above itself. */
 	.row + .row { border-top: 1px solid var(--line); }
-	.pic { grid-area: pic; display: block; width: 48px; }
-	.main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+	.pic { grid-area: pic; display: block; width: 3rem; }
+	.main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
 	/* The name's tap area reaches 44px on a phone without moving the lines apart. */
 	.name {
 		display: inline-block;
 		align-self: flex-start;
 		max-width: 100%;
-		padding-block: 12px;
-		margin-block: -12px;
+		padding-block: .75rem;
+		margin-block: -.75rem;
 		color: var(--text);
 		font: var(--t-headline);
 		font-weight: 600;
@@ -139,19 +138,20 @@
 	.name:hover { text-decoration: underline; }
 	.code { color: var(--text-muted); font: var(--t-subhead); }
 	.again { color: var(--text-muted); font: var(--t-footnote); }
-	.progress { grid-area: progress; display: flex; align-items: center; gap: 10px; width: 200px; }
-	.count { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.progress { grid-area: progress; display: flex; align-items: center; gap: .625rem; width: 13.5rem; }
+	/* A fixed width, so every bar in the list starts at the same place. */
+	.count { min-width: 5.25rem; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.progress :global(.ui-progress) { flex: 1; min-width: 0; }
-	.end { grid-area: end; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+	.end { grid-area: end; min-width: 12.5rem; display: flex; align-items: center; justify-content: flex-end; gap: .625rem; }
 	/* Below 768 px the row stacks the word or button and the tick under the bar. */
 	@media (max-width: 767px) {
 		.row {
 			grid-template-columns: auto minmax(0, 1fr);
 			grid-template-areas: 'pic main' 'pic progress' 'pic end';
 			align-items: start;
-			gap: 6px 12px;
+			gap: .375rem .75rem;
 		}
 		.progress { width: auto; }
-		.end { justify-content: flex-start; flex-wrap: wrap; }
+		.end { min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
 	}
 </style>

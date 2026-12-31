@@ -44,11 +44,11 @@
 {/if}
 
 <style>
-	.ui-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); color: var(--text); white-space: nowrap;  max-width: 100%; min-width: 0; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); font-variant-numeric: tabular-nums; }
+	.ui-pill { display: inline-flex; align-items: center; gap: .375rem; background: var(--surface-2); color: var(--text); white-space: nowrap;  max-width: 100%; min-width: 0; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); font-variant-numeric: tabular-nums; }
 	/* long labels truncate instead of widening the pill; the full line height keeps accents and marks whole */
 	.t { min-width: 0; line-height: var(--pill-h); overflow: hidden; text-overflow: ellipsis; }
 	/* the dot carries the tone, the text stays neutral except ok and fail */
-	i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex: none; }
+	i { width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--text-faint); flex: none; }
 	.ok i { background: var(--ok); }
 	.wait i { background: var(--wait); }
 	.fail i { background: var(--fail); }

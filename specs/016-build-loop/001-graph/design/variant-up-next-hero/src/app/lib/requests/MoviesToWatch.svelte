@@ -5,7 +5,7 @@
 	// reads the lists routes on its own and draws nothing until the first read
 	// is done; a failed first read hides it and keeps the page.
 	import { onMount } from 'svelte';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -20,7 +20,7 @@
 		type ListDisplayItem,
 		type ListItem
 	} from './personal-lists.ts';
-	import { releaseWords, watchMovies, type DroppedKey } from './watch-movies.ts';
+	import { releaseDate, releaseWords, watchMovies, type DroppedKey } from './watch-movies.ts';
 
 	let { layout, oncount }: { layout: 'panel' | 'row'; oncount?: (n: number) => void } = $props();
 
@@ -66,12 +66,8 @@
 		}
 	}
 
-	// The year line comes from the item's own release date, so no metadata
-	// read runs per movie.
-	function yearOf(item: ListItem): string {
-		const d = item.release_date ?? '';
-		return d.length >= 4 ? d.slice(0, 4) : '';
-	}
+	// The date comes from the item itself, so no metadata read runs per movie.
+	const dateOf = (item: ListItem) => releaseDate(item, appLocale('en-GB'));
 
 	// The word at the row end when no button stands there.
 	function stateWord(item: ListItem): string {
@@ -93,8 +89,7 @@
 	{#if action === 'download'}
 		<Button
 			size="sm"
-			variant="soft"
-			icon="download"
+			variant="primary"
 			aria-label={t('watch.movies.downloadAria', { name })}
 			onclick={() => press(item, 'download')}
 		>
@@ -125,11 +120,10 @@
 					</a>
 					<div class="p-main">
 						<a class="p-name" href={d?.href || undefined}>{name}</a>
+						{#if dateOf(item)}<p class="p-sub">{dateOf(item)}</p>{/if}
 						{#if rel}
 							<p class="p-sub">{rel.word === 'in_cinemas' ? t('watch.movies.inCinemas') : t('watch.movies.notOut')}</p>
 							{#if rel.bySelf}<p class="p-sub">{t('watch.movies.bySelf')}</p>{/if}
-						{:else if yearOf(item)}
-							<p class="p-sub">{yearOf(item)}</p>
 						{/if}
 					</div>
 					<div class="p-end">
@@ -151,6 +145,7 @@
 						<Poster src={d?.poster} {name} />
 					</a>
 					<a class="name" href={d?.href || undefined}>{name}</a>
+					{#if dateOf(item)}<p class="sub">{dateOf(item)}</p>{/if}
 					{#if rel}
 						<p class="sub">{rel.word === 'in_cinemas' ? t('watch.movies.inCinemas') : t('watch.movies.notOut')}</p>
 					{:else if !action}
@@ -167,18 +162,18 @@
 	.panel {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		padding: 14px 16px;
+		gap: .75rem;
+		padding: 1rem;
 		border: 1px solid var(--line);
 		border-radius: var(--r-card);
 		background: var(--surface-1);
 	}
-	.p-head { display: flex; align-items: baseline; gap: 10px; }
+	.p-head { display: flex; align-items: baseline; gap: .625rem; }
 	.p-title { font: var(--t-headline); font-weight: 600; }
 	.n { color: var(--text-muted); font: var(--t-footnote); }
-	.p-row { display: flex; gap: 12px; align-items: flex-start; }
-	.p-pic { flex: none; width: 44px; }
-	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
+	.p-pic { flex: none; width: 2.75rem; }
+	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
 	.p-name {
 		color: var(--text);
 		font: var(--t-subhead);
@@ -199,16 +194,16 @@
 	.row {
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: calc((100% - 10px) / 2);
-		gap: 10px;
+		grid-auto-columns: calc((100% - .625rem) / 2);
+		gap: .625rem;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
-		padding-bottom: 4px;
+		padding-bottom: .25rem;
 	}
-	.cell { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; scroll-snap-align: start; }
+	.cell { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; scroll-snap-align: start; }
 	.pic { display: block; width: 100%; }
 	.name { color: var(--text); font: var(--t-footnote); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 	.name:hover { text-decoration: underline; }
 	.sub { color: var(--text-muted); font: var(--t-footnote); }
-	.cell :global(.ui-btn) { margin-top: 2px; }
+	.cell :global(.ui-btn) { margin-top: .125rem; }
 </style>

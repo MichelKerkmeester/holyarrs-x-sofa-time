@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { cssPx } from '#lib/core/motion.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { cardAction, cardTmdb, followsByTmdb, discoverCard, liveCard, matchOwned, ownedIndex, ownedMark, ownedTitle, type ExploreCard, type ExploreRow } from '#lib/ui/title-cards.ts';
@@ -83,7 +84,7 @@
 	let typesStuck = $state(false);
 	$effect(() => {
 		if (!typesMark) return;
-		const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 56;
+		const top = cssPx(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 56;
 		const io = new IntersectionObserver(([e]) => (typesStuck = !e.isIntersecting), { rootMargin: `-${top}px 0px 0px 0px` });
 		io.observe(typesMark);
 		return () => io.disconnect();

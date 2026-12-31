@@ -91,8 +91,8 @@ It keeps the link role and adds no aria of its own. The icon stays hidden from r
 | `--radius-scale` | `1` | `1` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
-| `--t-subhead` | `500 13px / 1.35 var(--font-ui)` | `500 13px / 1.35 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
+| `--t-subhead` | `500 .8125rem / 1.35 var(--font-ui)` | `500 .8125rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-on-red` | `#ffffff` | `#ffffff` |
 <!-- component-pages:tokens:end -->

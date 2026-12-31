@@ -8,7 +8,7 @@ file: "app/frontend/src/lib/ui/Icon.svelte"
 
 # Icon
 
-One icon from the shared set. The shapes are Phosphor Icons in the regular weight.
+One icon from the shared set. The shapes are Phosphor Icons in the bold weight.
 
 ![Icon gallery](icon.png)
 
@@ -30,12 +30,12 @@ The icon is one filled path on a 256 by 256 grid. It uses the text colour around
 
 ## Sizes
 
-- `size` sets the width and height in pixels, 20 by default.
-- `stroke` sets the weight of the line, 1.5 by default. A higher number makes it heavier.
+- `size` sets the width and height, 20 by default. The icon draws it in rem, 16 to 1rem, so it grows with the text.
+- There is one line weight for every icon, so a row of icons looks even.
 
 ## States
 
-`filled` shows the solid form of play, heart, star and bookmark. The part around the icon carries any other state.
+`on` keeps the outline and tints the inside of heart, star and bookmark. `solid` fills the shape and is only for the star of a rating. The part around the icon carries any other state.
 
 ## Behaviour
 
@@ -53,8 +53,8 @@ No key handling lives in the icon. A `label` gives the svg the role `img` and re
 | `name` | `IconName` | Yes | none |
 | `size` | `number` | No | `20` |
 | `label` | `string` | No | none |
-| `stroke` | `number` | No | `1.5` |
-| `filled` | `boolean` | No | `false` |
+| `on` | `boolean` | No | `false` |
+| `solid` | `boolean` | No | `false` |
 <!-- component-pages:properties:end -->
 
 ## Tokens

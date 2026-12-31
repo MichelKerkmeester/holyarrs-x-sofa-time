@@ -184,8 +184,8 @@
 				{@render btns(r)}
 			</div>
 			{/if}
-			<button type="button" class="pcl" aria-expanded={paneOpen} aria-label={paneOpen ? t('downloads.pane.collapse') : t('downloads.pane.expand')} onclick={() => (paneOpen = !paneOpen)} data-testid="dl-pane-toggle"><Icon name="chevronDown" size={14} stroke={2.2} /></button>
-			<button type="button" class="pcx" aria-label={t('downloads.pane.close')} title={t('downloads.pane.close')} onclick={closePane} data-testid="dl-pane-close"><Icon name="x" size={14} stroke={2.2} /></button>
+			<button type="button" class="pcl" aria-expanded={paneOpen} aria-label={paneOpen ? t('downloads.pane.collapse') : t('downloads.pane.expand')} onclick={() => (paneOpen = !paneOpen)} data-testid="dl-pane-toggle"><Icon name="chevronDown" size={14} /></button>
+			<button type="button" class="pcx" aria-label={t('downloads.pane.close')} title={t('downloads.pane.close')} onclick={closePane} data-testid="dl-pane-close"><Icon name="x" size={14} /></button>
 		</div>
 		{#if paneOpen}
 		<div class="pb" data-testid="dl-panel" data-card="d">

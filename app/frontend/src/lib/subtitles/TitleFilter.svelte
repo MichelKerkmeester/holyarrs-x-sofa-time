@@ -249,7 +249,7 @@
 	{#if value || (editing && text)}
 		<button type="button" class="end clear" aria-label={t('discover.search.clear')} onpointerdown={(e) => e.preventDefault()} onclick={() => choose(0)} data-testid="title-filter-clear"><Icon name="x" size={14} /></button>
 	{:else}
-		<span class="end chev" aria-hidden="true"><Icon name="chevronDown" size={16} stroke={3} /></span>
+		<span class="end chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span>
 	{/if}
 </span>
 <!-- Read out only: a note here would change the bar's size. -->

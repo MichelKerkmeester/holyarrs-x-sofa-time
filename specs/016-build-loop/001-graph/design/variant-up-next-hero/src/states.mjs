@@ -443,7 +443,6 @@ export default (run) => {
 	});
 
 	return {
-		toggle: { path: '/variant-toggle', answers: watchAnswers(), crop: '[data-toggles]' },
 		parts: { path: '/variant-parts', answers: watchAnswers(), crop: '[data-parts]', steps: async (page) => { await page.locator('[role="menu"]').nth(1).waitFor(); await page.locator('[data-hover]').hover(); } },
 		'part-now': partState('now'),
 		'part-A': partState('A'),

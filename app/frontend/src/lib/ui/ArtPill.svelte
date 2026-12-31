@@ -36,7 +36,7 @@
 			<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="{(pct / 100) * C} {C}" transform="rotate(-90 12 12)" />
 		</svg>
 	{:else if icon}
-		<span class="g"><Icon name={icon} size={16} stroke={2} /></span>
+		<span class="g"><Icon name={icon} size={16} /></span>
 	{/if}
 	<span class="w" aria-hidden={label ? 'true' : undefined}>{text}</span>
 </span>

@@ -1,3 +1,4 @@
+import { cssPx } from '#lib/core/motion.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { COL, COLUMNS, IDS, KEY, MAX_W, MIN_W, OLD_KEY, defaults, dump, load, move, moveVisible, nextSort, toggle as toggleCol, visible, type ColId, type Layout, type SwarmFacet } from './columns.ts';
 import { tick } from 'svelte';
@@ -263,7 +264,7 @@ export function createColumns(ctx: ColumnsContext) {
 	});
 	$effect(() => {
 		if (!grid) return;
-		gap = parseFloat(getComputedStyle(grid).getPropertyValue('--gap')) || 10;
+		gap = cssPx(getComputedStyle(grid).getPropertyValue('--gap')) || 10;
 		const g = grid;
 		const ro = new ResizeObserver(() => {
 			room = (listEl ?? g).clientWidth;
@@ -280,7 +281,7 @@ export function createColumns(ctx: ColumnsContext) {
 		if (!appEl) return;
 		const fit = () => {
 			const small = innerWidth <= 767;
-			const tab = small ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tabbar')) || 56) : 0;
+			const tab = small ? (cssPx(getComputedStyle(document.documentElement).getPropertyValue('--tabbar')) || 56) : 0;
 			appH = Math.max(420, Math.floor(innerHeight - appEl!.getBoundingClientRect().top - tab));
 		};
 		fit();

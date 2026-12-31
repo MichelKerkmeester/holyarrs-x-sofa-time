@@ -35,7 +35,7 @@
 							{#each steps as s (s.href)}
 								<li>
 									<a class:done={s.done} href={to(s.href)}>
-										<span class="mark" aria-hidden="true">{#if s.done}<Icon name="check" size={12} stroke={2.6} />{/if}</span>{s.label}<span class="sr-only">{s.done ? t('home.done') : t('home.toDo')}</span>
+										<span class="mark" aria-hidden="true">{#if s.done}<Icon name="check" size={12} />{/if}</span>{s.label}<span class="sr-only">{s.done ? t('home.done') : t('home.toDo')}</span>
 									</a>
 								</li>
 							{/each}

@@ -92,7 +92,7 @@ The `announce` prop writes the chosen word into a polite live region.
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
 | `--seg-thumb` | `var(--surface-1)` | `#5a5a5f` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-subhead` | `500 13px / 1.35 var(--font-ui)` | `500 13px / 1.35 var(--font-ui)` |
+| `--t-subhead` | `500 .8125rem / 1.35 var(--font-ui)` | `500 .8125rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 

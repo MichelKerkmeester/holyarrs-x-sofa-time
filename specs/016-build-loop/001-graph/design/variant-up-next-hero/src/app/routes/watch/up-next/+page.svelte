@@ -363,23 +363,23 @@
 </label>
 
 <style>
-	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 18px 16px; }
-	.group { margin-top: 22px; }
-	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: 12px; }
-	.n { margin-inline-start: 10px; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
-	.sk-cell { display: flex; flex-direction: column; gap: 8px; }
-	.search { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface-1); color: var(--text-muted); }
-	.search input { flex: 1; min-width: 0; height: 36px; border: 0; background: none; color: var(--text); font: var(--t-subhead); outline: none; }
-	.none { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 0; color: var(--text-muted); font: var(--t-subhead); }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.125rem 1rem; }
+	.group { margin-top: 1.375rem; }
+	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: .75rem; }
+	.n { margin-inline-start: .625rem; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
+	.sk-cell { display: flex; flex-direction: column; gap: .5rem; }
+	.search { display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface-1); color: var(--text-muted); }
+	.search input { flex: 1; min-width: 0; height: 2.25rem; border: 0; background: none; color: var(--text); font: var(--t-subhead); outline: none; }
+	.none { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding: 2.5rem 0; color: var(--text-muted); font: var(--t-subhead); }
 	.phone-search { display: none; }
 	@media (max-width: 767px) {
-		.grid { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; padding-bottom: 64px; }
+		.grid { grid-template-columns: repeat(3, 1fr); gap: .875rem .625rem; padding-bottom: 4rem; }
 		.phone-search {
 			display: flex;
 			position: fixed;
 			z-index: 30;
-			inset-inline: 12px;
-			bottom: calc(var(--tabbar) + var(--tabbar-pad) + env(safe-area-inset-bottom) + 8px);
+			inset-inline: .75rem;
+			bottom: calc(var(--tabbar) + var(--tabbar-pad) + env(safe-area-inset-bottom) + .5rem);
 			box-shadow: var(--shadow-pop);
 		}
 	}

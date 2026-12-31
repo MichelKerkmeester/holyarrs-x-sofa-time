@@ -75,15 +75,15 @@ Tab reaches each summary, and Enter or Space opens the row. The Change button ta
 | `--font-mono` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
-| `--pill-font` | `600 12px / 1 var(--font-ui)` | `600 12px / 1 var(--font-ui)` |
-| `--pill-h` | `24px` | `24px` |
-| `--pill-pad` | `0 10px` | `0 10px` |
+| `--pill-font` | `600 .75rem / 1 var(--font-ui)` | `600 .75rem / 1 var(--font-ui)` |
+| `--pill-h` | `1.5rem` | `1.5rem` |
+| `--pill-pad` | `0 .625rem` | `0 .625rem` |
 | `--pill-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
 | `--surface-1` | `#ffffff` | `#161618` |
-| `--tag-font` | `600 11px / 1 var(--font-ui)` | `600 11px / 1 var(--font-ui)` |
-| `--tag-h` | `20px` | `20px` |
-| `--tag-pad` | `0 7px` | `0 7px` |
+| `--tag-font` | `600 .6875rem / 1 var(--font-ui)` | `600 .6875rem / 1 var(--font-ui)` |
+| `--tag-h` | `1.25rem` | `1.25rem` |
+| `--tag-pad` | `0 .4375rem` | `0 .4375rem` |
 | `--tag-r` | `calc(5px * var(--radius-scale))` | `calc(5px * var(--radius-scale))` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |

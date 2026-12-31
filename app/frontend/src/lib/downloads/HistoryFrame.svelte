@@ -34,7 +34,7 @@
 
 {#if feed.error && !feed.events.length}
 	<div class="empty" role="alert" data-testid="look-error">
-		<span class="eic fail"><Icon name="alert" size={22} stroke={2} /></span>
+		<span class="eic fail"><Icon name="alert" size={22} /></span>
 		<p class="et">{t('downloads.hf.couldNot')}</p>
 		<Button variant="secondary" size="sm" icon="refresh" busy={feed.busy} onclick={onretry}>{t('health.sections.tryAgain')}</Button>
 	</div>
@@ -42,7 +42,7 @@
 	<div class="sk" aria-busy="true" aria-label={t('downloads.hf.loading')}>{#each Array(8) as _, i (i)}<Skeleton height="44px" />{/each}</div>
 {:else if !feed.events.length}
 	<div class="empty" data-testid="look-empty">
-		<span class="eic"><Icon name="clock" size={22} stroke={2} /></span>
+		<span class="eic"><Icon name="clock" size={22} /></span>
 		<p class="et">{empty.title}</p>
 		{#if empty.text}<p class="es">{empty.text}</p>{/if}
 		{#if onall}<button type="button" class="elink" onclick={onall} data-testid="history-clear-empty">{t('downloads.bar.clear')}</button>{/if}

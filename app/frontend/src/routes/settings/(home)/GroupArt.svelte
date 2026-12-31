@@ -207,7 +207,7 @@
 				<span class="qr" style="--r: {r}">
 					{#each [0, 1] as copy (copy)}
 						{#each row as b, i (b)}
-							<span class="bd" style="--n: {QLIT[r][i]}"><span class="tx" data-t={b}></span>{#if copy === 0}<span class="on"><span class="tx" data-t={b}></span><Icon name="check" size={24} stroke={3} /></span>{/if}</span>
+							<span class="bd" style="--n: {QLIT[r][i]}"><span class="tx" data-t={b}></span>{#if copy === 0}<span class="on"><span class="tx" data-t={b}></span><Icon name="check" size={24} /></span>{/if}</span>
 						{/each}
 					{/each}
 				</span>

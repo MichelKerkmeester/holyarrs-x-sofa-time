@@ -316,7 +316,7 @@
         "--wait-on-art"
       ],
       "lines": 74,
-      "hash": "sha256:ee3624bee70b099f280c5354614fe23f25305973e1929a157c5540cd825abbd8"
+      "hash": "sha256:b99fa57a51fde822e3634b424447150c0f3feed8b7bdcddfec3d7cdc8b9f92d5"
     },
     {
       "name": "ArtPlaceholder",
@@ -829,13 +829,13 @@
           "default": null
         },
         {
-          "name": "stroke",
-          "type": "number",
+          "name": "on",
+          "type": "boolean",
           "optional": true,
-          "default": "1.5"
+          "default": "false"
         },
         {
-          "name": "filled",
+          "name": "solid",
           "type": "boolean",
           "optional": true,
           "default": "false"
@@ -846,8 +846,8 @@
       "parts": [],
       "model": [],
       "tokens": [],
-      "lines": 154,
-      "hash": "sha256:de4cdb3a6167ea47ed4e7d43cbb4b9d327063b66210686ce9fe2817179a23f10"
+      "lines": 150,
+      "hash": "sha256:4debf84ae76d412bb06455c8c11d5f80a2a27d192d60cbb7c33be886a4232a57"
     },
     {
       "name": "IconButton",
@@ -1153,7 +1153,7 @@
         "--text-faint"
       ],
       "lines": 32,
-      "hash": "sha256:e608d963b0715f1bc86ed1ab91b78b02d3898f5cf2e7fc869e81aced6cac0309"
+      "hash": "sha256:492ad2de8f8c1ff87dd4573cfdb814827404cab7df90b331c0eaf6902425a698"
     },
     {
       "name": "PillButton",
@@ -1466,7 +1466,7 @@
         "--tile"
       ],
       "lines": 41,
-      "hash": "sha256:89af69e47a583ba6404726734a8e2d4d0042d652017c0152f22d404a4abcf470"
+      "hash": "sha256:976ea74c565bd43062d808992f58d095d4f890c12d1294c5a90828cdbc1943a2"
     },
     {
       "name": "Skeleton",
@@ -1592,7 +1592,7 @@
       "model": [],
       "tokens": [],
       "lines": 54,
-      "hash": "sha256:e5433ac3952edf172fbf90c7f2f70151d2c20d10b2e0e2fea858583acca0dc93"
+      "hash": "sha256:3815d715fdbd0d666256e8d867013912b4a6a3f61688e65766fea30e9f1e37ef"
     },
     {
       "name": "TestTag",
@@ -1653,7 +1653,7 @@
         "--r-pill"
       ],
       "lines": 29,
-      "hash": "sha256:9e56bc3e7e76e659e9a05f4961e10905ec02ecfd0e5095fc4e783a9d341165a1"
+      "hash": "sha256:9f67850658c259f91bb7763b43407f1f90e87f779ed80197fec19de26861aaeb"
     },
     {
       "name": "Words",
@@ -1820,7 +1820,7 @@
         "--shade"
       ],
       "lines": 84,
-      "hash": "sha256:f3b63230e0f2e4625222052e173dea1e5dfe99de2175c96643a52a691338e89c"
+      "hash": "sha256:8d12bbd9dc0d1eea7f38624e89417839ecde2b9332edb32ed185188678aa4276"
     },
     {
       "name": "Chip",
@@ -3633,7 +3633,7 @@
         "--text"
       ],
       "lines": 67,
-      "hash": "sha256:ded489be81b28cf6e0b3dbaf3c54a7a0928b96faa70cc1749355fb39f949e52c"
+      "hash": "sha256:0a9fdff036e5a7d7975fb8275ba9a8301cd0a27299e32c31f094fd802c4092b2"
     },
     {
       "name": "Billboard",
@@ -6243,7 +6243,7 @@
         "--text-muted"
       ],
       "lines": 341,
-      "hash": "sha256:332b0252ffd1537d1d61f72cc4c684b12c630f21c3baae6cd70778c8f48d7700"
+      "hash": "sha256:e85e2b3f28fac5ea1111c620332c1a98aabd4a53d8a760c02f6e02d94a5f15f5"
     },
     {
       "name": "TitleInfoMenu",

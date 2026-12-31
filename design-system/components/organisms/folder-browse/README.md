@@ -75,13 +75,13 @@ The browser opens at the parent of the current folder, with that folder chosen. 
 | `--focus-ring` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` |
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--ok-text` | `#1a6e2e` | `#55b074` |
-| `--pill-font` | `600 12px / 1 var(--font-ui)` | `600 12px / 1 var(--font-ui)` |
-| `--pill-h` | `24px` | `24px` |
-| `--pill-pad` | `0 10px` | `0 10px` |
+| `--pill-font` | `600 .75rem / 1 var(--font-ui)` | `600 .75rem / 1 var(--font-ui)` |
+| `--pill-h` | `1.5rem` | `1.5rem` |
+| `--pill-pad` | `0 .625rem` | `0 .625rem` |
 | `--pill-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
 | `--r-card` | `calc(12px * var(--radius-scale))` | `calc(12px * var(--radius-scale))` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--wait-text` | `#8f4000` | `var(--wait)` |

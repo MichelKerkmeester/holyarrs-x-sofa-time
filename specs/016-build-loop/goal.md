@@ -49,6 +49,7 @@ Frozen choices. Changing one is an amendment.
 | D3 | No screen is built before the owner approved its mockup (shared decision 132). |
 | D4 | Components are designed one at a time with the owner, each shown as HolyArrs today, the best form so far and the new design, which starts from Apple TV and the other streaming apps (shared decisions 146 and 147). |
 | D5 | The shared parts are improved first, on the base of Untitled UI and HeroUI with a wider palette, and every design is drawn from them (shared decision 148). |
+| D6 | Every icon is Phosphor Bold, Download looks the same everywhere, and every size is in rem except line widths and corners (shared decisions 149, 151 and 153). |
 
 <!-- /ANCHOR:directive -->
 

@@ -168,7 +168,7 @@
 							{#if s.href}<a class="t" id="{id}-sec-{s.id}" href={link(s.href)} aria-current={currentHref === s.href ? 'page' : undefined} tabindex={collapsed ? -1 : undefined} onclick={onpick}>{s.label}</a>{:else}<span class="t" id="{id}-sec-{s.id}">{s.label}</span>{/if}
 							{#if news.dot}<span class="flag" class:bad={news.dot === 'bad'} aria-hidden="true"></span>{/if}
 							<button type="button" class="acc-fold" aria-expanded={open} aria-controls="{id}-list-{s.id}" aria-label={t('frame.sidebar.sectionPages', { name: s.label ?? '' }) + told} tabindex={collapsed ? -1 : undefined} onclick={() => flip(s.id)}>
-								<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2} /></span>
+								<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} /></span>
 							</button>
 						</div>
 					{:else if s.label}
@@ -176,7 +176,7 @@
 							<span class="t">{s.label}</span>
 							{#if told && news.dot}<span class="flag" class:bad={news.dot === 'bad'} aria-hidden="true"></span>{/if}
 							{#if told && news.count}<b class="count" aria-hidden="true">{news.count > 99 ? '99+' : news.count}</b>{/if}
-							<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2} /></span>
+							<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} /></span>
 							<span class="div" aria-hidden="true"></span>
 						</button>
 					{/if}

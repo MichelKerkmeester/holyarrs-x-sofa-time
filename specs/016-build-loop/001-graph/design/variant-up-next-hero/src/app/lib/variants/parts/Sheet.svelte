@@ -102,17 +102,15 @@
 	</div>
 	<div class="row">
 		<Button size="lg" variant="primary" icon="download">Download</Button>
-		<Button size="sm" variant="primary" icon="download">Download</Button>
+		<Button size="sm" variant="primary">Download</Button>
 		<Button size="sm">Show all</Button>
 		<Button variant="primary" busy>Searching</Button>
 		<Button variant="destructive" icon="trash">Delete</Button>
 	</div>
 	{#if now}
 		<div class="row">
-			<Button variant="soft" icon="download">Download</Button>
 			<Button variant="soft" hue="ok" icon="check">Approve</Button>
 			<Button variant="soft" hue="info" icon="clock">Follow</Button>
-			<Button size="sm" variant="soft" icon="download">Download</Button>
 		</div>
 	{/if}
 	<h3>Icon buttons and menus</h3>
@@ -129,7 +127,7 @@
 	<h3>Status</h3>
 	<div class="row">{#each pills as p (p.kind)}<Pill kind={p.kind} label={p.label} />{/each}<Badge label="TV-MA" /><Badge label="4K" /></div>
 	<h3>Switch and bars</h3>
-	<div class="row"><Seg label="View" options={views} value="list" />{#if now}<Seg label="View" options={views} value="list" icons look="quiet" />{/if}</div>
+	<div class="row"><Seg label="View" options={views} value="list" />{#if now}<Seg label="View" options={views} value="list" icons look="bright" />{/if}</div>
 	<div class="row meter"><Bar value={64} label="Watched" showValue tone="neutral" /></div>
 	<div class="row meter"><Bar value={38} label="Downloading" showValue tone="info" /></div>
 	<div class="row meter"><Bar value={100} label="Watched" tone="neutral" /></div>
@@ -142,7 +140,7 @@
 	h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	h3 { margin-block-start: var(--s-3); color: var(--text-muted); font: var(--t-subhead); }
 	.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
-	.colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+	.colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 	.colours li { display: grid; overflow: hidden; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); font: var(--t-subhead); }
 	.colours :is(b, span) { padding: var(--s-2) var(--s-3); }
 	/* The open menu stands in the sheet instead of floating over it. */

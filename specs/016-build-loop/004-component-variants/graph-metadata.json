@@ -41,14 +41,17 @@
       "implementation-summary.md",
       "specs/016-build-loop/001-graph/design/preview/shoot.mjs",
       "app/frontend/src/lib/ui/Icon.svelte",
+      "app/frontend/px-to-rem.ts",
+      "design-system/scripts/px-to-rem.mjs",
       "design-system/assets/icons.md",
       "design-system/guides/library-parts.md",
-      "specs/016-build-loop/001-graph/design/status.md"
+      "specs/016-build-loop/001-graph/design/status.md",
+      "app/frontend/src/lib/core/tokens.css"
     ],
     "entities": [],
     "causal_summary": "The 60 proposals show one form per screen",
     "created_at": "2026-12-31T07:10:30.564Z",
-    "last_save_at": "2026-12-31T15:34:53.602Z",
+    "last_save_at": "2026-12-31T16:43:16.365Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -57,13 +60,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:97ee685f67315ab7a07cf54229739ed83f28285d188b78406b5080fa10b008c2",
+    "source_fingerprint": "sha256:01c6de764b6cc9d82ace69add56d6c42f58663e6bd4bde4b8856ffec5bacbdea",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "29f83c16b86cc44a6c66daff24e0e5c123d7b5efffb5dc2b4ab6bffe529e7cee",
+      "spec.md": "51e46afb1650f570639d1163adcdaa0d5640dc13c0b25cbea187787b42d6827a",
       "plan.md": "eee2ebe40518a62629ef1ce6f3f3af57aef22d7376f157204b3f5664e06270c6",
-      "tasks.md": "420f20702c298427bbbba5f482f428f8e757d9901511a11830cdc74a7fa1525a",
-      "implementation-summary.md": "ac6e00f764ef812d02624bbcd809e8ac9194dad23862ee980411bd2c174a2dd4"
+      "tasks.md": "1c754f32edfb58a8422f703cd08aeda6670804807d61a8732096592c1d2b0450",
+      "implementation-summary.md": "35ef06615f5905bcebc60868dd86b316e2a424f577f43aea86ed573424503c25"
     },
     "last_active_child_id": null,
     "last_active_at": null

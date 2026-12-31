@@ -97,11 +97,11 @@ The card portals to the body, or into an open dialog top layer. Any scroll or re
 | `--radius-scale` | `1` | `1` |
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
-| `--tag-font` | `600 11px / 1 var(--font-ui)` | `600 11px / 1 var(--font-ui)` |
-| `--tag-h` | `20px` | `20px` |
-| `--tag-pad` | `0 7px` | `0 7px` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
+| `--tag-font` | `600 .6875rem / 1 var(--font-ui)` | `600 .6875rem / 1 var(--font-ui)` |
+| `--tag-h` | `1.25rem` | `1.25rem` |
+| `--tag-pad` | `0 .4375rem` | `0 .4375rem` |
 | `--tag-r` | `calc(5px * var(--radius-scale))` | `calc(5px * var(--radius-scale))` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |

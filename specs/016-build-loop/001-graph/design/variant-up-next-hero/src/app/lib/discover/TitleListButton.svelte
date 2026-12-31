@@ -144,13 +144,13 @@
 {#if shown}
 	{#if phone}
 		<ActionButton icon="bookmark" pill={!compact} {label} caption={label} short={count ? label : t('discover.titleLists.short')} onclick={() => { sheetOpen = true; void marks.openPicker(); }} data-testid="hero-lists">
-			{#snippet glyph()}<Icon name="bookmark" size={18} filled={count > 0} />{/snippet}
+			{#snippet glyph()}<Icon name="bookmark" size={18} on={count > 0} />{/snippet}
 		</ActionButton>
 	{:else}
 		<span class="lp-pop" data-testid="hero-lists">
 			<Popover {label} width={330} portal panelClass="lists-pop" bind:open={popOpen} onopen={() => void marks.openPicker()}>
 				{#snippet trigger()}
-					<Icon name="bookmark" size={18} filled={count > 0} />
+					<Icon name="bookmark" size={18} on={count > 0} />
 					<span class="cap">{label}</span>
 				{/snippet}
 				<div class="lp-head">

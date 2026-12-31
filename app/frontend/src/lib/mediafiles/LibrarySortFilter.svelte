@@ -50,7 +50,7 @@
 
 {#snippet sfRow(label: string, on: boolean, pick: () => void, hint = '', extra = '')}
 <button type="button" class="sf-o" class:on aria-pressed={on} onclick={pick}>
-	<span class="sf-tick" aria-hidden="true">{#if on}<Icon name="check" size={14} stroke={2.4} />{/if}</span><span class="sf-l">{label}</span>{#if extra}<span class="sf-x" aria-hidden="true">{extra}</span>{/if}{#if hint}<span class="sf-n">{hint}</span>{/if}
+	<span class="sf-tick" aria-hidden="true">{#if on}<Icon name="check" size={14} />{/if}</span><span class="sf-l">{label}</span>{#if extra}<span class="sf-x" aria-hidden="true">{extra}</span>{/if}{#if hint}<span class="sf-n">{hint}</span>{/if}
 </button>
 {/snippet}
 

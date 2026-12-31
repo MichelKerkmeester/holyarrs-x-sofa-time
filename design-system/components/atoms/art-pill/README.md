@@ -74,9 +74,9 @@ The visible text then stays hidden from readers. Without a `label` the text is r
 | `--on-art-ring` | `rgb(255 255 255 / 22%)` | `rgb(255 255 255 / 22%)` |
 | `--on-art-scrim-mid` | `rgb(0 0 0 / 55%)` | `rgb(0 0 0 / 55%)` |
 | `--on-art-scrim-none` | `rgb(0 0 0 / 0%)` | `rgb(0 0 0 / 0%)` |
-| `--pill-font` | `600 12px / 1 var(--font-ui)` | `600 12px / 1 var(--font-ui)` |
-| `--pill-h` | `24px` | `24px` |
-| `--pill-pad` | `0 10px` | `0 10px` |
+| `--pill-font` | `600 .75rem / 1 var(--font-ui)` | `600 .75rem / 1 var(--font-ui)` |
+| `--pill-h` | `1.5rem` | `1.5rem` |
+| `--pill-pad` | `0 .625rem` | `0 .625rem` |
 | `--pill-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--wait-on-art` | `#ffb340` | `#ffb340` |
 

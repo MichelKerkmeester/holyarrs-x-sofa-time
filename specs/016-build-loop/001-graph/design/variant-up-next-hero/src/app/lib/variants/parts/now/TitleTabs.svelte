@@ -68,18 +68,18 @@
 {/if}
 
 <style>
-	.title-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--topbar, 56px) + 16px); overflow-x: auto; scrollbar-width: none; }
+	.title-tabs { display: flex; gap: .375rem; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--topbar, 3.5rem) + 1rem); overflow-x: auto; scrollbar-width: none; }
 	.title-tabs::-webkit-scrollbar { display: none; }
-	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: 600 14px/1 var(--font-ui); cursor: pointer; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: .375rem; height: 2.5rem; padding: 0 .875rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: 600 .875rem/1 var(--font-ui); cursor: pointer; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 	button:hover, button.on { color: var(--text); }
 	button.on { border-bottom-color: var(--text); }
 	button:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
-	.count { color: var(--text-muted); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.count { color: var(--text-muted); font: 600 .75rem/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 	/* Failed downloads and imports: the red History uses for them. */
 	.alert { display: inline-flex; align-items: center; background: color-mix(in srgb, var(--fail) 18%, transparent); color: var(--fail-text); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
-	@media (pointer: coarse) { button { height: 44px; } }
+	@media (pointer: coarse) { button { height: 2.75rem; } }
 	/* Phones: the row stays under the top bar while the page scrolls. */
 	@media (max-width: 767px) {
-		.title-tabs { position: sticky; top: var(--topbar, 56px); z-index: 5; background: var(--bg); }
+		.title-tabs { position: sticky; top: var(--topbar, 3.5rem); z-index: 5; background: var(--bg); }
 	}
 </style>

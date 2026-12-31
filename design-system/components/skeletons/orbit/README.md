@@ -62,7 +62,7 @@ Orbit itself carries no `.sk` tile. It exposes `role="status"` with a screen-rea
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--accent` | `#e5352b` | `#ff453a` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 <!-- component-pages:tokens:end -->
 

@@ -69,20 +69,20 @@
 {/if}
 
 <style>
-	.title-tabs { display: flex; gap: 2px; width: fit-content; max-width: 100%; padding: 4px; border-radius: var(--r-ctl); background: var(--ctl-track); scroll-margin-top: calc(var(--topbar, 56px) + 16px); overflow-x: auto; scrollbar-width: none; }
+	.title-tabs { display: flex; gap: .125rem; width: fit-content; max-width: 100%; padding: .25rem; border-radius: var(--r-ctl); background: var(--ctl-track); scroll-margin-top: calc(var(--topbar, 3.5rem) + 1rem); overflow-x: auto; scrollbar-width: none; }
 	.title-tabs::-webkit-scrollbar { display: none; }
-	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-md); padding: 0 var(--s-4); border: 0; border-radius: calc(var(--r-ctl) - 4px); background: none; color: var(--ctl-ink-soft); font: 600 14px/1 var(--font-ui); letter-spacing: -0.01em; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+	button { position: relative; flex: none; display: inline-flex; align-items: center; gap: .375rem; height: var(--ctl-md); padding: 0 var(--s-4); border: 0; border-radius: calc(var(--r-ctl) - 4px); background: none; color: var(--ctl-ink-soft); font: 600 .875rem/1 var(--font-ui); letter-spacing: -0.01em; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
 	@media (hover: hover) { button:not(.on):hover { background: var(--ctl-track); } }
 	button:hover, button.on { color: var(--ctl-ink); }
-	button.on { background: var(--ctl-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }
+	button.on { background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); }
 	button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ctl-ink) 45%, transparent); }
-	.count { display: inline-flex; align-items: center; height: var(--tag-h); margin-inline-end: -4px; padding: var(--tag-pad); border-radius: var(--r-pill); background: var(--ctl-track); color: var(--ctl-ink-soft); font: var(--tag-font); font-variant-numeric: tabular-nums; }
+	.count { display: inline-flex; align-items: center; height: var(--tag-h); margin-inline-end: -.25rem; padding: var(--tag-pad); border-radius: var(--r-pill); background: var(--ctl-track); color: var(--ctl-ink-soft); font: var(--tag-font); font-variant-numeric: tabular-nums; }
 	/* Failed downloads and imports. */
-	.alert { display: inline-flex; align-items: center; background: var(--fail-soft); color: var(--fail-text); white-space: nowrap; height: var(--tag-h); margin-inline-end: -4px; padding: var(--tag-pad); border-radius: var(--r-pill); font: var(--tag-font); }
+	.alert { display: inline-flex; align-items: center; background: var(--fail-soft); color: var(--fail-text); white-space: nowrap; height: var(--tag-h); margin-inline-end: -.25rem; padding: var(--tag-pad); border-radius: var(--r-pill); font: var(--tag-font); }
 	/* Phones: the row stays under the top bar while the page scrolls, on a solid field so nothing shows through. */
 	@media (max-width: 767px) {
-		button { padding: 0 10px; }
-		.title-tabs { position: sticky; top: calc(var(--topbar, 56px) + 6px); z-index: 5; background: linear-gradient(var(--ctl-track), var(--ctl-track)), var(--bg); }
+		button { padding: 0 .625rem; }
+		.title-tabs { position: sticky; top: calc(var(--topbar, 3.5rem) + .375rem); z-index: 5; background: linear-gradient(var(--ctl-track), var(--ctl-track)), var(--bg); }
 	}
-	@media (pointer: coarse) { button { height: 40px; } }
+	@media (pointer: coarse) { button { height: 2.5rem; } }
 </style>

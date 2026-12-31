@@ -65,7 +65,7 @@ The error line carries the role `alert`, so readers hear it at once. The require
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--fail-text` | `#b3000f` | `var(--fail)` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 <!-- component-pages:tokens:end -->
 

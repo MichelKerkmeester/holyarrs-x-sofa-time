@@ -8,7 +8,7 @@
 <span class="label {tone}" data-tone={tone} data-testid="status-label"><StatusDot {tone} />{@render children()}</span>
 
 <style>
-	.label { display: inline-flex; align-items: center; gap: 7px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
+	.label { display: inline-flex; align-items: center; gap: .4375rem; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.have { color: var(--ok-text); background: color-mix(in srgb, var(--ok) 12%, transparent); }
 	.downloading { color: var(--info-text); background: color-mix(in srgb, var(--info) 12%, transparent); }
 	.failed { color: var(--fail-text); background: color-mix(in srgb, var(--fail) 12%, transparent); }

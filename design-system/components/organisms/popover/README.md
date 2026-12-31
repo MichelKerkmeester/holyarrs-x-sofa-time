@@ -99,7 +99,7 @@ The panel animates in and out with the shared pop transitions.
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 

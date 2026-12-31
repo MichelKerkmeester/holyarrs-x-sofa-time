@@ -60,7 +60,7 @@
     "entities": [],
     "causal_summary": "The build has 129 phases in 15 topics, and many depend on others",
     "created_at": "2026-12-30T05:48:31Z",
-    "last_save_at": "2026-12-31T11:56:13.423Z",
+    "last_save_at": "2026-12-31T16:34:48.851Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -70,7 +70,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8da84193c4f9441dc9a9a5606bde23a3174312e432792462d9be9a794ea6505d",
+    "source_fingerprint": "sha256:25b894feef2e39c9e78856e555a7019fd704f218bf99277bd2773c9fbea76dc3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "189e46152fb4d6ee40f0ab4186c92320c7ecd08870a4030d443d0476e6c4824b",

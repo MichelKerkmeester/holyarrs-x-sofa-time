@@ -5,6 +5,7 @@
 </script>
 
 <script lang="ts">
+	import { cssPx } from '#lib/core/motion.ts';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { createExploreGenre } from '#lib/discover/index.ts';
@@ -67,7 +68,7 @@
 	let typesStuck = $state(false);
 	$effect(() => {
 		if (!typesMark) return;
-		const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 56;
+		const top = cssPx(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 56;
 		const io = new IntersectionObserver(([e]) => (typesStuck = !e.isIntersecting), { rootMargin: `-${top}px 0px 0px 0px` });
 		io.observe(typesMark);
 		return () => io.disconnect();

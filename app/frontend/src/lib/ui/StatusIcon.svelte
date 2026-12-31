@@ -28,7 +28,7 @@
 	const g = $derived(glyphs[status]);
 </script>
 
-<svg class="si si-{status}" class:si-motion={motion} width={size} height={size} viewBox="0 0 256 256" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" aria-hidden="true">
+<svg class="si si-{status}" class:si-motion={motion} width="{size / 16}rem" height="{size / 16}rem" viewBox="0 0 256 256" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" aria-hidden="true">
 	{#if g.fill}<path class="si-fill" class:si-move={status === 'searching'} d={g.fill} stroke="none" />{/if}
 	{#if g.d}<path d={g.d} />{/if}
 	{#if g.move}<path class="si-move" d={g.move} />{/if}

@@ -126,7 +126,7 @@ Some hooks stand on the root element too. `app/frontend/src/routes/(frame)/focus
 
 ## Planned direction
 
-This section describes a choice that is not in the app yet. The rest of this guide describes the released look.
+This section describes a choice the owner approved on 2026-12-31. It is not in the app yet. The rest of this guide describes the released look.
 
 The shared parts are redrawn on two bases, [Untitled UI](https://www.untitledui.com/react/components) and [HeroUI](https://heroui.com/en/docs/react/components/button).
 

@@ -76,9 +76,9 @@ The card is not interactive, and the buttons come from the `actions` slot. The d
 | `--fail-text` | `#b3000f` | `var(--fail)` |
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
-| `--pill-font` | `600 12px / 1 var(--font-ui)` | `600 12px / 1 var(--font-ui)` |
-| `--pill-h` | `24px` | `24px` |
-| `--pill-pad` | `0 10px` | `0 10px` |
+| `--pill-font` | `600 .75rem / 1 var(--font-ui)` | `600 .75rem / 1 var(--font-ui)` |
+| `--pill-h` | `1.5rem` | `1.5rem` |
+| `--pill-pad` | `0 .625rem` | `0 .625rem` |
 | `--pill-r` | `var(--r-pill)` | `var(--r-pill)` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
 | `--surface-1` | `#ffffff` | `#161618` |

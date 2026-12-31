@@ -161,11 +161,11 @@
 				<img src={pic} class:in={loaded} alt="" loading="lazy" decoding="async" use:whenLoaded={() => (loaded = true)} use:releaseImg onerror={() => (failed = true)} />
 			{/if}
 			{#if attention && ls}
-				<span class="badge {bar.tone}" aria-hidden="true"><Icon name={ls.icon} size={12} stroke={2.25} />{#if ls.percent !== undefined && bar.tone === 'busy'}<b>{ls.percent}%</b>{/if}</span>
+				<span class="badge {bar.tone}" aria-hidden="true"><Icon name={ls.icon} size={12} />{#if ls.percent !== undefined && bar.tone === 'busy'}<b>{ls.percent}%</b>{/if}</span>
 			{/if}
 			<!-- While picking, the pick dot takes this corner. -->
 			{#if score && !selecting}
-				<span class="badge score" aria-hidden="true"><Icon name="star" size={11} filled /><b>{score}</b></span>
+				<span class="badge score" aria-hidden="true"><Icon name="star" size={11} solid /><b>{score}</b></span>
 			{/if}
 			<WatchedMark mark={watched} />
 		</a>

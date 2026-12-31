@@ -35,17 +35,17 @@
 
 <style>
 	.ui-btn {
-		display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+		display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
 		border: 1px solid transparent; border-radius: var(--r-btn);
-		font: var(--t-headline); font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; flex-shrink: 0;
+		font: var(--t-headline); font-size: .9375rem; letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; flex-shrink: 0;
 		cursor: pointer; user-select: none; text-decoration: none;
 	}
 	.ui-btn > span { min-width: 0; overflow: clip visible; text-overflow: ellipsis; }
 	/* Long labels wrap on phones instead of overflowing. */
-	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: 6px; } }
-	.lg { min-height: 44px; padding: 0 20px; font-size: 16px; }
-	.md { min-height: 36px; padding: 0 16px; }
-	.sm { min-height: 32px; padding: 0 12px; font: var(--t-subhead); font-weight: 600; border-radius: calc(8px * var(--radius-scale, 1)); }
+	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: .375rem; } }
+	.lg { min-height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
+	.md { min-height: 2.25rem; padding: 0 1rem; }
+	.sm { min-height: 2rem; padding: 0 .75rem; font: var(--t-subhead); font-weight: 600; border-radius: calc(8px * var(--radius-scale, 1)); }
 	.full { width: 100%; }
 	.primary { background: var(--accent-fill); color: var(--text-on-red); }
 	.primary:hover:not(:disabled) { background: var(--accent-fill-hover); }
@@ -58,9 +58,9 @@
 	.destructive:hover:not(:disabled) { background: color-mix(in srgb, var(--fail) 18%, transparent); }
 	.ui-btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.ui-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+	.spin { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
 	@keyframes spin { to { transform: rotate(1turn); } }
-	@media (max-width: 767px) { .sm { min-height: 36px; padding: 0 14px; font-size: 14px; } }
+	@media (max-width: 767px) { .sm { min-height: 2.25rem; padding: 0 .875rem; font-size: .875rem; } }
 	/* 44px is the minimum comfortable touch target. */
-	@media (pointer: coarse) { .ui-btn { min-height: 44px; } }
+	@media (pointer: coarse) { .ui-btn { min-height: 2.75rem; } }
 </style>

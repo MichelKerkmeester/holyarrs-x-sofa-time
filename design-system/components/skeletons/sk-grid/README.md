@@ -65,7 +65,7 @@ Same columns as the loaded grid, so nothing shifts when data lands.
 <!-- component-pages:tokens:start -->
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--shelf-gap` | `16px` | `16px` |
+| `--shelf-gap` | `1rem` | `1rem` |
 
 Set in the part or at run time: `--min`
 <!-- component-pages:tokens:end -->

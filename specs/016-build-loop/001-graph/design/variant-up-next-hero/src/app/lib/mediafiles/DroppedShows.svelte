@@ -84,15 +84,15 @@
 {/if}
 
 <style>
-	.dropped { margin-top: 26px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
+	.dropped { margin-top: 1.625rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
 	.fold {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 10px;
+		gap: .625rem;
 		width: 100%;
-		min-height: 44px;
-		padding: 10px 16px;
+		min-height: 2.75rem;
+		padding: .625rem 1rem;
 		color: var(--text);
 		font: var(--t-headline);
 		font-weight: 600;
@@ -101,10 +101,10 @@
 	.fold:hover { background: var(--surface-2); }
 	.fold :global(.icon) { color: var(--text-muted); }
 	.rows { border-top: 1px solid var(--line); }
-	.row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+	.row { display: flex; align-items: center; gap: .875rem; padding: .75rem 1rem; }
 	.row + .row { border-top: 1px solid var(--line); }
-	.pic { flex: none; width: 48px; }
-	.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+	.pic { flex: none; width: 3rem; }
+	.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
 	.name { color: var(--text); font: var(--t-headline); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 a.name:hover { text-decoration: underline; }
 	.on { color: var(--text-muted); font: var(--t-subhead); }

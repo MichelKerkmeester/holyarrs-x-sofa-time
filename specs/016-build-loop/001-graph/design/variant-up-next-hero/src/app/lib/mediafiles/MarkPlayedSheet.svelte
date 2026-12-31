@@ -35,9 +35,9 @@
 
 <style>
 	.who { margin: 0; color: var(--text-muted); font: var(--t-footnote); }
-	.choices { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+	.choices { display: flex; flex-direction: column; gap: .625rem; padding-top: .375rem; }
 	.choices :global(.ui-btn) { justify-content: center; }
 	@media (pointer: coarse), (max-width: 600px) {
-		.choices :global(.ui-btn) { min-height: 44px; }
+		.choices :global(.ui-btn) { min-height: 2.75rem; }
 	}
 </style>

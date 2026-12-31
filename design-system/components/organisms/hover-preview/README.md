@@ -80,12 +80,12 @@ Any scroll or resize closes the card, because it sits fixed over the page. Escap
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
 | `--radius-scale` | `1` | `1` |
-| `--shadow-modal` | `0 24px 64px color-mix(in srgb, var(--shade, #000) 24%, transparent)` | `0 24px 64px color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark)` |
+| `--shadow-modal` | `0 1.5rem 4rem color-mix(in srgb, var(--shade, #000) 24%, transparent)` | `0 1.5rem 4rem color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark)` |
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 

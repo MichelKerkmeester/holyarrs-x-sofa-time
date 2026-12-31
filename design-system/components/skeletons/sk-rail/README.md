@@ -62,7 +62,7 @@ Use it where a shelf of cards is about to load.
 <!-- component-pages:tokens:start -->
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--shelf-gap` | `16px` | `16px` |
+| `--shelf-gap` | `1rem` | `1rem` |
 
 Set in the part or at run time: `--item`, `--poster-item`, `--title-item`
 <!-- component-pages:tokens:end -->

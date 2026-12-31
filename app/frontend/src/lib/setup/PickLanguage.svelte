@@ -160,7 +160,7 @@
 			</button>
 			{#if on}
 				<button type="button" class="star" aria-pressed={isMain} title={isMain ? t('welcome.lang.isDefault') : t('welcome.lang.makeDefault')} aria-label={`${t('welcome.lang.makeDefault')}: ${l.name}`} onclick={() => makeMain(l.code)}>
-					<Icon name="star" size={14} filled={isMain} />
+					<Icon name="star" size={14} on={isMain} />
 				</button>
 			{/if}
 		</li>

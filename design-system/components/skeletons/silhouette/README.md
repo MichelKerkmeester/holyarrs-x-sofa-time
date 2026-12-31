@@ -77,10 +77,10 @@ Silhouette wraps the `.sk` stand-ins. Their shimmer and colours come from `app/f
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
-| `--shadow-card` | `0 1px 2px color-mix(in srgb, var(--shade, #000) 6%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 6%, transparent)` | `0 1px 2px color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark)` |
+| `--shadow-card` | `0 1px .125rem color-mix(in srgb, var(--shade, #000) 6%, transparent), 0 .25rem .75rem color-mix(in srgb, var(--shade, #000) 6%, transparent)` | `0 1px .125rem color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 .25rem .75rem color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark)` |
 | `--surface-1` | `#ffffff` | `#161618` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--text-on-red` | `#ffffff` | `#ffffff` |
 <!-- component-pages:tokens:end -->

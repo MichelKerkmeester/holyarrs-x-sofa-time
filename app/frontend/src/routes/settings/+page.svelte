@@ -175,7 +175,7 @@
 							<span class="pp" id="line-{group.id}">{group.line}</span>
 						</span>
 						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state, items.map((i) => i.href))}" data-testid="group-status">{stateWords(gs)}</span>{/if}
-						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
+						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} /></span>{/if}
 					</span>
 				</a>
 			{/each}

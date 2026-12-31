@@ -9,7 +9,7 @@
 	const parts = $derived(personParts(text));
 </script>
 
-{#each parts as p, i (i)}{#if p.gone}<span class="gone" title={t('core.plain.deleted')}><span class="look" aria-hidden="true"><span class="mark"><Icon name="declined" size={12} stroke={2} /></span><span class="name">{p.text}</span></span><span class="sr-only">{t('core.plain.deletedName', { name: p.text })}</span></span>{:else}{p.text}{/if}{/each}
+{#each parts as p, i (i)}{#if p.gone}<span class="gone" title={t('core.plain.deleted')}><span class="look" aria-hidden="true"><span class="mark"><Icon name="declined" size={12} /></span><span class="name">{p.text}</span></span><span class="sr-only">{t('core.plain.deletedName', { name: p.text })}</span></span>{:else}{p.text}{/if}{/each}
 
 <style>
 	.gone {

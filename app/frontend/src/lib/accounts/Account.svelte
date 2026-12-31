@@ -386,14 +386,14 @@
 			<span class="label">{t('accounts.account.username')}</span>
 			<div class="line">
 				<span class="value">{session.s.name}</span>
-				<span class="lock" title={t('accounts.account.usernameTip')} role="img" aria-label={t('accounts.account.usernameLocked')}><Icon name="lock" size={13} stroke={2} /></span>
+				<span class="lock" title={t('accounts.account.usernameTip')} role="img" aria-label={t('accounts.account.usernameLocked')}><Icon name="lock" size={13} /></span>
 			</div>
 		</div>
 		<div class="box" data-testid="box-role">
 			<span class="label">{t('accounts.account.role')}</span>
 			<div class="line">
 				<span class="value">{roleWord(session.s.role)}</span>
-				<span class="lock" title={t('accounts.account.roleTip')} role="img" aria-label={t('accounts.account.roleLocked')}><Icon name="lock" size={13} stroke={2} /></span>
+				<span class="lock" title={t('accounts.account.roleTip')} role="img" aria-label={t('accounts.account.roleLocked')}><Icon name="lock" size={13} /></span>
 			</div>
 		</div>
 		<div class="box" data-testid="box-sign-in">

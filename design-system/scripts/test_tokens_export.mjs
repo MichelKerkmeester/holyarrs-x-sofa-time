@@ -304,7 +304,7 @@ test('--check exits 1 on an added token', (t) => {
 test('--check exits 1 on a removed token', (t) => {
   const dir = makeRoot(t, realCss);
   assert.equal(runCli(dir, ['--apply']).status, 0);
-  writeCss(dir, realCss.replace('--topbar: 65px;', ''));
+  writeCss(dir, realCss.replace('--topbar: 4.0625rem;', ''));
   const r = runCli(dir, ['--check']);
   assert.equal(r.status, 1);
   const d = runCli(dir, ['--diff']);
@@ -315,7 +315,7 @@ test('--check exits 1 on a removed token', (t) => {
 test('--check exits 1 on a renamed token', (t) => {
   const dir = makeRoot(t, realCss);
   assert.equal(runCli(dir, ['--apply']).status, 0);
-  writeCss(dir, realCss.replace('--topbar: 65px;', '--topbar-x: 65px;'));
+  writeCss(dir, realCss.replace('--topbar: 4.0625rem;', '--topbar-x: 4.0625rem;'));
   const r = runCli(dir, ['--check']);
   assert.equal(r.status, 1);
   const d = runCli(dir, ['--diff']);

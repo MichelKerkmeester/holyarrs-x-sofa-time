@@ -73,7 +73,7 @@
 	}
 </script>
 
-{#if !bare}<button type="button" class="caret" class:tight class:txt={!!text} bind:this={btn} popovertarget={id} aria-haspopup="menu" aria-expanded={open} aria-controls={id} aria-label={label} data-testid="dl-menu-caret">{#if text}<span>{text}</span>{/if}<Icon name="chevronDown" size={14} stroke={2.2} /></button>{/if}
+{#if !bare}<button type="button" class="caret" class:tight class:txt={!!text} bind:this={btn} popovertarget={id} aria-haspopup="menu" aria-expanded={open} aria-controls={id} aria-label={label} data-testid="dl-menu-caret">{#if text}<span>{text}</span>{/if}<Icon name="chevronDown" size={14} /></button>{/if}
 <div {id} popover="auto" role="menu" tabindex="-1" aria-label={label} bind:this={panel} ontoggle={toggled} onkeydown={keys} class="tm" class:wide data-testid="dl-menu">
 	{#if before}{@render before(() => panel?.hidePopover())}{/if}
 	{#each items as it (it.label)}

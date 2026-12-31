@@ -58,8 +58,8 @@ Use it on a settings page while its panels load.
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
-| `--s-4` | `16px` | `16px` |
-| `--s-5` | `20px` | `20px` |
+| `--s-4` | `1rem` | `1rem` |
+| `--s-5` | `1.25rem` | `1.25rem` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

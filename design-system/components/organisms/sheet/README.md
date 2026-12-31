@@ -99,10 +99,10 @@ With keepTyped, closing after typing asks first, and navigation away asks too. W
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
 | `--radius-scale` | `1` | `1` |
 | `--scrim` | `rgb(0 0 0 / 40%)` | `rgb(0 0 0 / 60%)` |
-| `--shadow-modal` | `0 24px 64px color-mix(in srgb, var(--shade, #000) 24%, transparent)` | `0 24px 64px color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark)` |
+| `--shadow-modal` | `0 1.5rem 4rem color-mix(in srgb, var(--shade, #000) 24%, transparent)` | `0 1.5rem 4rem color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark)` |
 | `--surface-1` | `#ffffff` | `#161618` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-title3` | `600 19px / 1.25 var(--font-title, var(--font-display))` | `600 19px / 1.25 var(--font-title, var(--font-display))` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-title3` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` |
 | `--t-title3-track` | `-0.014em` | `-0.014em` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |

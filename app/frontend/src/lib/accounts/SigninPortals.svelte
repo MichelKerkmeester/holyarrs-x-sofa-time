@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reducedMotion } from '#lib/core/motion.ts';
+	import { reducedMotion, cssPx } from '#lib/core/motion.ts';
 	// The sign-in page's edge frame and panel portals. A solid frame sits inset on every browser edge. From 11 s in, a hole tears open in the sign-in panel's glass near one corner, inside its padding. The page's media symbols (film frame, music note, play; pixel-trail.ts) rise out of it, run along the padding band to a hole at the next corner (counter-clockwise from top right, one leg every 5 s) and dive in; both holes seal. Phones use the floating card the same way. One canvas, time based; the clock stops while the tab is hidden or the user is signing in; off with reduced motion.
 	import { MASKS } from './pixel-trail.ts';
 	import { IDLE_MS } from './signin-art.ts';
@@ -83,7 +83,7 @@
 		function shapeEdge() {
 			if (!edgeEl) return;
 			const cs = getComputedStyle(edgeEl);
-			const f = parseFloat(cs.getPropertyValue('--frame')) || 8;
+			const f = cssPx(cs.getPropertyValue('--frame')) || 8;
 			const r = parseFloat(cs.getPropertyValue('--frame-r')) || 20;
 			const W = window.innerWidth, H = window.innerHeight;
 			const x0 = f, y0 = f, x1 = W - f, y1 = H - f;

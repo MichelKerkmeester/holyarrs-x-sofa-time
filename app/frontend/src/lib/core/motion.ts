@@ -340,3 +340,9 @@ function round(n: number, places = 2): number {
 	const f = 10 ** places;
 	return Math.round(n * f) / f;
 }
+
+/** A size read from a custom property, in pixels. The style sheet keeps sizes in rem. */
+export function cssPx(value: string): number {
+	const n = parseFloat(value);
+	return value.trim().endsWith('rem') ? n * parseFloat(getComputedStyle(document.documentElement).fontSize) : n;
+}

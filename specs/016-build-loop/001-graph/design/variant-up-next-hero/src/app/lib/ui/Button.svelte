@@ -32,17 +32,17 @@
 
 {#if href && !disabled}
 	<a class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {href} {target} {rel} aria-label={rest['aria-label']} use:press={'button'} aria-busy={busy || undefined}>
-		{#if icon}<Icon name={icon} size={iconSize} filled={icon === 'play'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if icon}<Icon name={icon} size={iconSize} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</a>
 {:else}
 	<button class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {type} use:press={'button'} {...rest} disabled={disabled || working} aria-busy={working || undefined}>
-		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} filled={icon === 'play'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</button>
 {/if}
 
 <style>
 	.ui-btn {
-		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+		position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
 		min-height: var(--ctl-h, var(--h)); padding: 0 var(--ctl-pad, var(--pad));
 		border: 1px solid transparent; border-radius: var(--r-ctl);
 		font: var(--t-headline); font-size: var(--ctl-type, var(--type)); letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; flex-shrink: 0;
@@ -51,15 +51,15 @@
 	}
 	.ui-btn > span { min-width: 0; overflow: clip visible; text-overflow: ellipsis; }
 	/* An icon has empty space inside its own box, so it sits a little closer to the side than the words do. */
-	.ui-btn > :global(svg) { flex: none; opacity: var(--ctl-icon-soft); }
-	.ui-btn > :global(svg:first-child) { margin-inline-start: -2px; }
-	.ui-btn > :global(svg:last-child) { margin-inline-end: -2px; }
+	.ui-btn > :global(svg) { flex: none; }
+	.ui-btn > :global(svg:first-child) { margin-inline-start: -.125rem; }
+	.ui-btn > :global(svg:last-child) { margin-inline-end: -.125rem; }
 	/* Long labels wrap on phones instead of overflowing. */
-	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: 6px; } }
-	.xl { --h: var(--ctl-xl); --pad: 24px; --type: 16px; }
-	.lg { --h: var(--ctl-lg); --pad: 20px; --type: 15px; }
-	.md { --h: var(--ctl-md); --pad: 16px; --type: 14px; }
-	.sm { --h: var(--ctl-sm); --pad: 12px; --type: 13px; }
+	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: .375rem; } }
+	.xl { --h: var(--ctl-xl); --pad: 1.5rem; --type: 1rem; }
+	.lg { --h: var(--ctl-lg); --pad: 1.25rem; --type: .9375rem; }
+	.md { --h: var(--ctl-md); --pad: 1rem; --type: .875rem; }
+	.sm { --h: var(--ctl-sm); --pad: .75rem; --type: .8125rem; }
 	.full { width: 100%; }
 	.primary { background: var(--accent-fill); color: var(--text-on-red); box-shadow: var(--ctl-edge); }
 	.primary:hover:not(:disabled) { background: var(--accent-fill-hover); }
@@ -74,12 +74,12 @@
 	.plain:hover:not(:disabled) { background: var(--ctl-track); }
 	.ui-btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.ui-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+	.spin { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
 	@keyframes spin { to { transform: rotate(1turn); } }
-	@media (max-width: 767px) { .sm { --h: 36px; --pad: 14px; } }
+	@media (max-width: 767px) { .sm { --h: 2.25rem; --pad: .875rem; } }
 	/* 44px is the minimum comfortable touch target. A small button keeps its size and only its touch area grows. */
 	@media (pointer: coarse) {
 		.ui-btn:not(.sm) { min-height: max(var(--tap), var(--ctl-h, 0px)); }
-		.sm::after { content: ''; position: absolute; inset: -5px 0; }
+		.sm::after { content: ''; position: absolute; inset: -.3125rem 0; }
 	}
 </style>

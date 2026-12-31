@@ -43,11 +43,13 @@ contextType: "general"
 - [ ] T006 [P] The other 38 components (`../001-graph/design/variant-*/`). Verify: 58 components have all 44 pictures.
 - [B] T009 A stronger designer improves the five forms of each component (`../001-graph/design/variant-*/`). Stopped by the owner on 2026-12-31 after 13 components, T010 takes its place.
 - [ ] T010 Go through the components with the owner, one at a time: HolyArrs today, the best form so far, the new design (`../001-graph/design/`). Verify: 58 components have the answer of the owner.
-- [ ] T011 Redraw the shared parts and their palette from Untitled UI and HeroUI before the next component (`../001-graph/design/variant-up-next-hero/`). Verify: the sheet of the parts shows each one before and after in light and dark, and the owner says yes.
+- [x] T011 Redraw the shared parts and their palette from Untitled UI and HeroUI before the next component (`../001-graph/design/variant-up-next-hero/`). Verify: the sheet of the parts shows each one before and after in light and dark, and the owner says yes. Yes on 2026-12-31.
 - [x] T012 Draw every icon of the app with Phosphor (`app/frontend/src/lib/ui/Icon.svelte`). Verify: `node design-system/scripts/check-icons.mjs` prints `icons 104 ok`.
 - [x] T013 Take pictures of the whole page (`../001-graph/design/preview/shoot.mjs`). Verify: `page-F` of `variant-up-next-hero` shows the page to its end.
-- [ ] T014 Choose the form of the row with sort and view, from three (`../001-graph/design/variant-up-next-hero/`). Verify: the owner names one.
+- [x] T014 Choose the form of the row with sort and view, from three (`../001-graph/design/variant-up-next-hero/`). Verify: the owner names one. The bright circle, chosen on 2026-12-31.
 - [x] T015 Bring the source of every mockup into Git (`../001-graph/design/status.md`). Verify: the list names 58 components, each with its folder.
+- [x] T016 Give every icon the bold weight and Download one look (`app/frontend/src/lib/ui/Icon.svelte`, `../001-graph/design/variant-up-next-hero/`). Verify: `git grep -nE '<Icon[^>]*stroke=' app/frontend/src` finds nothing.
+- [x] T017 Give every size in rem (`app/frontend/px-to-rem.ts`, `app/frontend/src/lib/core/tokens.css`, `../001-graph/design/variant-up-next-hero/`). Verify: `node design-system/scripts/px-to-rem.mjs --check app/frontend/src/lib/core/tokens.css` prints `0 sizes in px`.
 <!-- /ANCHOR:phase-2 -->
 
 ---

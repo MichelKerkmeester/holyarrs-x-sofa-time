@@ -10,7 +10,7 @@ contextType: "planning"
 
 # Loop: build all phases of the HolyArrs fork
 
-129 build phases, 15 topic checks and 11 stops for the owner. Only the stop after the groundwork holds other work back. The 60 phases of the features that change a screen wait for approved mockups (`scripts/design-check.py`). `scripts/verify-phase.py` reads the `goal.md` of a phase. 5 phases wait for a choice about the online service and are not in the table.
+129 build phases, 15 topic checks and 11 stops for the owner. Only the stop after the groundwork holds other work back. The 60 phases of the features that change a screen wait for approved mockups (`scripts/design-check.py`). `scripts/verify-phase.py` reads the `goal.md` of a phase. 5 phases wait for a choice about the online service and are not in the table. A phase that touches a screen writes sizes in rem (D15 of `goal.md`).
 
 | id | after | executor | mutates | evidence bar | verify |
 |---|---|---|---|---|---|

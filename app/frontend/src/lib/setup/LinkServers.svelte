@@ -245,7 +245,7 @@
 				<!-- One row like Parts: tick, logo, name with what it is linked as, and Edit / Unlink as pills. Not linked: the row opens that server's sign-in. -->
 				<div class="lrow" class:on={!!linked[k]} data-kind={k}>
 					{#if !linked[k]}<button class="lhit" type="button" disabled={busy} onclick={() => start(k)} data-testid="link-{k}" aria-label={word[k]} aria-describedby="desc-{k}"></button>{/if}
-					<span class="ltick" class:todo={!(linked[k] && (!loaded || ready[k] || libs[k]))} aria-hidden="true">{#if linked[k] && (!loaded || ready[k] || libs[k])}<Icon name="check" size={14} stroke={2.5} />{/if}</span>
+					<span class="ltick" class:todo={!(linked[k] && (!loaded || ready[k] || libs[k]))} aria-hidden="true">{#if linked[k] && (!loaded || ready[k] || libs[k])}<Icon name="check" size={14} />{/if}</span>
 					<span class="llogo" aria-hidden="true">{#if k === 'plex'}<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1f1f1f" /><path d="M8 5h4.6l5 7-5 7H8l5-7z" fill="#E5A00D" /></svg>
 					{:else if k === 'jellyfin'}<svg viewBox="0 0 24 24"><defs><linearGradient id="jg-link" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AA5CC3" /><stop offset="1" stop-color="#00A4DC" /></linearGradient></defs><path d="M12 3c-2 0-9 12.4-8 14.4S20 19.4 21 17.4 14 3 12 3zm0 6c1 0 4.4 6 4 7s-7.6 1-8 0S11 9 12 9z" fill="url(#jg-link)" /></svg>
 					{:else if k === 'silo'}<img src={to('/apps/silo.svg')} alt="" />

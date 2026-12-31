@@ -58,6 +58,7 @@ Frozen choices. Changing one is an amendment.
 | D12 | Lean work. Code, checks and tests cover what happens in normal use, with one rule and one case per cause. No layer, option or script without a present user. A test suite that gets slower is made faster or smaller in the same phase, and existing checks stay whole (shared decision 145). |
 | D13 | While workers run, the lead checks every 15 minutes, also when no worker reports. A stopped worker is started again in its clone. A new session sets this check-in first (shared decision 145). |
 | D14 | The mockups go component by component and screen by screen with the owner, one open at a time and no batch in the background (shared decisions 146 and 147). |
+| D15 | A phase that touches a screen writes sizes in rem, except line widths and corners. `node design-system/scripts/px-to-rem.mjs --check` on its files finds nothing (shared decision 153). |
 <!-- /ANCHOR:directive -->
 
 ---

@@ -77,7 +77,7 @@ No key handling lives here, because every control is a native button. The save b
 <!-- component-pages:tokens:start -->
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--s-5` | `20px` | `20px` |
+| `--s-5` | `1.25rem` | `1.25rem` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

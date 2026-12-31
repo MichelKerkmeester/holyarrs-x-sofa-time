@@ -19,10 +19,10 @@ Paths of Untitled UI start in `components/`. Paths of HeroUI start in `packages/
 
 | Our part | Untitled UI | HeroUI | What we took |
 |----------|-------------|--------|--------------|
-| `Button` | `base/buttons/button.tsx` | `button.css` | Order of the variants, sizes, quiet icon, pill and soft button |
+| `Button` | `base/buttons/button.tsx` | `button.css` | Order of the variants, sizes, pill and soft button |
 | `IconButton`, `ActionButton` | `base/buttons/button.tsx` | `button.css` | Same height as the button beside it, round form |
 | `Popover`, `Menu` | `base/dropdown/dropdown.tsx` | `dropdown.css`, `menu-item.css` | Even inset, round panel and rows, rose row for taking away |
-| `SegmentedControl` | `base/button-group/button-group.tsx` | `tabs.css`, `button-group.css` | See-through track with a raised pill. `icons` shows icons alone, `look` picks a quiet or bright form |
+| `SegmentedControl` | `base/button-group/button-group.tsx` | `tabs.css`, `button-group.css` | See-through track with a raised pill. `icons` shows icons alone, `look="bright"` marks the picked one with a solid circle |
 | `.ui-bar` | `base/button-group/button-group.tsx` | `button-group.css` | Sort and view on one line with a hairline between them |
 | `TitleTabs` | `application/tabs/tabs.tsx` | `tabs.css` | Count beside the word, pill tabs |
 | `StatusPill`, `StatusLabel` | `base/badges/badges.tsx` | `chip.css` | Dot with words, soft field in the same hue |
@@ -54,7 +54,7 @@ The hues share one lightness and one strength in OKLCH, so no hue shouts over an
 - Base on dark: lightness 0.72 with strength 0.11. Words on dark: lightness 0.82 with strength 0.075.
 - Amber is the exception. It is a light gold with dark words, because a dark amber turns brown.
 
-A page has one solid red button at most. Repeated downloads in a list use `variant="soft"`.
+Download is solid red (`variant="primary"`) in every place. Its icon shows in the large card only, a list has the word alone.
 
 ## Icons with a word
 
@@ -69,7 +69,9 @@ A page has one solid red button at most. Repeated downloads in a list use `varia
 
 ## Icons
 
-Every icon is from Phosphor, in the app and in the designs. [The icon list](../assets/icons.md) maps each name and says how to add one. The solid form is for play and for things that are switched on.
+Every icon is from Phosphor, in the app and in the designs. [The icon list](../assets/icons.md) maps each name and says how to add one.
+
+All of them are outlines in the bold weight. A thing that is switched on keeps its outline and gets a tint inside. Only the star of a rating is solid.
 
 ## Add or redraw a part
 

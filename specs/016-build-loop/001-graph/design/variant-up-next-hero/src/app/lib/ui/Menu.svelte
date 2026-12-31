@@ -20,6 +20,7 @@
 		text,
 		trigger,
 		variant = 'icon',
+		raised = false,
 		align = 'end',
 		placement = 'below',
 		width = 220,
@@ -37,6 +38,8 @@
 		text?: string;
 		trigger?: Snippet;
 		variant?: 'icon' | 'button' | 'row';
+		/** The icon form with the field of a small round button. */
+		raised?: boolean;
 		align?: 'start' | 'end';
 		placement?: 'below' | 'above';
 		width?: number;
@@ -102,7 +105,7 @@
 	}
 </script>
 
-<Popover bind:this={pop} {label} {short} icon={icon ?? (variant === 'icon' ? 'more' : undefined)} {text} {trigger} {variant} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
+<Popover bind:this={pop} {label} {short} icon={icon ?? (variant === 'icon' ? 'more' : undefined)} {text} {trigger} {variant} {raised} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
 	{#snippet children(close)}
 		{#if head}<div class="head">{@render head()}</div>{/if}
 		<div class="ui-menu" role="menu" aria-label={label} tabindex="-1" onkeydown={nav}>
@@ -137,33 +140,33 @@
 
 <style>
 	/* A menu with a facts block: icons, the person's picture and text all sit on one 20px column and one left edge. */
-	:global(.panel.meta) .ic { width: 20px; }
-	:global(.panel.meta) .ic :global(svg) { width: 20px; height: 20px; }
-	:global(.panel.meta) .item { gap: 12px; min-height: 40px; }
-	.sw { flex: none; position: relative; width: 40px; height: 24px; margin-inline-start: 4px; border-radius: var(--r-pill); background: var(--surface-3); transition: background var(--dur-fast) var(--ease-out); }
-	.sw i { position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: inset-inline-start var(--dur-fast) var(--ease-out); box-shadow: 0 1px 2px rgb(0 0 0 / .3); }
+	:global(.panel.meta) .ic { width: 1.25rem; }
+	:global(.panel.meta) .ic :global(svg) { width: 1.25rem; height: 1.25rem; }
+	:global(.panel.meta) .item { gap: .75rem; min-height: 2.5rem; }
+	.sw { flex: none; position: relative; width: 2.5rem; height: 1.5rem; margin-inline-start: .25rem; border-radius: var(--r-pill); background: var(--surface-3); transition: background var(--dur-fast) var(--ease-out); }
+	.sw i { position: absolute; inset-block-start: .1875rem; inset-inline-start: .1875rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; transition: inset-inline-start var(--dur-fast) var(--ease-out); box-shadow: 0 1px .125rem rgb(0 0 0 / .3); }
 	.sw.on { background: var(--ok, #3ccf7a); }
-	.sw.on i { inset-inline-start: 19px; }
+	.sw.on i { inset-inline-start: 1.1875rem; }
 	.ui-menu { display: flex; flex-direction: column; outline: none; }
 	/* One inset (the panel's own padding) for rows, headings and dividers, so text, highlight and lines share one edge. */
-	.item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding-inline: 10px; border-radius: calc(var(--menu-r) - var(--menu-pad)); color: var(--text); font: 500 14px/1.25 var(--font-ui); text-align: start; }
+	.item { display: flex; align-items: center; gap: .625rem; width: 100%; min-height: 2.375rem; padding-inline: .625rem; border-radius: calc(var(--menu-r) - var(--menu-pad)); color: var(--text); font: 500 .875rem/1.25 var(--font-ui); text-align: start; }
 	.item:hover, .item:focus-visible { background: var(--ctl-track); outline: none; box-shadow: none; }
 	.item:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.item[aria-disabled='true'] { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.danger { color: var(--fail-text); }
 	.danger:hover, .danger:focus-visible { background: var(--fail-soft); }
-	.ic { width: 18px; display: grid; place-items: center; color: var(--text-muted); flex: none; }
-	.ic :global(svg) { width: 18px; height: 18px; }
+	.ic { width: 1.125rem; display: grid; place-items: center; color: var(--text-muted); flex: none; }
+	.ic :global(svg) { width: 1.125rem; height: 1.125rem; }
 	.danger .ic { color: inherit; }
 	/* Long labels wrap onto a second line instead of being cut. */
-	.grow { flex: 1; min-width: 0; padding-block: 4px; overflow-wrap: break-word; }
-	.sep { height: 1px; margin: 6px 10px; border-radius: 1px; background: var(--line); }
+	.grow { flex: 1; min-width: 0; padding-block: .25rem; overflow-wrap: break-word; }
+	.sep { height: 1px; margin: .375rem .625rem; border-radius: 1px; background: var(--line); }
 	/* Lines up with item labels past the icon column (10 + 18 + 10). */
-	.heading { padding-block: 8px 4px; padding-inline: 38px 10px; color: var(--text-muted); font: 600 11px/1.3 var(--font-ui); }
-	.heading:first-child { padding-top: 4px; }
+	.heading { padding-block: .5rem .25rem; padding-inline: 2.375rem .625rem; color: var(--text-muted); font: 600 .6875rem/1.3 var(--font-ui); }
+	.heading:first-child { padding-top: .25rem; }
 	kbd { color: var(--text-muted); font: var(--t-footnote); }
 	/* Minimum touch target size. */
-	@media (pointer: coarse) { .item { min-height: 44px; } }
+	@media (pointer: coarse) { .item { min-height: 2.75rem; } }
 	/* A second line under an item's name, such as an order's season and episode counts. */
-	.sub { display: block; margin-top: 2px; color: var(--text-muted); font: 400 12px/1.3 var(--font-ui); }
+	.sub { display: block; margin-top: .125rem; color: var(--text-muted); font: 400 .75rem/1.3 var(--font-ui); }
 </style>

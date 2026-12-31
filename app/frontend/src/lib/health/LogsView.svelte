@@ -412,7 +412,7 @@
 
 {#snippet liveFace()}
 	<i class="lv" class:off={!rate}></i><span class="lw">{#if rate}<span class="w">{t('settings.logs.live')} </span>{t('settings.logs.refreshShort', { n: rate })}{:else}{t('settings.logs.refreshOff')}{/if}</span>
-	<span class="cv"><Icon name="chevronDown" size={10} stroke={2.5} /></span>
+	<span class="cv"><Icon name="chevronDown" size={10} /></span>
 {/snippet}
 
 {#snippet extras()}
@@ -452,7 +452,7 @@
 			<span class="pm">
 				<Popover label={t('settings.logs.moreOptions')} width={288} align="end" portal bind:open={moreOpen}>
 					{#snippet trigger()}
-						<Icon name="more" size={18} stroke={2.2} />{#if changed}<i class="cd" data-testid="log-more-changed"></i>{/if}
+						<Icon name="more" size={18} />{#if changed}<i class="cd" data-testid="log-more-changed"></i>{/if}
 					{/snippet}
 					{#snippet children()}
 						<div class="mp">

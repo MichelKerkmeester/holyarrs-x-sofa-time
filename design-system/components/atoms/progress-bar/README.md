@@ -88,7 +88,7 @@ The label names it through `aria-label`. The value text reads the percent, or Fi
 | `--on-art` | `#fff` | `#fff` |
 | `--radius-scale` | `1` | `1` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 <!-- component-pages:tokens:end -->

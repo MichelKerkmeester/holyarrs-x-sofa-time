@@ -74,7 +74,7 @@
   "new": {
    "k": "F",
    "name": "Full scene",
-   "idea": "The whole page. One button leads and fills the row on the phone. The see-through icons with a word now stand close to it. Every icon is from Phosphor. Sort and view share one quiet line without fields.",
+   "idea": "The whole page. The picture runs to the edges and stands taller on the phone. The panels on the right start level with the list. The picked view, posters or list, stands in a bright circle.",
    "from": [
     "Apple TV, Home on the phone: a tall picture to the top, the page name on it, the title and one wide button centred below",
     "Netflix, Home: the picture runs across the page and the next row starts right under it",
@@ -92,11 +92,6 @@
    "state": "ready",
    "name": "New, when the episode is on your server",
    "idea": "Watching leads now, so that button is white and Download moves to the icons with a word."
-  },
-  "toggle": {
-   "state": "toggle",
-   "name": "Posters or list, three proposals",
-   "idea": "The words move to the tooltip and the icons say it. The first form is used in the page above and is the advised one: no fields, a hairline, and the picked icon is bright. The second is the joined button group of HeroUI. The third marks the choice with a solid circle, which asks for the most attention."
   },
   "icons": {
    "state": "icons",

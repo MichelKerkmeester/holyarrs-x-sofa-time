@@ -33,7 +33,7 @@
 			{@const ticked = i < at && !skipped.includes(p)}
 			<li class:done={ticked} class:skip={i < at && !ticked} class:now={i === at} class:been={i > at && i <= far} aria-current={i === at ? 'step' : undefined}>
 				{#if i !== at && i <= far && pickable(p)}<button type="button" class="hit" onclick={() => onpick?.(p)} aria-label={t('welcome.bar.goTo', { step: labels[p] })} data-testid="setup-bar-{p}"></button>{/if}
-				<span class="mark" aria-hidden="true">{#if ticked}<Icon name="check" size={12} stroke={3} />{:else if i > at}{i + 1}{/if}</span>
+				<span class="mark" aria-hidden="true">{#if ticked}<Icon name="check" size={12} />{:else if i > at}{i + 1}{/if}</span>
 				<span class="label">{labels[p]}</span>{#if ticked}<span class="sr-only">{t('welcome.bar.doneStep')}</span>{/if}
 			</li>
 		{/each}

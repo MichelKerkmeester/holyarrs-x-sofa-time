@@ -313,7 +313,7 @@
 	{#snippet summary()}
 		{#if checked?.ok && info}
 			<div class="conn-ok" role="status" data-testid="connect-summary">
-				<span class="conn-tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.5} /></span>
+				<span class="conn-tick" aria-hidden="true"><Icon name="check" size={14} /></span>
 				<div class="conn-text">
 					<div class="conn-title">{t('welcome.server.connectedTo', { name: found.find((f) => f.name.toLowerCase() === info?.name.toLowerCase())?.name ?? info.name })}</div>
 					<div class="conn-meta">{info.version ? `${word} ${info.version}` : word}</div>

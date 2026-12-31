@@ -95,7 +95,7 @@ Use it wherever a trigger opens a list of actions. It sits on Popover, so it inh
 | `--r-pill` | `999px` | `999px` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
 | `--surface-3` | `#e9e9ec` | `#2a2a2e` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 

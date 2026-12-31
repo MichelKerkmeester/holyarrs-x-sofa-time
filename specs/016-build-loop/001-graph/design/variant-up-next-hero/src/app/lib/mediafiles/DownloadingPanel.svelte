@@ -52,21 +52,21 @@
 	.panel {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		padding: 14px 16px;
+		gap: .75rem;
+		padding: 1rem;
 		border: 1px solid var(--line);
 		border-radius: var(--r-card);
 		background: var(--surface-1);
 	}
-	.p-head { display: flex; align-items: baseline; gap: 10px; }
+	.p-head { display: flex; align-items: baseline; gap: .625rem; }
 	.p-title { font: var(--t-headline); font-weight: 600; }
 	.n { color: var(--text-muted); font: var(--t-footnote); }
-	.p-row { display: flex; gap: 12px; align-items: flex-start; }
-	.p-pic { flex: none; width: 44px; }
-	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
+	.p-pic { flex: none; width: 2.75rem; }
+	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
 	.p-name { font: var(--t-subhead); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.p-season { color: var(--text-muted); font: var(--t-footnote); }
-	.p-bar { display: flex; align-items: center; gap: 8px; }
+	.p-bar { display: flex; align-items: center; gap: .5rem; }
 	.p-bar :global(.ui-progress) { flex: 1; min-width: 0; }
 	.p-pct { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.p-open { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }

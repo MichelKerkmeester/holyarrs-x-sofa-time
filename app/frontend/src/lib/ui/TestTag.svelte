@@ -16,7 +16,7 @@
 
 <!-- hover text falls back to the plain result text -->
 {#if ok}
-	<span class="testtag ok" title={hover || text || undefined} data-testid={testid}><Icon name="check" size={12} stroke={2.5} />{testLabel(text, app, extra)}</span>
+	<span class="testtag ok" title={hover || text || undefined} data-testid={testid}><Icon name="check" size={12} />{testLabel(text, app, extra)}</span>
 {:else}
 	<span class="testtag bad" title={hover || text || undefined} data-testid={testid}>{t('ui.testTag.notConnected')}</span>
 {/if}

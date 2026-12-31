@@ -27,13 +27,13 @@
 				<path d="M12 8.5v6M9.5 12.5 12 15l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 			</svg>
 		{:else if owned.state === 'available'}
-			<Icon name="check" size={14} stroke={3} />
+			<Icon name="check" size={14} />
 		{:else if owned.state === 'partial'}
-			<Icon name="dash" size={14} stroke={3} />
+			<Icon name="dash" size={14} />
 		{:else if owned.state === 'requested'}
-			<Icon name="clock" size={14} stroke={2.4} />
+			<Icon name="clock" size={14} />
 		{:else}
-			<Icon name="x" size={14} stroke={2.8} />
+			<Icon name="x" size={14} />
 		{/if}
 	</span>
 {/if}

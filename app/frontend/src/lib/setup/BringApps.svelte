@@ -85,7 +85,7 @@
 			{@const look = !!bring.checks[a.kind]}
 			<div class="app" class:on={did} class:look={look && !did}>
 				<button class="app-hit" type="button" disabled={busy} onclick={() => bring.openImport(a.kind)} data-testid="welcome-import-{a.kind}" aria-label={did ? `${a.name}, ${t('welcome.choose.imported')}${look ? `, ${t('migrate.needsALook')}` : ''}` : look ? `${a.name}, ${t('migrate.needsALook')}` : a.name}></button>
-				<span class="app-tick" class:todo={!did && !look} aria-hidden="true">{#if did}<Icon name="check" size={14} stroke={2.5} />{:else if look}<Icon name="alert" size={14} stroke={2.5} />{/if}</span>
+				<span class="app-tick" class:todo={!did && !look} aria-hidden="true">{#if did}<Icon name="check" size={14} />{:else if look}<Icon name="alert" size={14} />{/if}</span>
 				<span class="app-logos">{#each a.logos as l (l)}<img class="app-logo" src={bring.appLogo(l)} alt="" width="48" height="48" />{/each}</span>
 				<span class="app-name">{a.name}{#if did && bring.fromOf[a.kind]}<span class="from-tag" data-testid="welcome-import-{a.kind}-from">{t('downloads.hl.fromApp', { app: bring.fromOf[a.kind] })}</span>{/if}{#if w}<span class="app-count" data-testid="welcome-import-{a.kind}-count">{w}{#if look}{' · '}<button class="look-btn" type="button" disabled={busy} onclick={() => bring.openImport(a.kind)} data-testid="welcome-import-{a.kind}-look">{t('migrate.needsALook')}</button>{/if}</span>{:else if look}<span class="app-count" data-testid="welcome-import-{a.kind}-look">{t('migrate.needsALook')}</span>{:else if a.kind === 'seerr' && !did}<span class="app-hint" data-testid="welcome-import-seerr-hint">{t('welcome.choose.seerrFirst')}</span>{/if}</span>
 				{#if did}{@render rowActs(a.kind, k, a.name, w)}{/if}
@@ -98,7 +98,7 @@
 		{#each rows as r (r.key)}
 			<div class="app" class:on={r.done} class:look={r.look}>
 				<button class="app-hit" type="button" disabled={busy} onclick={r.open} data-testid="tool-{r.key}" aria-label={r.done ? `${r.name}, ${t('welcome.choose.imported')}` : r.look ? `${r.name}, ${t('settings.downloaders.state.paused')}` : r.name}></button>
-				<span class="app-tick" class:todo={!r.done && !r.look} aria-hidden="true">{#if r.done}<Icon name="check" size={14} stroke={2.5} />{:else if r.look}<Icon name="alert" size={14} stroke={2.5} />{/if}</span>
+				<span class="app-tick" class:todo={!r.done && !r.look} aria-hidden="true">{#if r.done}<Icon name="check" size={14} />{:else if r.look}<Icon name="alert" size={14} />{/if}</span>
 				<span class="app-logos">{#if r.logo}<img class="app-logo" src={r.logo} alt="" width="48" height="48" />{:else}<span class="app-logo icon"><Icon name={r.icon ?? 'search'} size={26} /></span>{/if}</span>
 				<span class="app-name">{r.name}{#each r.from as f (f)}<span class="from-tag" data-testid="tool-{r.key}-from">{t('downloads.hl.fromApp', { app: f })}</span>{/each}{#if (r.done || r.look) && r.line}<span class="app-count">{r.line}</span>{/if}</span>
 				{#if (r.done || r.look) && r.manage && r.another}

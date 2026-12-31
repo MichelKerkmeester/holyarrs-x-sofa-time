@@ -12,7 +12,7 @@
 	{#each partsStep.choices as c (c.part)}
 		<label class="tile" class:on={partsStep.want[c.part]}>
 			<input type="checkbox" bind:checked={partsStep.want[c.part]} aria-label={c.label} />
-			<span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.5} /></span>
+			<span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>
 			<Icon name={c.icon} size={28} />
 			<span class="tile-label">{c.label}</span>
 			<span class="tile-desc">{c.desc}</span>

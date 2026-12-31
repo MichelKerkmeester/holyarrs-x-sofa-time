@@ -26,6 +26,15 @@ export function releaseWords(item: ListItem): { word: 'in_cinemas' | 'not_out'; 
 	return { word: item.in_cinemas ? 'in_cinemas' : 'not_out', bySelf: item.title_id != null };
 }
 
+// The full release date as the owner writes it, such as 23 February, 2026.
+// The day has no time zone, so it is read and written in UTC.
+export function releaseDate(item: ListItem, locale?: string): string {
+	const d = new Date(`${(item.release_date ?? '').slice(0, 10)}T00:00:00Z`);
+	if (Number.isNaN(d.getTime())) return '';
+	const month = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(d);
+	return `${d.getUTCDate()} ${month}, ${d.getUTCFullYear()}`;
+}
+
 // The list names per show, keyed the way filterShows reads them:
 // `show:{tmdb_id}`, or `show:{ref}` when a show has no TMDB id. A show on more
 // than one list carries all the names, joined with '; '.

@@ -107,17 +107,17 @@ The preview opens a GrowCard in cover mode and a HoverPreview otherwise, after a
 | `--dur-slow` | `360ms` | `360ms` |
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--focus-ring` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` |
-| `--lift` | `-3px` | `-3px` |
+| `--lift` | `-.1875rem` | `-.1875rem` |
 | `--ok` | `#248a3d` | `#2d8449` |
 | `--r-card` | `calc(12px * var(--radius-scale))` | `calc(12px * var(--radius-scale))` |
 | `--r-panel` | `calc(16px * var(--radius-scale))` | `calc(16px * var(--radius-scale))` |
 | `--r-sm` | `calc(6px * var(--radius-scale))` | `calc(6px * var(--radius-scale))` |
 | `--shade` | `#000` | `#000` |
-| `--shadow-card` | `0 1px 2px color-mix(in srgb, var(--shade, #000) 6%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 6%, transparent)` | `0 1px 2px color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark)` |
-| `--shadow-lift` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
+| `--shadow-card` | `0 1px .125rem color-mix(in srgb, var(--shade, #000) 6%, transparent), 0 .25rem .75rem color-mix(in srgb, var(--shade, #000) 6%, transparent)` | `0 1px .125rem color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 .25rem .75rem color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark)` |
+| `--shadow-lift` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 14%, transparent)` | `0 .125rem .25rem color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 .75rem 1.75rem color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark)` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-footnote` | `500 12px / 1.3 var(--font-ui)` | `500 12px / 1.3 var(--font-ui)` |
-| `--t-subhead` | `500 13px / 1.35 var(--font-ui)` | `500 13px / 1.35 var(--font-ui)` |
+| `--t-footnote` | `500 .75rem / 1.3 var(--font-ui)` | `500 .75rem / 1.3 var(--font-ui)` |
+| `--t-subhead` | `500 .8125rem / 1.35 var(--font-ui)` | `500 .8125rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--wide-ratio` | `16 / 9` | `16 / 9` |

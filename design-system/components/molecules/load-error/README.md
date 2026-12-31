@@ -74,8 +74,8 @@ There is no own key handling, and the retry is a shared button. The inline banne
 | `--fail-text` | `#b3000f` | `var(--fail)` |
 | `--r-btn` | `calc(10px * var(--radius-scale))` | `calc(10px * var(--radius-scale))` |
 | `--surface-1` | `#ffffff` | `#161618` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-title3` | `600 19px / 1.25 var(--font-title, var(--font-display))` | `600 19px / 1.25 var(--font-title, var(--font-display))` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-title3` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` | `600 1.1875rem / 1.25 var(--font-title, var(--font-display))` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--wait` | `#b25000` | `#ffb340` |

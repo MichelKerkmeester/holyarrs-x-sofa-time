@@ -92,16 +92,16 @@
 	/* The fade keeps the words readable over the art in both themes. */
 	.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface-1) 0%, color-mix(in srgb, var(--surface-1) 88%, transparent) 42%, color-mix(in srgb, var(--surface-1) 30%, transparent) 78%, transparent 100%); }
 	:global([dir='rtl']) .hero::after { background: linear-gradient(270deg, var(--surface-1) 0%, color-mix(in srgb, var(--surface-1) 88%, transparent) 42%, color-mix(in srgb, var(--surface-1) 30%, transparent) 78%, transparent 100%); }
-	.content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 560px; padding: 24px; }
-	.label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-	.label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+	.content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .375rem; max-width: 35rem; padding: 1.5rem; }
+	.label { display: flex; align-items: center; gap: .5rem; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+	.label::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
 	.name { color: var(--text); font: var(--t-title1); font-weight: 700; letter-spacing: var(--t-title1-track); text-decoration: none; }
 	.name:hover { text-decoration: underline; }
-	.logo { max-width: 280px; max-height: 96px; }
+	.logo { max-width: 17.5rem; max-height: 6rem; }
 	.code { color: var(--text); font: var(--t-headline); font-weight: 600; }
 	.left { color: var(--text-muted); font-weight: 400; }
 	.count { color: var(--text-muted); font: var(--t-subhead); font-variant-numeric: tabular-nums; }
-	.content :global(.ui-progress) { width: min(320px, 100%); }
-	.server { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--text-muted); font: var(--t-subhead); }
-	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+	.content :global(.ui-progress) { width: min(20rem, 100%); }
+	.server { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; color: var(--text-muted); font: var(--t-subhead); }
+	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: .5rem; }
 </style>

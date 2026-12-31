@@ -80,13 +80,13 @@ An alert tab reads the words needs attention after its mark.
 | `--font-ui` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` | `'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif` |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--r-sm` | `calc(6px * var(--radius-scale))` | `calc(6px * var(--radius-scale))` |
-| `--tag-font` | `600 11px / 1 var(--font-ui)` | `600 11px / 1 var(--font-ui)` |
-| `--tag-h` | `20px` | `20px` |
-| `--tag-pad` | `0 7px` | `0 7px` |
+| `--tag-font` | `600 .6875rem / 1 var(--font-ui)` | `600 .6875rem / 1 var(--font-ui)` |
+| `--tag-h` | `1.25rem` | `1.25rem` |
+| `--tag-pad` | `0 .4375rem` | `0 .4375rem` |
 | `--tag-r` | `calc(5px * var(--radius-scale))` | `calc(5px * var(--radius-scale))` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
-| `--topbar` | `65px` | `65px` |
+| `--topbar` | `4.0625rem` | `4.0625rem` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

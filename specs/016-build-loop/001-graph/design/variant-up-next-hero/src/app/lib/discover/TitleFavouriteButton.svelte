@@ -17,7 +17,7 @@
 
 {#if shown}
 	<ActionButton icon="heart" {label} {caption} short={t('discover.titleFavourite.short')} pressed={on} onclick={() => void favourites.toggle(kind, tmdb)} data-testid="hero-favourite">
-		{#snippet glyph()}<Icon name="heart" size={20} filled={on} />{/snippet}
+		{#snippet glyph()}<Icon name="heart" size={20} {on} />{/snippet}
 	</ActionButton>
 {/if}
 

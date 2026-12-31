@@ -77,7 +77,8 @@ describe('tokens.css', () => {
 
 	it('retains shared component tokens and touch sizing', () => {
 		for (const token of ['--ha-red', '--ha-red-hover', '--ha-red-press', '--ha-red-deep', '--ha-red-soft', '--font-ui', '--font-display', '--font-mono', '--focus-ring', '--sidebar', '--topbar', '--ok', '--wait', '--fail', '--info']) expect(base[token], token).toBeTruthy();
-		expect(parseFloat(base['--tap'])).toBeGreaterThanOrEqual(44);
+		expect(base['--tap']).toMatch(/rem$/);
+		expect(parseFloat(base['--tap']) * 16).toBeGreaterThanOrEqual(44);
 	});
 	it('keeps text readable on the shared surfaces in both themes (spec §2)', () => {
 		expect(Object.keys(light).length).toBeGreaterThan(10);

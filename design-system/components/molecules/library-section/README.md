@@ -65,9 +65,9 @@ The fold is a native details element, so Enter and Space toggle it and Tab reach
 | `--focus-ring` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` | `0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent)` |
 | `--line` | `rgb(0 0 0 / 8%)` | `rgb(255 255 255 / 9%)` |
 | `--radius-scale` | `1` | `1` |
-| `--t-subhead` | `500 13px / 1.35 var(--font-ui)` | `500 13px / 1.35 var(--font-ui)` |
+| `--t-subhead` | `500 .8125rem / 1.35 var(--font-ui)` | `500 .8125rem / 1.35 var(--font-ui)` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
-| `--topbar` | `65px` | `65px` |
+| `--topbar` | `4.0625rem` | `4.0625rem` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

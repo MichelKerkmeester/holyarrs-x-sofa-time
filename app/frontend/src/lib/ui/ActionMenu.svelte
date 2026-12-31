@@ -30,7 +30,7 @@
 			{:else}
 				<Icon name={icon} size={18} />
 				<span class="cap" aria-hidden="true">{caption ?? label}</span>
-				<span class="chev"><Icon name="chevronDown" size={12} stroke={2} /></span>
+				<span class="chev"><Icon name="chevronDown" size={12} /></span>
 			{/if}
 		{/snippet}
 	</Menu>

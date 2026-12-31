@@ -531,7 +531,7 @@
 			{#if sourcesStep.haveSet.length}
 				<ul class="todo" aria-label={t('welcome.setUp')}>
 					{#each sourcesStep.haveSet as h (h)}
-						<li><span class="todo-row"><span class="set-name"><span class="set-tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.5} /></span><span>{h}</span></span></span></li>
+						<li><span class="todo-row"><span class="set-name"><span class="set-tick" aria-hidden="true"><Icon name="check" size={14} /></span><span>{h}</span></span></span></li>
 					{/each}
 				</ul>
 			{/if}

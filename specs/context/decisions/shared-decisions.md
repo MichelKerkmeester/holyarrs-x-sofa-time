@@ -266,11 +266,19 @@ These win over sections 6 and 7.
     - Each colour has one meaning, as a solid and a soft form in light and dark. Red gets something and white is for watching now. Download is never white.
     - The new parts keep the names and settings of the parts they replace, so every page improves at once and few pages need a change.
     - `design-system/guides/library-parts.md` holds the map from each library part to ours, the meaning of each colour and the steps for the next part. Every redrawn part gets its row there. The owner asked for this reference for building the app and the design system.
-149. **Phosphor is the icon set of the whole app.** The owner chose it on 2026-12-31 and asked to update every icon, except shapes of HolyArrs without an equal.
-    - All icons come from `app/frontend/src/lib/ui/Icon.svelte`, in the regular weight of Phosphor 2.1.1. The names stay, so no caller changes. Form errors, select arrows and loose drawings in pages use the set too.
+149. **Phosphor is the icon set of the whole app.** The owner chose it on 2026-12-31 and asked to update every icon, except shapes of HolyArrs without an equal. All of them use the bold weight, by the owner's word of the same day: thin, thick and solid icons stood beside each other. An icon that is switched on keeps its outline and gets a tint inside. Only the star of a rating is solid.
+    - All icons come from `app/frontend/src/lib/ui/Icon.svelte`, in the bold weight of Phosphor 2.1.1. The names stay, so no caller changes. Form errors, select arrows and loose drawings in pages use the set too.
     - Own shapes are the bell with a tick and the folder with an arrow. Both are built from Phosphor shapes. The HolyArrs mark, logos of other apps, flags, score marks, progress rings and charts stay.
     - This is the first own change under `app/`. It ends the rule of the groundwork that `app/` stays equal to the released version, for this change only.
     - `design-system/assets/icons.md` maps every name to its Phosphor name and says how to add one.
 150. **A mockup shows the whole page, and its source is in Git.** The owner asked for both on 2026-12-31.
     - The new design of a component is photographed on its whole page, from top to end, on desktop and phone.
     - The source of every mockup stands in `specs/016-build-loop/001-graph/design/`, with `status.md` as its list. Pictures come along for the component that is open.
+151. **Download looks the same everywhere.** The owner asked for it on 2026-12-31. The button is solid red in every place. Its icon shows in the large card only, and the buttons in a list have the word alone. A menu of dots in a row has the same round field as the button beside it. A card with rows has the same space on all four sides.
+152. **Spacing and dates on a page with sections.** The owner's words of 2026-12-31. A heading stands 1.25rem above its content, also when a section has no second heading. On a phone a new section starts well clear of the one above, and icons with a word stand clear of the leading button. A movie shows its full release date, such as 23 February, 2026.
+153. **Every size is in rem.** The owner chose it on 2026-12-31, except for line widths and corners.
+    - Our own files, the mockups and `tokens.css` are written in rem. 1rem is 16px, so nothing changes at the normal text size.
+    - Files of HolyArrs keep their px in the source. The build rewrites them (`app/frontend/px-to-rem.ts`). Rewriting 489 of their files would make every update of HolyArrs collide with ours.
+    - Widths in media queries stay in px, because the scripts compare them with the window. Sizes a script measures on the screen stay in px too.
+    - `node design-system/scripts/px-to-rem.mjs --check` names a size that is still in px. After an update of HolyArrs it runs on `tokens.css`.
+154. **The head of the Watch page.** The owner's words of 2026-12-31. The picture of the large card runs from edge to edge. On a phone the card fills about four fifths of the window. A choice between two views, such as posters or list, shows icons alone with the picked one in a bright circle. Panels beside a list start level with the list, not with its heading.

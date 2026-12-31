@@ -149,7 +149,7 @@
 	<span class="mo">
 		{#if items.length}
 			<Menu {label} {items} width={200} align="end" panelClass="alerts-menu">
-				{#snippet trigger()}<Icon name="more" size={16} stroke={2.6} />{/snippet}
+				{#snippet trigger()}<Icon name="more" size={16} />{/snippet}
 			</Menu>
 		{/if}
 	</span>
@@ -179,7 +179,7 @@
 			<b>{tn('alerts.dot.count', fixes.length)}</b>
 			<span class="sp"></span>
 			<span class="pl">{tally}</span>
-			<span class="chev" class:open={listOpen}><Icon name="chevronRight" size={12} stroke={2.4} /></span>
+			<span class="chev" class:open={listOpen}><Icon name="chevronRight" size={12} /></span>
 		</button>
 		{#if listOpen}
 			<ul class="grp" id="alerts-attention">

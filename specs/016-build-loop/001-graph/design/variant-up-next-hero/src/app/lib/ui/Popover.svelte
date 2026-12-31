@@ -15,6 +15,7 @@
 		text,
 		trigger,
 		variant = 'icon',
+		raised = false,
 		align = 'start',
 		placement = 'below',
 		open = $bindable(false),
@@ -36,6 +37,8 @@
 		text?: string;
 		trigger?: Snippet;
 		variant?: 'icon' | 'button' | 'row';
+		/** Gives the icon form the field and the size of a small round button, for a row where it stands beside one. */
+		raised?: boolean;
 		align?: 'start' | 'end';
 		placement?: 'below' | 'above';
 		open?: boolean;
@@ -158,7 +161,7 @@
 <div class="ui-pop" bind:this={root} onfocusout={leave}>
 	<button
 		bind:this={button}
-		class={stack ? 'ui-stack' : `trigger ${variant}`}
+		class={stack ? 'ui-stack' : `trigger ${variant}${raised ? ' raised' : ''}`}
 		type="button"
 		{tabindex}
 		aria-label={variant === 'icon' || trigger ? label : undefined}
@@ -171,7 +174,7 @@
 		use:press={variant === 'icon' ? 'round' : 'button'}
 	>
 		{#if trigger}{@render trigger()}{:else}
-			{#if icon}<Icon name={icon} size={stack ? 24 : variant === 'icon' ? 20 : 17} />{/if}
+			{#if icon}<Icon name={icon} size={stack ? 22 : variant === 'icon' ? 20 : 17} />{/if}
 			{#if stack}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
 			{#if variant !== 'icon'}<span>{text ?? label}</span><Icon name="chevronDown" size={14} />{/if}
 		{/if}
@@ -198,27 +201,29 @@
 
 <style>
 	.ui-pop { position: relative; display: inline-flex; }
-	.trigger { display: inline-flex; align-items: center; gap: 6px; color: var(--ctl-ink); }
+	.trigger { display: inline-flex; align-items: center; gap: .375rem; color: var(--ctl-ink); }
 	.trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.icon { width: var(--ctl-h, var(--ctl-md)); height: var(--ctl-h, var(--ctl-md)); justify-content: center; border: 1px solid transparent; border-radius: 50%; background: var(--ctl-quiet); color: var(--ctl-ink-soft); -webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur); }
 	.icon:hover, .icon[aria-expanded='true'] { background: var(--ctl-track); color: var(--ctl-ink); }
-	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 12px 0 14px; border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, 14px); letter-spacing: -0.01em; }
+	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 .75rem 0 .875rem; border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, .875rem); letter-spacing: -0.01em; }
 	.button > :global(svg:last-child) { color: var(--ctl-ink-soft); }
 	.button:hover, .button[aria-expanded='true'] { background: var(--ctl-fill-hover); }
-	.row { width: 100%; min-height: 44px; padding: 6px 8px; border-radius: var(--r-btn); text-align: start; }
+	.row { width: 100%; min-height: 2.75rem; padding: .375rem .5rem; border-radius: var(--r-btn); text-align: start; }
 	.row:hover, .row[aria-expanded='true'] { background: var(--surface-3); }
 	/* Fixed so scroll containers cannot clip it. */
 	.panel {
-		position: fixed; z-index: 70; max-width: calc(100vw - 24px); max-height: min(70dvh, 480px); overflow: auto; overscroll-behavior: contain;
-		--menu-r: calc(18px * var(--radius-scale, 1)); --menu-pad: 6px;
+		position: fixed; z-index: 70; max-width: calc(100vw - 1.5rem); max-height: min(70dvh, 30rem); overflow: auto; overscroll-behavior: contain;
+		--menu-r: calc(18px * var(--radius-scale, 1)); --menu-pad: .375rem;
 		padding: var(--menu-pad); border-radius: var(--menu-r); color: var(--text); border: 1px solid var(--line);
 		/* Solid even when a theme's surfaces are see-through: the surface sits on the page colour. */
 		background: linear-gradient(var(--surface-1), var(--surface-1)), var(--bg, Canvas);
-		box-shadow: 0 16px 40px -8px rgb(0 0 0 / .28), 0 4px 12px -2px rgb(0 0 0 / .14);
+		box-shadow: 0 1rem 2.5rem -.5rem rgb(0 0 0 / .28), 0 .25rem .75rem -.125rem rgb(0 0 0 / .14);
 	}
 	.panel:focus { outline: none; }
 	/* The popover attribute is added at run time, so the selector is global. */
 	.panel:global([popover]) { margin: 0; inset: auto; }
 	:global(html[data-tint]) .panel { background: color-mix(in srgb, var(--tint-bg, #1d1d22) 86%, #fff); color: #fff; }
-	@media (pointer: coarse) { .icon { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); } .button { min-height: 44px; } }
+	.icon.raised { position: relative; width: var(--ctl-sm); height: var(--ctl-sm); background: var(--ctl-fill); border-color: var(--ctl-line); box-shadow: var(--ctl-drop); color: var(--ctl-ink); }
+	.icon.raised:hover, .icon.raised[aria-expanded='true'] { background: var(--ctl-fill-hover); }
+	@media (pointer: coarse) { .icon.raised { width: 2.25rem; height: 2.25rem; } .icon.raised::before { content: ''; position: absolute; inset: -.3125rem; } .icon:not(.raised) { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); } .button { min-height: 2.75rem; } }
 </style>

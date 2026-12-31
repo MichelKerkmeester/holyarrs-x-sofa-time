@@ -93,12 +93,12 @@ The fold button covers the whole title row and carries aria-expanded and aria-co
 | `--radius-scale` | `1` | `1` |
 | `--surface-1` | `#ffffff` | `#161618` |
 | `--surface-2` | `#f2f2f4` | `#1e1e21` |
-| `--t-callout` | `400 14px / 1.4 var(--font-ui)` | `400 14px / 1.4 var(--font-ui)` |
-| `--t-headline` | `600 16px / 1.35 var(--font-ui)` | `600 16px / 1.35 var(--font-ui)` |
+| `--t-callout` | `400 .875rem / 1.4 var(--font-ui)` | `400 .875rem / 1.4 var(--font-ui)` |
+| `--t-headline` | `600 1rem / 1.35 var(--font-ui)` | `600 1rem / 1.35 var(--font-ui)` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
 | `--text-muted` | `#6e6e73` | `#a1a1a6` |
 | `--theme-card` | none | none |
-| `--topbar` | `65px` | `65px` |
+| `--topbar` | `4.0625rem` | `4.0625rem` |
 <!-- component-pages:tokens:end -->
 
 ## Where it is used

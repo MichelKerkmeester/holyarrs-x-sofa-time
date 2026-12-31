@@ -28,9 +28,9 @@
 </div>
 
 <style>
-	.ui-progress { display: flex; align-items: center; gap: 8px; min-width: 0; }
-	.track { position: relative; flex: 1; height: 8px; border-radius: calc(4px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 13%, transparent); overflow: hidden; }
-	.sm .track { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); }
+	.ui-progress { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+	.track { position: relative; flex: 1; height: .5rem; border-radius: calc(4px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 13%, transparent); overflow: hidden; }
+	.sm .track { height: .25rem; border-radius: calc(2px * var(--radius-scale, 1)); }
 	/* Right-to-left: the fill grows from the right. */
 	:global([dir='rtl']) .track { transform: scaleX(-1); }
 	.art .track { background: var(--on-art-fill-hover); }
@@ -42,8 +42,8 @@
 	i.ok { background: var(--ok); }
 	/* How far you are: the ink of the page while it fills, green (the done look above) only when complete. */
 	i.neutral { background: color-mix(in srgb, var(--text) 82%, transparent); }
-	.tick { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--ok); color: var(--on-art); animation: pulse var(--dur-slow) var(--ease-out) 1; }
-	.sm .tick { width: 15px; height: 15px; }
+	.tick { width: 1.125rem; height: 1.125rem; display: grid; place-items: center; border-radius: 50%; background: var(--ok); color: var(--on-art); animation: pulse var(--dur-slow) var(--ease-out) 1; }
+	.sm .tick { width: .9375rem; height: .9375rem; }
 	.val { min-width: 3.2ch; text-align: end; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
 	.art .val { color: var(--on-art); }
 	@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }

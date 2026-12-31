@@ -93,7 +93,7 @@
 				<li class="read" data-testid="read-row">
 					<div class="top">
 						<div class="what" title={t('migrate.read2', { date: dateTime(s.created_at) })}><b>{label(s)}</b><span class="sub one">{h || t('migrate.nothingFound')}</span></div>
-						<span class="ok-tag" title={t('migrate.read2', { date: dateTime(s.created_at) })}><Icon name="check" size={12} stroke={2.5} />{s.app_version ? `v${s.app_version.split('.').slice(0, 3).join('.')}` : t('migrate.read')}</span>
+						<span class="ok-tag" title={t('migrate.read2', { date: dateTime(s.created_at) })}><Icon name="check" size={12} />{s.app_version ? `v${s.app_version.split('.').slice(0, 3).join('.')}` : t('migrate.read')}</span>
 					</div>
 					<div class="acts">
 						<button type="button" class="quiet" disabled={!!reading} onclick={() => onagain(s)} aria-label={t('migrate.edit', { name: label(s) })}>{t('migrate.edit2')}</button>
