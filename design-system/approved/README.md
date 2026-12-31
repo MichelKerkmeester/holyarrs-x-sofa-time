@@ -1,6 +1,6 @@
 # Approved designs
 
-This folder keeps each design exactly as the owner approved it. A later change to a mockup or a part never touches it.
+This folder keeps each design exactly as the owner approved it. A folder changes only when the owner approves a new part of that page. Git keeps the earlier states.
 
 ## When to use it
 
@@ -8,9 +8,9 @@ Open a design here before you build its page. Compare your result with the pictu
 
 ## Designs
 
-| Design | Approved | Page | Source |
+| Design | Last approval | Page | Source |
 | --- | --- | --- | --- |
-| Watch page with its large card, the shared parts and their colours | 2026-12-31 | [Page as presented](watch-page/index.html) | [Source](watch-page/source/) |
+| Watch page with its large card, the list of shows with a button for each state, the shared parts and their colours | 2026-12-31 | [Page as presented](watch-page/index.html) | [Source](watch-page/source/) |
 
 ## What each folder holds
 
@@ -21,6 +21,6 @@ Open a design here before you build its page. Compare your result with the pictu
 
 ## Rules
 
-- Never edit a file here. A new approval gets a new folder.
+- Never edit a file here by hand. After an approval, replace the page, the pictures, the source and the checksums together.
 - Check a folder with `shasum -a 256 -c SHA256SUMS`, run inside it.
 - The commit that adds a folder also holds the app it was drawn on.

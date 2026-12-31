@@ -32,11 +32,11 @@
 
 {#if href && !disabled}
 	<a class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {href} {target} {rel} aria-label={rest['aria-label']} use:press={'button'} aria-busy={busy || undefined}>
-		{#if icon}<Icon name={icon} size={iconSize} on={variant === 'watch'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if icon}<Icon name={icon} size={iconSize} on={icon === 'play'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</a>
 {:else}
 	<button class="ui-btn {variant} {size} {cls}" class:full data-hue={tone} {type} use:press={'button'} {...rest} disabled={disabled || working} aria-busy={working || undefined}>
-		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} on={variant === 'watch'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
+		{#if working}<span class="spin" aria-hidden="true"></span>{:else if icon}<Icon name={icon} size={iconSize} on={icon === 'play'} />{/if}<span>{@render children()}</span>{#if iconAfter}<Icon name={iconAfter} size={iconSize} />{/if}
 	</button>
 {/if}
 

@@ -21,6 +21,8 @@
 		trigger,
 		variant = 'icon',
 		raised = false,
+		hue,
+		size,
 		align = 'end',
 		placement = 'below',
 		width = 220,
@@ -40,6 +42,9 @@
 		variant?: 'icon' | 'button' | 'row';
 		/** The icon form with the field of a small round button. */
 		raised?: boolean;
+		/** Colours the button form like a soft button of that meaning. */
+		hue?: 'get' | 'ok' | 'info' | 'wait' | 'soon' | 'fail';
+		size?: 'sm' | 'md';
 		align?: 'start' | 'end';
 		placement?: 'below' | 'above';
 		width?: number;
@@ -105,7 +110,7 @@
 	}
 </script>
 
-<Popover bind:this={pop} {label} {short} icon={icon ?? (variant === 'icon' ? 'more' : undefined)} {text} {trigger} {variant} {raised} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
+<Popover bind:this={pop} {label} {short} icon={icon ?? (variant === 'icon' ? 'more' : undefined)} {text} {trigger} {variant} {raised} {hue} {size} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
 	{#snippet children(close)}
 		{#if head}<div class="head">{@render head()}</div>{/if}
 		<div class="ui-menu" role="menu" aria-label={label} tabindex="-1" onkeydown={nav}>

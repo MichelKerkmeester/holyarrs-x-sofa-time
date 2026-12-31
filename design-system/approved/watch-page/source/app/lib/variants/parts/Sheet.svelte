@@ -11,6 +11,7 @@
 	import NewMenu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import NewPill, { type StatusKind } from '#lib/ui/StatusPill.svelte';
 	import NewPop from '#lib/ui/Popover.svelte';
+	import State from '#lib/ui/StateButton.svelte';
 	import NewBar from '#lib/ui/ProgressBar.svelte';
 	import WasButton from './now/Button.svelte';
 	import WasIcon from './now/IconButton.svelte';
@@ -37,6 +38,7 @@
 		['Rose', 'failed, takes away', 'fail-fill', 'on-art', 'fail-soft', 'fail-text']
 	];
 	const old = [['Red', 'gets something, failed', 'accent-fill', 'text-on-red', 'accent-soft', 'text'], ['White or black', 'trailer, get missing', 'text', 'bg', 'surface-2', 'text'], ['Green', 'approve', 'ok-fill', 'on-art', 'surface-2', 'ok-text']];
+	const cancel: MenuItem[] = [{ label: 'Pause download', icon: 'pause' }, { kind: 'separator' }, { label: 'Cancel download', icon: 'x', destructive: true }];
 	const views = [{ value: 'grid', label: 'Posters', icon: 'grid' }, { value: 'list', label: 'List', icon: 'list' }];
 </script>
 
@@ -112,6 +114,16 @@
 		<div class="row">
 			<Button variant="soft" hue="ok" icon="check">Approve</Button>
 			<Button variant="soft" hue="info" icon="clock">Follow</Button>
+		</div>
+	{/if}
+	{#if now}
+		<h3>State of a title as a button: something to choose, to watch or to open</h3>
+		<div class="row">
+			<State kind="downloading" label="Downloading" items={cancel} />
+			<State kind="requested" label="Waiting" items={cancel} />
+			<State kind="failed" label="Stalled" items={cancel} />
+			<State kind="in_library" label="Watch" watch href="#watch" />
+			<State kind="coming_soon" label="Not out yet" href="#title" />
 		</div>
 	{/if}
 	<h3>Icon buttons and menus</h3>

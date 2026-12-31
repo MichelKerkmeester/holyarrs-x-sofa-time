@@ -43,7 +43,7 @@
 
 <!-- Shared body for the link and button forms. -->
 {#snippet inner()}
-	{#if glyph}{@render glyph()}{:else}<Icon name={icon} size={stack ? 22 : 20} on={watch || pressed} />{/if}
+	{#if glyph}{@render glyph()}{:else}<Icon name={icon} size={stack ? 22 : 20} on={watch || pressed || icon === 'play'} />{/if}
 	{#if round}<span class="tip" class:above-start={tipAt === 'above-start'} aria-hidden="true">{word}</span>{:else}<span class={stack ? 'word' : 'cap'}>{word}</span>{/if}
 {/snippet}
 
