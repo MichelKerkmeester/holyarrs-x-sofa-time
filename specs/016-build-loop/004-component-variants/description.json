@@ -1,17 +1,21 @@
 {
+  "level": "1",
   "specFolder": "016-build-loop/004-component-variants",
-  "description": "Phase 4: component-variants",
+  "description": "The 60 proposals show one form per screen",
   "keywords": [
-    "phase",
-    "component-variants"
+    "proposals",
+    "show",
+    "one",
+    "form",
+    "per",
+    "screen"
   ],
-  "lastUpdated": "2026-12-31T07:10:15Z",
+  "lastUpdated": "2026-12-31T23:02:04.297Z",
   "specId": "004",
   "folderSlug": "component-variants",
   "parentChain": [
     "016-build-loop"
   ],
   "memorySequence": 0,
-  "memoryNameHistory": [],
-  "level": "1"
+  "memoryNameHistory": []
 }

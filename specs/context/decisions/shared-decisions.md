@@ -293,3 +293,9 @@ These win over sections 6 and 7.
     - Cancel waiting uses `DELETE /held/{id}`. That call alone sends the episode back to looking, so cancelling also turns off looking for that episode.
     - Cancel search needs a new route in the server. A search has none today.
 162. **A play icon on a button is always filled.** The owner's words of 2026-12-31: "Plex play button should also have fill weight". `Button` and `ActionButton` do this by themselves, so Plex, Jellyfin, Emby and Trailer match. A play icon in the menu at the side keeps the bold weight, because it opens a page and plays nothing.
+163. **The poster card follows the list row.** Drawn on 2026-12-31 from the shared parts, with one bar and the same button. The owner corrected these points on the same day:
+    - The panels beside the posters start level with the posters, and Movies to watch runs down to the bottom of the list.
+    - On a phone the running downloads stand first, in the middle between the large card and the first heading.
+    - The check on a poster is one large circle: a ring of 50 percent white until it is set, solid white after. The dark field inside the ring blurs the poster slightly.
+    - The owner approved the poster view with these points on 2026-12-31.
+164. **The library is one folder per approved part, and nothing more.** The owner's words of 2026-12-31: a design system like that of the Transcriber and Skilled Bots, "each folder has readme each componenet has screenshot", "Nothing else than that tho we keep designing proposals bit by bit" and "Just set up the folders properly". So `design-system/library/` holds a README, pictures and a link to the approved code for each part. A part joins after its yes. There is no overlay in the picture tool, no library check and no second token export.

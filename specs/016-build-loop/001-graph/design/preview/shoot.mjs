@@ -123,8 +123,9 @@ async function routeApi(page, state, view, base, faults) {
 	});
 }
 
-// Still means: mounted, no loading mark, pictures in view loaded, and the text
-// unchanged for half a second. A state that shows loading sets loading: true.
+// Still means: mounted, no loading mark in view, pictures in view loaded, and the text
+// unchanged for half a second. What lies below the window loads only when it comes near.
+// The full page picture grows the window to the end first, so there everything counts. A state that shows loading sets loading: true.
 async function still(page, loading) {
 	const started = Date.now();
 	let last = '';
@@ -133,7 +134,10 @@ async function still(page, loading) {
 	while (Date.now() - started < 45_000) {
 		const now = await page.evaluate(() => {
 			const main = document.querySelector('#main');
-			const marks = [...document.querySelectorAll('#main[aria-busy="true"], .sk, .orbit, .ow, [data-testid="page-loader"], .aph.loading')].filter((m) => m.getBoundingClientRect().width > 0);
+			const marks = [...document.querySelectorAll('#main[aria-busy="true"], .sk, .orbit, .ow, [data-testid="page-loader"], .aph.loading')].filter((m) => {
+				const r = m.getBoundingClientRect();
+				return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+			});
 			const open = [...document.images].filter((i) => {
 				const r = i.getBoundingClientRect();
 				return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && !i.complete;
@@ -184,6 +188,8 @@ async function shoot(browser, base, storageState, folder, name, state, view) {
 	try {
 		const page = await ctx.newPage();
 		await page.clock.setFixedTime(new Date(NOW));
+		// The pictures show the normal look, also on a Mac that asks for less transparency, where the app drops every blur.
+		await (await ctx.newCDPSession(page)).send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'no-preference' }, { name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: view.mode }] });
 		// On an iPhone the page starts under the clock (added to the picture later) and runs on behind the home bar.
 		if (view.phone) await (await ctx.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, bottom: 34 } });
 		page.on('pageerror', (e) => faults.push(`page error: ${e.message}`));

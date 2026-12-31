@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "016-build-loop/004-component-variants"
     last_updated_at: "2026-12-31T15:34:21Z"
     last_updated_by: "claude"
-    recent_action: "The owner approved the show row and its state buttons"
-    next_safe_action: "Draw the poster cell from the shared parts and show it to the owner"
+    recent_action: "The poster card is approved and leads in the mockup"
+    next_safe_action: "Draw the filter of the Watch page and show it to the owner"
     blockers: []
     key_files: []
     session_dedup:
@@ -101,7 +101,7 @@ Ten lanes drew side by side, each in its own copy. The source of all of them sta
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-1. **One component has a chosen form.** It is the large card of the Watch page. The other 57 wait for their round.
+1. **Three components have a chosen form.** They are the large card, the show row and the poster card of the Watch page. The other 55 wait for their round.
 2. **The redrawn parts are a design.** The owner approved them on 2026-12-31. They move into the app when the Watch page is built. The icons are in the app.
 3. **The pictures of the design system still show the old icons.** They are taken again with the next picture run.
 <!-- /ANCHOR:limitations -->

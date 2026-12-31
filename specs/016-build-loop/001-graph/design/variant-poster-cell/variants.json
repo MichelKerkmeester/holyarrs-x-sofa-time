@@ -6,37 +6,96 @@
 			"name": "Percent on the poster",
 			"idea": "A frosted percent badge sits on the poster and one thin bar under it carries the progress, so the eye reads how far in you are before any word. Best in a dense grid where every card must stay quiet.",
 			"from": "Hulu, My stuff, phone: a count badge on the artwork with a thin bar on its bottom edge",
-			"parts": ["ArtPill", "Poster", "ProgressBar", "IconButton", "PlayTick", "DropMenu"]
+			"parts": [
+				"ArtPill",
+				"Poster",
+				"ProgressBar",
+				"IconButton",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "B",
 			"name": "Wide row",
 			"idea": "A landscape thumbnail stands at the start and every fact sits beside it in three short lines, so three shows fit in the height one poster card takes. Best in a list where vertical space is precious.",
 			"from": "HBO Max, My stuff, phone: a landscape thumb with the name and episode code on one line and a thin bar under the picture",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "C",
 			"name": "Name on the art",
 			"idea": "The name and the episode code live on the artwork over a scrim at its foot, and one bar on the poster edge carries the progress. Best when the poster itself should say what is next.",
 			"from": "Netflix, continue watching, phone: the title and episode over a scrim on the artwork with the actions in a row under the bar",
-			"parts": ["Poster", "PlayTick", "DropMenu", "IconButton"]
+			"parts": [
+				"Poster",
+				"PlayTick",
+				"DropMenu",
+				"IconButton"
+			]
 		},
 		{
 			"k": "D",
 			"name": "Labeled fact card",
 			"idea": "A framed card holds the poster and a grid of labeled facts under it, each fact in its own small cell with a caption. Best when a person wants to read every number at once.",
 			"from": "Own form drawn for this round: a spec-sheet card where every fact carries its own label",
-			"parts": ["Poster", "ProgressBar", "Button", "PlayTick", "DropMenu"]
+			"parts": [
+				"Poster",
+				"ProgressBar",
+				"Button",
+				"PlayTick",
+				"DropMenu"
+			]
 		},
 		{
 			"k": "E",
 			"name": "Progress ring",
 			"idea": "A circular ring around the play tick shows the progress, and no linear bar appears anywhere on the card. Best when one glance should say how far in you are.",
 			"from": "Own form drawn for this round: a circular progress ring wrapped around the mark-watched tick on the artwork",
-			"parts": ["Poster", "PlayTick", "DropMenu", "IconButton"]
+			"parts": [
+				"Poster",
+				"PlayTick",
+				"DropMenu",
+				"IconButton"
+			]
 		}
 	],
 	"pick": "A",
-	"why": "It keeps every fact, stays calm among ten neighbours, and the percent badge answers how far in you are before you read a word."
+	"why": "It keeps every fact, stays calm among ten neighbours, and the percent badge answers how far in you are before you read a word.",
+	"three": {
+		"new": {
+			"k": "F",
+			"folder": "variant-up-next-hero",
+			"state": "page-posters",
+			"name": "The list row as a poster",
+			"idea": "The same words, bar and button as in the approved list row, now under a larger poster. There is one bar instead of two. The check is one large circle: a soft white ring until you press it, solid white after. You see it on a white poster too. A phone shows two posters side by side instead of three, and there you can now download, cancel and tick as well. On a phone the running downloads now stand right under the large card. On a wide screen the panels on the right start level with the posters, and Movies to watch runs down to the bottom of the list.",
+			"from": [
+				"Netflix, Continue watching on the phone: the bar and the buttons stand under the poster",
+				"Hulu, My stuff: name and next episode in two short lines",
+				"Apple Books, Library: two covers side by side, with the dots at the end of the last line"
+			],
+			"why": "You see the same thing in both views, so switching from list to posters costs no thought."
+		},
+		"best": {
+			"k": "A",
+			"idea": "A percentage on the poster and one thin bar. Calm, but you can start nothing from the card."
+		},
+		"today": {
+			"mockup": "holyarrs-today",
+			"state": "home",
+			"idea": "HolyArrs has posters on Home and in the library. They show what is on the server, not which episode is next or how far you are."
+		},
+		"states": {
+			"folder": "variant-up-next-hero",
+			"state": "part-cell",
+			"name": "Every state of a card",
+			"idea": "The button says the same as in the list: Download, Searching, Downloading, Waiting, Stalled, Watch or Automatic. The ring with the check turns solid white when you press it, as on Andor. The buttons of cards side by side stand on one line, also when one card has an extra line."
+		}
+	}
 }

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 5: The approved parts in the design system"
-description: "Move the approved parts into a library folder, export their tokens, document them and draw every mockup from there."
+description: "Give each approved part a folder with a README, pictures and a link to its code."
 trigger_phrases:
   - "design system library plan"
 importance_tier: "normal"
@@ -21,10 +21,10 @@ contextType: "general"
 | **Language/Stack** | Svelte 5, CSS with design tokens, Node scripts |
 | **Framework** | SvelteKit, the scripts of `design-system/` |
 | **Storage** | None |
-| **Testing** | `node --test`, the design check, pictures compared pixel by pixel |
+| **Testing** | The shape check of the design system documents |
 
 ### Overview
-The approved files move to `design-system/library/` at the paths they will have in the app. The mockup tool lays the library over its copy of the app first and the mockup on top. The part pages and the token export read the same folder. A feature phase later copies a file into the app, and the library copy goes away with it.
+Each approved part gets a folder in `design-system/library/`, in the layout of the folders for the released parts. The code stays in `design-system/approved/`, and the folder links to it. The next folder comes after the next yes of the owner.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -47,16 +47,14 @@ The approved files move to `design-system/library/` at the paths they will have 
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
 ### Pattern
-One source per part, laid over a copy of the app
+One folder per part, by layer
 
 ### Key Components
-- **Library**: approved parts, `controls.css` and `tokens.css` at app paths
-- **Mockup tool**: app copy, then library, then mockup
-- **Part page**: the live look and the approved look, each with its pictures
-- **Library check**: sizes, colours, icons, copies and the border to live pages
+- **Layer folder**: a README that lists its parts with their pictures
+- **Part folder**: a README, pictures in dark and light, and a link to the approved code
 
 ### Data Flow
-Approval in phase 4, then the library, then mockups and part pages, and at last the app when a feature phase builds the page. `design-system/approved/` stays as it was on the day of the yes.
+Approval in phase 4, then the approved source, then the folder in the library, and at last the app when a feature phase builds the page.
 <!-- /ANCHOR:architecture -->
 
 
@@ -71,7 +69,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
-The Watch page is drawn again from the library and compared with the pictures from before the move. The library check is proven by one planted fault per rule. The web tests run once on the finished tree, because only the build step changes under `app/`.
+The shape check reads every README and follows its links. Every picture is looked at before the commit.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -85,7 +83,7 @@ The approvals of phase 4 and the demo server of the mockups.
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-Delete `design-system/library/` and take the overlay line out of the mockup tool. No live page depends on it.
+Delete `design-system/library/`. No live page depends on it.
 <!-- /ANCHOR:rollback -->
 
 ---

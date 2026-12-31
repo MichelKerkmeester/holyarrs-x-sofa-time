@@ -1,0 +1,1 @@
+../../../approved/watch-page/source/app/lib/variants/poster-cell/F.svelte

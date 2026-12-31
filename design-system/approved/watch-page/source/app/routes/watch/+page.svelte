@@ -35,6 +35,7 @@
 	import HeroD from '#lib/variants/up-next-hero/D.svelte';
 	import HeroE from '#lib/variants/up-next-hero/E.svelte';
 	import HeroF from '#lib/variants/up-next-hero/F.svelte';
+	import CellF from '#lib/variants/poster-cell/F.svelte';
 	import RowF from '#lib/variants/up-next-row/F.svelte';
 	import {
 		DownloadingPanel,
@@ -109,6 +110,9 @@
 	// The chosen list row leads. ?row=now shows the row of the released app.
 	// The pictures show the large card right after a press on Watched, so the set icon can be judged.
 	const marked = $derived(page.url.searchParams.has('marked'));
+	// The chosen poster card leads. ?cell=now shows the card of the released app.
+	const newCell = $derived(page.url.searchParams.get('cell') !== 'now');
+	const CellForm = $derived(newCell ? CellF : PosterCell);
 	const RowForm = $derived(page.url.searchParams.get('row') === 'now' ? UpNextRow : RowF);
 	const sortWord = $derived(sort.startsWith('last') ? t('watch.sortLast') : t('watch.sortName'));
 	const sortItems = $derived<MenuItem[]>([
@@ -429,6 +433,10 @@
 	{#if failed}
 		<LoadError hasData message={t('watch.loadError')} onretry={retry} />
 	{/if}
+	<!-- Without a side column the running downloads come first, or they would stand under the whole list. -->
+	{#if !side && panelRows.length > 0}
+		<div class="running"><DownloadingPanel rows={panelRows} shows={rows} compact /></div>
+	{/if}
 	{#if !wide}
 		<div class="section-head">
 			<h2 class="section-title">{t('watch.section.shows')}</h2>
@@ -468,9 +476,9 @@
 							{#if split.recent.length > 0}
 								<section class="group" data-testid="watch-group-recent">
 									<h3 class="group-head">{t('watch.groups.recent')}<span class="n">{tn('watch.shows', split.recent.length)}</span></h3>
-									<div class="grid">
+									<div class="grid" class:cards={newCell}>
 										{#each split.recent as show (show.title_id)}
-											<PosterCell {show} {canDownload} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+											<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 										{/each}
 									</div>
 								</section>
@@ -478,17 +486,17 @@
 							{#if split.away.length > 0}
 								<section class="group" data-testid="watch-group-away">
 									<h3 class="group-head">{t('watch.groups.away')}<span class="n">{tn('watch.shows', split.away.length)}</span></h3>
-									<div class="grid">
+									<div class="grid" class:cards={newCell}>
 										{#each split.away as show (show.title_id)}
-											<PosterCell {show} {canDownload} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+											<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 										{/each}
 									</div>
 								</section>
 							{/if}
 						{:else}
-							<div class="grid">
+							<div class="grid" class:cards={newCell}>
 								{#each rows as show (show.title_id)}
-									<PosterCell {show} {canDownload} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+									<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 								{/each}
 							</div>
 						{/if}
@@ -511,20 +519,15 @@
 				{/if}
 			{/if}
 
-			{#if !side}
-				{#if panelRows.length > 0}
-					<DownloadingPanel rows={panelRows} shows={rows} />
-				{/if}
-				{#if wide}
-					<MoviesToWatch layout="panel" oncount={(n) => (movieCount = n)} />
-				{/if}
+			{#if !side && wide}
+				<MoviesToWatch layout="panel" oncount={(n) => (movieCount = n)} />
 			{/if}
 		</div>
 
 		{#if side}
 			<!-- The aside stays mounted while empty, so the movies part can
 			     report its count; it shows once a panel has rows. -->
-			<aside class="watch-side" class:hidden={!hasSide}>
+			<aside class="watch-side" class:hidden={!hasSide} class:low={view === 'grid' && wide && rows.length > 0}>
 				{#if panelRows.length > 0}
 					<DownloadingPanel rows={panelRows} shows={rows} />
 				{/if}
@@ -560,6 +563,11 @@
 		.cinema { margin-block-start: calc(var(--s-4) * -1); }
 		.cinema :global(.ui-head) { inset-block-start: var(--s-4); }
 	}
+	/* The running downloads stand in the middle between the large card and the first heading. On a dark
+	   page that card has no visible edge, so the space inside its foot counts as well. */
+	.running { margin-block-end: 2rem; }
+	.cinema:has(+ .running) { margin-block-end: 2rem; }
+	:global(:root[data-theme='dark']) .cinema:has(+ .running) { margin-block-end: 0; }
 	.section-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.125rem 0 var(--s-5); }
 	/* A new section starts well clear of the one above it. */
 	.section-head.next { margin-block-start: var(--s-12); }
@@ -571,6 +579,8 @@
 	.watch-main { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side.hidden { display: none; }
+	/* Posters stand under the heading of their group. An empty line of that height lets the panels start level with the posters. */
+	.watch-side.low::before { content: '\200b'; font: var(--t-title3); }
 	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
 	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.section-title, .up-next { line-height: 1.2; }
@@ -592,6 +602,7 @@
 	/* With the space of a row this makes the same 16px above and below as beside it. */
 	.list { container-type: inline-size; padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.125rem 1rem; }
+	.grid.cards { row-gap: 2rem; }
 	.group + .group { margin-top: var(--s-3); }
 	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: var(--s-5); }
 	.sk-row { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; }
@@ -607,11 +618,14 @@
 		   takes the full width. */
 		.watch-body.with-side { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--s-4); align-items: start; }
 		.with-side > :is(.head, .watch-main) { grid-column: 1; }
-		.with-side > .watch-side { grid-column: 2; }
+		/* The column is as tall as the list, and its last panel takes what is left. */
+		.with-side > .watch-side { grid-column: 2; align-self: stretch; }
 	}
 	.tab-clear { display: none; }
 	@media (max-width: 767px) {
 		.grid { grid-template-columns: repeat(3, 1fr); gap: .875rem .625rem; }
+		/* Two posters side by side leave room for the button under each. */
+		.grid.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .75rem; }
 		.tab-clear { display: block; height: calc(var(--tabbar) + var(--tabbar-pad) + env(safe-area-inset-bottom, 0px) + 1rem); }
 	}
 </style>

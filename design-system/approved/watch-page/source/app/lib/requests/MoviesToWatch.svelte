@@ -159,7 +159,9 @@
 {/if}
 
 <style>
+	/* In a taller column the panel grows with it: the movies share the room up to a limit, the link stays at the foot. */
 	.panel {
+		flex: 1 0 auto;
 		display: flex;
 		flex-direction: column;
 		gap: .75rem;
@@ -171,7 +173,7 @@
 	.p-head { display: flex; align-items: baseline; gap: .5rem; }
 	.p-title { font: var(--t-headline); font-weight: 600; }
 	.n { color: var(--text-muted); font: var(--t-footnote); }
-	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
+	.p-row { flex: 1 0 auto; max-height: 7rem; display: flex; gap: .75rem; align-items: flex-start; }
 	.p-pic { flex: none; width: 2.75rem; }
 	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
 	.p-name {
@@ -187,7 +189,7 @@
 	.p-sub { color: var(--text-muted); font: var(--t-footnote); }
 	.p-end { flex: none; display: flex; align-items: center; }
 	.word { color: var(--text-muted); font: var(--t-footnote); white-space: nowrap; }
-	.p-open { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
+	.p-open { margin-block-start: auto; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
 	.p-open:hover { text-decoration: underline; color: var(--text); }
 	/* The phone row scrolls sideways, two posters to a screen, so no word
 	   under a poster is ever cut. */

@@ -4,18 +4,14 @@
 	// has an empty middle. The row writes nothing itself: the page saves and answers.
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import Button from '#lib/ui/Button.svelte';
 	import Poster from '#lib/ui/Poster.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
-	import StateButton from '#lib/ui/StateButton.svelte';
-	import type { MenuItem } from '#lib/ui/Menu.svelte';
-	import type { IconName as MenuItemIcon } from '#lib/ui/Icon.svelte';
 	import DropMenu from '#lib/mediafiles/DropMenu.svelte';
+	import NextAction from '#lib/mediafiles/NextAction.svelte';
+	import type { RowAct } from '#lib/mediafiles/next-action.ts';
 	import PlayTick from '#lib/mediafiles/PlayTick.svelte';
 	import type { PlayEpisode, PlayTarget } from '#lib/mediafiles/plays.ts';
-	import { nextKind, pillKind, progressPercent, rawEpisode, stateKey, watchCode, type UpNextShow } from '#lib/mediafiles/watch-view.ts';
-
-	type RowAct = 'now' | 'pause' | 'other' | 'cancel';
+	import { progressPercent, rawEpisode, watchCode, type UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	let {
 		show,
@@ -42,41 +38,11 @@
 		onact?: (show: UpNextShow, act: RowAct) => void;
 	} = $props();
 
-	// Busy while this row's own search call runs; searching means a queued search waits for the next read.
-	let busy = $state(false);
 	const href = $derived(to(`/library/${show.title_id}`));
 	const code = $derived(watchCode(show));
 	const count = $derived(t('watch.hero.progress', { watched: show.watched, total: show.total }));
-	const missing = $derived(nextKind(show.next.state) === 'missing');
-	const download = $derived(missing && canDownload);
-	// A missing kept episode without the right to download reads as kept.
-	const word = $derived(download ? '' : missing && show.next.keep_up_to_date && !canDownload ? t('watch.state.kept') : t(stateKey(show.next.state)));
-	const shown = $derived(searching ? 'searching' : show.next.state);
-	const label = $derived(shown === 'stalled' ? t('watch.state.stalledShort') : t(stateKey(shown)));
-	const aria = $derived(t('watch.act.menu', { name: show.name, code, state: word || label }));
-	const act = (label: string, icon: MenuItemIcon, a: RowAct): MenuItem => ({ label, icon, destructive: a === 'cancel', onselect: () => onact?.(show, a) });
-	// What a person with the right to download can do about a state that runs or waits. Cancelling also
-	// turns off looking for this episode, or the next search would bring the same download back.
-	const items = $derived.by<MenuItem[]>(() => {
-		if (!canDownload) return [];
-		if (shown === 'searching') return [act(t('watch.act.cancelSearch'), 'x', 'cancel')];
-		if (shown === 'held' || shown === 'chosen') return [act(t('watch.act.now'), 'download', 'now'), { kind: 'separator' }, act(t('watch.act.cancelWait'), 'x', 'cancel')];
-		if (shown === 'downloading') return [act(t('watch.act.pause'), 'pause', 'pause'), { kind: 'separator' }, act(t('watch.act.cancelDownload'), 'x', 'cancel')];
-		if (shown === 'stalled') return [act(t('watch.act.other'), 'search', 'other'), { kind: 'separator' }, act(t('watch.act.cancelDownload'), 'x', 'cancel')];
-		return [];
-	});
 	const target = $derived<PlayTarget>({ kind: 'show', tmdb_id: show.tmdb_id, ref: show.ref });
 	const raw = $derived(rawEpisode(show.next));
-
-	async function press() {
-		if (busy || searching) return;
-		busy = true;
-		try {
-			await ondownload?.(show);
-		} finally {
-			busy = false;
-		}
-	}
 </script>
 
 <article class="row" data-testid="up-next-row">
@@ -93,30 +59,7 @@
 		<ProgressBar value={progressPercent(show.watched, show.total)} label={count} size="sm" tone="neutral" />
 	</div>
 	<div class="end">
-		<div class="lead">
-		{#if download && !searching}
-			<Button
-				size="sm"
-				variant="primary"
-				{busy}
-				aria-label={t('watch.action.downloadAria', { name: show.name, code })}
-				onclick={press}
-			>
-				{t('watch.action.download')}
-			</Button>
-		{:else}
-			{@const ready = pillKind(shown) === 'in_library'}
-			<StateButton
-				kind={pillKind(shown)}
-				label={ready ? t('watch.act.watch') : missing && show.next.keep_up_to_date && !searching ? t('watch.state.auto') : label}
-				aria={ready ? t('watch.act.watchAria', { name: show.name, code }) : aria}
-				watch={ready}
-				{items}
-				href={ready && watchHref ? watchHref : href}
-				target={ready && watchHref ? '_blank' : undefined}
-			/>
-		{/if}
-		</div>
+		<div class="lead"><NextAction {show} {canDownload} {searching} {ondownload} {watchHref} {onact} /></div>
 		{#if ontick}
 			<PlayTick
 				kind="show"
@@ -172,7 +115,6 @@
 	.facts { display: flex; justify-content: space-between; gap: .75rem; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.end { grid-area: end; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
 	.lead { display: grid; min-width: 9rem; }
-	.lead :global(.ui-pop > .trigger) { width: 100%; }
 	/* In a narrow list, as on a phone, the poster stands beside everything, with the actions on the last line. */
 	@container (max-width: 40rem) {
 		.row {

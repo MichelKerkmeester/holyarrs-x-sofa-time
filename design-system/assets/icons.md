@@ -125,7 +125,8 @@ Four names flip in right-to-left text. They are `chevronLeft`, `chevronRight`, `
 Every icon is a bold outline until it is set, so icons in one row look equally heavy.
 
 - A thing that is not set is a bold outline, such as a title that is no favourite.
-- `on` draws the fill weight. Use it for a thing that is set and the star of a rating. A play icon on a button is always filled, also on the button that opens Plex. The shared buttons do that by themselves.
+- `on` draws the fill weight. Use it for a thing that is set and the star of a rating.
+- A play icon on a button is always filled, also on the button that opens Plex. The shared buttons do that by themselves.
 
 It works for `heart`, `star`, `bookmark`, `checkCircle` and `play`.
 

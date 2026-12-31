@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: The approved parts in the design system"
-description: "The approved Watch page is kept 1:1, the library is planned."
+description: "The approved Watch page is kept 1:1, and each approved part has its folder."
 trigger_phrases:
   - "design system library implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "016-build-loop/005-design-system-library"
     last_updated_at: "2026-12-31T15:34:21Z"
     last_updated_by: "claude"
-    recent_action: "The saved Watch page has the soft green play button, filled icons and a white Watched"
-    next_safe_action: "Move the approved parts into design-system/library (T002)"
+    recent_action: "Each of the 18 approved parts has a folder with a README and pictures"
+    next_safe_action: "Add a folder after the next yes of the owner (T004)"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-005-design-system-library"
       parent_session_id: null
-    completion_pct: 5
+    completion_pct: 80
     open_questions: []
     answered_questions: []
 ---
@@ -44,13 +44,14 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-The approved Watch page is kept as it was presented, with its pictures, its source and a list of checksums. The library itself is not built yet.
+The approved Watch page is kept as it was presented, with its pictures, its source and a list of checksums. The library holds 18 folders in four layers. Each has a README, pictures in dark and light, and a link to the approved code.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `design-system/approved/` | Created | The approved design, 1:1 |
+| `design-system/library/` | Created | One folder per approved part |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -66,7 +67,8 @@ The files are copies of those on the page the owner looked at. Screens of other 
 ## Key Decisions
 | Decision | Why |
 |---|---|
-| A library folder at app paths instead of a switch in the app | No live page can use a part by accident, and a later move is a plain copy |
+| Folders with a README and pictures, no further tooling | The owner asked for the layout of the Transcriber and Skilled Bots, and nothing else |
+| The code is a link to the approved source | One copy of the code, so nothing can drift |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -76,14 +78,14 @@ The files are copies of those on the page the owner looked at. Screens of other 
 | Check | Result |
 |---|---|
 | Checksums of the approved page | PASS, no file differs |
-| Shape of the design system documents | PASS, 385 documents without a fault |
+| Shape of the design system documents | PASS, 408 documents without a fault |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-1. **Nothing of the library stands yet.** `tasks.md` holds the order.
+1. **Only approved parts have a folder.** The next ones join after their round.
 <!-- /ANCHOR:limitations -->
 
 ---

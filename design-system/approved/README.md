@@ -10,7 +10,7 @@ Open a design here before you build its page. Compare your result with the pictu
 
 | Design | Last approval | Page | Source |
 | --- | --- | --- | --- |
-| Watch page with its large card, the list of shows with a button for each state, the shared parts and their colours | 2026-12-31 | [Page as presented](watch-page/index.html) | [Source](watch-page/source/) |
+| Watch page with its large card, the list, the poster view, the shared parts and their colours | 2026-12-31 | [Page as presented](watch-page/index.html) | [Source](watch-page/source/) |
 
 ## What each folder holds
 

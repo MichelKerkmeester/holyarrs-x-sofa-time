@@ -1,6 +1,6 @@
 # Library parts guide
 
-This guide shows where each redrawn part comes from and how to bring in the next one. The parts are a design today. They are not in the app until the owner approves them.
+This guide shows where each redrawn part comes from and how to bring in the next one. The parts are a design today. They join the library when the owner approves them, and the app when its page is built.
 
 ## When to use it
 
@@ -10,6 +10,7 @@ Read this guide before you redraw a shared part or take a form from Untitled UI 
 
 - The design files stand in `specs/016-build-loop/001-graph/design/variant-up-next-hero/src/app/lib/` on the design branch.
 - They have the same paths as the files in `app/frontend/src/lib/`, so each one can replace its released file.
+- Each approved part has a folder in [library/](../library/README.md), with a README, its pictures and a link to its code.
 - Untitled UI was read at commit `f5d49de` of `untitleduico/react`.
 - HeroUI was read at version 3.2.9, commit `ed313eb` of `heroui-inc/heroui`.
 
@@ -121,8 +122,8 @@ In a round button, Watched starts as a plain check. It turns into the filled che
 4. Use control values only. Add a new one to `controls.css` when two parts need it.
 5. Show it before and after on the part sheet, in light and dark, on desktop and phone.
 6. Check that words reach a contrast of 4.5 to 1 on their field, with the mouse on it too.
-7. Wait for the yes of the owner. Then move the file into the app.
-8. Change the part page, its picture and the row in this guide in the same commit.
+7. Wait for the yes of the owner. Then give the part its folder in the library, in the same commit as the approved source.
+8. Move the file into the app when its page is built, and change its part page there too.
 
 ## What to check when the parts move into the app
 

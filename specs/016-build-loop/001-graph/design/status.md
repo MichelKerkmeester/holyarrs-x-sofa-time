@@ -9,7 +9,7 @@ contextType: "planning"
 ---
 # Status of the mockups
 
-This list shows every mockup and where its source stands. The state is that of 2026-12-31.
+This list shows every mockup and where its source stands. The state is that of 2027-01-01.
 
 ## How to read it
 
@@ -40,7 +40,7 @@ The letters are the forms. A to E are the first five, F is the new design made w
 | Panel with your plays of one show | `variant-history-show-panel` | A, B, C, D, E | First draft, waits for its round |
 | Show in the Watch list | `variant-up-next-row`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Large card of the show you watched last | `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
-| Poster with its next episode | `variant-poster-cell` | A, B, C, D, E | First draft, waits for its round |
+| Poster with its next episode | `variant-poster-cell`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Sort, filter and view switch | `variant-watch-filter` | A, B, C, D, E | First draft, waits for its round |
 | What is downloading now | `variant-downloading-panel` | A, B, C, D, E | First draft, waits for its round |
 | Shows you dropped | `variant-dropped-shows` | A, B, C, D, E | First draft, waits for its round |

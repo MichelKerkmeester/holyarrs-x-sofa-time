@@ -13,6 +13,7 @@ The release pin lives in [version.json](version.json). The manifests list the pa
 - [guides/](guides/) holds the how-to guides, such as [the token guide](guides/tokens.md).
 - [guides/keeping-it-true.md](guides/keeping-it-true.md) and [guides/releases.md](guides/releases.md) hold the maintenance loop and the release steps.
 - [approved/](approved/README.md) keeps each design as the owner approved it, with its pictures and source.
+- [library/](library/README.md) holds the approved new parts, one folder each, with a README and a picture. They are not in the app yet.
 - [scripts/](scripts/) holds the helper scripts.
 - [assets/screenshots/](assets/screenshots/) stages the pictures.
 - [planned.json](planned.json) and [planned.md](planned.md) list the concept parts that are not built yet.

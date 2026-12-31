@@ -442,7 +442,38 @@ export default (run) => {
 		}
 	});
 
+	// The panels beside the list start and end level with it, or the picture run stops.
+	const level = (part) => async (page, view) => {
+		await pageState('F').steps(page, view);
+		if (view.phone) return;
+		const off = await page.evaluate((q) => {
+			const box = (n) => n.getBoundingClientRect();
+			const list = [...document.querySelectorAll(q)].map(box);
+			const side = [...document.querySelectorAll('.watch-side > *')].map(box);
+			return [side[0].top - list[0].top, side.at(-1).bottom - list.at(-1).bottom];
+		}, part);
+		if (off.some((n) => Math.abs(n) > 1)) throw new Error(`panels are off by ${off.join(' and ')}`);
+	};
+
+	// Every check stands in the middle of its circle, and every circle at the same place on its poster.
+	const centred = async (page) => {
+		const off = await page.evaluate(() => [...document.querySelectorAll('[data-testid="poster-cell"]')].map((cell) => {
+			const mid = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+			const poster = cell.querySelector('.poster').getBoundingClientRect();
+			const button = mid(cell.querySelector('.tick').getBoundingClientRect());
+			const icon = mid(cell.querySelector('.tick svg').getBoundingClientRect());
+			return [icon[0] - button[0], icon[1] - button[1], poster.right - button[0], button[1] - poster.top].map((n) => Math.round(n * 10) / 10);
+		}));
+		console.log('check offsets', [...new Set(off.map(String))].join(' | '));
+		if (off.some(([x, y, a, b]) => Math.abs(x) > 0.3 || Math.abs(y) > 0.3 || Math.abs(a - b) > 0.6)) throw new Error('a check is off its centre');
+	};
+
+	// Each approved part alone, for the picture in its folder of the design system.
+	const LIBRARY = ['colours', 'controls', 'button', 'icon-button', 'action-button', 'state-button', 'progress-bar', 'control-group', 'segmented-control', 'status-pill', 'status-label', 'title-tabs', 'next-action', 'popover', 'menu'];
+	const library = Object.fromEntries(LIBRARY.map((part) => [`lib-${part}`, { path: `/variant-library?part=${part}`, answers: watchAnswers(), crop: `[data-lib="${part}"]`, steps: async (page) => { await page.locator(`[data-lib="${part}"]`).waitFor(); await page.evaluate(() => document.activeElement?.blur()); await page.mouse.move(1, 1); } }]));
+
 	return {
+		...library,
 		parts: { path: '/variant-parts', answers: watchAnswers(), crop: '[data-parts]', steps: async (page) => { await page.locator('[role="menu"]').nth(1).waitFor(); await page.locator('[data-hover]').hover(); } },
 		'part-now': partState('now'),
 		'part-A': partState('A'),
@@ -457,8 +488,11 @@ export default (run) => {
 		'page-D': pageState('D'),
 		'page-E': pageState('E'),
 		'page-F': pageState('F'),
-		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked' },
+		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked', steps: level('.watch-main .list') },
 		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]').waitFor(); } },
+		'page-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked', steps: level('[data-testid="poster-cell"]') },
+		'page-busy': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/downloads/view': { downloads: [SQUID_DOWNLOAD, { ...SQUID_DOWNLOAD, id: 5002, title_id: 19, title: 'Below Deck', progress: 0.31, episodes: [{ slot_id: 7501, season: 13, episode: 10, label: 'S13 E10', state: 'downloading' }] }, { ...SQUID_DOWNLOAD, id: 5003, title_id: 21, title: 'Home Town', progress: 0.08, episodes: [{ slot_id: 7601, season: 11, episode: 1, label: 'S11 E1', state: 'downloading' }] }] } }) },
+		'part-cell': { path: '/variant-cell', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-testid="poster-cell"]').nth(9).waitFor(); await page.mouse.move(1, 1); await centred(page); } },
 		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
 		'ready-F': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } }))) }) }
 	};

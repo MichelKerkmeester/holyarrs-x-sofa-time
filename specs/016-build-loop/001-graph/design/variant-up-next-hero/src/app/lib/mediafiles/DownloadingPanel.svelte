@@ -9,7 +9,9 @@
 	import type { DownloadRow } from '#lib/core/types.ts';
 	import type { UpNextShow } from './watch-view.ts';
 
-	let { rows, shows }: { rows: DownloadRow[]; shows: UpNextShow[] } = $props();
+	let { rows, shows, compact = false }: { rows: DownloadRow[]; shows: UpNextShow[]; /** Above a list: two downloads at most, with the link beside the heading. The count still names them all. */ compact?: boolean } = $props();
+
+	const shown = $derived(compact ? rows.slice(0, 2) : rows);
 
 	const posterOf = (row: DownloadRow) => shows.find((s) => s.title_id === row.title_id)?.poster ?? null;
 	const seasonOf = (row: DownloadRow) => row.episodes?.[0]?.season ?? 0;
@@ -25,8 +27,9 @@
 	<div class="p-head">
 		<h2 class="p-title">{t('watch.panel.title')}</h2>
 		<span class="n">{t('watch.panel.running', { n: rows.length })}</span>
+		{#if compact}<a class="p-open end" href={to('/downloads')}>{t('watch.panel.open')}</a>{/if}
 	</div>
-	{#each rows as row (row.id)}
+	{#each shown as row (row.id)}
 		{@const pct = percentOf(row)}
 		<div class="p-row">
 			<span class="p-pic"><Poster src={posterOf(row)} name={row.title} /></span>
@@ -45,7 +48,7 @@
 			</div>
 		</div>
 	{/each}
-	<a class="p-open" href={to('/downloads')}>{t('watch.panel.open')}</a>
+	{#if !compact}<a class="p-open" href={to('/downloads')}>{t('watch.panel.open')}</a>{/if}
 </aside>
 
 <style>
@@ -70,5 +73,7 @@
 	.p-bar :global(.ui-progress) { flex: 1; min-width: 0; }
 	.p-pct { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.p-open { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
+	/* The tap area reaches 44px without a taller heading. */
+	.end { margin-inline-start: auto; padding-block: .875rem; margin-block: -.875rem; }
 	.p-open:hover { text-decoration: underline; color: var(--text); }
 </style>
