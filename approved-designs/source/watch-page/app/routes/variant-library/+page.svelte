@@ -17,11 +17,13 @@
 	import TitleTabs from '#lib/ui/TitleTabs.svelte';
 	import type { TitleTabItem } from '#lib/ui/title-tabs.ts';
 	import NextAction from '#lib/mediafiles/NextAction.svelte';
+	import Filter, { NO_FILTER, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	const part = $derived(page.url.searchParams.get('part'));
 	let shows = $state<UpNextShow[]>([]);
 	onMount(async () => (shows = (await api.get<UpNextAnswer>('/my/up-next')).shows));
+	let filter = $state<FilterPick>({ ...NO_FILTER, server: 'not_on_server', genre: 'Drama' });
 	const art = $derived(shows[0]?.backdrop);
 	const as = (state: string): UpNextShow => ({ ...shows[0], next: { ...shows[0].next, state } });
 
@@ -104,6 +106,8 @@
 		<TitleTabs {tabs} value="overview" onchange={() => {}} />
 	{:else if part === 'next-action' && shows.length}
 		<div class="actions">{#each ['wanted', 'searching', 'downloading', 'held', 'stalled', 'in_library'] as s (s)}<NextAction show={as(s)} canDownload />{/each}</div>
+	{:else if part === 'filter' && shows.length}
+		<div class="filter"><Filter part="chosen" {shows} bind:filter /><Filter part="button" {shows} bind:filter listNames={{ [shows[2].title_id]: 'Rainy Sundays' }} /></div>
 	{:else if part === 'popover'}
 		<div class="row"><Popover label="More" icon="more">{''}</Popover><Popover label="More" icon="more" raised>{''}</Popover><Popover label="Sort" text="Last watched" variant="button">{''}</Popover></div>
 		<div class="open" onfocusoutcapture={(e) => e.stopPropagation()}><Popover label="About" icon="more" open><p class="note">A panel holds anything: words, a form or a list.</p></Popover></div>
@@ -125,6 +129,8 @@
 	.colours li { display: grid; overflow: hidden; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); font: var(--t-subhead); }
 	.colours :is(b, span) { padding: .5rem .75rem; }
 	.note { padding: .75rem; }
+	/* Room for the open panel under the button. */
+	.filter { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: 32rem; }
 	/* The open panel stands in the sheet instead of floating over it. */
 	.open :global(.trigger) { display: none; }
 	.open :global(.panel) { position: static; opacity: 1; }

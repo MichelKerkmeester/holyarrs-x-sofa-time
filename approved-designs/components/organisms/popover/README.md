@@ -42,8 +42,10 @@ A button that opens a panel beside it.
 | `tabindex` | `number` | No | none |
 | `portal` | `boolean` | No | `false` |
 | `panelClass` | `string` | No | `''` |
+| `room` | `number` | No | `0` |
 | `beside` | `() => HTMLElement \| null \| undefined` | No | none |
 
 ## Where it is used
 
 - [Menu](../../organisms/menu/README.md), an organism
+- [Filter](../../organisms/filter/README.md), an organism

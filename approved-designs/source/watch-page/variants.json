@@ -113,6 +113,11 @@
 			"name": "The same shows as posters",
 			"idea": "The same words, bar and button as in the approved list row, now under a larger poster. There is one bar instead of two. The check is one large circle: a soft white ring until you press it, solid white after. You see it on a white poster too. A phone shows two posters side by side instead of three, and there you can now download, cancel and tick as well. On a phone the running downloads now stand right under the large card. On a wide screen the panels on the right start level with the posters, and Movies to watch runs down to the bottom of the list."
 		},
+		"filter": {
+			"state": "filter-open",
+			"name": "The filter",
+			"idea": "The button opens a list with a search field, as wide as its longest text. On a phone it opens a sheet with groups that fold open. Every choice says how many shows it leaves, and the choices that are on stand under the heading."
+		},
 		"cells": {
 			"state": "part-cell",
 			"name": "Every state of a card",

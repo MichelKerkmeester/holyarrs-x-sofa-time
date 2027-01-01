@@ -10,7 +10,7 @@ This file holds the rules of this fork of HolyArrs. The rules of HolyArrs stand 
 
 Every path and every command in this file is written from the root of the repository.
 
-`app/`, `docs/`, `deploy/` and `AGENTS.md` come from HolyArrs. `fork/`, `design-system/` and `specs/` are ours. These rules win where they differ from `AGENTS.md`.
+`app/`, `docs/`, `deploy/` and `AGENTS.md` come from HolyArrs. `fork/`, `design-system/`, `approved-designs/` and `specs/` are ours. These rules win where they differ from `AGENTS.md`.
 
 There is one repository and one branch: the public fork `skilled_app_holyarrs-x-sofatime` on `sofa-time`. Code, tools, specs and mockups stand together in it. Somebody whose own git settings ignore `/specs` adds `!/specs/` to `.git/info/exclude`. A contribution to HolyArrs starts from `upstream` in a work folder of its own and holds nothing of `fork/`, `specs/` or `design-system/`.
 

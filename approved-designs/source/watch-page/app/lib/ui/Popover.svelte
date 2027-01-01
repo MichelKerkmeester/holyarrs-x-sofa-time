@@ -30,6 +30,7 @@
 		tabindex,
 		portal = false,
 		panelClass = '',
+		room = 0,
 		beside
 	}: {
 		label: string;
@@ -58,6 +59,8 @@
 		/** Moves the panel to the page's top level so a clipping or blurred parent cannot cut it off. */
 		portal?: boolean;
 		panelClass?: string;
+		/** The least height in px under or over the button. With less, as on a low screen, the panel opens beside the button and keeps its full height. */
+		room?: number;
 		/** Opens beside this element (a menu row) instead of under the button, top aligned to it. */
 		beside?: () => HTMLElement | null | undefined;
 	} = $props();
@@ -155,6 +158,17 @@
 			return;
 		}
 		const p = placePanel(b, width, panel.offsetHeight, { width: document.documentElement.clientWidth, height: vh }, { align, placement, rtl });
+		const vw = document.documentElement.clientWidth;
+		const beforeIt = b.left - 6 - width;
+		const afterIt = b.right + 6;
+		const next = rtl ? (afterIt + width <= vw - 8 ? afterIt : beforeIt) : beforeIt >= 8 ? beforeIt : afterIt;
+		if (p.maxHeight !== undefined && p.maxHeight < room && next >= 8 && next + width <= vw - 8) {
+			const to = panel.offsetParent && panel.offsetParent !== document.body && panel.offsetParent !== document.documentElement ? panel.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+			flip = false;
+			originX = next < b.left ? 'right' : 'left';
+			pos = `left: ${next - to.left}px; top: ${Math.max(8, Math.min(b.top, vh - 8 - panel.offsetHeight)) - to.top}px;`;
+			return;
+		}
 		flip = p.up !== (placement === 'above');
 		originX = p.originX;
 		const op = panel.offsetParent;

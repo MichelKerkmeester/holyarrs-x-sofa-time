@@ -2,7 +2,7 @@
 
 One page for what you are watching: the next episode of each show, running downloads and the movies on your list.
 
-Approved on 2026-12-31. The page is not in the app yet.
+Approved on 2026-12-31, and its filter on 2027-01-01. The page is not in the app yet.
 
 The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/).
 
@@ -45,6 +45,18 @@ Watching leads now, so the main button turns soft green. Download moves to the i
 <picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-on-server-phone-light.jpg"><img src="full-pages/watch-on-server-phone-dark.jpg" width="320" alt="When the episode is on your server, phone"></picture>
 
 ## Details
+
+### The filter
+
+Shorten the list by where the next episode is, by genre or by one of your lists. Every choice says how many shows it leaves. On a phone the groups fold open.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/filter-desktop-light.jpg"><img src="details/filter-desktop-dark.jpg" width="100%" alt="The filter, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/filter-phone-light.jpg"><img src="details/filter-phone-dark.jpg" width="320" alt="The filter, phone"></picture>
 
 ### Every state of a line in the list
 

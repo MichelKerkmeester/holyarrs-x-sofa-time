@@ -101,7 +101,7 @@ Ten lanes drew side by side, each in its own copy. The source of all of them sta
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-1. **Three components have a chosen form.** They are the large card, the show row and the poster card of the Watch page. The other 55 wait for their round.
+1. **Four components have a chosen form.** They are the large card, the show row, the poster card and the filter of the Watch page. The other 55 wait for their round.
 2. **The redrawn parts are a design.** The owner approved them on 2026-12-31. They move into the app when the Watch page is built. The icons are in the app.
 3. **The pictures of the design system still show the old icons.** They are taken again with the next picture run.
 <!-- /ANCHOR:limitations -->

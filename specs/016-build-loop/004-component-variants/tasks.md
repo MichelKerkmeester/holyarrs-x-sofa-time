@@ -52,6 +52,7 @@ contextType: "general"
 - [x] T017 Give every size in rem (`app/frontend/px-to-rem.ts`, `app/frontend/src/lib/core/tokens.css`, `../001-graph/design/variant-up-next-hero/`). Verify: `node design-system/scripts/px-to-rem.mjs --check app/frontend/src/lib/core/tokens.css` prints `0 sizes in px`.
 - [x] T018 Draw the show row from the shared parts (`../001-graph/design/variant-up-next-row/variants.json`). Verify: the owner says yes to `page-row` and `part-row`. Yes on 2026-12-31.
 - [x] T019 Draw the poster card from the shared parts (`../001-graph/design/variant-poster-cell/variants.json`). Verify: the owner says yes to `page-posters` and `part-cell`. Yes on 2026-12-31.
+- [x] T020 Draw the filter as a dropdown and a sheet (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `filter-open` and the three `filter-short` pictures. Yes on 2027-01-01.
 <!-- /ANCHOR:phase-2 -->
 
 ---

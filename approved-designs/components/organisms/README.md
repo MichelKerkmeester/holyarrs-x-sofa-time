@@ -16,6 +16,12 @@ A list of actions or choices that opens from a button.
 
 ![Menu](menu/menu-dark.jpg)
 
+### [Filter](filter/README.md)
+
+A button with the choices that make a list of shows shorter, and the choices that are on.
+
+![Filter](filter/filter-dark.jpg)
+
 ### [Show row](show-row/README.md)
 
 One show in the Watch list, with its next episode, how far you are and one button.

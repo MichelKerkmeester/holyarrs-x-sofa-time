@@ -455,6 +455,44 @@ export default (run) => {
 		if (off.some((n) => Math.abs(n) > 1)) throw new Error(`panels are off by ${off.join(' and ')}`);
 	};
 
+	// Opens the filter, with its line near the top of the picture.
+	const openFilter = async (page, view) => {
+		const open = page.getByRole('button', { name: /^Filter/ });
+		await open.waitFor();
+		await page.evaluate(() => document.querySelector('.watch-body .head').scrollIntoView({ block: 'start' }));
+		await page.evaluate(() => window.scrollBy(0, -160));
+		await (view.phone ? open.tap({ timeout: 5000 }) : open.click({ timeout: 5000 }));
+		const box = page.getByRole('dialog', { name: /^Filter/ });
+		await box.locator('button[aria-pressed]:has-text("Rainy Sundays")').first().waitFor({ state: 'attached', timeout: 8000 });
+		if (!view.phone) {
+			// The panel is as wide as its longest text, no text breaks unless the panel is at its limit, and nothing sticks out.
+			await page.waitForTimeout(300);
+			const size = await box.evaluate((n) => ({ width: n.offsetWidth, cut: n.scrollWidth > n.clientWidth, broken: [...n.querySelectorAll('.list .word')].filter((w) => w.offsetHeight > 24).length }));
+			console.log('filter panel', JSON.stringify(size));
+			if (size.cut || (size.broken && size.width < 320)) throw new Error('the filter panel is too narrow for its text');
+		}
+		return box;
+	};
+	const still = async (page) => {
+		await page.evaluate(() => document.activeElement?.blur());
+		await page.mouse.move(1, 1);
+	};
+	// Two choices on: Not on server and Drama. The numbers beside the choices are the shows that are left.
+	const pickFilters = async (page, view, keep = false) => {
+		const box = await openFilter(page, view);
+		const wide = () => box.evaluate((n) => n.offsetWidth);
+		const before = await wide();
+		if (view.phone) await box.getByRole('button', { name: /^Next episode/ }).tap();
+		await box.getByRole('button', { name: /^Not on server/ }).click();
+		if (view.phone) await box.getByRole('button', { name: /^Next episode/ }).tap();
+		await box.getByRole('button', { name: /^Drama/ }).click();
+		if ((await wide()) !== before) throw new Error('the filter panel changed its width');
+		if (!keep) await (view.phone ? box.getByRole('button', { name: 'Show 4 shows' }).tap({ timeout: 5000 }) : page.keyboard.press('Escape'));
+		await page.waitForTimeout(300);
+		await still(page);
+	};
+	const LONG = 'Documentaries about nature, travel and faraway places';
+
 	// Every check stands in the middle of its circle, and every circle at the same place on its poster.
 	const centred = async (page) => {
 		const off = await page.evaluate(() => [...document.querySelectorAll('[data-testid="poster-cell"]')].map((cell) => {
@@ -491,7 +529,37 @@ export default (run) => {
 		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked', steps: level('.watch-main .list') },
 		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]').waitFor(); } },
 		'page-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked', steps: level('[data-testid="poster-cell"]') },
+		'page-filter': { ...pageState('F'), path: '/watch?variant=F&marked', steps: async (page, view) => { await pickFilters(page, view); await pageState('F').steps(page, view); } },
+		'filter-off': { path: '/watch?variant=F', answers: watchAnswers(), crop: '.watch-body > .head', steps: async (page) => { await page.getByRole('button', { name: /^Filter/ }).waitFor(); } },
+		'filter-open': { path: '/watch?variant=F&marked', answers: watchAnswers(), steps: async (page, view) => { await pickFilters(page, view, true); } },
+		'filter-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked&picks', steps: level('[data-testid="poster-cell"]') },
+		'filter-empty': { ...pageState('F'), path: '/watch?variant=F&marked&picks', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s) => ({ ...s, genres: ['Comedy'] }))) }), steps: async (page) => { await page.getByText('No shows match.').first().waitFor(); await page.evaluate(() => document.querySelector('.watch-body .head').scrollIntoView({ block: 'center' })); await still(page); } },
+		'filter-search': { path: '/watch?variant=F&marked', answers: watchAnswers(), steps: async (page, view) => {
+			const box = await openFilter(page, view);
+			if (view.phone) return still(page);
+			const before = await box.evaluate((n) => n.offsetWidth);
+			await box.getByRole('searchbox').fill('zzz');
+			await box.getByText('No shows match.').waitFor();
+			if ((await box.evaluate((n) => n.offsetWidth)) !== before) throw new Error('the filter panel changed its width');
+			await still(page);
+		} },
+		...Object.fromEntries([['top', 90], ['middle', 250], ['bottom', 440]].map(([name, y]) => [`filter-short-${name}`, { path: '/watch?variant=F&marked&picks', answers: watchAnswers(), steps: async (page, view) => {
+			if (view.phone) return;
+			await page.setViewportSize({ width: 1280, height: 520 });
+			const open = page.getByRole('button', { name: /^Filter/ });
+			await open.waitFor();
+			await page.evaluate((to) => { const b = [...document.querySelectorAll('button')].find((n) => /^Filter/.test(n.getAttribute('aria-label') ?? '')); window.scrollBy(0, b.getBoundingClientRect().top - to); }, y);
+			await open.click();
+			const box = page.getByRole('dialog', { name: /^Filter/ });
+			await box.waitFor();
+			await page.waitForTimeout(400);
+			console.log(`short ${name}`, JSON.stringify(await box.evaluate((n) => { const r = n.getBoundingClientRect(); const l = n.querySelector('.list').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, list: l.height, rows: +(l.height / 36).toFixed(1) }; })));
+			if ((await box.evaluate((n) => n.querySelector('.list').offsetHeight)) < 200) throw new Error('the list of choices is too low');
+			await still(page);
+		} }])),
+		'filter-long': { path: '/watch?variant=F&marked', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, genres: [...s.genres, LONG] }))) }), steps: async (page, view) => { await openFilter(page, view); await still(page); } },
 		'page-busy': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/downloads/view': { downloads: [SQUID_DOWNLOAD, { ...SQUID_DOWNLOAD, id: 5002, title_id: 19, title: 'Below Deck', progress: 0.31, episodes: [{ slot_id: 7501, season: 13, episode: 10, label: 'S13 E10', state: 'downloading' }] }, { ...SQUID_DOWNLOAD, id: 5003, title_id: 21, title: 'Home Town', progress: 0.08, episodes: [{ slot_id: 7601, season: 11, episode: 1, label: 'S11 E1', state: 'downloading' }] }] } }) },
+		'lib-filter': { path: '/variant-library?part=filter', answers: watchAnswers(), crop: '[data-lib="filter"]', steps: async (page) => { const open = page.getByRole('button', { name: /^Filter/ }).last(); await open.click(); await page.locator('[data-form]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		'part-cell': { path: '/variant-cell', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-testid="poster-cell"]').nth(9).waitFor(); await page.mouse.move(1, 1); await centred(page); } },
 		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
 		'ready-F': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } }))) }) }

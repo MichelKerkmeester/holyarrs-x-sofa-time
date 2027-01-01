@@ -23,6 +23,7 @@ Paths of Untitled UI start in `components/`. Paths of HeroUI start in `packages/
 | `Button` | `base/buttons/button.tsx` | `button.css` | Order of the variants, sizes, pill and soft button |
 | `IconButton`, `ActionButton` | `base/buttons/button.tsx` | `button.css` | Same height as the button beside it, round form |
 | `Popover`, `Menu` | `base/dropdown/dropdown.tsx` | `dropdown.css`, `menu-item.css` | Even inset, round panel and rows, rose row for taking away |
+| `Filter` | `base/dropdown/dropdown.tsx` | `dropdown.css` | Search field above a long list, round checks, a foot with the number of shows |
 | `SegmentedControl` | `base/button-group/button-group.tsx` | `tabs.css`, `button-group.css` | See-through track with a raised pill. `icons` shows icons alone, `look="bright"` marks the picked one with a solid circle |
 | `.ui-bar` | `base/button-group/button-group.tsx` | `button-group.css` | Sort and view on one line with a hairline between them |
 | `StateButton` | `base/buttons/button.tsx`, `base/badges/badges.tsx` | `button.css`, `chip.css` | The state of a title as a button, in the soft colour of its label |

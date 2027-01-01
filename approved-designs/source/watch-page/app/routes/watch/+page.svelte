@@ -27,7 +27,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { searchBody, UpNextHeroActions } from '#lib/discover/index.ts';
-	import { MoviesToWatch } from '#lib/requests/index.ts';
+	import { MoviesToWatch, fetchList, fetchLists, listNamesByTitle, type ListItem } from '#lib/requests/index.ts';
 	import type { DownloadRow } from '#lib/core/types.ts';
 	import HeroA from '#lib/variants/up-next-hero/A.svelte';
 	import HeroB from '#lib/variants/up-next-hero/B.svelte';
@@ -37,6 +37,7 @@
 	import HeroF from '#lib/variants/up-next-hero/F.svelte';
 	import CellF from '#lib/variants/poster-cell/F.svelte';
 	import RowF from '#lib/variants/up-next-row/F.svelte';
+	import WatchFilterF, { NO_FILTER, picked, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
 	import {
 		DownloadingPanel,
 		PosterCell,
@@ -46,6 +47,7 @@
 		bringBack,
 		canTickUpNext,
 		dropTitle,
+		filterShows,
 		inProgressDownloads,
 		markEpisodes,
 		moveRowToTop,
@@ -123,7 +125,14 @@
 		{ value: 'grid' as WatchView, label: t('watch.viewGrid'), icon: 'grid' as const },
 		{ value: 'list' as WatchView, label: t('watch.viewList'), icon: 'list' as const }
 	]);
-	const split = $derived(splitWatch(rows, days));
+	// ?filter=now shows the page without the filter, as it stands today. &picks starts with two choices on.
+	const withFilter = $derived(page.url.searchParams.get('filter') !== 'now');
+	let filter = $state<FilterPick>(page.url.searchParams.has('picks') ? { ...NO_FILTER, server: 'not_on_server', genre: 'Drama' } : NO_FILTER);
+	let listNames = $state<Record<string, string>>({});
+	let listsRead = false;
+	const filtering = $derived(picked(filter) > 0);
+	const shown = $derived(filtering ? filterShows(rows, { ...filter, listNames } as Parameters<typeof filterShows>[1]) : rows);
+	const split = $derived(splitWatch(shown, days));
 	const hero = $derived(rows.find((r) => r.title_id === heroId) ?? null);
 	const panelRows = $derived(inProgressDownloads(downloadRows, rows.map((r) => r.title_id)));
 	// The seasons of the header show that are already downloading; the season
@@ -140,6 +149,20 @@
 		sort = next;
 		rows = sortShows(rows, next);
 		saveWatchSort(next);
+	}
+
+	// The lists and their titles, read once when the filter opens. A failed read leaves the lists out.
+	async function readLists() {
+		if (listsRead) return;
+		listsRead = true;
+		try {
+			const lists = await fetchLists();
+			const items: Record<number, ListItem[]> = {};
+			await Promise.all(lists.map(async (l) => { items[l.id] = await fetchList(l.id).then((a) => a.items ?? [], () => []); }));
+			listNames = listNamesByTitle(lists, items);
+		} catch {
+			listsRead = false;
+		}
 	}
 
 	function pickView(v: WatchView) {
@@ -449,10 +472,11 @@
 		{#if (!foldShows || wide) && rows.length > 0}
 			<div class="head">
 				<h2 class="up-next">
-					<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}<span class="n">{tn('watch.shows', rows.length)}</span></a>
-					{#if !wide}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
+					<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}{#if filtering}<span class="n" aria-live="polite">{t(wide ? 'watch.filter.shown' : 'watch.filter.shownShort', { n: shown.length, total: rows.length })}</span>{:else if wide || !withFilter}<span class="n">{tn('watch.shows', rows.length)}</span>{/if}</a>
+					{#if !wide && !filtering}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
 				</h2>
 				<div class="ui-bar">
+					{#if withFilter}<WatchFilterF part="button" shows={rows} bind:filter {listNames} {wide} onopen={() => void readLists()} />{/if}
 					<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} variant="button" width={200} align="end" items={sortItems}>
 						{#snippet trigger()}
 							<span>{sortWord}</span>
@@ -463,6 +487,7 @@
 						<div><SegmentedControl label={t('watch.viewLabel')} options={viewOptions} icons look="bright" bind:value={view} onchange={pickView} /></div>
 					{/if}
 				</div>
+				{#if withFilter && filtering}<div class="chosen-line"><WatchFilterF part="chosen" shows={rows} bind:filter {listNames} /></div>{/if}
 			</div>
 		{/if}
 		<div class="watch-main">
@@ -471,7 +496,9 @@
 					{#if !answer.enabled}
 						<p class="off-note"><Icon name="info" size={16} /><span>{t('watch.watchHistoryOffText')}</span></p>
 					{/if}
-					{#if view === 'grid'}
+					{#if shown.length === 0}
+						<EmptyState icon="sliders" title={t('watch.filter.none')} />
+					{:else if view === 'grid'}
 						{#if wide}
 							{#if split.recent.length > 0}
 								<section class="group" data-testid="watch-group-recent">
@@ -495,14 +522,14 @@
 							{/if}
 						{:else}
 							<div class="grid" class:cards={newCell}>
-								{#each rows as show (show.title_id)}
+								{#each shown as show (show.title_id)}
 									<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 								{/each}
 							</div>
 						{/if}
 					{:else}
 						<div class="list">
-							{#each rows as show (show.title_id)}
+							{#each shown as show (show.title_id)}
 								<RowForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
 							{/each}
 						</div>
@@ -584,6 +611,7 @@
 	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
 	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.section-title, .up-next { line-height: 1.2; }
+	.chosen-line { flex: 1 0 100%; margin-block-start: .25rem; }
 	.up-link { color: var(--text); text-decoration: none; }
 	.up-link:hover { text-decoration: underline; }
 	.n { margin-inline-start: .625rem; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
