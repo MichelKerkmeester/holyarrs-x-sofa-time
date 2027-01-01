@@ -22,5 +22,8 @@ releases/out/
 
 # built plugin binaries
 
+# Local settings of a coding tool.
+/.vibe
+
 # Python caches
 __pycache__/

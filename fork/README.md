@@ -29,7 +29,7 @@ Commit your work first. A move is made only when the owner asks. When HolyArrs a
 ## Rules
 
 - Read `AGENTS.md` of HolyArrs and `fork/AGENTS.md` before changing code. Coding tools start in the root of the repository, where they load both files.
-- Run `node fork/write-tool-rules.cjs` after every change of a rule file and after every repin. It writes the four generated root files again.
+- Run `node fork/write-tool-rules.cjs` after every change of a rule file and after every repin. It writes the three generated root files again.
 - Keep each feature in its own small commits, titled `Area: what changes`, with no footers or trailers. That makes a new release and a later contribution easier.
 - Our own tables use a migration series of their own, in `migrations/fork/` once feature 1 builds it, so an update of HolyArrs never skips them.
 - Never push to `upstream`, and post nothing at HolyArrs without a yes of the owner for that exact text. A push needs the word of the owner, and it first runs the check on private details.

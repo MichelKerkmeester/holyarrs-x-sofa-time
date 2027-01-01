@@ -32,9 +32,9 @@ OpenCode reads `AGENTS.md` from the start folder up. It also reads the files tha
 
 Pi reads the context files of the start folder and of its parents. `AGENTS.override.md` replaces `AGENTS.md` in the same folder, so Pi reads the generated `AGENTS.override.md` in the root.
 
-Vibe reads `AGENTS.md` from the start folder up to the trust root. In a trusted folder it also runs the `session_start` hook from `.vibe/hooks.toml`. The generated hook runs `node fork/write-tool-rules.cjs --hook`, and the script answers with the text of this file. Vibe gets these rules only when it starts in the root. From a subfolder, start Vibe with `--add-dir` and the path of `fork/`.
+Vibe reads `AGENTS.md` from the start folder up to the trust root, and not these rules. Start Vibe with `--add-dir` and the path of `fork/` to give it both. The folder `.vibe/` is local and git ignores it.
 
-`fork/write-tool-rules.cjs` writes the four root files. Run it after every change of a rule file and after every repin.
+`fork/write-tool-rules.cjs` writes the three root files. Run it after every change of a rule file and after every repin.
 
 ## Privacy
 
