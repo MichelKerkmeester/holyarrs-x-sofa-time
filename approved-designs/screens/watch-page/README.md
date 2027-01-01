@@ -2,7 +2,7 @@
 
 One page for what you are watching: the next episode of each show, running downloads and the movies on your list.
 
-Approved on 2026-12-31, its filter, dropped shows, menus and movie card on 2027-01-01. The page is not in the app yet.
+Approved on 2026-12-31, its filter, dropped shows, menus, movie card and Mark as watched on 2027-01-01. The page is not in the app yet.
 
 The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/).
 
@@ -81,6 +81,30 @@ The round check of the filter marks the choice that is on. On a phone it is a sh
 **Phone**
 
 <picture><source media="(prefers-color-scheme: light)" srcset="details/sort-menu-phone-light.jpg"><img src="details/sort-menu-phone-dark.jpg" width="320" alt="The sort, phone"></picture>
+
+### Mark as watched
+
+The Watched button asks what you watched and when. Its button says what it will mark, and nothing is saved before you press it. On a phone it is a sheet.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/mark-as-watched-desktop-light.jpg"><img src="details/mark-as-watched-desktop-dark.jpg" width="100%" alt="Mark as watched, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/mark-as-watched-phone-light.jpg"><img src="details/mark-as-watched-phone-dark.jpg" width="320" alt="Mark as watched, phone"></picture>
+
+### After marking
+
+Once a movie or a whole show is marked, the same button opens what you can still change: another date, a second time, or not watched, which asks first.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/after-marking-desktop-light.jpg"><img src="details/after-marking-desktop-dark.jpg" width="100%" alt="After marking, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/after-marking-phone-light.jpg"><img src="details/after-marking-phone-dark.jpg" width="320" alt="After marking, phone"></picture>
 
 ### The shows you dropped
 

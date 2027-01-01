@@ -9,8 +9,7 @@
 # Throwaway scripts that drew the first designs
 /context/holyarrs/concept/first-draft-profiles/source/
 
-# Logs of test runs and of the research tooling. The reports are tracked
-/context/checks/baseline-1.4.22/**/*.log
+# Logs of the research tooling. The reports are tracked
 /**/research/*
 !/**/research/research.md
 !/**/research/resource-map.md

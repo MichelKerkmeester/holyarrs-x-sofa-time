@@ -24,6 +24,7 @@ A button that opens a panel beside it.
 | `label` | `string` | Yes | none |
 | `short` | `string` | No | none |
 | `icon` | `IconName` | No | none |
+| `on` | `boolean` | No | `false` |
 | `text` | `string` | No | none |
 | `trigger` | `Snippet` | No | none |
 | `variant` | `'icon' \| 'button' \| 'row'` | No | `'icon'` |
@@ -50,3 +51,4 @@ A button that opens a panel beside it.
 
 - [Menu](../../organisms/menu/README.md), an organism
 - [Filter](../../organisms/filter/README.md), an organism
+- [Mark as watched](../../organisms/mark-as-watched/README.md), an organism

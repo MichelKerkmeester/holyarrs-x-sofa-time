@@ -12,6 +12,7 @@
 		label,
 		short,
 		icon,
+		on = false,
 		text,
 		trigger,
 		variant = 'icon',
@@ -38,6 +39,8 @@
 		/** The one word under the icon in a group with labels. */
 		short?: string;
 		icon?: IconName;
+		/** What the button stands for is set, so its icon is filled. */
+		on?: boolean;
 		text?: string;
 		trigger?: Snippet;
 		variant?: 'icon' | 'button' | 'row';
@@ -199,7 +202,7 @@
 		use:press={variant === 'icon' ? 'round' : 'button'}
 	>
 		{#if trigger}{@render trigger()}{:else}
-			{#if icon}<Icon name={icon} size={stack ? 22 : 20} />{/if}
+			{#if icon}<Icon name={icon} size={stack ? 22 : 20} {on} />{/if}
 			{#if stack}<span class="word" aria-hidden="true">{short ?? label}</span>{/if}
 			{#if variant !== 'icon'}<span>{text ?? label}</span><Icon name="chevronDown" size={16} />{/if}
 		{/if}

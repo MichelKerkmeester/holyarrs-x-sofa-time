@@ -591,6 +591,7 @@ export default (run) => {
 			console.log('dropped rows in rem', rows.join(' '));
 			await still(page);
 		} },
+		'lib-mark-as-watched': { path: '/variant-library?part=mark-as-watched', answers: watchAnswers(), crop: '[data-lib="mark-as-watched"]', steps: async (page) => { await page.getByRole('button', { name: 'Mark as watched' }).click(); await page.locator('[data-mark]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		'lib-filter': { path: '/variant-library?part=filter', answers: watchAnswers(), crop: '[data-lib="filter"]', steps: async (page) => { const open = page.getByRole('button', { name: /^Filter/ }).last(); await open.click(); await page.locator('[data-form]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		// The dots of a poster, of a row and of the large card, each open.
 		...Object.fromEntries([['dots-hero', '', '[data-testid="watch-hero"]'], ['dots-poster', '&view=grid', '[data-testid="poster-cell"]'], ['dots-row', '&row=F', '[data-testid="up-next-row"]'], ['dots-movie', '&view=grid', '[data-testid="movie-cell"]'], ['menu-state', '&row=F', '[data-testid="up-next-row"]:nth-child(2)', /Downloading/], ['menu-sort', '&row=F', '.ui-bar', /^Sort/]].map(([name, query, part, button = /^More/]) => [name, {
@@ -613,6 +614,53 @@ export default (run) => {
 					await page.locator('dialog[open] [aria-pressed="true"]', { hasText: 'Name' }).waitFor({ timeout: 4000 });
 				}
 				await page.mouse.move(1, 1);
+			}
+		}])),
+		// The Watched button of the large card: the two questions, and for a movie what follows after saving.
+		...Object.fromEntries([['mark'], ['mark-film', '&film'], ['mark-season', '', /^Season 2/], ['mark-day', '', /^Pick a date/], ['mark-seen', '&film'], ['mark-change', '&film', /^Change date/], ['mark-gone', '&film', /^Not watched/], ['mark-again', '&film', /^Watched again/], ['mark-twice', '&film', /^Watched again/], ['mark-show', '', /^Whole show/]].map(([name, query = '', press]) => [name, {
+			path: `/watch?variant=F${query}`,
+			answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, season: 2, episode: 4, tmdb_season: 2, tmdb_episode: 4, name: "Here's Looking at You", air_date: '2022-07-12T01:00:00Z' }, left: 42, watched: 13 })))),
+			steps: async (page, view) => {
+				const button = page.locator('[data-testid="watch-hero"]').getByRole('button', { name: 'Mark as watched' });
+				await button.waitFor();
+				await button.evaluate((n) => window.scrollBy(0, n.getBoundingClientRect().top - innerHeight / 4));
+				const go = (part) => (view.phone ? part.tap() : part.click());
+				await go(button);
+				const panel = page.locator('[data-mark]:visible');
+				await panel.waitFor();
+				// Saved first, then the same button opens what can still be changed.
+				if (/seen|change|gone|again|twice/.test(name)) {
+					await go(page.locator('.act:visible').getByRole('button'));
+					await panel.waitFor({ state: 'hidden' });
+					await go(page.locator('[data-testid="watch-hero"]').getByRole('button', { name: 'Watched', exact: true }));
+					await panel.waitFor();
+				}
+				if (press) await go(panel.getByRole('button', { name: press }));
+				// A whole show gets the same steps as a movie.
+				if (name === 'mark-show') {
+					await go(page.locator('.act:visible').getByRole('button', { name: 'Mark 42 episodes as watched' }));
+					await panel.waitFor({ state: 'hidden' });
+					await go(page.locator('[data-testid="watch-hero"]').getByRole('button', { name: 'Watched', exact: true }));
+					await panel.getByRole('button', { name: /^Not watched/ }).waitFor();
+				}
+				// A second time counts, and not watched brings the first question back.
+				if (name === 'mark-twice') {
+					await go(page.locator('.act:visible').getByRole('button'));
+					await panel.waitFor({ state: 'hidden' });
+					const watched = page.locator('[data-testid="watch-hero"]').getByRole('button', { name: 'Watched', exact: true });
+					await go(watched);
+					await page.getByText('Watched 2 times').first().waitFor();
+					await go(panel.getByRole('button', { name: /^Not watched/ }));
+					await page.getByText('All 2 dates go from your history.').waitFor();
+					await go(page.locator('.act:visible').getByRole('button'));
+					await panel.waitFor({ state: 'hidden' });
+					await go(button);
+					await page.getByText('When did you watch it?').waitFor();
+				}
+				await page.waitForTimeout(500);
+				const box = await page.evaluate(() => { const b = (document.querySelector('dialog[open]') ?? document.querySelector('.mark-panel')).getBoundingClientRect(); const a = document.querySelector('[data-mark] .ask, .ask[data-mark]'); const s = a.closest('.body') ?? a; return { top: b.top, bottom: b.bottom, high: innerHeight, hidden: s.scrollHeight - s.clientHeight }; });
+				console.log(name, view.name, JSON.stringify(box));
+				if (!view.phone) await page.mouse.move(1, 1);
 			}
 		}])),
 		// Real touches on the sheets of a phone: what closes them, what does not, and that no row takes a drag for a tap.
@@ -686,9 +734,11 @@ export default (run) => {
 					const body = sheet.locator('.body');
 					const list = await mid(body);
 					const top = () => body.evaluate((n) => n.scrollTop);
+					// Short content ends before the finger does, and then it stands at its end.
+					const end = await body.evaluate((n) => n.scrollHeight - n.clientHeight);
 					await pull(...list, [[0, -150, 16]], 100);
 					const down = await top();
-					await is(`content scrolls up (${down})`, true, down > 30);
+					await is(`content scrolls up (${down} of ${end})`, true, end > 0 && down >= Math.min(end, 100) - 1);
 					await pull(...list, [[0, 60, 16]], 100);
 					await is('content scrolls back, the sheet stays', true, (await top()) < down);
 					await body.evaluate((n) => n.scrollTo(0, 0));

@@ -138,6 +138,16 @@
 			"name": "Every state of a movie",
 			"idea": "The card of the shows, without episodes and bar. A movie that is not out yet has no check."
 		},
+		"mark": {
+			"state": "mark",
+			"name": "Mark as watched",
+			"idea": "The Watched button asks what you watched and when. The next episode and Just now are ticked already, and the button says what it will mark. Nothing is saved before you press it. On a phone it is a sheet."
+		},
+		"marked": {
+			"state": "mark-seen",
+			"name": "After marking",
+			"idea": "Once a movie or a whole show is marked, the icon is filled and the same button opens what you can still change: another date, a second time, or not watched, which asks first."
+		},
 		"cells": {
 			"state": "part-cell",
 			"name": "Every state of a card",

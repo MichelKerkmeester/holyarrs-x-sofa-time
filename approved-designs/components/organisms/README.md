@@ -22,6 +22,12 @@ A button with the choices that make a list of shows shorter, and the choices tha
 
 ![Filter](filter/filter-dark.jpg)
 
+### [Mark as watched](mark-as-watched/README.md)
+
+The Watched button, which asks what you watched and when, and later holds what you can still change.
+
+![Mark as watched](mark-as-watched/mark-as-watched-dark.jpg)
+
 ### [Downloading panel](downloading-panel/README.md)
 
 The running downloads of the shows on the page, with a bar for each.

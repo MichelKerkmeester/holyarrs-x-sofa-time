@@ -311,7 +311,9 @@
 	p { margin-top: 4px; color: var(--text-muted); font: var(--t-callout); }
 	.body { padding: 8px 22px 22px; overflow: auto; overscroll-behavior: contain; }
 	@media (pointer: coarse), (max-width: 600px) { footer :global(.ui-btn) { min-height: 44px; } }
-	footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+	/* No line above the buttons. A long list fades out under them, so no row looks cut off. */
+	footer::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; height: 1.25rem; background: linear-gradient(to top, var(--surface-1), transparent); pointer-events: none; }
+	footer { position: relative; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); }
 	.ui-sheet::backdrop { background: var(--scrim); }
 	.ui-sheet[open] { animation: sheet-in var(--dur) var(--ease-spring) both; }
 	.ui-sheet[open]::backdrop { animation: fade-in var(--dur-fast) var(--ease-out) both; }

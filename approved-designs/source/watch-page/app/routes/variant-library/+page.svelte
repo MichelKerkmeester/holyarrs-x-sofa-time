@@ -19,6 +19,7 @@
 	import DownloadingPanel from '#lib/mediafiles/DownloadingPanel.svelte';
 	import { loadDropped, type DroppedTitle } from '#lib/mediafiles/dropped.ts';
 	import NextAction from '#lib/mediafiles/NextAction.svelte';
+	import MarkAs from '#lib/variants/mark-sheet/MarkAs.svelte';
 	import Filter, { NO_FILTER, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
 	import DroppedShows from '#lib/variants/dropped-shows/F.svelte';
 	import MoviesToWatch from '#lib/requests/MoviesToWatch.svelte';
@@ -119,6 +120,8 @@
 		<div class="actions">{#each ['wanted', 'searching', 'downloading', 'held', 'stalled', 'in_library'] as s (s)}<NextAction show={as(s)} canDownload />{/each}</div>
 	{:else if part === 'filter' && shows.length}
 		<div class="filter"><Filter part="chosen" {shows} bind:filter /><Filter part="button" {shows} bind:filter listNames={{ [shows[2].title_id]: 'Rainy Sundays' }} /></div>
+	{:else if part === 'mark-as-watched'}
+		<div class="filter"><MarkAs name="Only Murders in the Building" /></div>
 	{:else if part === 'downloading-panel'}
 		<div class="side"><DownloadingPanel rows={running} {shows} /></div>
 		<div class="over"><DownloadingPanel rows={running} {shows} compact /></div>

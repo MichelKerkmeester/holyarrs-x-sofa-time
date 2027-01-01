@@ -279,7 +279,7 @@ The first phase of feature 1, `006/002`, comes before every phase with a new tab
 - [`context/decisions/shared-decisions.md`](./context/decisions/shared-decisions.md) says who defines each table, route and screen part. It wins over every spec.
 - [`context/decisions/review-notes.md`](./context/decisions/review-notes.md) lists what the research had wrong.
 - [`context/holyarrs/concept/`](./context/holyarrs/concept/concept.md) holds the text of the concept page.
-- [`context/checks/baseline-1.4.22/`](./context/checks/baseline-1.4.22/README.md) holds the test results of the untouched release 1.4.22. Run them again on 1.4.26 before the first build.
+- **Test results of the untouched release.** Run the tests on 1.4.26 before the first build. The results on 1.4.22 stand in the Git history.
 - **Build on a path without spaces.** The build of HolyArrs fails in a folder with a space in its path. On a path without spaces it passes. Clone the fork to such a path before a build phase starts.
 - **Commands** run from the root of the repository.
 - **Public, except private things.** Decision 120 says what is public and what never is. Nothing is pushed without the word of the owner, and nothing is posted at HolyArrs without a yes for that exact text.

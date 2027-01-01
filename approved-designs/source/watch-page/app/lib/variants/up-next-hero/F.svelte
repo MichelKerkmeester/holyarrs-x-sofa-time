@@ -9,7 +9,8 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { WatchLinks } from '#lib/mediaservers/index.ts';
 	import ControlGroup from '#lib/ui/ControlGroup.svelte';
-	import PlayTick from '#lib/mediafiles/PlayTick.svelte';
+	import { page } from '$app/state';
+	import MarkAs from '#lib/variants/mark-sheet/MarkAs.svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { heroFacts } from './hero-facts.ts';
 	import type { UpNextHeroVariantProps } from './types.ts';
@@ -30,6 +31,8 @@
 	const ready = $derived(f.kind === 'on_server');
 	const narrow = new MediaQuery('(max-width: 767px)');
 	const phone = $derived(narrow.current);
+	// ?film puts a movie behind the Watched button.
+	const film = $derived(page.url.searchParams.has('film'));
 	const wash = $derived(show.backdrop ?? show.poster);
 </script>
 
@@ -56,19 +59,7 @@
 				{#if ready && manage}<WatchLinks titleId={show.title_id} watch />{/if}
 				{@render props.actions?.(show)}
 				{#if !ready && manage}<WatchLinks titleId={show.title_id} />{/if}
-				{#if props.ontick}
-					<PlayTick
-						kind="show"
-						target={f.target}
-						season={f.raw.season}
-						episode={f.raw.episode}
-						displaySeason={show.next.season}
-						displayEpisode={show.next.episode}
-						name={show.name}
-						pending={props.pending}
-						ontick={(episodes) => props.ontick?.(show, episodes)}
-					/>
-				{/if}
+				{#if props.ontick}<MarkAs name={film ? 'Marty Supreme' : show.name} {film} pending={props.pending} />{/if}
 				{@render props.more?.(show)}
 				{#if items.length}<Menu label={t('watch.drop.menu', { name: show.name })} title={show.name} short={t('watch.drop.more')} variant="icon" {items} width={220} />{/if}
 			</ControlGroup>

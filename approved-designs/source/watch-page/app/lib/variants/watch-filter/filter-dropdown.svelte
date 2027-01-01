@@ -68,6 +68,7 @@
 	.section + .section { margin-block-start: .375rem; border-block-start: 1px solid var(--line); }
 	p { padding: .75rem .625rem .25rem; color: var(--text-muted); font: 600 .75rem/1.3 var(--font-ui); }
 	.none { padding-block: 1.25rem; }
-	.foot { display: flex; flex: none; align-items: center; gap: .5rem; padding: .625rem 1rem .625rem .125rem; border-block-start: 1px solid var(--line); }
+	.foot::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; height: 1.25rem; background: linear-gradient(to top, var(--surface-1), transparent); pointer-events: none; }
+	.foot { position: relative; display: flex; flex: none; align-items: center; gap: .5rem; padding: .625rem 1rem .625rem .125rem; }
 	.done { display: inline-flex; margin-inline-start: auto; }
 </style>
