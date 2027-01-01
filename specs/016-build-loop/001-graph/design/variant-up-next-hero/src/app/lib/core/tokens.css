@@ -160,19 +160,19 @@
    swaps them in one go rather than changing how today's look computes. */
 :root, [data-theme='light'] {
   --on-accent: #ffffff;
-  --inverse: #1d1d1f;
+  --inverse: #171b24;
   --logo-red: #f23a2e; --logo-grey: #55585e; --logo-base: #1c1d21; --logo-star: #ffffff; --logo-edge: rgb(58 61 68 / 0%); --logo-ring: #e5352b; --logo-track: rgb(124 124 128 / 30%);
-  --bg: #ffffff;
-  --sidebar-bg: rgb(246 246 247 / 86%);
-  --sidebar-solid: #f6f6f7;
+  --bg: #f3f5f8;
+  --sidebar-bg: rgb(255 255 255 / 92%);
+  --sidebar-solid: var(--surface-1);
   --surface-1: #ffffff;
-  --surface-2: #f2f2f4;
-  --surface-3: #e9e9ec;
-  --line: rgb(0 0 0 / 8%);
-  --line-strong: rgb(0 0 0 / 16%);
-  --text: #1d1d1f;
-  --text-muted: #6e6e73;
-  --text-faint: #8e8e93;
+  --surface-2: #edf0f5;
+  --surface-3: #e2e7ee;
+  --line: rgb(23 27 36 / 13%);
+  --line-strong: rgb(23 27 36 / 26%);
+  --text: #171b24;
+  --text-muted: #475163;
+  --text-faint: #555f70;
   --accent: #c5302e;
   --accent-text: #b0292a;
   --accent-fill: #bd2a2c;
@@ -301,7 +301,10 @@
   --ha-red-soft: var(--accent-soft);
   --ha-steel: var(--text-faint);
   --shadow-panel: var(--shadow-card);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent);
+  /* A choice must remain visible even when its centre is empty. */
+  --control-edge: light-dark(color-mix(in srgb, var(--text) 60%, var(--surface-1)), color-mix(in srgb, var(--text) 45%, var(--surface-1)));
+  --focus-ring: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--control-edge);
+  --shadow-rest: 0 1px .1875rem light-dark(rgb(23 27 36 / 7%), transparent);
   /* Silhouette shimmer: a brand-tinted base and one shared sweep. */
   --sk-base: color-mix(in oklab, var(--surface-2), var(--accent) 3%);
   --sk-hi: color-mix(in oklab, var(--surface-2), var(--accent) var(--sk-hi-mix, 10%));
@@ -438,8 +441,7 @@
   :root[data-frosted]:not([data-look='minimal']) :is(.ui-settings, .tcard)::before { background: var(--surface-1-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-frosted]:not([data-look='minimal']) :is(.ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1-solid) !important; }
 }
-/* Glow themes: a neon edge on the one primary control and on focus, never on everything. */
-:root[data-glow] { --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
+/* Glow themes: a neon edge on the primary control, never on everything. */
 :root[data-glow] .ui-btn.primary { box-shadow: 0 0 1.125rem color-mix(in srgb, var(--accent) 42%, transparent); }
 /* Glow with title case: section headers become mono caps micro-labels with wide tracking, like a terminal readout. */
 :root[data-glow][data-title-case] .ui-settings h2 { font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .14em; font-size: .8125rem; }

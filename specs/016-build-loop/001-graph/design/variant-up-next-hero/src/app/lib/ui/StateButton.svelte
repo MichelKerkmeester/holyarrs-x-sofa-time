@@ -13,6 +13,8 @@
 		kind,
 		label,
 		aria,
+		title,
+		sub,
 		items = [],
 		watch = false,
 		href,
@@ -24,6 +26,9 @@
 		label?: string;
 		/** The full sentence for screen readers, with the name of the title. */
 		aria?: string;
+		/** The heading and the quiet line of the menu on a phone, such as the show and its episode. */
+		title?: string;
+		sub?: string;
 		items?: MenuItem[];
 		watch?: boolean;
 		href?: string;
@@ -39,7 +44,7 @@
 {#if watch}
 	<Button {size} variant="watch" icon="play" {href} {target} aria-label={aria}>{word}</Button>
 {:else if items.length}
-	<Menu label={aria ?? word} text={word} variant="button" {size} {hue} {items} align="start" width={220} />
+	<Menu label={aria ?? word} {title} {sub} text={word} variant="button" {size} {hue} {items} align="start" width={220} />
 {:else}
 	<Button {size} variant={hue ? 'soft' : 'secondary'} {hue} {href} aria-label={aria}>{word}</Button>
 {/if}

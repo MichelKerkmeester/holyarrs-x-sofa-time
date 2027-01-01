@@ -1,0 +1,28 @@
+/* Frosted glass.
+   .ui-glass is the approved glass of the phone bar: a thin fill, only soft colour from behind, and a soft line of light
+   around it. Give the element its own border-radius. data-on="art" keeps it dark on a picture in both themes. */
+.ui-glass {
+  --glass-base: var(--surface-1-solid, var(--surface-1));
+  --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--on-art) 14%, var(--glass-base)) 56%, transparent);
+  --glass-hollow: light-dark(color-mix(in srgb, var(--text) 8%, transparent), color-mix(in srgb, var(--glass-base) 46%, transparent));
+  --glass-line: light-dark(color-mix(in srgb, var(--text) 11%, transparent), color-mix(in srgb, var(--shade, #000) 22%, transparent));
+  --glass-spill: 3rem;
+  position: relative; z-index: 0;
+  box-shadow: 0 0 0 1px var(--glass-line), 0 .5rem 1.5rem color-mix(in srgb, var(--shade, #000) 16%, transparent);
+}
+.ui-glass[data-on='art'] {
+  --glass-base: var(--on-art-ink); --glass-hollow: color-mix(in srgb, var(--on-art-ink) 46%, transparent);
+  --glass-line: color-mix(in srgb, var(--shade, #000) 22%, transparent); color: var(--on-art);
+}
+/* The blur fades out at the edge of its own box and shows the sharp page there, so the box is larger than the glass and is cut to its shape. */
+.ui-glass::before {
+  content: ''; position: absolute; inset: calc(-1 * var(--glass-spill)); z-index: -1; pointer-events: none; clip-path: inset(var(--glass-spill) round 3rem);
+  background: var(--glass-fill); -webkit-backdrop-filter: blur(1rem) saturate(1.8); backdrop-filter: blur(1rem) saturate(1.8);
+}
+/* The line parts the glass from the page, clearest at the top and softer along the sides. */
+.ui-glass::after {
+  content: ''; position: absolute; inset: 0; padding: 1px; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(168deg, color-mix(in srgb, var(--on-art) 30%, transparent), color-mix(in srgb, var(--on-art) 15%, transparent) 38%, color-mix(in srgb, var(--on-art) 11%, transparent) 62%, color-mix(in srgb, var(--on-art) 21%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-transparency: reduce) { .ui-glass::before { background: var(--glass-base); -webkit-backdrop-filter: none; backdrop-filter: none; } }

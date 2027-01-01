@@ -15,11 +15,15 @@
 :root, [data-theme], dialog, [data-on='page'] {
 	--ctl-h: initial; --ctl-pad: initial; --ctl-gap: initial; --ctl-icon: initial; --ctl-type: initial;
 	--ctl-quiet: transparent;
-	/* A raised control: white with a fine line on a light page, a lighter field on a dark one. */
-	--ctl-fill: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 9%, transparent));
-	--ctl-fill-hover: light-dark(var(--surface-2), color-mix(in srgb, var(--text) 15%, transparent));
-	--ctl-line: light-dark(color-mix(in srgb, var(--text) 13%, transparent), color-mix(in srgb, var(--text) 5%, transparent));
-	--ctl-drop: 0 1px .125rem light-dark(rgb(0 0 0 / 6%), transparent);
+	/* Fading the entire control also fades its words against the page. */
+	--ctl-disabled: light-dark(var(--text-faint), var(--text-muted));
+	--ctl-selected: light-dark(var(--surface-2), color-mix(in srgb, var(--text) 8%, transparent));
+	--ctl-selected-hover: light-dark(var(--surface-3), color-mix(in srgb, var(--text) 13%, transparent));
+	/* Solid grey keeps quiet actions consistent across the page, cards and sheets. */
+	--ctl-fill: light-dark(var(--surface-3), color-mix(in srgb, var(--text) 9%, transparent));
+	--ctl-fill-hover: light-dark(color-mix(in srgb, var(--text) 7%, var(--surface-3)), color-mix(in srgb, var(--text) 15%, transparent));
+	--ctl-line: light-dark(color-mix(in srgb, var(--text) 12%, transparent), color-mix(in srgb, var(--text) 5%, transparent));
+	--ctl-drop: inset 0 1px light-dark(rgb(255 255 255 / 62%), transparent), 0 1px .125rem light-dark(rgb(23 27 36 / 10%), transparent);
 	/* A sunk field: see-through, so it makes the same step on the page and on a card. */
 	--ctl-track: light-dark(color-mix(in srgb, var(--text) 6%, transparent), color-mix(in srgb, var(--text) 8%, transparent));
 	--ctl-thumb: light-dark(var(--surface-1), color-mix(in srgb, var(--text) 18%, transparent));
@@ -33,7 +37,7 @@
 	--ctl-fill: var(--on-art-fill); --ctl-fill-hover: var(--on-art-fill-hover);
 	--ctl-line: transparent; --ctl-drop: 0 0 transparent;
 	--ctl-track: var(--on-art-fill); --ctl-thumb: var(--on-art-fill-hover);
-	--ctl-ink: var(--on-art); --ctl-ink-soft: var(--on-art-soft);
+	--ctl-disabled: var(--on-art-muted); --ctl-ink: var(--on-art); --ctl-ink-soft: var(--on-art-soft);
 	--ctl-bright: var(--on-art); --ctl-bright-hover: var(--on-art-fill-strong); --ctl-bright-ink: var(--on-art-ink);
 	/* The picture shows through a little, and the words stay readable on any scene. */
 	--ctl-watch: color-mix(in srgb, color-mix(in srgb, var(--ok-on-art) 26%, var(--on-art-ink)) 88%, transparent);
@@ -72,7 +76,11 @@
 .ui-bar > * + * { display: inline-flex; align-items: center; }
 /* Words and icons line up with the edge of the content, not with their empty sides. */
 @media (max-width: 767px) { .ui-bar { margin-inline: calc(var(--ctl-md-pad) * -1) 0; } }
+/* A menu button at the end keeps its right padding and its hairline border inside the edge of the list. */
+@media (min-width: 768px) { .ui-bar:has(> :last-child .trigger.button) { margin-inline-end: calc(-.75rem - 1px); } }
 /* A phone shares the row evenly, so the words stand under each other's middle at any count. */
 @media (max-width: 767px) { :is(.ui-stack, .ui-pop:has(> .ui-stack)) { flex: 1 1 0; min-width: 0; } }
+/* The box around a button that opens a panel has no padding of its own, so it gets that of its neighbours here. */
+@media (max-width: 767px) { .ui-pop:has(> .ui-stack) { flex-basis: .75rem; } }
 /* A solid play shape runs into its right side, so the words keep a little more distance to look the same. */
 :is(.ui-btn, .ui-act).watch > svg { margin-inline-end: .125rem; }

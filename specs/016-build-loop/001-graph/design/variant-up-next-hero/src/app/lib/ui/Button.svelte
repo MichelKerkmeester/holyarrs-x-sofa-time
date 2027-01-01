@@ -72,7 +72,8 @@
 	/* Plain buttons read as quiet actions in body text colour, never red link text. */
 	.plain { background: transparent; color: var(--ctl-ink); }
 	.plain:hover:not(:disabled) { background: var(--ctl-track); }
-	.ui-btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
+	.ui-btn:disabled { cursor: not-allowed; }
+	.ui-btn:disabled:not([aria-busy='true']) { background: var(--ctl-track); border-color: transparent; color: var(--ctl-disabled); box-shadow: none; }
 	.ui-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.spin { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
 	@keyframes spin { to { transform: rotate(1turn); } }

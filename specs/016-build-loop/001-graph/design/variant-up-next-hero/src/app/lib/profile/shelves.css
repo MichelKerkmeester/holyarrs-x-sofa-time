@@ -1,0 +1,39 @@
+.shelf .heading {
+	display: flex;
+	align-items: center;
+	gap: .375rem;
+	width: 100%;
+	min-height: 2.75rem;
+	margin-block-end: .375rem;
+	font: var(--t-title2);
+	text-align: start;
+	letter-spacing: -.02em;
+}
+.shelf .heading span {
+	margin-inline-start: auto;
+	font: var(--t-callout);
+	color: var(--text-muted);
+}
+.shelf a, .shelf button { text-decoration: none; color: var(--text); }
+.shelf .rail {
+	display: flex;
+	gap: .75rem;
+	margin-inline: calc(-1 * var(--gutter));
+	padding: .25rem var(--gutter);
+	overflow-x: auto;
+	scroll-padding-inline: var(--gutter);
+	scroll-snap-type: x proximity;
+	scrollbar-width: none;
+}
+.shelf .rail > * { scroll-snap-align: start; }
+.shelf .rail strong {
+	margin-block-start: .5rem;
+	font: var(--t-subhead);
+	font-weight: 600;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-height: 1.25;
+	overflow: hidden;
+}
+.shelf .rail small { display: block; font: var(--t-footnote); color: var(--text-muted); margin-block-start: .125rem; }

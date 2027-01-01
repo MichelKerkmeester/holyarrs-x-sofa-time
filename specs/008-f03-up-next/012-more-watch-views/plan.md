@@ -62,7 +62,7 @@ One component per row or card kind, and one that places them. The page owns the 
 ### Data Flow
 The session brings the saved views. The page picks `watch.view.phone` below 768 px and `watch.view` above it. A press changes the page at once and saves the name to the account. After logging out the browser keeps nothing, and the next session brings the choice again.
 
-The first drawing of this stands in `../../016-build-loop/001-graph/design/variant-up-next-hero/src/app/lib/variants/more-views/`.
+The first drawing of this stands in `../../016-build-loop/001-graph/design/variant-up-next-hero/src/app/lib/mediafiles/`.
 <!-- /ANCHOR:architecture -->
 
 ---

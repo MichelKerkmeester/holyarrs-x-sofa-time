@@ -7,6 +7,8 @@
 	export const inGroup = () => !!getContext<Group>(KEY);
 	/** True when the group puts a word under each icon. */
 	export const hasLabels = () => getContext<Group>(KEY)?.labels ?? false;
+	/** Inside a sheet that a control of the group opens, the group no longer counts. */
+	export const noLabels = () => setContext(KEY, undefined);
 </script>
 
 <script lang="ts">

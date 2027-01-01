@@ -1,4 +1,9 @@
 {
+	"frame.phone.find": "Search your library",
+	"frame.phone.more": "Show more",
+	"frame.phone.none": "No matching titles in your library",
+	"frame.phone.loading": "Loading…",
+	"frame.phone.places": "More places",
 	"frame.nav.movies": "Movies",
 	"frame.nav.shows": "TV shows",
 	"frame.nav.music": "Music",
@@ -14,6 +19,7 @@
 	"frame.nav.requests": "Requests",
 	"frame.nav.waiting": "{n} waiting",
 	"frame.nav.new": "{n} new",
+	"frame.nav.profile": "Profile",
 	"frame.nav.manage": "Manage",
 	"frame.nav.activity": "Activity",
 	"frame.nav.system": "System",

@@ -4,7 +4,8 @@
 	// the page's own shows, because the download row carries no artwork.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import Poster from '#lib/ui/Poster.svelte';
+	import SidePanel from '#lib/ui/SidePanel.svelte';
+	import SidePanelRow from '#lib/ui/SidePanelRow.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import type { DownloadRow } from '#lib/core/types.ts';
 	import type { UpNextShow } from './watch-view.ts';
@@ -23,57 +24,20 @@
 	};
 </script>
 
-<aside class="panel" aria-label={t('watch.panel.title')} data-testid="watch-downloads-panel">
-	<div class="p-head">
-		<h2 class="p-title">{t('watch.panel.title')}</h2>
-		<span class="n">{t('watch.panel.running', { n: rows.length })}</span>
-		{#if compact}<a class="p-open end" href={to('/downloads')}>{t('watch.panel.open')}</a>{/if}
-	</div>
+<SidePanel title={t('watch.panel.title')} note={t('watch.panel.running', { n: rows.length })} more={t('watch.panel.open')} href={to('/downloads')} beside={compact} testid="watch-downloads-panel">
 	{#each shown as row (row.id)}
 		{@const pct = percentOf(row)}
-		<div class="p-row">
-			<span class="p-pic"><Poster src={posterOf(row)} name={row.title} /></span>
-			<div class="p-main">
-				<p class="p-name">{row.title}</p>
-				{#if countOf(row) > 0}<p class="p-season">{seasonLine(row)}</p>{:else}<p class="p-season">{row.label}</p>{/if}
-				<div class="p-bar">
-					<ProgressBar
-						value={pct}
-						label={t('watch.panel.progress', { name: row.title, percent: pct })}
-						size="sm"
-						tone="info"
-					/>
-					<span class="p-pct">{row.phase === 'downloading' ? `${pct}%` : row.label}</span>
-				</div>
+		<SidePanelRow name={row.title} poster={posterOf(row)} lines={[countOf(row) > 0 ? seasonLine(row) : row.label]}>
+			<div class="p-bar">
+				<ProgressBar value={pct} label={t('watch.panel.progress', { name: row.title, percent: pct })} size="sm" tone="info" />
+				<span class="p-pct">{row.phase === 'downloading' ? `${pct}%` : row.label}</span>
 			</div>
-		</div>
+		</SidePanelRow>
 	{/each}
-	{#if !compact}<a class="p-open" href={to('/downloads')}>{t('watch.panel.open')}</a>{/if}
-</aside>
+</SidePanel>
 
 <style>
-	.panel {
-		display: flex;
-		flex-direction: column;
-		gap: .75rem;
-		padding: 1rem;
-		border: 1px solid var(--line);
-		border-radius: var(--r-card);
-		background: var(--surface-1);
-	}
-	.p-head { display: flex; align-items: baseline; gap: .5rem; }
-	.p-title { font: var(--t-headline); font-weight: 600; }
-	.n { color: var(--text-muted); font: var(--t-footnote); }
-	.p-row { display: flex; gap: .75rem; align-items: flex-start; }
-	.p-pic { flex: none; width: 2.75rem; }
-	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
-	.p-name { font: var(--t-subhead); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.p-season { color: var(--text-muted); font: var(--t-footnote); }
-	.p-bar { display: flex; align-items: center; gap: .75rem; }
+	.p-bar { display: flex; align-items: center; gap: .75rem; margin-block-start: .25rem; }
 	.p-bar :global(.ui-progress) { flex: 1; min-width: 0; }
 	.p-pct { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.p-open { color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
-	/* The tap area reaches 44px without a taller heading. */
-	.end { margin-inline-start: auto; padding-block: .875rem; margin-block: -.875rem; }
-	.p-open:hover { text-decoration: underline; color: var(--text); }
 </style>

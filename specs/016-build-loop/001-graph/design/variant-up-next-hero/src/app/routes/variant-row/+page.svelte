@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
-	import Row from '#lib/variants/up-next-row/F.svelte';
+	import Row from '#lib/mediafiles/UpNextRow.svelte';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	let shows = $state<UpNextShow[]>([]);
