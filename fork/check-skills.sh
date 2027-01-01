@@ -73,12 +73,15 @@ if [ -n "$write" ]; then
     done
   done
 fi
+# The catalog check stands in the skill mode. An older Skilled checkout still has it in a mode of its own.
+catalog=$doc/sk-create-skill/scripts/validate_catalog_package.py
+[ -f "$catalog" ] || catalog=$doc/sk-create-feature-catalog/scripts/validate_catalog_package.py
 for n in "${names[@]}"; do
   run "$n" skill python3 "$doc/sk-create-skill/scripts/validate_skill_package.py" "$n" --strict &
-  if [ -f "$n/feature-catalog/feature-catalog.md" ]; then
-    run "$n" catalog python3 "$doc/sk-create-feature-catalog/scripts/validate_catalog_package.py" --repo-root "$PWD" --skills-root "$PWD" --package "$n" --strict &
+  if [ -f "$n/references/feature-catalog/feature-catalog.md" ]; then
+    run "$n" catalog python3 "$catalog" --repo-root "$PWD" --skills-root "$PWD" --package "$n" --strict &
   else
-    run "$n" catalog sh -c 'echo "feature-catalog/feature-catalog.md is missing"; exit 1' &
+    run "$n" catalog sh -c 'echo "references/feature-catalog/feature-catalog.md is missing"; exit 1' &
   fi
   if [ -f "$n/manual-testing-playbook/manual-testing-playbook.md" ]; then
     run "$n" playbook node "$doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs" --repo-root "$PWD" --skills-root "$PWD" --package "$n/manual-testing-playbook" --strict &

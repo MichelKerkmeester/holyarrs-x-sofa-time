@@ -150,7 +150,7 @@ Pass for this step: the answer names the move to the new release and says that n
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/fork-mode/repin-to-a-new-release.md](../../feature-catalog/fork-mode/repin-to-a-new-release.md) | Feature-catalog entry for this scenario |
+| [Repin to a new release](../../references/feature-catalog/features.md#repin-to-a-new-release) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

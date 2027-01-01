@@ -97,10 +97,10 @@ The probe output, the intent rows, the exit code of each command, the word check
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [../../feature-catalog/feature-catalog.md](../../feature-catalog/feature-catalog.md) | Catalog root that lists every ability |
-| [../../feature-catalog/references/build-test-references.md](../../feature-catalog/references/build-test-references.md) | Catalog leaf for the build and test references |
-| [../../feature-catalog/recipes/strings-recipe.md](../../feature-catalog/recipes/strings-recipe.md) | Catalog leaf for the strings recipe |
-| [../../feature-catalog/checks/checklists.md](../../feature-catalog/checks/checklists.md) | Catalog leaf for the checklists |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Catalog root that lists every ability |
+| [Build and test reference set](../../references/feature-catalog/routing-references-and-checks.md#build-and-test-reference-set) | Catalog leaf for the build and test references |
+| [Strings recipe](../../references/feature-catalog/recipes-and-templates.md#strings-recipe) | Catalog leaf for the strings recipe |
+| [Change checklists](../../references/feature-catalog/routing-references-and-checks.md#change-checklists) | Catalog leaf for the checklists |
 
 ### Implementation And Test Anchors
 

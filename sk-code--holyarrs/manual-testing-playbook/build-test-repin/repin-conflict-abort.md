@@ -148,10 +148,10 @@ The probe output, the intent row, the full script output with its exit code, the
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [../../feature-catalog/feature-catalog.md](../../feature-catalog/feature-catalog.md) | Catalog root that lists every ability |
-| [../../feature-catalog/references/repin-and-setup-references.md](../../feature-catalog/references/repin-and-setup-references.md) | Catalog leaf for the repin and setup references |
-| [../../feature-catalog/recipes/release-move-recipe.md](../../feature-catalog/recipes/release-move-recipe.md) | Catalog leaf for the release move recipe |
-| [../../feature-catalog/checks/checklists.md](../../feature-catalog/checks/checklists.md) | Catalog leaf for the checklists |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Catalog root that lists every ability |
+| [Repin and setup reference set](../../references/feature-catalog/routing-references-and-checks.md#repin-and-setup-reference-set) | Catalog leaf for the repin and setup references |
+| [Release move recipe](../../references/feature-catalog/recipes-and-templates.md#release-move-recipe) | Catalog leaf for the release move recipe |
+| [Change checklists](../../references/feature-catalog/routing-references-and-checks.md#change-checklists) | Catalog leaf for the checklists |
 
 ### Implementation And Test Anchors
 

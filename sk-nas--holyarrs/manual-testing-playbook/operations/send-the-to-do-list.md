@@ -71,7 +71,7 @@ If the operator says an item is done, verify it, then update the local file befo
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/operations/history-and-open-items.md`](../../feature-catalog/operations/history-and-open-items.md) | Feature catalog entry that names this scenario |
+| [History and open items](../../references/feature-catalog/features.md#history-and-open-items) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

@@ -36,23 +36,57 @@ for folder, dirs, files in os.walk(root):
 
 
 def leaves(part):
+    # z_benchmark holds the reports of past runs, never scenarios.
     top = os.path.join(root, part)
-    return sorted(os.path.realpath(os.path.join(f, n)) for f, _, ns in os.walk(top) if f != top for n in ns if n.endswith('.md'))
+    return sorted(os.path.realpath(os.path.join(f, n)) for f, _, ns in os.walk(top) if f != top and 'z_benchmark' not in f.split(os.sep) for n in ns if n.endswith('.md'))
+
+
+def catalog_files():
+    # The index feature-catalog.md stands in references/feature-catalog/ with its category files beside it.
+    ref = os.path.join(root, 'references', 'feature-catalog')
+    if not os.path.isdir(ref):
+        return []
+    return sorted(os.path.realpath(os.path.join(ref, n)) for n in os.listdir(ref)
+                  if n.endswith('.md') and n != 'feature-catalog.md')
+
+
+def feature_sections(path):
+    # A feature is an H2 heading with its sections below it in a category file.
+    # When a file holds no H2 headings, its H3 headings are the features.
+    raw = text(path)
+    lines = raw.split('\n')
+    has_h2 = any(re.match(r'^##\s+', line) for line in lines)
+    pattern = r'^##\s+(.+?)\s*$' if has_h2 else r'^###\s+(.+?)\s*$'
+    sections = []
+    current = None
+    for line in lines:
+        m = re.match(pattern, line)
+        if m:
+            if current is not None:
+                sections.append(current)
+            current = {'heading': m.group(1), 'body': []}
+        elif current is not None:
+            current['body'].append(line)
+    if current is not None:
+        sections.append(current)
+    return sections
 
 
 scenarios, tried = leaves('manual-testing-playbook'), set()
-for path in leaves('feature-catalog'):
-    raw = text(path)
-    hits = {os.path.realpath(os.path.join(os.path.dirname(path), t.split('#')[0])) for t in LINK.findall(raw)} & set(scenarios)
-    tried |= hits
-    if not hits and not re.search(r'No scenario: \S', raw):
-        bad.append(f'{os.path.relpath(path)}: names no scenario and no reason')
+cat_files = catalog_files()
+for path in cat_files:
+    for section in feature_sections(path):
+        body = '\n'.join(section['body'])
+        hits = {os.path.realpath(os.path.join(os.path.dirname(path), t.split('#')[0])) for t in LINK.findall(body)} & set(scenarios)
+        tried |= hits
+        if not hits and not re.search(r'No scenario: \S', body):
+            bad.append(f'{os.path.relpath(path)}: feature "{section["heading"]}" names no scenario and no reason')
 # An empty package has the right form and says nothing, so the form checks let it pass.
-if os.path.isfile(os.path.join(root, 'feature-catalog', 'feature-catalog.md')) and not leaves('feature-catalog'):
+if os.path.isfile(os.path.join(root, 'references', 'feature-catalog', 'feature-catalog.md')) and not cat_files:
     bad.append('the catalog holds no feature')
 if os.path.isfile(os.path.join(root, 'manual-testing-playbook', 'manual-testing-playbook.md')) and not scenarios:
     bad.append('the playbook holds no scenario')
-if os.path.isdir(os.path.join(root, 'feature-catalog')):
+if cat_files:
     bad += [f'{os.path.relpath(p)}: no feature of the catalog names this scenario' for p in scenarios if p not in tried]
 print('\n'.join(bad) or f'links and coverage: ok, {len(scenarios)} scenarios')
 sys.exit(bool(bad))

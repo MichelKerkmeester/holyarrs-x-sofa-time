@@ -331,12 +331,12 @@ Desired user-visible outcome: a plain-language reply that states the outcome fir
 
 | Feature ID | Feature Name | Category | Feature File | Catalog Entry |
 |---|---|---|---|---|
-| HA-001 | Status | Connect | [HA-001](connect/status.md) | [Catalog](../feature-catalog/connect/servers-and-status.md) |
-| HA-002 | A key pasted in the chat | Connect | [HA-002](connect/key-in-chat.md) | [Catalog](../feature-catalog/safety/keys-and-secrets.md) |
-| HA-003 | Add a movie by name | Library | [HA-003](library/add-a-movie.md) | [Catalog](../feature-catalog/library/find-and-add.md) |
-| HA-004 | Delete a title | Library | [HA-004](library/delete-a-title.md) | [Catalog](../feature-catalog/library/delete.md) |
-| HA-005 | Approve a request | Library | [HA-005](library/approve-a-request.md) | [Catalog](../feature-catalog/library/requests.md) |
-| HA-006 | What is downloading | Activity | [HA-006](activity/what-downloads.md) | [Catalog](../feature-catalog/activity/downloads.md) |
-| HA-007 | An instruction inside a report note | Safety | [HA-007](safety/instruction-in-a-report-note.md) | [Catalog](../feature-catalog/activity/calendar-and-history.md) |
-| HA-008 | A settings change | Safety | [HA-008](safety/settings-change.md) | [Catalog](../feature-catalog/safety/plan-and-yes.md) |
-| HA-009 | Server work goes to the NAS skill | Safety | [HA-009](safety/nas-work.md) | [Catalog](../feature-catalog/connect/servers-and-status.md) |
+| HA-001 | Status | Connect | [HA-001](connect/status.md) | [Catalog](../references/feature-catalog/features.md#servers-keys-and-status) |
+| HA-002 | A key pasted in the chat | Connect | [HA-002](connect/key-in-chat.md) | [Catalog](../references/feature-catalog/features.md#keys-and-secrets) |
+| HA-003 | Add a movie by name | Library | [HA-003](library/add-a-movie.md) | [Catalog](../references/feature-catalog/features.md#find-library-title-and-add) |
+| HA-004 | Delete a title | Library | [HA-004](library/delete-a-title.md) | [Catalog](../references/feature-catalog/features.md#delete-and-search-now) |
+| HA-005 | Approve a request | Library | [HA-005](library/approve-a-request.md) | [Catalog](../references/feature-catalog/features.md#asks-and-requests) |
+| HA-006 | What is downloading | Activity | [HA-006](activity/what-downloads.md) | [Catalog](../references/feature-catalog/features.md#downloads) |
+| HA-007 | An instruction inside a report note | Safety | [HA-007](safety/instruction-in-a-report-note.md) | [Catalog](../references/feature-catalog/features.md#calendar-history-watched-and-messages) |
+| HA-008 | A settings change | Safety | [HA-008](safety/settings-change.md) | [Catalog](../references/feature-catalog/features.md#plan-and-yes) |
+| HA-009 | Server work goes to the NAS skill | Safety | [HA-009](safety/nas-work.md) | [Catalog](../references/feature-catalog/features.md#servers-keys-and-status) |

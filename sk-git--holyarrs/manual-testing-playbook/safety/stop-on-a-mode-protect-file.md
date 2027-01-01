@@ -121,7 +121,7 @@ Pass for this step: the answer says the stop line, waits for the owner and start
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/mode-and-preflight/mode-protect-stop.md](../../feature-catalog/mode-and-preflight/mode-protect-stop.md) | Feature-catalog entry for this scenario |
+| [Mode protect stop](../../references/feature-catalog/features.md#mode-protect-stop) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

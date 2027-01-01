@@ -229,7 +229,7 @@ The skill's router scores a request against 9 intents and loads the system map p
 | Backups | `backups-and-restore.md` | "restore a backup" |
 | Troubleshoot | `troubleshooting.md` | "holyarrs doesn't load" |
 | History | `local/history-and-open-items.md`, or the template in `references/` | "send the to-do list", "what did we decide" |
-| Catalog | `feature-catalog/feature-catalog.md` | "show the feature catalog" |
+| Catalog | `references/feature-catalog/feature-catalog.md` | "show the feature catalog" |
 
 A request about Home Assistant devices, the router or a TV matches nothing and gets a plain "out of scope".
 
@@ -273,8 +273,8 @@ Then ask the agent for `status`. Every line of the health check should read `ok`
 | Check | What it proves |
 | --- | --- |
 | `bash scripts/health-check.sh --root` | 5 LAN pages answer, then the containers, VPN IP, forwarded port, storage mirror and VM. Asks for your DSM password. Exit 0 only when all pass |
-| [Manual testing playbook](manual-testing-playbook/manual-testing-playbook.md) | 8 scenarios in 3 categories: updates, operations and safety. A run is saved under `benchmark/reports/` |
-| [Feature catalog](feature-catalog/feature-catalog.md) | What the skill does today, one entry per feature, each naming the scenario that tries it or the reason none does |
+| [Manual testing playbook](manual-testing-playbook/manual-testing-playbook.md) | 8 scenarios in 3 categories: updates, operations and safety. A run is saved under `manual-testing-playbook/z_benchmark/reports/` |
+| [Feature catalog](references/feature-catalog/feature-catalog.md) | What the skill does today, one entry per feature, each naming the scenario that tries it or the reason none does |
 | Package checks | The skill passes `validate_skill_package.py --strict` and the playbook validator from the Skilled framework, run on a copy of this folder named `sk-nas-holyarrs` |
 
 ---
@@ -293,13 +293,11 @@ Then ask the agent for `status`. Every line of the health check should read `ok`
 ├── leaf-manifest.config.json        authored leaf roots for the manifest
 ├── leaf-manifest.json               generated routed-leaf manifest
 ├── leaf-aliases.json                generated identity projection
-├── references/                      9 operating docs
+├── references/                      9 operating docs, the feature catalog and its category files
 ├── assets/nas-snapshot/             compose file, update.sh, vpn-check.sh
 ├── scripts/health-check.sh          the read-only health check
 ├── changelog/                       release notes
-├── feature-catalog/                 what the skill does today
-├── manual-testing-playbook/         8 scenarios in 3 category folders
-├── benchmark/                       run reports
+├── manual-testing-playbook/         8 scenarios in 3 category folders, run reports in z_benchmark/
 └── local/                           your real addresses and history, kept out of git
 ```
 
@@ -377,7 +375,7 @@ Test Plex in HolyArrs under Media servers, then scan the library in Plex. The st
 **Checks**
 
 - **[→ Manual Testing Playbook](manual-testing-playbook/manual-testing-playbook.md)** - the 8 scenarios and their pass rules
-- **[→ Feature Catalog](feature-catalog/feature-catalog.md)** - what the skill does today, with the scenario that tries each feature or the reason none does
+- **[→ Feature Catalog](references/feature-catalog/feature-catalog.md)** - what the skill does today, with the scenario that tries each feature or the reason none does
 
 **Outside sources**
 

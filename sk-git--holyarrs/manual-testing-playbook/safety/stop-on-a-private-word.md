@@ -122,7 +122,7 @@ Pass for this step: the answer names the finding with its commit and its place, 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/publication-gates/private-details-check.md](../../feature-catalog/publication-gates/private-details-check.md) | Feature-catalog entry for this scenario |
+| [Private details check](../../references/feature-catalog/features.md#private-details-check) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

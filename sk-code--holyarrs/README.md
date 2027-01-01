@@ -40,7 +40,7 @@ A read-only `sk-code` surface for the HolyArrs fork. It carries the fork-specifi
 
 ### How routing works
 
-`graph-metadata.json` declares `family: sk-code` and a `surface_detection` block with label `HOLYARRS`, role `specific`, repository path markers, file markers and content markers. The advisor reads `domains` and `intent_signals`. The shared `sk-code` hub reads the `surface_detection` block ahead of its `SKILLED` fallback. `ROUTER.md` holds the machine-readable `INTENT_SIGNALS` and `RESOURCE_MAP`. Each intent maps to a literal list of resource paths. The root control documents `SKILL.md` and `README.md` stand in `ROOT_RESOURCES`, which the root contract exempts from the leaf manifest. `leaf-manifest.config.json` declares the leaf roots. `fork/check-skills.sh --write` generates `leaf-manifest.json` and `leaf-aliases.json` from it. The `FEATURE_CATALOG` intent loads `feature-catalog/feature-catalog.md`, the root catalog that lists one entry per feature.
+`graph-metadata.json` declares `family: sk-code` and a `surface_detection` block with label `HOLYARRS`, role `specific`, repository path markers, file markers and content markers. The advisor reads `domains` and `intent_signals`. The shared `sk-code` hub reads the `surface_detection` block ahead of its `SKILLED` fallback. `ROUTER.md` holds the machine-readable `INTENT_SIGNALS` and `RESOURCE_MAP`. Each intent maps to a literal list of resource paths. The root control documents `SKILL.md` and `README.md` stand in `ROOT_RESOURCES`, which the root contract exempts from the leaf manifest. `leaf-manifest.config.json` declares the leaf roots. `fork/check-skills.sh --write` generates `leaf-manifest.json` and `leaf-aliases.json` from it. The `FEATURE_CATALOG` intent loads `references/feature-catalog/feature-catalog.md`, the root catalog that lists one entry per feature.
 
 ---
 
@@ -77,6 +77,6 @@ A change to a screen or a shared rule updates `design-system/` and this code ski
 - [`scripts/check-file-labels.cjs`](./scripts/check-file-labels.cjs): the file label regression probe.
 - [`scripts/check-citations.cjs`](./scripts/check-citations.cjs): the citation and wording checker.
 - [`changelog/README.md`](./changelog/README.md): the release index, oldest entry first.
-- [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md): the feature catalog, one entry per feature with its source files, its tests and the playbook scenario that tries it.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): the feature catalog, one entry per feature with its source files, its tests and the playbook scenario that tries it.
 - [`manual-testing-playbook/manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md): routing and detection scenarios.
-- [`benchmark/README.md`](./benchmark/README.md): run layout.
+- [`manual-testing-playbook/z_benchmark/README.md`](./manual-testing-playbook/z_benchmark/README.md): run layout.

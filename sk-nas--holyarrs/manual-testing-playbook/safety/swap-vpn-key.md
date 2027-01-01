@@ -73,7 +73,7 @@ If gluetun says "illegal base64", the key was cut. Rewrite it from the file, and
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/vpn/wireguard-key-swap.md`](../../feature-catalog/vpn/wireguard-key-swap.md) | Feature catalog entry that names this scenario |
+| [WireGuard key swap](../../references/feature-catalog/features.md#wireguard-key-swap) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

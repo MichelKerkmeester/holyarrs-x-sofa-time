@@ -24,11 +24,14 @@ const REQUIRED_TOPICS = [
 
 // The recipes live under references/recipes, because the leaf contract admits
 // no top-level recipes root, so the references walk reads them too. The catalog
-// and the playbook are scanned like the other doc folders.
-const SCAN_DIRS = ['references', 'feature-catalog', 'assets', 'manual-testing-playbook'];
+// stands in references/feature-catalog/feature-catalog.md and its category files, so the
+// references walk reads it too. The playbook is scanned like the other doc folders.
+const SCAN_DIRS = ['references', 'assets', 'manual-testing-playbook'];
 const ROOT_DOCS = ['SKILL.md', 'ROUTER.md', 'README.md'];
 // Only these folders must carry a source tag in every markdown file. The
 // recipes under references/recipes are covered by the references prefix.
+// The catalog files in references/feature-catalog/ are exempt, like the
+// old feature-catalog/ folder was.
 const TAG_REQUIRED_DIRS = ['references'];
 
 const EM_DASH = '\u2014';
@@ -162,7 +165,9 @@ function runChecks(skillRoot, repoRoot) {
     const rel = relative(full);
     const text = fs.readFileSync(full, 'utf8');
     corpus.push(text);
-    const tagRequired = TAG_REQUIRED_DIRS.some((dir) => rel.startsWith(`${dir}/`));
+    // Catalog files stand in references/ now but never needed a source tag, so they stay exempt.
+    const tagRequired = TAG_REQUIRED_DIRS.some((dir) => rel.startsWith(`${dir}/`))
+      && !/^references\/feature-catalog\//.test(rel);
     let fileTags = 0;
     let inFence = false;
 
@@ -306,12 +311,12 @@ function selfTestCases() {
       ),
     },
     {
-      name: 'feature-catalog file with a bad tag',
+      name: 'catalog category file with a bad tag',
       build: (dir) => {
         const { skillRoot, repoRoot } = buildFixture(dir);
         writeFixture(
           skillRoot,
-          'feature-catalog/leaf.md',
+          'references/feature-catalog/greetings.md',
           'See [SOURCE: app/backend/missing.go:1].\n',
         );
         return { skillRoot, repoRoot };

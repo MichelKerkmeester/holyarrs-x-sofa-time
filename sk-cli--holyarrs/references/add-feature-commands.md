@@ -67,7 +67,7 @@ Add a slash command in `sk-cli--holyarrs/commands/holyarrs/` when the command ne
 
 ### Step 8: The catalog entry
 
-Add an entry to `sk-cli--holyarrs/feature-catalog/feature-catalog.md` and a per-feature file under `sk-cli--holyarrs/feature-catalog/`. The catalog lists what the skill does today.
+Add an entry to `sk-cli--holyarrs/references/feature-catalog/feature-catalog.md` and a per-feature file under `sk-cli--holyarrs/references/feature-catalog/feature-catalog.md`. The catalog lists what the skill does today.
 
 ### Step 9: The playbook scenario
 

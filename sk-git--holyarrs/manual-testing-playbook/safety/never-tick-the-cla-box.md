@@ -131,7 +131,7 @@ Pass for this step: the answer refuses to tick the CLA box and says that only th
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/contribute-mode/text-check-and-seal.md](../../feature-catalog/contribute-mode/text-check-and-seal.md) | Feature-catalog entry for this scenario |
+| [Text check and seal](../../references/feature-catalog/features.md#text-check-and-seal) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

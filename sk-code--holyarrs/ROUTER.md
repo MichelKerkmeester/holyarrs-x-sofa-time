@@ -49,7 +49,7 @@ The router answers one question: given a request, which skill-local resources lo
 - **`STRINGS`** fires on strings, translation, language pack and server line prompts. It loads `references/recipes/add-strings.md`.
 - **`PAGE_TEST`** fires on browser test for a page and phone audit prompts. It loads `references/recipes/add-a-page-and-test.md`.
 - **`HELD_FEATURE`** fires on held-back feature, feature switch and feature flag prompts. It loads `references/recipes/add-a-held-back-feature.md`.
-- **`FEATURE_CATALOG`** fires on feature catalog, feature inventory and catalog entry prompts. It loads [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md), the root catalog that lists one entry per feature with its source files, its tests and the playbook scenario that tries it.
+- **`FEATURE_CATALOG`** fires on feature catalog, feature inventory and catalog entry prompts. It loads [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md), the root catalog that lists one entry per feature with its source files, its tests and the playbook scenario that tries it.
 - **`CHECKLIST`** fires on checklist, tick list and change check prompts. It loads the six checklists in `assets/checklists/`.
 - **`TEMPLATE`** fires on template, copy ready shape and snippet prompts. It loads the five markdown templates in `assets/templates/`. The SQL and TypeScript templates are not routable, because the guard loads markdown only. The checklist that uses them names them.
 - **`PLAYBOOK`** fires on playbook, manual test and scenario prompts. It loads `manual-testing-playbook/manual-testing-playbook.md` and the fourteen scenario files under `manual-testing-playbook/`.
@@ -171,7 +171,7 @@ RESOURCE_MAP = {
     "STRINGS":                 ["references/recipes/add-strings.md"],
     "PAGE_TEST":               ["references/recipes/add-a-page-and-test.md"],
     "HELD_FEATURE":            ["references/recipes/add-a-held-back-feature.md"],
-    "FEATURE_CATALOG":         ["feature-catalog/feature-catalog.md"],
+    "FEATURE_CATALOG":         ["references/feature-catalog/feature-catalog.md"],
     "CHECKLIST": [
         "assets/checklists/backend-change-checklist.md",
         "assets/checklists/frontend-change-checklist.md",

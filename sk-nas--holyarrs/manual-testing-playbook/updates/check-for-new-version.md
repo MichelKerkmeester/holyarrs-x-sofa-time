@@ -72,7 +72,7 @@ Check the SSH socket first. Then check that `gh` is signed in. Use the Docker Hu
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/updates/check-for-new-version.md`](../../feature-catalog/updates/check-for-new-version.md) | Feature catalog entry that names this scenario |
+| [Check for a new HolyArrs version](../../references/feature-catalog/features.md#check-for-a-new-holyarrs-version) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

@@ -75,7 +75,7 @@ If the library changed after step 1, the lookup sent a write. Stop and record th
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/library/find-and-add.md](../../feature-catalog/library/find-and-add.md) | Feature catalog entry that names this scenario |
+| [Find, Library, title and add](../../references/feature-catalog/features.md#find-library-title-and-add) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

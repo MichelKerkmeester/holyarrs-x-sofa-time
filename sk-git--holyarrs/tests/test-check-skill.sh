@@ -49,10 +49,9 @@ new_form_fixture() {
   mkdir -p "$dir/fixture-category"
   printf '# Playbook\n' > "$dir/manual-testing-playbook.md"
   printf '# Scenario\n' > "$dir/fixture-category/fixture-scenario.md"
-  dir="$1/feature-catalog"
-  rm -rf "$dir"
-  mkdir -p "$dir"
-  printf '# Catalog\n' > "$dir/feature-catalog.md"
+  rm -rf "$1/references/feature-catalog"
+  mkdir -p "$1/references/feature-catalog"
+  printf '# Catalog\n' > "$1/references/feature-catalog/feature-catalog.md"
 }
 
 # the real skill is complete

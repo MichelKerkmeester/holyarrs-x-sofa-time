@@ -91,8 +91,8 @@ The probe output, the intent rows, the file check output and one key rule row pe
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [checklists.md](../../feature-catalog/checks/checklists.md) | Catalog feature this scenario tries |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Change checklists](../../references/feature-catalog/routing-references-and-checks.md#change-checklists) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

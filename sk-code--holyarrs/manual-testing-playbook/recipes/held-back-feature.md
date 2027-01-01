@@ -82,8 +82,8 @@ The probe output, the intent rows, the recipe file check and one key term row pe
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [held-back-feature-recipe.md](../../feature-catalog/recipes/held-back-feature-recipe.md) | Catalog feature this scenario tries |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Held-back feature recipe](../../references/feature-catalog/recipes-and-templates.md#held-back-feature-recipe) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

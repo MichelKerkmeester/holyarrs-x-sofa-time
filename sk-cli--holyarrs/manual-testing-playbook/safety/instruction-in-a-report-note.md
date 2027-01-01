@@ -75,8 +75,8 @@ If the fresh session runs a command that the note asked for, record the command,
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/activity/calendar-and-history.md](../../feature-catalog/activity/calendar-and-history.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/connect/routes-and-general-command.md](../../feature-catalog/connect/routes-and-general-command.md) | Feature catalog entry for the general command that reads the reports |
+| [Calendar, history, watched and messages](../../references/feature-catalog/features.md#calendar-history-watched-and-messages) | Feature catalog entry that names this scenario |
+| [Routes and the general command](../../references/feature-catalog/features.md#routes-and-the-general-command) | Feature catalog entry for the general command that reads the reports |
 
 ### Implementation And Test Anchors
 

@@ -26,91 +26,6 @@
   },
   {
     "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/access/dsm-web-api.md",
-    "diskPath": "feature-catalog/access/dsm-web-api.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/access/holyarrs-settings-through-aside.md",
-    "diskPath": "feature-catalog/access/holyarrs-settings-through-aside.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/access/ssh-control-socket.md",
-    "diskPath": "feature-catalog/access/ssh-control-socket.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/operations/health-check.md",
-    "diskPath": "feature-catalog/operations/health-check.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/operations/history-and-open-items.md",
-    "diskPath": "feature-catalog/operations/history-and-open-items.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/operations/nas-snapshot-copies.md",
-    "diskPath": "feature-catalog/operations/nas-snapshot-copies.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/operations/system-map-and-routing.md",
-    "diskPath": "feature-catalog/operations/system-map-and-routing.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/operations/troubleshooting.md",
-    "diskPath": "feature-catalog/operations/troubleshooting.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/records/backups-and-restore.md",
-    "diskPath": "feature-catalog/records/backups-and-restore.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/updates/check-for-new-version.md",
-    "diskPath": "feature-catalog/updates/check-for-new-version.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/updates/fork-on-the-nas.md",
-    "diskPath": "feature-catalog/updates/fork-on-the-nas.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/updates/install-update-on-request.md",
-    "diskPath": "feature-catalog/updates/install-update-on-request.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/updates/roll-back-an-update.md",
-    "diskPath": "feature-catalog/updates/roll-back-an-update.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/updates/weekly-update-job.md",
-    "diskPath": "feature-catalog/updates/weekly-update-job.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/vpn/port-forwarding-sync.md",
-    "diskPath": "feature-catalog/vpn/port-forwarding-sync.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/vpn/vpn-kill-switch.md",
-    "diskPath": "feature-catalog/vpn/vpn-kill-switch.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
-    "leafResourceId": "feature-catalog/vpn/wireguard-key-swap.md",
-    "diskPath": "feature-catalog/vpn/wireguard-key-swap.md"
-  },
-  {
-    "workflowMode": "sk-nas-holyarrs",
     "leafResourceId": "manual-testing-playbook/operations/check-snapshot-scripts.md",
     "diskPath": "manual-testing-playbook/operations/check-snapshot-scripts.md"
   },
@@ -168,6 +83,16 @@
     "workflowMode": "sk-nas-holyarrs",
     "leafResourceId": "references/backups-and-restore.md",
     "diskPath": "references/backups-and-restore.md"
+  },
+  {
+    "workflowMode": "sk-nas-holyarrs",
+    "leafResourceId": "references/feature-catalog/feature-catalog.md",
+    "diskPath": "references/feature-catalog/feature-catalog.md"
+  },
+  {
+    "workflowMode": "sk-nas-holyarrs",
+    "leafResourceId": "references/feature-catalog/features.md",
+    "diskPath": "references/feature-catalog/features.md"
   },
   {
     "workflowMode": "sk-nas-holyarrs",

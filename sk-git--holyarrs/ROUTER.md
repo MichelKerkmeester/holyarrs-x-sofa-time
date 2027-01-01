@@ -23,7 +23,7 @@ The router answers one question: given a request, which skill-local resource loa
 
 ### Purpose
 
-The request signals are the Git jobs of this fork: picking the mode, the checks before work and before a push, the recipes of both modes, the playbook and the feature catalog. The resource families are the scripts in `scripts/`, the mode references and recipes in `references/`, the lists in `assets/`, the playbook in `manual-testing-playbook/` and the catalog in `feature-catalog/`.
+The request signals are the Git jobs of this fork: picking the mode, the checks before work and before a push, the recipes of both modes, the playbook and the feature catalog. The resource families are the scripts in `scripts/`, the mode references and recipes in `references/`, the lists in `assets/`, the playbook in `manual-testing-playbook/` and the catalog in `references/feature-catalog/feature-catalog.md`.
 
 ### Usage
 
@@ -51,7 +51,7 @@ One bullet per job family: the intent, the phrasing that fires it, and the exact
 - **Fork mode recipes**: "start work", "commit", "signed commit", "repin", "new release" load `references/recipes/start-work.md`, `references/recipes/commit.md`, `references/recipes/push.md` and `references/recipes/repin.md` with `fork/repin.sh`.
 - **Contribute mode recipes**: "start contribution", "take over", "prepare issue", "prepare pull request", "answer review" run `scripts/start-contribution.sh` and load `references/recipes/take-over-a-fix.md`, `references/recipes/prepare-issue.md`, `references/recipes/prepare-pull-request.md` and `references/recipes/answer-review.md`.
 - **Read the mode rules**: "fork mode", "sofa-time", "contribute mode", "contribute rules" load `references/mode-fork.md` or `references/mode-contribute.md`.
-- **Read the feature catalog**: "feature catalog", "catalog", "what the skill does" load `feature-catalog/feature-catalog.md`, the one list of what the skill does today.
+- **Read the feature catalog**: "feature catalog", "catalog", "what the skill does" load `references/feature-catalog/feature-catalog.md`, the one list of what the skill does today.
 - **Try a scenario**: "playbook", "scenario", "manual test" load `manual-testing-playbook/manual-testing-playbook.md`, the scenario index.
 - **Run the tests**: "test", "run-all", "stand-in" run `tests/run-all.sh`.
 - **Read the contract**: "start", "overview", "rules", "modes" load `SKILL.md`.
@@ -88,7 +88,7 @@ One table holds every job. The first matching job wins. A request that matches n
 | Answer a review | answer review, review comment, reply | `references/recipes/answer-review.md` |
 | Read the fork mode rules | fork mode, sofa-time, rules of our repository | `references/mode-fork.md` |
 | Read the contribute rules | contribute mode, contribute rules | `references/mode-contribute.md` |
-| Read the feature catalog | feature catalog, catalog, what the skill does | `feature-catalog/feature-catalog.md` |
+| Read the feature catalog | feature catalog, catalog, what the skill does | `references/feature-catalog/feature-catalog.md` |
 | Run the tests | test, run-all, stand-in | `tests/run-all.sh` |
 | Try a scenario | playbook, scenario, manual test | `manual-testing-playbook/manual-testing-playbook.md` |
 | Read the contract | start, overview, rules, modes | `SKILL.md` |
@@ -119,11 +119,11 @@ The modes never mix. When the goal and the branch disagree, or a remote is unkno
 | `leaf-manifest.config.json` | identity | The workflow mode and the leaf roots the manifest generator walks |
 | `leaf-manifest.json` | generated | The typed leaf pairs the router contract reads |
 | `leaf-aliases.json` | generated | The identity projection of the manifest |
-| `feature-catalog/feature-catalog.md` | catalog | The one list of what the skill does today |
+| `references/feature-catalog/feature-catalog.md` | catalog | The one list of what the skill does today |
 | `manual-testing-playbook/manual-testing-playbook.md` | playbook | The scenario index |
 | `manual-testing-playbook/` | playbook | The scenario files behind the index |
-| `benchmark/README.md` | benchmark | The layout of the run reports and how to run them |
-| `benchmark/reports/README.md` | benchmark | The index of saved playbook runs |
+| `manual-testing-playbook/z_benchmark/README.md` | benchmark | The layout of the run reports and how to run them |
+| `manual-testing-playbook/z_benchmark/reports/README.md` | benchmark | The index of saved playbook runs |
 | `scripts/lib.sh` | script | Shared functions: remote and branch reading, url matching |
 | `scripts/mode.sh` | script | The mode table |
 | `scripts/preflight.sh` | script | The stop table |
@@ -209,7 +209,7 @@ job_resources = {
     "check-before-work": [],
     "check-the-ignores": [],
     "check-for-private-details": ["references/recipes/check-private.md"],
-    "read-the-feature-catalog": ["feature-catalog/feature-catalog.md"],
+    "read-the-feature-catalog": ["references/feature-catalog/feature-catalog.md"],
     "try-a-scenario": ["manual-testing-playbook/manual-testing-playbook.md"],
 }
 

@@ -1,56 +1,6 @@
 [
   {
     "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/activity/calendar-and-history.md",
-    "diskPath": "feature-catalog/activity/calendar-and-history.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/activity/downloads.md",
-    "diskPath": "feature-catalog/activity/downloads.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/activity/jobs-and-health.md",
-    "diskPath": "feature-catalog/activity/jobs-and-health.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/connect/routes-and-general-command.md",
-    "diskPath": "feature-catalog/connect/routes-and-general-command.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/connect/servers-and-status.md",
-    "diskPath": "feature-catalog/connect/servers-and-status.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/library/delete.md",
-    "diskPath": "feature-catalog/library/delete.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/library/find-and-add.md",
-    "diskPath": "feature-catalog/library/find-and-add.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/library/requests.md",
-    "diskPath": "feature-catalog/library/requests.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/safety/keys-and-secrets.md",
-    "diskPath": "feature-catalog/safety/keys-and-secrets.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
-    "leafResourceId": "feature-catalog/safety/plan-and-yes.md",
-    "diskPath": "feature-catalog/safety/plan-and-yes.md"
-  },
-  {
-    "workflowMode": "sk-cli-holyarrs",
     "leafResourceId": "manual-testing-playbook/activity/what-downloads.md",
     "diskPath": "manual-testing-playbook/activity/what-downloads.md"
   },
@@ -118,6 +68,16 @@
     "workflowMode": "sk-cli-holyarrs",
     "leafResourceId": "references/errors-and-exit-codes.md",
     "diskPath": "references/errors-and-exit-codes.md"
+  },
+  {
+    "workflowMode": "sk-cli-holyarrs",
+    "leafResourceId": "references/feature-catalog/feature-catalog.md",
+    "diskPath": "references/feature-catalog/feature-catalog.md"
+  },
+  {
+    "workflowMode": "sk-cli-holyarrs",
+    "leafResourceId": "references/feature-catalog/features.md",
+    "diskPath": "references/feature-catalog/features.md"
   },
   {
     "workflowMode": "sk-cli-holyarrs",

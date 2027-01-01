@@ -141,6 +141,6 @@ The manual testing playbook in `manual-testing-playbook/` holds nine scenarios t
 | [`SKILL.md`](./SKILL.md) | Runtime instructions: the rules, the care groups and the yes |
 | [`ROUTER.md`](./ROUTER.md) | Machine router: intent signals, resource map and fallback checklist |
 | [`references/README.md`](./references/README.md) | Index of the seven references, with the job each one answers |
-| [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | What the skill does today, one entry per feature |
+| [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md) | What the skill does today, one entry per feature |
 | [`manual-testing-playbook/manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md) | Nine hand test scenarios |
 | [`changelog/v0.2.0.0.md`](./changelog/v0.2.0.0.md) | The pending release entry |

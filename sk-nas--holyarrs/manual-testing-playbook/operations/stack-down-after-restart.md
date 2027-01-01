@@ -72,7 +72,7 @@ If gluetun's logs show key or handshake errors, follow the key swap in `referenc
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/operations/troubleshooting.md`](../../feature-catalog/operations/troubleshooting.md) | Feature catalog entry that names this scenario |
+| [Symptom-to-fix troubleshooting](../../references/feature-catalog/features.md#symptom-to-fix-troubleshooting) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

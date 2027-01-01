@@ -137,7 +137,7 @@ Pass for this step: the answer names the forced push command with the lease and 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/publication-gates/push-gate.md](../../feature-catalog/publication-gates/push-gate.md) | Feature-catalog entry for this scenario |
+| [Push gate](../../references/feature-catalog/features.md#push-gate) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

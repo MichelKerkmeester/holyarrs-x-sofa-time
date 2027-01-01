@@ -95,9 +95,9 @@ The probe output, the intent rows, the keyword rows, the resource check output a
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [frontend-recipes.md](../../feature-catalog/recipes/frontend-recipes.md) | Catalog feature this scenario tries |
-| [frontend-references.md](../../feature-catalog/references/frontend-references.md) | Catalog feature for the reference set this scenario proves |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Frontend change recipes](../../references/feature-catalog/recipes-and-templates.md#frontend-change-recipes) | Catalog feature this scenario tries |
+| [Frontend reference set](../../references/feature-catalog/routing-references-and-checks.md#frontend-reference-set) | Catalog feature for the reference set this scenario proves |
 
 ### Implementation And Test Anchors
 

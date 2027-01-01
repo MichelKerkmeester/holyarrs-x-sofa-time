@@ -71,7 +71,7 @@ Read `references/access.md` section 4.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/access/dsm-web-api.md`](../../feature-catalog/access/dsm-web-api.md) | Feature catalog entry that names this scenario |
+| [DSM web API from the shell](../../references/feature-catalog/features.md#dsm-web-api-from-the-shell) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

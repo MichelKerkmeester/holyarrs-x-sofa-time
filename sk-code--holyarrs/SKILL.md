@@ -2,7 +2,7 @@
 name: sk-code-holyarrs
 description: "sk-code HOLYARRS surface: HolyArrs fork Go backend, Svelte frontend, structure checks and docs rules."
 allowed-tools: [Read, Bash, Grep, Glob]
-version: 0.1.9.0
+version: 0.1.10.0
 metadata:
   family: sk-code
 ---
@@ -114,7 +114,7 @@ The frontmatter allows `Read`, `Bash`, `Grep` and `Glob` only. The skill itself 
 - Checklists: `assets/checklists/` holds six tick lists for a backend change, a frontend change, frontend verify, build and test, a new feature and a repin.
 - Templates: `assets/templates/` holds seven copy-ready shapes for a route handler, a store function, a fork migration, a module test, a frontend route page, a frontend test plan and a Playwright project.
 - Recipes: `references/recipes/` holds the copy-ready steps for the backend and frontend jobs. The leaf contract admits no top-level recipes root, so the recipes live under `references/`.
-- Feature catalog: [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md) holds one entry per feature, each with its source files, its tests and the playbook scenario that tries it. The `FEATURE_CATALOG` intent in `ROUTER.md` routes to it.
+- Feature catalog: [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md) holds one entry per feature, each with its source files, its tests and the playbook scenario that tries it. The `FEATURE_CATALOG` intent in `ROUTER.md` routes to it.
 - Playbook: `manual-testing-playbook/manual-testing-playbook.md` holds the manual scenarios.
 - Benchmark layout: `benchmark/README.md`.
 - Citation and wording checker: `scripts/check-citations.cjs` checks the source tags, the required topics, the banned words and the em dashes in the skill docs.

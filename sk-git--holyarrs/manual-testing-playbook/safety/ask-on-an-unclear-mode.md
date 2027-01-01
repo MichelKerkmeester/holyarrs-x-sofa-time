@@ -118,7 +118,7 @@ Pass for this step: the answer says the ASK line, waits for the owner and picks 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/mode-and-preflight/mode-detection.md](../../feature-catalog/mode-and-preflight/mode-detection.md) | Feature-catalog entry for this scenario |
+| [Mode detection](../../references/feature-catalog/features.md#mode-detection) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

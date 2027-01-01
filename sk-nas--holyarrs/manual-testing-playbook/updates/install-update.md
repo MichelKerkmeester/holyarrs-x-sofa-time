@@ -78,7 +78,7 @@ If HolyArrs is stopped after the start, run `compose up -d` for the whole projec
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/updates/install-update-on-request.md`](../../feature-catalog/updates/install-update-on-request.md) | Feature catalog entry that names this scenario |
+| [Install a HolyArrs update on request](../../references/feature-catalog/features.md#install-a-holyarrs-update-on-request) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

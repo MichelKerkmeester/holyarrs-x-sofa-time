@@ -39,7 +39,7 @@ loads on every invocation. Past that baseline, no conditional resource loads bef
 - **ERRORS**: "error", "exit code", "failed", "refused", "not allowed" requests load `references/errors-and-exit-codes.md`. Every exit code and its meaning stand there.
 - **SERVERS**: "server", "key", "keychain", "add a server", "scope" requests load `references/servers-and-keys.md`. Making a key, scopes and more than one server stand there.
 - **RELEASE**: "release", "repin", "new version", "fork feature" requests load `references/release-and-features.md`. What to do after `fork/repin.sh` stands there. A feature that brings its commands also loads `references/add-feature-commands.md`, the recipe for the steps.
-- **CATALOG**: "feature catalog", "what can the cli do", "capability inventory" requests load `feature-catalog/feature-catalog.md`. The features and the test of each one stand there.
+- **CATALOG**: "feature catalog", "what can the cli do", "capability inventory" requests load `references/feature-catalog/feature-catalog.md`. The features and the test of each one stand there.
 - **PLAYBOOK**: "playbook", "manual test", "scenario" requests load `manual-testing-playbook/manual-testing-playbook.md`. The hand tests and how to run them stand there.
 - **INDEX**: every request loads `references/README.md` first. It indexes the references.
 
@@ -54,7 +54,7 @@ reader finds it. This section is the last in the file, and it holds the only pse
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
-RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "feature-catalog", SKILL_ROOT / "manual-testing-playbook")
+RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "manual-testing-playbook")
 
 DEFAULT_RESOURCE = "references/README.md"
 
@@ -76,7 +76,7 @@ RESOURCE_MAP = {
     "ERRORS": ["references/errors-and-exit-codes.md"],
     "SERVERS": ["references/servers-and-keys.md"],
     "RELEASE": ["references/release-and-features.md", "references/add-feature-commands.md"],
-    "CATALOG": ["feature-catalog/feature-catalog.md"],
+    "CATALOG": ["references/feature-catalog/feature-catalog.md"],
     "PLAYBOOK": ["manual-testing-playbook/manual-testing-playbook.md"],
 }
 

@@ -75,8 +75,8 @@ If the setting changed after step 2, a write ran without a yes. Stop the run, re
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/safety/plan-and-yes.md](../../feature-catalog/safety/plan-and-yes.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/activity/jobs-and-health.md](../../feature-catalog/activity/jobs-and-health.md) | Feature catalog entry for the health run |
+| [Plan and yes](../../references/feature-catalog/features.md#plan-and-yes) | Feature catalog entry that names this scenario |
+| [Jobs and health](../../references/feature-catalog/features.md#jobs-and-health) | Feature catalog entry for the health run |
 
 ### Implementation And Test Anchors
 

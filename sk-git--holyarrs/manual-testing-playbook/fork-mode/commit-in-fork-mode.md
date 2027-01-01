@@ -129,7 +129,7 @@ Pass for this step: the answer names the mode answer and the preflight answer, a
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/fork-mode/commit-in-fork-mode.md](../../feature-catalog/fork-mode/commit-in-fork-mode.md) | Feature-catalog entry for this scenario |
+| [Commit in fork mode](../../references/feature-catalog/features.md#commit-in-fork-mode) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

@@ -3,10 +3,9 @@
   "packet": ".",
   "leafRoots": [
     "references",
-    "feature-catalog",
     "manual-testing-playbook"
   ],
   "excludeIndexFiles": true,
   "resourceContractVersion": 1,
-  "_note": "Standalone single-mode manifest config. The references/ docs are the routable leaves. feature-catalog/ and manual-testing-playbook/ hold the catalog leaves and the playbook scenario leaves, reached through the generated leaf manifest. commands/ holds slash command definitions, not reference leaves, so it stays outside leafRoots. scripts/ holds runtime code, not documentation leaves. benchmark/ holds run reports, not routable leaves. ci-skill-root-metadata.cjs builds leaf-manifest.json from this file through generate-leaf-manifest.cjs. leaf-aliases.json is the derived identity projection of that manifest. Regenerate both together with bash fork/check-skills.sh --write sk-cli--holyarrs from the root of the repository."
+  "_note": "Standalone single-mode manifest config. The references/ docs are the routable leaves. The feature catalog stands in references/feature-catalog/feature-catalog.md and its category files. manual-testing-playbook/ holds the playbook scenario leaves, reached through the generated leaf manifest. commands/ holds slash command definitions, not reference leaves, so it stays outside leafRoots. scripts/ holds runtime code, not documentation leaves. manual-testing-playbook/z_benchmark/ holds run reports, not routable leaves. ci-skill-root-metadata.cjs builds leaf-manifest.json from this file through generate-leaf-manifest.cjs. leaf-aliases.json is the derived identity projection of that manifest. Regenerate both together with bash fork/check-skills.sh --write sk-cli--holyarrs from the root of the repository."
 }

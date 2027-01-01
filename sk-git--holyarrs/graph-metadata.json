@@ -123,15 +123,15 @@
       "sk-git--holyarrs/references/recipes/prepare-issue.md",
       "sk-git--holyarrs/references/recipes/prepare-pull-request.md",
       "sk-git--holyarrs/references/recipes/answer-review.md",
-      "sk-git--holyarrs/feature-catalog/feature-catalog.md",
+      "sk-git--holyarrs/references/feature-catalog/feature-catalog.md",
       "sk-git--holyarrs/manual-testing-playbook/manual-testing-playbook.md",
       "sk-git--holyarrs/tests/lib.sh",
       "sk-git--holyarrs/tests/run-all.sh",
       "sk-git--holyarrs/tests/test-check-skill.sh",
       "sk-git--holyarrs/tests/stand-in-session.sh",
       "sk-git--holyarrs/leaf-manifest.config.json",
-      "sk-git--holyarrs/benchmark/README.md",
-      "sk-git--holyarrs/benchmark/reports/README.md",
+      "sk-git--holyarrs/manual-testing-playbook/z_benchmark/README.md",
+      "sk-git--holyarrs/manual-testing-playbook/z_benchmark/reports/README.md",
       "sk-git--holyarrs/changelog/v0.8.0.0.md"
     ],
     "source_docs": [
@@ -233,7 +233,7 @@
       {
         "name": "feature_catalog",
         "kind": "reference",
-        "path": "sk-git--holyarrs/feature-catalog/feature-catalog.md",
+        "path": "sk-git--holyarrs/references/feature-catalog/feature-catalog.md",
         "source": "derived"
       },
       {

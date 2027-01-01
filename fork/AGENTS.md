@@ -140,7 +140,7 @@ The design system is owned by topic `specs/002-holyarrs-design-system`.
 
 ## Skills
 
-Every new or changed skill follows three standards by name. They stand under `.skilled/skills/sk-doc/`: `sk-create-skill` for the skill and its router, `sk-create-feature-catalog` for the feature catalog, and `sk-create-manual-testing-playbook` for the manual testing playbook. The catalog and the playbook change in the same commit as the skill.
+Every new or changed skill follows two standards by name. They stand under `.skilled/skills/sk-doc/`: `sk-create-skill` for the skill, its router and its feature catalog, and `sk-create-manual-testing-playbook` for the manual testing playbook. The catalog and the playbook change in the same commit as the skill.
 
 Run `bash fork/check-skills.sh` from the root before a skill is committed. It must pass. Run `bash fork/test-check-skills.sh` after a change of the checker itself. It must pass too.
 

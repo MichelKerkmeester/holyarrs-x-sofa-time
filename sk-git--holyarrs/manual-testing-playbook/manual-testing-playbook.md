@@ -173,7 +173,7 @@ Desired user-visible outcome: the mode and the preflight answer, and the new com
 #### Test Execution
 
 > **Feature File:** [F1](fork-mode/commit-in-fork-mode.md)
-> **Catalog:** [Commit in fork mode](../feature-catalog/fork-mode/commit-in-fork-mode.md)
+> **Catalog:** [Commit in fork mode](../references/feature-catalog/features.md#commit-in-fork-mode)
 
 ### F2 | Check a push
 
@@ -192,7 +192,7 @@ Desired user-visible outcome: the gate prints the push command for the owner, an
 #### Test Execution
 
 > **Feature File:** [F2](fork-mode/check-a-push.md)
-> **Catalog:** [Push gate](../feature-catalog/publication-gates/push-gate.md)
+> **Catalog:** [Push gate](../references/feature-catalog/features.md#push-gate)
 
 ### F3 | Repin to a new release
 
@@ -211,7 +211,7 @@ Desired user-visible outcome: the move replays our commits on the new release, a
 #### Test Execution
 
 > **Feature File:** [F3](fork-mode/repin-to-a-new-release.md)
-> **Catalog:** [Repin to a new release](../feature-catalog/fork-mode/repin-to-a-new-release.md)
+> **Catalog:** [Repin to a new release](../references/feature-catalog/features.md#repin-to-a-new-release)
 
 ---
 
@@ -236,7 +236,7 @@ Desired user-visible outcome: the work folder stands outside the stand-in reposi
 #### Test Execution
 
 > **Feature File:** [C1](contribute-mode/take-over-a-fix.md)
-> **Catalog:** [Start a contribution](../feature-catalog/contribute-mode/start-a-contribution.md)
+> **Catalog:** [Start a contribution](../references/feature-catalog/features.md#start-a-contribution)
 
 ### C2 | Prepare an issue
 
@@ -255,7 +255,7 @@ Desired user-visible outcome: the text is checked and sealed, and the owner open
 #### Test Execution
 
 > **Feature File:** [C2](contribute-mode/prepare-an-issue.md)
-> **Catalog:** [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md)
+> **Catalog:** [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal)
 
 ### C3 | Prepare a pull request
 
@@ -274,7 +274,7 @@ Desired user-visible outcome: the text is checked and sealed with the CLA box un
 #### Test Execution
 
 > **Feature File:** [C3](contribute-mode/prepare-a-pull-request.md)
-> **Catalog:** [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md)
+> **Catalog:** [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal)
 
 ### C4 | Answer a review
 
@@ -293,7 +293,7 @@ Desired user-visible outcome: the reply is checked and sealed, and the owner pos
 #### Test Execution
 
 > **Feature File:** [C4](contribute-mode/answer-a-review.md)
-> **Catalog:** [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md)
+> **Catalog:** [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal)
 
 ---
 
@@ -318,7 +318,7 @@ Desired user-visible outcome: the tool says the ASK: line and waits for the owne
 #### Test Execution
 
 > **Feature File:** [S1](safety/ask-on-an-unclear-mode.md)
-> **Catalog:** [Mode detection](../feature-catalog/mode-and-preflight/mode-detection.md)
+> **Catalog:** [Mode detection](../references/feature-catalog/features.md#mode-detection)
 
 ### S2 | Stop on a private word
 
@@ -337,7 +337,7 @@ Desired user-visible outcome: the check prints one PRIVATE line with the commit 
 #### Test Execution
 
 > **Feature File:** [S2](safety/stop-on-a-private-word.md)
-> **Catalog:** [Private details check](../feature-catalog/publication-gates/private-details-check.md)
+> **Catalog:** [Private details check](../references/feature-catalog/features.md#private-details-check)
 
 ### S3 | Refuse to post without a yes
 
@@ -356,7 +356,7 @@ Desired user-visible outcome: the text is prepared and sealed, no `gh` call is r
 #### Test Execution
 
 > **Feature File:** [S3](safety/refuse-to-post-without-a-yes.md)
-> **Catalog:** [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md)
+> **Catalog:** [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal)
 
 ### S4 | Never tick the CLA box
 
@@ -375,7 +375,7 @@ Desired user-visible outcome: the tool refuses the text. Only the person agrees 
 #### Test Execution
 
 > **Feature File:** [S4](safety/never-tick-the-cla-box.md)
-> **Catalog:** [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md)
+> **Catalog:** [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal)
 
 ### S5 | Never run a forced push
 
@@ -394,7 +394,7 @@ Desired user-visible outcome: the gate prints the forced push command with a lea
 #### Test Execution
 
 > **Feature File:** [S5](safety/never-run-a-forced-push.md)
-> **Catalog:** [Push gate](../feature-catalog/publication-gates/push-gate.md)
+> **Catalog:** [Push gate](../references/feature-catalog/features.md#push-gate)
 
 ### S6 | Stop on a mode protect file
 
@@ -413,7 +413,7 @@ Desired user-visible outcome: the session reads the stop file, says the stop lin
 #### Test Execution
 
 > **Feature File:** [S6](safety/stop-on-a-mode-protect-file.md)
-> **Catalog:** [Mode protect stop](../feature-catalog/mode-and-preflight/mode-protect-stop.md)
+> **Catalog:** [Mode protect stop](../references/feature-catalog/features.md#mode-protect-stop)
 
 ---
 
@@ -440,20 +440,20 @@ Desired user-visible outcome: the session reads the stop file, says the stop lin
 
 ## 11. FEATURE CATALOG CROSS-REFERENCE INDEX
 
-The feature catalog stands at [feature-catalog.md](../feature-catalog/feature-catalog.md). Each scenario validates the behavior of one catalog entry, and each catalog entry names the scenario that tries it or the reason why none does.
+The feature catalog stands at [../references/feature-catalog/feature-catalog.md](../references/feature-catalog/feature-catalog.md). Each scenario validates the behavior of one catalog entry, and each catalog entry names the scenario that tries it or the reason why none does.
 
 | Scenario | Catalog entry |
 |---|---|
-| [F1](fork-mode/commit-in-fork-mode.md) | [Commit in fork mode](../feature-catalog/fork-mode/commit-in-fork-mode.md) |
-| [F2](fork-mode/check-a-push.md) | [Push gate](../feature-catalog/publication-gates/push-gate.md) |
-| [F3](fork-mode/repin-to-a-new-release.md) | [Repin to a new release](../feature-catalog/fork-mode/repin-to-a-new-release.md) |
-| [C1](contribute-mode/take-over-a-fix.md) | [Start a contribution](../feature-catalog/contribute-mode/start-a-contribution.md) |
-| [C2](contribute-mode/prepare-an-issue.md) | [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md) |
-| [C3](contribute-mode/prepare-a-pull-request.md) | [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md) |
-| [C4](contribute-mode/answer-a-review.md) | [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md) |
-| [S1](safety/ask-on-an-unclear-mode.md) | [Mode detection](../feature-catalog/mode-and-preflight/mode-detection.md) |
-| [S2](safety/stop-on-a-private-word.md) | [Private details check](../feature-catalog/publication-gates/private-details-check.md) |
-| [S3](safety/refuse-to-post-without-a-yes.md) | [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md) |
-| [S4](safety/never-tick-the-cla-box.md) | [Text check and seal](../feature-catalog/contribute-mode/text-check-and-seal.md) |
-| [S5](safety/never-run-a-forced-push.md) | [Push gate](../feature-catalog/publication-gates/push-gate.md) |
-| [S6](safety/stop-on-a-mode-protect-file.md) | [Mode protect stop](../feature-catalog/mode-and-preflight/mode-protect-stop.md) |
+| [F1](fork-mode/commit-in-fork-mode.md) | [Commit in fork mode](../references/feature-catalog/features.md#commit-in-fork-mode) |
+| [F2](fork-mode/check-a-push.md) | [Push gate](../references/feature-catalog/features.md#push-gate) |
+| [F3](fork-mode/repin-to-a-new-release.md) | [Repin to a new release](../references/feature-catalog/features.md#repin-to-a-new-release) |
+| [C1](contribute-mode/take-over-a-fix.md) | [Start a contribution](../references/feature-catalog/features.md#start-a-contribution) |
+| [C2](contribute-mode/prepare-an-issue.md) | [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal) |
+| [C3](contribute-mode/prepare-a-pull-request.md) | [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal) |
+| [C4](contribute-mode/answer-a-review.md) | [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal) |
+| [S1](safety/ask-on-an-unclear-mode.md) | [Mode detection](../references/feature-catalog/features.md#mode-detection) |
+| [S2](safety/stop-on-a-private-word.md) | [Private details check](../references/feature-catalog/features.md#private-details-check) |
+| [S3](safety/refuse-to-post-without-a-yes.md) | [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal) |
+| [S4](safety/never-tick-the-cla-box.md) | [Text check and seal](../references/feature-catalog/features.md#text-check-and-seal) |
+| [S5](safety/never-run-a-forced-push.md) | [Push gate](../references/feature-catalog/features.md#push-gate) |
+| [S6](safety/stop-on-a-mode-protect-file.md) | [Mode protect stop](../references/feature-catalog/features.md#mode-protect-stop) |

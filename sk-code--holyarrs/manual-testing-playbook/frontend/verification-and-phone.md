@@ -89,10 +89,10 @@ The probe output, the intent rows, the exit code of each command, the coverage t
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [frontend-references.md](../../feature-catalog/references/frontend-references.md) | Catalog feature for the reference set this scenario runs |
-| [checklists.md](../../feature-catalog/checks/checklists.md) | Catalog feature for the verify checklist this scenario ticks |
-| [page-and-test-recipe.md](../../feature-catalog/recipes/page-and-test-recipe.md) | Catalog feature for the page and test recipe this scenario runs |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Frontend reference set](../../references/feature-catalog/routing-references-and-checks.md#frontend-reference-set) | Catalog feature for the reference set this scenario runs |
+| [Change checklists](../../references/feature-catalog/routing-references-and-checks.md#change-checklists) | Catalog feature for the verify checklist this scenario ticks |
+| [Page and browser test recipe](../../references/feature-catalog/recipes-and-templates.md#page-and-browser-test-recipe) | Catalog feature for the page and test recipe this scenario runs |
 
 ### Implementation And Test Anchors
 

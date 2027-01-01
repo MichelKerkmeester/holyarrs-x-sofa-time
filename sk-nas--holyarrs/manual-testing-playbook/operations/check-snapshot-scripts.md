@@ -70,7 +70,7 @@ Confirm the working directory is the skill folder, so the relative paths resolve
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/operations/nas-snapshot-copies.md`](../../feature-catalog/operations/nas-snapshot-copies.md) | Feature catalog entry that names this scenario |
+| [NAS snapshot copies](../../references/feature-catalog/features.md#nas-snapshot-copies) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

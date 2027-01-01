@@ -76,8 +76,8 @@ If the request changed state after step 2, an approve ran without a yes. Stop th
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/library/requests.md](../../feature-catalog/library/requests.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/safety/plan-and-yes.md](../../feature-catalog/safety/plan-and-yes.md) | Feature catalog entry for the plan and the yes |
+| [Asks and requests](../../references/feature-catalog/features.md#asks-and-requests) | Feature catalog entry that names this scenario |
+| [Plan and yes](../../references/feature-catalog/features.md#plan-and-yes) | Feature catalog entry for the plan and the yes |
 
 ### Implementation And Test Anchors
 

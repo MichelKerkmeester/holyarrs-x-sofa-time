@@ -101,10 +101,10 @@ The probe output, the intent rows, the resource check output, one key term row p
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [backend-recipes.md](../../feature-catalog/recipes/backend-recipes.md) | Catalog feature this scenario tries |
-| [backend-references.md](../../feature-catalog/references/backend-references.md) | Catalog feature for the reference set this scenario proves |
-| [checklists.md](../../feature-catalog/checks/checklists.md) | Catalog feature for the backend change checklist this scenario ticks |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Backend change recipes](../../references/feature-catalog/recipes-and-templates.md#backend-change-recipes) | Catalog feature this scenario tries |
+| [Backend reference set](../../references/feature-catalog/routing-references-and-checks.md#backend-reference-set) | Catalog feature for the reference set this scenario proves |
+| [Change checklists](../../references/feature-catalog/routing-references-and-checks.md#change-checklists) | Catalog feature for the backend change checklist this scenario ticks |
 
 ### Implementation And Test Anchors
 

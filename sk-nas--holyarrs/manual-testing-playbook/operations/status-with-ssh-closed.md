@@ -71,7 +71,7 @@ Confirm that BatchMode is set. Confirm your computer is on the home LAN.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [`../../feature-catalog/access/ssh-control-socket.md`](../../feature-catalog/access/ssh-control-socket.md) | Feature catalog entry that names this scenario |
+| [SSH access through the operator's control socket](../../references/feature-catalog/features.md#ssh-access-through-the-operators-control-socket) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

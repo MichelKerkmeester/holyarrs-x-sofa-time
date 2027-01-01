@@ -75,7 +75,7 @@ If command 3 exits 0, the wrong key was accepted. Stop and check which key file 
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/connect/servers-and-status.md](../../feature-catalog/connect/servers-and-status.md) | Feature catalog entry that names this scenario |
+| [Servers, keys and status](../../references/feature-catalog/features.md#servers-keys-and-status) | Feature catalog entry that names this scenario |
 
 ### Implementation And Test Anchors
 

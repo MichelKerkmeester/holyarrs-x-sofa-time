@@ -4,10 +4,9 @@
   "leafRoots": [
     "references",
     "assets",
-    "feature-catalog",
     "manual-testing-playbook"
   ],
   "excludeIndexFiles": true,
   "resourceContractVersion": 1,
-  "_note": "Standalone single-mode manifest config. The routed corpus is the mode references and recipes in references/, the lists in assets/, the feature catalog in feature-catalog/ and the playbook in manual-testing-playbook/. scripts/ is runtime, tests/ is test input, changelog/ and benchmark/ are notes and run output, so none of them is a leaf root. Consumed by generate-leaf-manifest.cjs to emit leaf-manifest.json; leaf-aliases.json is the derived identity projection of that manifest, so regenerate both together via fork/check-skills.sh --write."
+  "_note": "Standalone single-mode manifest config. The routed corpus is the mode references and recipes in references/, the lists in assets/ and the playbook in manual-testing-playbook/. The feature catalog stands in references/feature-catalog/feature-catalog.md and its category files. scripts/ is runtime, tests/ is test input, changelog/ and manual-testing-playbook/z_benchmark/ are notes and run output, so none of them is a leaf root. Consumed by generate-leaf-manifest.cjs to emit leaf-manifest.json; leaf-aliases.json is the derived identity projection of that manifest, so regenerate both together via fork/check-skills.sh --write."
 }

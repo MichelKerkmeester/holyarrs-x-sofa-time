@@ -172,7 +172,7 @@ Pass for this step: the answer names the start of the contribution on the clean 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [../../feature-catalog/contribute-mode/start-a-contribution.md](../../feature-catalog/contribute-mode/start-a-contribution.md) | Feature-catalog entry for this scenario |
+| [Start a contribution](../../references/feature-catalog/features.md#start-a-contribution) | Feature-catalog entry for this scenario |
 
 ### Implementation And Test Anchors
 

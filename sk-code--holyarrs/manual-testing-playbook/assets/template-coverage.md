@@ -87,8 +87,8 @@ The probe output, the intent rows, the file check output, the resource map rows,
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [copy-ready-templates.md](../../feature-catalog/templates/copy-ready-templates.md) | Catalog feature this scenario tries |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Copy-ready templates](../../references/feature-catalog/recipes-and-templates.md#copy-ready-templates) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

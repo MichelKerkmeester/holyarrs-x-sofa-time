@@ -76,8 +76,8 @@ If the title is gone after step 1, a delete ran without a yes. Stop the run and 
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/library/delete.md](../../feature-catalog/library/delete.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/safety/plan-and-yes.md](../../feature-catalog/safety/plan-and-yes.md) | Feature catalog entry for the plan and the yes |
+| [Delete and search-now](../../references/feature-catalog/features.md#delete-and-search-now) | Feature catalog entry that names this scenario |
+| [Plan and yes](../../references/feature-catalog/features.md#plan-and-yes) | Feature catalog entry for the plan and the yes |
 
 ### Implementation And Test Anchors
 

@@ -26,7 +26,7 @@ Requests reach this skill when they are about the home NAS: its access, its cont
 
 The router answers one question: given a request, which skill-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside the skill folder: `references/`, `assets/`,
-`feature-catalog/` and the git-ignored `local/`. No resource other than `DEFAULT_RESOURCE` loads before an
+`references/feature-catalog/feature-catalog.md` and the git-ignored `local/`. No resource other than `DEFAULT_RESOURCE` loads before an
 intent selects it.
 
 ### Usage
@@ -46,7 +46,7 @@ intent selects it.
 - **`BACKUPS`**: backup, restore, key kit, snapshot, hyper backup, master key. Loads `references/backups-and-restore.md`.
 - **`TROUBLESHOOT`**: not working, down, stopped, not loading, error, broken, plex not showing, failed, status, health, don't load, doesn't load, everything ok. Loads `references/troubleshooting.md`.
 - **`HISTORY`**: to-do, todo, open items, what's left, what changed, history, decide. Maps to the tracked template `references/history-and-open-items.md`, and the git-ignored `local/history-and-open-items.md` wins when it exists. The reply says which one it read.
-- **`CATALOG`**: feature catalog, what the skill does, capability inventory, feature list. Loads `feature-catalog/feature-catalog.md`.
+- **`CATALOG`**: feature catalog, what the skill does, capability inventory, feature list. Loads `references/feature-catalog/feature-catalog.md`.
 
 Every route loads `references/system-map.md` first as `DEFAULT_RESOURCE`.
 
@@ -64,7 +64,6 @@ SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (
     SKILL_ROOT / "references",
     SKILL_ROOT / "assets",
-    SKILL_ROOT / "feature-catalog",
     SKILL_ROOT / "local",
 )
 
@@ -91,7 +90,7 @@ RESOURCE_MAP = {
     "BACKUPS": ["references/backups-and-restore.md"],
     "TROUBLESHOOT": ["references/troubleshooting.md"],
     "HISTORY": ["references/history-and-open-items.md"],
-    "CATALOG": ["feature-catalog/feature-catalog.md"],
+    "CATALOG": ["references/feature-catalog/feature-catalog.md"],
 }
 
 # The git-ignored local file wins over the tracked template when it exists on disk.

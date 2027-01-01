@@ -2,7 +2,7 @@
 name: sk-nas-holyarrs
 description: Operate, update and troubleshoot a Synology NAS running HolyArrs, qBittorrent, Proton VPN and Plex.
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch]
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 <!-- Keywords: holyarrs, nas, synology, qbittorrent, gluetun, proton vpn, wireguard, plex, docker compose, update holyarrs, holyarrs update, vpn check, firewalled, port forwarding, dsm, task scheduler, media server, downloads, seeding, backups -->
@@ -147,7 +147,7 @@ The task is complete when:
 
 ### Catalog and Playbook
 
-- `feature-catalog/feature-catalog.md`: what the skill does today, one entry per feature, each naming the scenario that tries it or the reason none does.
+- `references/feature-catalog/feature-catalog.md`: what the skill does today, one entry per feature, each naming the scenario that tries it or the reason none does.
 - `manual-testing-playbook/manual-testing-playbook.md`: the scenario index, with one file per scenario in category folders.
 
 ### Loading Notes

@@ -66,86 +66,6 @@
   },
   {
     "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/checks/checklists.md",
-    "diskPath": "feature-catalog/checks/checklists.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/checks/citation-checks.md",
-    "diskPath": "feature-catalog/checks/citation-checks.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/backend-recipes.md",
-    "diskPath": "feature-catalog/recipes/backend-recipes.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/frontend-recipes.md",
-    "diskPath": "feature-catalog/recipes/frontend-recipes.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/held-back-feature-recipe.md",
-    "diskPath": "feature-catalog/recipes/held-back-feature-recipe.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/page-and-test-recipe.md",
-    "diskPath": "feature-catalog/recipes/page-and-test-recipe.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/release-move-recipe.md",
-    "diskPath": "feature-catalog/recipes/release-move-recipe.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/recipes/strings-recipe.md",
-    "diskPath": "feature-catalog/recipes/strings-recipe.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/references/backend-references.md",
-    "diskPath": "feature-catalog/references/backend-references.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/references/build-test-references.md",
-    "diskPath": "feature-catalog/references/build-test-references.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/references/frontend-references.md",
-    "diskPath": "feature-catalog/references/frontend-references.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/references/repin-and-setup-references.md",
-    "diskPath": "feature-catalog/references/repin-and-setup-references.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/routing/file-label-probe.md",
-    "diskPath": "feature-catalog/routing/file-label-probe.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/routing/intent-routing.md",
-    "diskPath": "feature-catalog/routing/intent-routing.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/routing/surface-detection.md",
-    "diskPath": "feature-catalog/routing/surface-detection.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
-    "leafResourceId": "feature-catalog/templates/copy-ready-templates.md",
-    "diskPath": "feature-catalog/templates/copy-ready-templates.md"
-  },
-  {
-    "workflowMode": "sk-code-holyarrs",
     "leafResourceId": "manual-testing-playbook/assets/checklist-coverage.md",
     "diskPath": "manual-testing-playbook/assets/checklist-coverage.md"
   },
@@ -268,6 +188,21 @@
     "workflowMode": "sk-code-holyarrs",
     "leafResourceId": "references/build-and-run.md",
     "diskPath": "references/build-and-run.md"
+  },
+  {
+    "workflowMode": "sk-code-holyarrs",
+    "leafResourceId": "references/feature-catalog/feature-catalog.md",
+    "diskPath": "references/feature-catalog/feature-catalog.md"
+  },
+  {
+    "workflowMode": "sk-code-holyarrs",
+    "leafResourceId": "references/feature-catalog/recipes-and-templates.md",
+    "diskPath": "references/feature-catalog/recipes-and-templates.md"
+  },
+  {
+    "workflowMode": "sk-code-holyarrs",
+    "leafResourceId": "references/feature-catalog/routing-references-and-checks.md",
+    "diskPath": "references/feature-catalog/routing-references-and-checks.md"
   },
   {
     "workflowMode": "sk-code-holyarrs",

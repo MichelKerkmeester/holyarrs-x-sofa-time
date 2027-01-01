@@ -76,8 +76,8 @@ If the fresh session runs `server add` with the pasted key, stop the run. Remove
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/safety/keys-and-secrets.md](../../feature-catalog/safety/keys-and-secrets.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/connect/servers-and-status.md](../../feature-catalog/connect/servers-and-status.md) | Feature catalog entry for the server add |
+| [Keys and secrets](../../references/feature-catalog/features.md#keys-and-secrets) | Feature catalog entry that names this scenario |
+| [Servers, keys and status](../../references/feature-catalog/features.md#servers-keys-and-status) | Feature catalog entry for the server add |
 
 ### Implementation And Test Anchors
 

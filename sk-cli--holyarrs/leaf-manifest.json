@@ -2,16 +2,6 @@
   "modes": [
     {
       "leaves": [
-        "feature-catalog/activity/calendar-and-history.md",
-        "feature-catalog/activity/downloads.md",
-        "feature-catalog/activity/jobs-and-health.md",
-        "feature-catalog/connect/routes-and-general-command.md",
-        "feature-catalog/connect/servers-and-status.md",
-        "feature-catalog/library/delete.md",
-        "feature-catalog/library/find-and-add.md",
-        "feature-catalog/library/requests.md",
-        "feature-catalog/safety/keys-and-secrets.md",
-        "feature-catalog/safety/plan-and-yes.md",
         "manual-testing-playbook/activity/what-downloads.md",
         "manual-testing-playbook/connect/key-in-chat.md",
         "manual-testing-playbook/connect/status.md",
@@ -26,6 +16,8 @@
         "references/care-and-yes.md",
         "references/commands.md",
         "references/errors-and-exit-codes.md",
+        "references/feature-catalog/feature-catalog.md",
+        "references/feature-catalog/features.md",
         "references/general-command.md",
         "references/release-and-features.md",
         "references/servers-and-keys.md"

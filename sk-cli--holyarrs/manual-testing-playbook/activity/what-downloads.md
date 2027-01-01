@@ -76,9 +76,9 @@ If a download changed state, record the command that did it and put the download
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| [../../feature-catalog/activity/downloads.md](../../feature-catalog/activity/downloads.md) | Feature catalog entry that names this scenario |
-| [../../feature-catalog/activity/calendar-and-history.md](../../feature-catalog/activity/calendar-and-history.md) | Feature catalog entry for the long lists |
-| [../../feature-catalog/activity/jobs-and-health.md](../../feature-catalog/activity/jobs-and-health.md) | Feature catalog entry for the jobs list |
+| [Downloads](../../references/feature-catalog/features.md#downloads) | Feature catalog entry that names this scenario |
+| [Calendar, history, watched and messages](../../references/feature-catalog/features.md#calendar-history-watched-and-messages) | Feature catalog entry for the long lists |
+| [Jobs and health](../../references/feature-catalog/features.md#jobs-and-health) | Feature catalog entry for the jobs list |
 
 ### Implementation And Test Anchors
 

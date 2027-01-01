@@ -73,8 +73,8 @@ The probe output with its exit code and the metadata rows.
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [surface-detection.md](../../feature-catalog/routing/surface-detection.md) | Catalog feature this scenario tries |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [HOLYARRS surface detection](../../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

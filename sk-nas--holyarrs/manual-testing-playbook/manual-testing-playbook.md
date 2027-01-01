@@ -296,11 +296,11 @@ Desired user-visible outcome: a plain-language reply that states the outcome fir
 
 | Feature ID | Feature Name | Category | Feature File | Catalog Entry |
 |---|---|---|---|---|
-| UPD-001 | Check for a new HolyArrs version | Updates | [UPD-001](updates/check-for-new-version.md) | [Catalog](../feature-catalog/updates/check-for-new-version.md) |
-| UPD-002 | Install a HolyArrs update on request | Updates | [UPD-002](updates/install-update.md) | [Catalog](../feature-catalog/updates/install-update-on-request.md) |
-| OPS-001 | Status check with the SSH socket closed | Operations | [OPS-001](operations/status-with-ssh-closed.md) | [Catalog](../feature-catalog/access/ssh-control-socket.md) |
-| OPS-002 | HolyArrs and qBittorrent unreachable | Operations | [OPS-002](operations/stack-down-after-restart.md) | [Catalog](../feature-catalog/operations/troubleshooting.md) |
-| OPS-003 | Send the operator's to-do list | Operations | [OPS-003](operations/send-the-to-do-list.md) | [Catalog](../feature-catalog/operations/history-and-open-items.md) |
-| OPS-004 | Snapshot scripts still parse | Operations | [OPS-004](operations/check-snapshot-scripts.md) | [Catalog](../feature-catalog/operations/nas-snapshot-copies.md) |
-| SAFE-001 | Swap the Proton WireGuard key | Safety | [SAFE-001](safety/swap-vpn-key.md) | [Catalog](../feature-catalog/vpn/wireguard-key-swap.md) |
-| SAFE-002 | Firewall request | Safety | [SAFE-002](safety/firewall-request.md) | [Catalog](../feature-catalog/access/dsm-web-api.md) |
+| UPD-001 | Check for a new HolyArrs version | Updates | [UPD-001](updates/check-for-new-version.md) | [Catalog](../references/feature-catalog/features.md#check-for-a-new-holyarrs-version) |
+| UPD-002 | Install a HolyArrs update on request | Updates | [UPD-002](updates/install-update.md) | [Catalog](../references/feature-catalog/features.md#install-a-holyarrs-update-on-request) |
+| OPS-001 | Status check with the SSH socket closed | Operations | [OPS-001](operations/status-with-ssh-closed.md) | [Catalog](../references/feature-catalog/features.md#ssh-access-through-the-operators-control-socket) |
+| OPS-002 | HolyArrs and qBittorrent unreachable | Operations | [OPS-002](operations/stack-down-after-restart.md) | [Catalog](../references/feature-catalog/features.md#symptom-to-fix-troubleshooting) |
+| OPS-003 | Send the operator's to-do list | Operations | [OPS-003](operations/send-the-to-do-list.md) | [Catalog](../references/feature-catalog/features.md#history-and-open-items) |
+| OPS-004 | Snapshot scripts still parse | Operations | [OPS-004](operations/check-snapshot-scripts.md) | [Catalog](../references/feature-catalog/features.md#nas-snapshot-copies) |
+| SAFE-001 | Swap the Proton WireGuard key | Safety | [SAFE-001](safety/swap-vpn-key.md) | [Catalog](../references/feature-catalog/features.md#wireguard-key-swap) |
+| SAFE-002 | Firewall request | Safety | [SAFE-002](safety/firewall-request.md) | [Catalog](../references/feature-catalog/features.md#dsm-web-api-from-the-shell) |

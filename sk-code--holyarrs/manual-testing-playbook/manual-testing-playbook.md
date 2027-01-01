@@ -11,7 +11,7 @@ version: 1.2.0.0
 
 # sk-code-holyarrs: Manual Testing Playbook
 
-This playbook is the operator directory for the manual validation of the `sk-code--holyarrs` skill. The root file holds the run rules, the review protocol and the scenario index. Each scenario keeps its full execution contract in its own file under a category folder. The feature catalog at `../feature-catalog/feature-catalog.md` lists what the skill does today, and each catalog leaf links the scenario that tries it.
+This playbook is the operator directory for the manual validation of the `sk-code--holyarrs` skill. The root file holds the run rules, the review protocol and the scenario index. Each scenario keeps its full execution contract in its own file under a category folder. The feature catalog at `../references/feature-catalog/feature-catalog.md` lists what the skill does today, and each catalog leaf links the scenario that tries it.
 
 ### Result persistence
 
@@ -212,21 +212,21 @@ This section records wave planning for a manual run of this playbook. It is not 
 
 ## 14. FEATURE CATALOG CROSS-REFERENCE INDEX
 
-The catalog root is [feature-catalog.md](../feature-catalog/feature-catalog.md). Each row links the scenario file and the catalog leaf that describes the ability.
+The catalog root is [../references/feature-catalog/feature-catalog.md](../references/feature-catalog/feature-catalog.md). Each row links the scenario file and the catalog leaf that describes the ability.
 
 | Scenario | Scenario file | Catalog leaf |
 | --- | --- | --- |
-| MU-001 | [routing-map.md](surface/routing-map.md) | [intent-routing.md](../feature-catalog/routing/intent-routing.md) |
-| MU-002 | [workspace-detection.md](surface/workspace-detection.md) | [surface-detection.md](../feature-catalog/routing/surface-detection.md) |
-| MU-003 | [empty-folder-detection.md](surface/empty-folder-detection.md) | [surface-detection.md](../feature-catalog/routing/surface-detection.md) |
-| MU-004 | [file-label-regression.md](surface/file-label-regression.md) | [file-label-probe.md](../feature-catalog/routing/file-label-probe.md) |
-| MU-005 | [citation-checker.md](surface/citation-checker.md) | [citation-checks.md](../feature-catalog/checks/citation-checks.md) |
-| HR-001 | [routing-and-recipes.md](frontend/routing-and-recipes.md) | [frontend-recipes.md](../feature-catalog/recipes/frontend-recipes.md) |
-| HR-002 | [verification-and-phone.md](frontend/verification-and-phone.md) | [page-and-test-recipe.md](../feature-catalog/recipes/page-and-test-recipe.md) |
-| HR-003 | [backend-change-recipes.md](backend/backend-change-recipes.md) | [backend-recipes.md](../feature-catalog/recipes/backend-recipes.md) |
-| HR-004 | [routing.md](build-test-repin/routing.md) | [build-test-references.md](../feature-catalog/references/build-test-references.md) |
-| HR-005 | [build-and-test.md](build-test-repin/build-and-test.md) | [strings-recipe.md](../feature-catalog/recipes/strings-recipe.md) |
-| HR-006 | [repin-conflict-abort.md](build-test-repin/repin-conflict-abort.md) | [release-move-recipe.md](../feature-catalog/recipes/release-move-recipe.md) |
-| HR-007 | [held-back-feature.md](recipes/held-back-feature.md) | [held-back-feature-recipe.md](../feature-catalog/recipes/held-back-feature-recipe.md) |
-| HR-008 | [checklist-coverage.md](assets/checklist-coverage.md) | [checklists.md](../feature-catalog/checks/checklists.md) |
-| HR-009 | [template-coverage.md](assets/template-coverage.md) | [copy-ready-templates.md](../feature-catalog/templates/copy-ready-templates.md) |
+| MU-001 | [routing-map.md](surface/routing-map.md) | [Intent routing and resource selection](../references/feature-catalog/routing-references-and-checks.md#intent-routing-and-resource-selection) |
+| MU-002 | [workspace-detection.md](surface/workspace-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) |
+| MU-003 | [empty-folder-detection.md](surface/empty-folder-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) |
+| MU-004 | [file-label-regression.md](surface/file-label-regression.md) | [File label regression probe](../references/feature-catalog/routing-references-and-checks.md#file-label-regression-probe) |
+| MU-005 | [citation-checker.md](surface/citation-checker.md) | [Citation and wording checks](../references/feature-catalog/routing-references-and-checks.md#citation-and-wording-checks) |
+| HR-001 | [routing-and-recipes.md](frontend/routing-and-recipes.md) | [Frontend change recipes](../references/feature-catalog/recipes-and-templates.md#frontend-change-recipes) |
+| HR-002 | [verification-and-phone.md](frontend/verification-and-phone.md) | [Page and browser test recipe](../references/feature-catalog/recipes-and-templates.md#page-and-browser-test-recipe) |
+| HR-003 | [backend-change-recipes.md](backend/backend-change-recipes.md) | [Backend change recipes](../references/feature-catalog/recipes-and-templates.md#backend-change-recipes) |
+| HR-004 | [routing.md](build-test-repin/routing.md) | [Build and test reference set](../references/feature-catalog/routing-references-and-checks.md#build-and-test-reference-set) |
+| HR-005 | [build-and-test.md](build-test-repin/build-and-test.md) | [Strings recipe](../references/feature-catalog/recipes-and-templates.md#strings-recipe) |
+| HR-006 | [repin-conflict-abort.md](build-test-repin/repin-conflict-abort.md) | [Release move recipe](../references/feature-catalog/recipes-and-templates.md#release-move-recipe) |
+| HR-007 | [held-back-feature.md](recipes/held-back-feature.md) | [Held-back feature recipe](../references/feature-catalog/recipes-and-templates.md#held-back-feature-recipe) |
+| HR-008 | [checklist-coverage.md](assets/checklist-coverage.md) | [Change checklists](../references/feature-catalog/routing-references-and-checks.md#change-checklists) |
+| HR-009 | [template-coverage.md](assets/template-coverage.md) | [Copy-ready templates](../references/feature-catalog/recipes-and-templates.md#copy-ready-templates) |

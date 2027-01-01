@@ -73,8 +73,8 @@ Both command outputs with their exit codes and the three list rows.
 | File | Role |
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
-| [feature-catalog.md](../../feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [citation-checks.md](../../feature-catalog/checks/citation-checks.md) | Catalog feature this scenario tries |
+| [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
+| [Citation and wording checks](../../references/feature-catalog/routing-references-and-checks.md#citation-and-wording-checks) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

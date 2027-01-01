@@ -25,7 +25,7 @@ trap cleanup EXIT
 build_skill() { # <folder>: writes one complete skill whose name equals its folder.
   local dir=$1
   rm -rf "$dir"
-  mkdir -p "$dir/references" "$dir/feature-catalog/greetings" "$dir/manual-testing-playbook/greetings"
+  mkdir -p "$dir/references" "$dir/manual-testing-playbook/greetings"
 
   sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/SKILL.md"
 ---
@@ -147,6 +147,7 @@ The router answers one question: given a request, which skill-local resources lo
 ## 2. INTENT MODEL
 
 - **`GREETING`** fires on `greet`, `greeting` and `hello` at weight 4. It loads `references/greeting-rules.md`, the one reference this skill holds.
+- **`CATALOG`** fires on `feature catalog` and `catalog` at weight 4. It loads `references/feature-catalog/feature-catalog.md`, the feature catalog index.
 
 ---
 
@@ -159,10 +160,12 @@ DEFAULT_RESOURCE = "references/greeting-rules.md"
 
 INTENT_SIGNALS = {
     "GREETING": {"weight": 4, "keywords": ["greet", "greeting", "hello"]},
+    "CATALOG": {"weight": 4, "keywords": ["feature catalog", "catalog"]},
 }
 
 RESOURCE_MAP = {
     "GREETING": ["references/greeting-rules.md"],
+    "CATALOG": ["references/feature-catalog/feature-catalog.md"],
 }
 
 UNKNOWN_FALLBACK_CHECKLIST = [
@@ -186,7 +189,12 @@ def _guard_in_skill(relative_path: str) -> str:
 
 def route_resources(request):
     inventory = discover_markdown_resources()
-    selected = [path for path in RESOURCE_MAP.get("GREETING", []) if path in inventory]
+    text = request.lower()
+    selected = []
+    for intent, spec in INTENT_SIGNALS.items():
+        if any(keyword in text for keyword in spec["keywords"]):
+            selected.extend(RESOURCE_MAP.get(intent, []))
+    selected = [path for path in selected if path in inventory]
     if not selected:
         return {"load_level": "UNKNOWN_FALLBACK", "checklist": UNKNOWN_FALLBACK_CHECKLIST}
     return {"resources": [_guard_in_skill(path) for path in selected]}
@@ -302,21 +310,24 @@ EOF
 }
 EOF
 
-  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/feature-catalog/feature-catalog.md"
+  mkdir -p "$dir/references/feature-catalog"
+  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/references/feature-catalog/feature-catalog.md"
 ---
 title: "__NAME__: Feature Catalog"
-description: "The feature inventory of the __NAME__ skill, with one file per feature."
+description: "The feature inventory of the __NAME__ skill, with one heading per feature."
 trigger_phrases:
   - "__NAME__ features"
   - "stand-in feature catalog"
   - "feature catalog"
 last_updated: "2026-01-01"
 version: 1.0.0.0
+importance_tier: "normal"
+contextType: "general"
 ---
 
 # __NAME__: Feature Catalog
 
-Open this catalog when you look for what the __NAME__ skill does today. It lists each feature and links to the file that holds its detail.
+Open this catalog when you look for what the __NAME__ skill does today. It lists each feature and links to the category file that holds its detail.
 
 ---
 
@@ -330,56 +341,33 @@ The skill holds one feature. It greets a user by name with one line.
 
 ### Greet a user by name
 
-#### Description
+See [the greetings category](greetings.md#greet-a-user-by-name) for the detail.
+EOF
+
+  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/references/feature-catalog/greetings.md"
+---
+title: "__NAME__: Feature Catalog, Greetings"
+description: "The greeting features of the __NAME__ skill."
+trigger_phrases:
+  - "__NAME__ greeting features"
+version: 1.0.0.0
+importance_tier: "normal"
+contextType: "general"
+---
+
+# Greetings
+
+## Greet a user by name
+
+### Description
 
 Answers a request with one greeting line that holds the name from the request.
 
-#### Current Reality
+### Current Reality
 
 The skill reads the name after the word greet and answers with one line.
 
-#### Source Files
-
-See [`greetings/greet-user.md`](greetings/greet-user.md) for the source and test anchors.
-EOF
-
-  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/feature-catalog/greetings/greet-user.md"
----
-title: "Greet a user by name"
-description: "Answers a request with one greeting line that holds the name from the request."
-trigger_phrases:
-  - "Greet a user by name"
-  - "greet a user"
-  - "greeting line"
-  - "say hello to someone"
-version: 1.0.0.0
----
-
-# Greet a user by name
-
-## 1. OVERVIEW
-
-Answers a request with one greeting line that holds the name from the request.
-
-The caller asks for a greeting and names a user. The skill answers with one line and nothing else.
-
----
-
-## 2. HOW IT WORKS
-
-### Core Behavior
-
-The skill reads the name from the request and answers with one greeting line, like `Hello, Ada.`
-
-### Edge Cases
-
-When the request carries no name, the skill asks for the name instead of guessing one.
-
----
-
-## 3. SOURCE FILES
-
-### Implementation
+### Source Files
 
 | File | Layer | Role |
 |---|---|---|
@@ -388,21 +376,7 @@ When the request carries no name, the skill asks for the name instead of guessin
 
 ### Validation And Tests
 
-| File | Type | Role |
-|---|---|---|
-| [greet-user.md](../../manual-testing-playbook/greetings/greet-user.md) | Manual playbook | The scenario that tries this feature |
-| `../../fork/test-check-skills.sh` | Test harness | Runs the checker against this skill |
-
----
-
-## 4. SOURCE METADATA
-
-- Group: greetings
-- Canonical catalog source: `feature-catalog.md`
-- Feature file path: `greetings/greet-user.md`
-
-Related references:
-- [greeting-rules.md](../../references/greeting-rules.md) - The rules of the greeting
+See [greet-user.md](../../manual-testing-playbook/greetings/greet-user.md) for the scenario that tries this feature.
 EOF
 
   sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/manual-testing-playbook/manual-testing-playbook.md"
@@ -536,7 +510,7 @@ Keep the command transcript and the answer line.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/greetings/greet-user.md` | Feature-catalog source describing the implementation contract |
+| `../../references/feature-catalog/greetings.md` | Feature-catalog source describing the implementation contract |
 
 ### Implementation And Test Anchors
 
@@ -552,9 +526,9 @@ Keep the command transcript and the answer line.
 - Group: greetings
 - Playbook ID: ST-001
 - Canonical root source: `manual-testing-playbook.md`
-- Feature file path: `greetings/greet-user.md`
+- Feature file path: `references/feature-catalog/greetings.md`
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [greet-user.md](../../feature-catalog/greetings/greet-user.md)
+- Feature catalog: [greetings.md](../../references/feature-catalog/greetings.md#greet-a-user-by-name)
 EOF
 }
 
@@ -643,14 +617,14 @@ EOF
 
 rm sk-checktest-noleaf/leaf-manifest.json
 
-rm sk-checktest-nocatalog/feature-catalog/feature-catalog.md
+rm sk-checktest-nocatalog/references/feature-catalog/feature-catalog.md
 
-edit sk-checktest-noscenario/feature-catalog/greetings/greet-user.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+edit sk-checktest-noscenario/references/feature-catalog/greetings.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
 
-edit sk-checktest-orphan/feature-catalog/greetings/greet-user.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
-printf '\nNo scenario: the scenario file is being rewritten.\n' >> sk-checktest-orphan/feature-catalog/greetings/greet-user.md
+edit sk-checktest-orphan/references/feature-catalog/greetings.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+printf '\nNo scenario: the scenario file is being rewritten.\n' >> sk-checktest-orphan/references/feature-catalog/greetings.md
 
-rm sk-checktest-nofeature/feature-catalog/greetings/greet-user.md
+rm sk-checktest-nofeature/references/feature-catalog/greetings.md
 rm sk-checktest-notest/manual-testing-playbook/greetings/greet-user.md
 
 printf '%s\n' '- [missing.md](./references/missing.md) - A file that is not there.' >> sk-checktest-deadlink/SKILL.md
@@ -704,7 +678,7 @@ check sk-checktest-ok 0 "OK: check-skills 1 skills"
 check sk-checktest-badname 1 "FAIL sk-checktest-badname name: SKILL.md says 'sk-checktest-other', the folder asks for 'sk-checktest-badname'"
 check sk-checktest-noheader 1 "FAIL sk-checktest-noheader skill" "Missing required sections: RULES" "FAILED: check-skills 2 of 7 checks"
 check sk-checktest-noleaf 1 "FAIL sk-checktest-noleaf root" "leaf-manifest.json" "FAILED: check-skills 1 of 7 checks"
-check sk-checktest-nocatalog 1 "FAIL sk-checktest-nocatalog catalog" "feature-catalog/feature-catalog.md is missing" "FAILED: check-skills 1 of 7 checks"
+check sk-checktest-nocatalog 1 "FAIL sk-checktest-nocatalog catalog" "references/feature-catalog/feature-catalog.md is missing" "FAILED: check-skills 2 of 7 checks"
 check sk-checktest-noscenario 1 "FAIL sk-checktest-noscenario links" "names no scenario and no reason" "FAILED: check-skills 1 of 7 checks"
 check sk-checktest-orphan 1 "FAIL sk-checktest-orphan links" "no feature of the catalog names this scenario" "FAILED: check-skills 1 of 7 checks"
 check sk-checktest-nofeature 1 "FAIL sk-checktest-nofeature links" "the catalog holds no feature"
