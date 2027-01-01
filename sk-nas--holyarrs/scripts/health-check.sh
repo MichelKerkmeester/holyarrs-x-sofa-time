@@ -128,7 +128,7 @@ fi
 if [[ "$(value root)" != "yes" ]]; then
   # Without root only the mirror can be read; the other NAS-side checks are skipped, not failed.
   mirror="$(value mirror)"
-  if [[ "$mirror" == "[UU]" ]]; then report "ok" "mirror" "md2 $mirror"; else report "FAIL" "mirror" "md2 ${mirror:-unknown}: an SSD is missing or rebuilding"; fi
+  if [[ "$mirror" == "[UU]" ]]; then report "ok" "mirror" "md2 $mirror"; else report "FAIL" "mirror" "md2 ${mirror:-unknown}: a disk is missing or rebuilding"; fi
   report "skip" "root-checks" "the root-only checks need root: the operator runs 'bash scripts/health-check.sh --root' in Terminal and types the DSM password"
   exit $(( failures > 0 ? 1 : 0 ))
 fi
@@ -164,7 +164,7 @@ else
 fi
 
 mirror="$(value mirror)"
-if [[ "$mirror" == "[UU]" ]]; then report "ok" "mirror" "md2 $mirror"; else report "FAIL" "mirror" "md2 ${mirror:-unknown}: an SSD is missing or rebuilding"; fi
+if [[ "$mirror" == "[UU]" ]]; then report "ok" "mirror" "md2 $mirror"; else report "FAIL" "mirror" "md2 ${mirror:-unknown}: a disk is missing or rebuilding"; fi
 
 if [[ -n "$HA_URL" ]]; then
   ha_vm="$(value ha_vm)"

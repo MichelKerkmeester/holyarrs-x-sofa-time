@@ -9,7 +9,7 @@ The code of HolyArrs keeps its place at the root of this repository. What is our
 - `fork/check-agents-paths.sh`: checks that every path, command and link in `fork/AGENTS.md` still exists. Run it after a move to a new release. `fork/test-check-agents-paths.sh` tests it.
 - `fork/build-image.sh`: builds a Docker image of the last commit for your own server, without publishing it
 - `sk-code--holyarrs/` and `sk-git--holyarrs/`: skills with which an AI writes code for this fork and handles its Git work
-- `sk-holyarrs-nas/`: a skill with which an AI checks, updates and repairs a Synology NAS that runs HolyArrs. Start at [its README](../sk-holyarrs-nas/README.md)
+- `sk-nas--holyarrs/`: a skill with which an AI checks, updates and repairs a Synology NAS that runs HolyArrs. Start at [its README](../sk-nas--holyarrs/README.md)
 - `design-system/`: the design system of the fork. Start at [its README](../design-system/README.md)
 - `specs/`: the plan, with a goal for every phase. Start at [its README](../specs/README.md)
 

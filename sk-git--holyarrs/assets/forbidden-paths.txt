@@ -2,6 +2,8 @@
 # One grep -E pattern per line, matched against the repository path.
 # Lines that start with # are comments. Empty lines are skipped.
 ^local/
+^(fork/)?sk-nas--holyarrs/local/
+# the folder name before 2027-01-01: an old clone can still hold it
 ^(fork/)?sk-holyarrs-nas/local/
 ^specs/z_personal/
 ^ref/

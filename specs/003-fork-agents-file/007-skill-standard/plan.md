@@ -44,7 +44,7 @@ No mockup needed: this phase changes no screen of the app.
 
 ### Definition of Done
 - [ ] All acceptance criteria met
-- [ ] `bash fork/check-skills.sh sk-holyarrs-nas` prints `OK: check-skills`
+- [ ] `bash fork/check-skills.sh sk-nas--holyarrs` prints `OK: check-skills`
 - [ ] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
 

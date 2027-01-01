@@ -65,7 +65,7 @@ contextType: "general"
 
 - [ ] All tasks marked `[x]`
 - [ ] No `[B]` blocked tasks remaining
-- [ ] `bash fork/check-skills.sh sk-holyarrs-nas` prints `OK: check-skills`
+- [ ] `bash fork/check-skills.sh sk-nas--holyarrs` prints `OK: check-skills`
 <!-- /ANCHOR:completion -->
 
 ---

@@ -1,15 +1,15 @@
 ---
-title: "sk-holyarrs-nas Benchmark Reports"
-description: "Index of curated benchmark run reports for sk-holyarrs-nas, one row per run folder."
+title: "sk-nas-holyarrs Benchmark Reports"
+description: "Index of curated benchmark run reports for sk-nas-holyarrs, one row per run folder."
 trigger_phrases:
-  - "sk-holyarrs-nas benchmark reports"
-  - "sk-holyarrs-nas benchmark index"
+  - "sk-nas-holyarrs benchmark reports"
+  - "sk-nas-holyarrs benchmark index"
 importance_tier: "important"
 contextType: "general"
 version: 1.1.1.0
 ---
 
-# sk-holyarrs-nas Benchmark Reports
+# sk-nas-holyarrs Benchmark Reports
 
 > Curated reports derived from completed benchmark runs, newest first. Raw execution evidence stays in the packet that produced it, named in each run's `source.md`.
 

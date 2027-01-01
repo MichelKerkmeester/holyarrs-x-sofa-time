@@ -101,16 +101,16 @@ build_world() {
   git -C "$scratch" config user.name "Stand In"
   git -C "$scratch" config user.email "stand-in@example.invalid"
   git -C "$scratch" checkout -q -b sofa-time
-  mkdir -p "$scratch/fork" "$scratch/sk-git--holyarrs" "$scratch/sk-holyarrs-nas"
+  mkdir -p "$scratch/fork" "$scratch/sk-git--holyarrs" "$scratch/sk-nas--holyarrs"
   mkdir -p "$scratch/specs/004-holyarrs-git-skill/002-skill-skeleton-and-modes"
   cp "$REPO_ROOT/fork/.gitignore" "$scratch/fork/.gitignore"
   cp "$REPO_ROOT/sk-git--holyarrs/.gitignore" "$scratch/sk-git--holyarrs/.gitignore"
-  cp "$REPO_ROOT/sk-holyarrs-nas/.gitignore" "$scratch/sk-holyarrs-nas/.gitignore"
+  cp "$REPO_ROOT/sk-nas--holyarrs/.gitignore" "$scratch/sk-nas--holyarrs/.gitignore"
   cp "$REPO_ROOT/specs/.gitignore" "$scratch/specs/.gitignore"
   printf '# Stand-in fork rules\n' > "$scratch/fork/AGENTS.md"
   printf -- '---\nname: sk-git-holyarrs\n---\n' > "$scratch/sk-git--holyarrs/SKILL.md"
   printf '# Stand-in spec\n' > "$scratch/specs/004-holyarrs-git-skill/002-skill-skeleton-and-modes/spec.md"
-  git -C "$scratch" add fork specs sk-git--holyarrs sk-holyarrs-nas
+  git -C "$scratch" add fork specs sk-git--holyarrs sk-nas--holyarrs
   git -C "$scratch" -c commit.gpgsign=false commit -qm "stand-in fork commit"
 
   # a bare fork repository that holds our commit

@@ -44,7 +44,7 @@
         "references/vpn-and-privacy.md"
       ],
       "packet": ".",
-      "workflowMode": "sk-holyarrs-nas"
+      "workflowMode": "sk-nas-holyarrs"
     }
   ],
   "resourceContractVersion": 1

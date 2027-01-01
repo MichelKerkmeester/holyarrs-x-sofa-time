@@ -8,6 +8,6 @@ ignore	specs/context/library/app/screen.webp
 ignore	specs/draft.out
 ignore	fork/build/draft.out
 ignore	sk-git--holyarrs/tests/run.log
-keep	sk-holyarrs-nas/SKILL.md
-ignore	sk-holyarrs-nas/local/notes.md
+keep	sk-nas--holyarrs/SKILL.md
+ignore	sk-nas--holyarrs/local/notes.md
 ignore	local/work.md

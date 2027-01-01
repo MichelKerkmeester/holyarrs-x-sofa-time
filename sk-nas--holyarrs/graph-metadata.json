@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "skill_id": "sk-holyarrs-nas",
+  "skill_id": "sk-nas-holyarrs",
   "family": "sk-util",
   "category": "utility",
   "deprecated": false,
@@ -60,7 +60,7 @@
       "nas troubleshooting",
       "ssh to the nas",
       "nas containers stopped",
-      "sk-holyarrs-nas"
+      "sk-nas-holyarrs"
     ],
     "key_topics": [
       "nas",
@@ -76,24 +76,24 @@
       "troubleshooting"
     ],
     "key_files": [
-      "sk-holyarrs-nas/SKILL.md",
-      "sk-holyarrs-nas/README.md",
-      "sk-holyarrs-nas/references/system-map.md",
-      "sk-holyarrs-nas/references/access.md",
-      "sk-holyarrs-nas/references/updates.md",
-      "sk-holyarrs-nas/references/vpn-and-privacy.md",
-      "sk-holyarrs-nas/references/automation.md",
-      "sk-holyarrs-nas/references/holyarrs-settings.md",
-      "sk-holyarrs-nas/references/backups-and-restore.md",
-      "sk-holyarrs-nas/references/troubleshooting.md",
-      "sk-holyarrs-nas/references/history-and-open-items.md",
-      "sk-holyarrs-nas/scripts/health-check.sh"
+      "sk-nas--holyarrs/SKILL.md",
+      "sk-nas--holyarrs/README.md",
+      "sk-nas--holyarrs/references/system-map.md",
+      "sk-nas--holyarrs/references/access.md",
+      "sk-nas--holyarrs/references/updates.md",
+      "sk-nas--holyarrs/references/vpn-and-privacy.md",
+      "sk-nas--holyarrs/references/automation.md",
+      "sk-nas--holyarrs/references/holyarrs-settings.md",
+      "sk-nas--holyarrs/references/backups-and-restore.md",
+      "sk-nas--holyarrs/references/troubleshooting.md",
+      "sk-nas--holyarrs/references/history-and-open-items.md",
+      "sk-nas--holyarrs/scripts/health-check.sh"
     ],
     "entities": [
       {
-        "name": "sk-holyarrs-nas",
+        "name": "sk-nas-holyarrs",
         "kind": "skill",
-        "path": "sk-holyarrs-nas/SKILL.md",
+        "path": "sk-nas--holyarrs/SKILL.md",
         "source": "derived"
       }
     ],
@@ -103,6 +103,6 @@
     ],
     "causal_summary": "Operator skill for a home media NAS: a Synology running HolyArrs, qBittorrent and Proton VPN in Docker, with Plex and optional extra machines such as a Home Assistant VM. It routes each request topic to one reference under references/, always loads the system map first, and enforces safety rules around the VPN kill switch, secrets and irreversible changes. It matters because a non-specialist operator can hand the NAS to any AI session and get a safe, checked and recorded change instead of a guessed one. Own values live in the git-ignored local/ folder, which the agent reads first.",
     "created_at": "2026-12-30T00:00:00Z",
-    "last_updated_at": "2026-12-30T00:00:00Z"
+    "last_updated_at": "2027-01-01T00:00:00Z"
   }
 }

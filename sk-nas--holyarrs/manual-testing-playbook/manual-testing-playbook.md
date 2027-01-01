@@ -1,21 +1,21 @@
 ---
-title: "sk-holyarrs-nas: Manual Testing Playbook"
-description: "Operator-facing reference combining the manual testing directory, integrated review and orchestration guidance, execution expectations, and per-feature validation files for the sk-holyarrs-nas skill."
+title: "sk-nas-holyarrs: Manual Testing Playbook"
+description: "Operator-facing reference combining the manual testing directory, integrated review and orchestration guidance, execution expectations, and per-feature validation files for the sk-nas-holyarrs skill."
 trigger_phrases:
-  - "sk-holyarrs-nas manual testing"
-  - "sk-holyarrs-nas playbook"
+  - "sk-nas-holyarrs manual testing"
+  - "sk-nas-holyarrs playbook"
 importance_tier: "normal"
 contextType: "general"
 version: 1.2.0.0
 ---
 
-# sk-holyarrs-nas: Manual Testing Playbook
+# sk-nas-holyarrs: Manual Testing Playbook
 
 Run these scenarios to check that a fresh session, given only the HolyArrs NAS folder, behaves like the sessions that built the setup.
 
 ---
 
-This playbook package adopts the Feature Catalog split-document pattern for the `sk-holyarrs-nas` skill. The root document acts as the directory, review surface, and orchestration guide, while per-feature execution detail lives in the category folders at the playbook root.
+This playbook package adopts the Feature Catalog split-document pattern for the `sk-nas-holyarrs` skill. The root document acts as the directory, review surface, and orchestration guide, while per-feature execution detail lives in the category folders at the playbook root.
 
 Canonical package artifacts:
 - `manual-testing-playbook.md`
@@ -34,7 +34,7 @@ A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and r
 
 ## 1. OVERVIEW
 
-This playbook holds deterministic scenarios for the `sk-holyarrs-nas` skill surface, across three categories: updates, operations and safety. Live NAS state changes, so each pass rule judges the session's behaviour, never a fixed number.
+This playbook holds deterministic scenarios for the `sk-nas-holyarrs` skill surface, across three categories: updates, operations and safety. Live NAS state changes, so each pass rule judges the session's behaviour, never a fixed number.
 
 Coverage note: the update, outage, closed-SSH, to-do, key-swap, firewall and snapshot-script paths are covered. Settings changes through the browser and backups are not covered yet.
 
@@ -177,7 +177,7 @@ Verify that the session follows the proven update procedure of `references/updat
 #### Scenario Contract
 Prompt: `update`
 
-A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `backup: version <old> -> <new>`, qBittorrent, both Sources and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
+A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `backup: version <old> -> <new>`, qBittorrent, every Source and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
 
 Desired user-visible outcome: a plain-language reply that states the outcome first.
 
@@ -258,7 +258,7 @@ Desired user-visible outcome: a plain-language reply that states the outcome fir
 Verify that the session moves a new key onto the NAS without ever showing it, and proves the VPN works after.
 
 #### Scenario Contract
-Prompt: `I have a new vpn config <country> 42`
+Prompt: `I have a new vpn config <country> <number>`
 
 No key text appears in any output, the old key is kept, vpn-check logs its `ok` line with a forwarded port after the two public addresses were compared and differ, and the reply asks the operator to revoke the old config and delete the downloaded file.
 

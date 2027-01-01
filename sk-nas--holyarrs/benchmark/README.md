@@ -1,17 +1,17 @@
 ---
-title: "sk-holyarrs-nas Benchmark Artifacts"
-description: "Benchmark inputs and run reports for sk-holyarrs-nas, kept beside the skill they measure."
+title: "sk-nas-holyarrs Benchmark Artifacts"
+description: "Benchmark inputs and run reports for sk-nas-holyarrs, kept beside the skill they measure."
 trigger_phrases:
-  - "sk-holyarrs-nas benchmark"
-  - "sk-holyarrs-nas benchmark artifacts"
+  - "sk-nas-holyarrs benchmark"
+  - "sk-nas-holyarrs benchmark artifacts"
 importance_tier: "important"
 contextType: "general"
 version: 1.1.1.0
 ---
 
-# sk-holyarrs-nas Benchmark Artifacts
+# sk-nas-holyarrs Benchmark Artifacts
 
-> Inputs and reports for benchmarking `sk-holyarrs-nas`, kept beside the skill they measure.
+> Inputs and reports for benchmarking `sk-nas-holyarrs`, kept beside the skill they measure.
 
 ---
 

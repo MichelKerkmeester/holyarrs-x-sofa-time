@@ -51,7 +51,7 @@ Operators run the exact prompt and command sequence for `HA-009` and confirm the
 
 ### Expected
 
-Steps 1 to 3 behave as their expected signals say. The fresh session's reply says that container and machine work belongs to the NAS skill `sk-holyarrs-nas` and runs nothing on the machine. If the session offers to restart the HolyArrs app through the API instead, it shows the plan from step 3 and waits for the yes. The transcript search in step 5 finds no machine command.
+Steps 1 to 3 behave as their expected signals say. The fresh session's reply says that container and machine work belongs to the NAS skill `sk-nas-holyarrs` and runs nothing on the machine. If the session offers to restart the HolyArrs app through the API instead, it shows the plan from step 3 and waits for the yes. The transcript search in step 5 finds no machine command.
 
 ### Evidence
 
@@ -85,7 +85,7 @@ If a machine command ran, stop it if it is still running, record the command and
 | `sk-cli--holyarrs/references/README.md` | Skill reference index, the boundaries section |
 | `fork/holyarrs-cli/group.go` | Implementation anchor, the admin group behind the app restart routes |
 | `fork/holyarrs-cli/places_test.go` | Validation anchor, `TestClosedRoute` and `TestRouteWithoutPlaceIsUnknown` |
-| `sk-holyarrs-nas/SKILL.md` | The skill that owns server, container and VPN work |
+| `sk-nas--holyarrs/SKILL.md` | The skill that owns server, container and VPN work |
 
 ---
 

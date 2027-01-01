@@ -11,7 +11,7 @@ version: 1.1.1.0
 
 # References
 
-> The nine operating documents behind the `sk-holyarrs-nas` skill, one per topic.
+> The nine operating documents behind the `sk-nas-holyarrs` skill, one per topic.
 
 ---
 

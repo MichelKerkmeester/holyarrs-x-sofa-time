@@ -8,7 +8,7 @@
     "enhances": [],
     "siblings": [
       {
-        "target": "sk-holyarrs-nas",
+        "target": "sk-nas--holyarrs",
         "weight": 0.5,
         "context": "Server, container and VPN work stays with the NAS skill"
       },

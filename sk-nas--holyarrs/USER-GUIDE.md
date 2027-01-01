@@ -120,7 +120,7 @@ Your Movies, Series and Plex are not touched by any of these steps.
 | Claude says SSH needs your password | The control socket expired | Type `! ssh -fN nas` in Claude Code and enter your DSM password |
 | HolyArrs and qBittorrent both refuse to open | The VPN stopped, usually after a NAS restart | Wait 5 minutes after a restart, then run `ssh -t nas 'sudo /bin/sh /volume1/docker/vpn-check.sh'` |
 | qBittorrent says "firewalled" | Its port no longer matches the VPN's | Run the same `vpn-check.sh` command. It fixes the port and restarts qBittorrent |
-| Plex does not show new titles | Plex lost its link with HolyArrs, or missed a rescan | In HolyArrs, Settings, Linked apps, Media servers, press **Test** on Plex. Then in Plex, open Films or TV Programmes, More, Scan Library Files. If Test fails, sign in to Plex again from that page |
+| Plex does not show new titles | Plex lost its link with HolyArrs, or missed a rescan | In HolyArrs, Settings, Linked apps, Media servers, press **Test** on Plex. Then in Plex, open Movies or TV Shows, More, Scan Library Files. If Test fails, sign in to Plex again from that page |
 | The VPN check prints your home address | The VPN is not protecting downloads | Stop qBittorrent at once: `ssh -t nas 'sudo /usr/local/bin/docker stop qbittorrent'`, then ask Claude |
 | An update left HolyArrs not opening | One part was started on its own | `ssh -t nas 'cd /volume1/docker/qbittorrent && sudo /usr/local/bin/docker compose up -d'` |
 

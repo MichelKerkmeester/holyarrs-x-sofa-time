@@ -1,23 +1,23 @@
 ---
-title: "sk-holyarrs-nas: Feature Catalog"
-description: "Current-state inventory of what the sk-holyarrs-nas skill does today: access routes, update procedures, VPN guards, operation scripts and records, each with its source files and the playbook scenario that tries it, or the reason no scenario does."
+title: "sk-nas-holyarrs: Feature Catalog"
+description: "Current-state inventory of what the sk-nas-holyarrs skill does today: access routes, update procedures, VPN guards, operation scripts and records, each with its source files and the playbook scenario that tries it, or the reason no scenario does."
 trigger_phrases:
-  - "sk-holyarrs-nas feature catalog"
+  - "sk-nas-holyarrs feature catalog"
   - "holyarrs nas capability inventory"
   - "what does the nas skill do"
 last_updated: "2026-12-30"
 version: 1.0.0.0
 ---
 
-# sk-holyarrs-nas: Feature Catalog
+# sk-nas-holyarrs: Feature Catalog
 
-This document is the current feature inventory for the `sk-holyarrs-nas` skill. It lists what the skill does today, read from its own files, and points to one per-feature file per entry. Each per-feature file names its real source files, its real tests and the playbook scenario that tries the feature, or the reason no scenario does.
+This document is the current feature inventory for the `sk-nas-holyarrs` skill. It lists what the skill does today, read from its own files, and points to one per-feature file per entry. Each per-feature file names its real source files, its real tests and the playbook scenario that tries the feature, or the reason no scenario does.
 
 ---
 
 ## 1. OVERVIEW
 
-Use this catalog as the canonical inventory for the live `sk-holyarrs-nas` feature surface. The numbered sections below group the skill by capability area, so a reader can move from a top-level summary into the per-feature files without losing source or validation context.
+Use this catalog as the canonical inventory for the live `sk-nas-holyarrs` feature surface. The numbered sections below group the skill by capability area, so a reader can move from a top-level summary into the per-feature files without losing source or validation context.
 
 The skill's workflow and rules live in [`SKILL.md`](../SKILL.md), its request router in [`ROUTER.md`](../ROUTER.md), and its operator guide in [`USER-GUIDE.md`](../USER-GUIDE.md). The scenarios that try these features live in the [`manual testing playbook`](../manual-testing-playbook/manual-testing-playbook.md).
 

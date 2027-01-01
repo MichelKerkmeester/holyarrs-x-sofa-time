@@ -8,7 +8,23 @@ These are the concepts for new screens and components of this fork, chosen by it
 | --- | --- | --- |
 | [Watch page](screens/watch-page/README.md) | 2026-12-31 | Concept, not built |
 
-[<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/watch-list-desktop-light.jpg"><img src="screens/watch-page/watch-list-desktop-dark.jpg" width="100%" alt="Watch page on a desktop"></picture>](screens/watch-page/README.md)
+### Watch page, the whole page
+
+**As a list**
+
+[<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-list-desktop-light.jpg"><img src="screens/watch-page/full-pages/watch-list-desktop-dark.jpg" width="100%" alt="As a list on a desktop"></picture>](screens/watch-page/README.md)
+
+**As posters**
+
+[<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-posters-desktop-light.jpg"><img src="screens/watch-page/full-pages/watch-posters-desktop-dark.jpg" width="100%" alt="As posters on a desktop"></picture>](screens/watch-page/README.md)
+
+**When the episode is on your server**
+
+[<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-on-server-desktop-light.jpg"><img src="screens/watch-page/full-pages/watch-on-server-desktop-dark.jpg" width="100%" alt="When the episode is on your server on a desktop"></picture>](screens/watch-page/README.md)
+
+**On the phone**
+
+[<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-list-phone-light.jpg"><img src="screens/watch-page/full-pages/watch-list-phone-dark.jpg" width="31%" alt="As a list on a phone"></picture>](screens/watch-page/README.md) [<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-posters-phone-light.jpg"><img src="screens/watch-page/full-pages/watch-posters-phone-dark.jpg" width="31%" alt="As posters on a phone"></picture>](screens/watch-page/README.md) [<picture><source media="(prefers-color-scheme: light)" srcset="screens/watch-page/full-pages/watch-on-server-phone-light.jpg"><img src="screens/watch-page/full-pages/watch-on-server-phone-dark.jpg" width="31%" alt="On your server on a phone"></picture>](screens/watch-page/README.md)
 
 ## Components
 

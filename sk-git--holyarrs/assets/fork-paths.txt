@@ -7,6 +7,8 @@ fork/
 sk-cli--holyarrs/
 sk-code--holyarrs/
 sk-git--holyarrs/
+sk-nas--holyarrs/
+# the folder name before 2027-01-01
 sk-holyarrs-nas/
 specs/
 design-system/

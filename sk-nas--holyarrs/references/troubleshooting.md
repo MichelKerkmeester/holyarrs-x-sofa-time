@@ -69,7 +69,7 @@ The control socket expired. Ask the operator to type `! ssh -fN nas` and enter t
 ## 7. PLEX DOES NOT SHOW NEW TITLES
 
 1. HolyArrs, Settings, Media servers, **Test** on Plex. It should show "Last checked just now".
-2. In Plex: Films or TV Programmes, More, Scan Library Files.
+2. In Plex: Movies or TV Shows, More, Scan Library Files.
 3. If Test fails, sign in to Plex again from that page.
 4. Check the file is really in `/volume1/media/Movies` or `/volume1/media/Series`, not only in `downloads`.
 

@@ -24,7 +24,7 @@ Runs in Claude Code, Codex, OpenCode, Pi or any agent CLI that reads `AGENTS.md`
 
 **What's inside**
 
-- **Operator Skill** - `sk-holyarrs-nas` with a router over the references, the feature catalog and your open items
+- **Operator Skill** - `sk-nas-holyarrs` with a router over the references, the feature catalog and your open items
 - **Health Check** - one read-only script with 5 LAN checks and 7 NAS-side checks. The root-only checks run with `--root`, where you type your DSM password
 - **Update Procedure** - backup, pull, whole-project start and checks
 - **VPN Kill Switch** - qBittorrent and HolyArrs share the VPN's network, so they have no internet when it is down
@@ -127,7 +127,7 @@ Skip this step if HolyArrs, qBittorrent and gluetun already run on your NAS. The
 
 ```bash
 git clone https://github.com/MichelKerkmeester/skilled_app_holyarrs-x-sofatime.git
-cd skilled_app_holyarrs-x-sofatime/sk-holyarrs-nas
+cd skilled_app_holyarrs-x-sofatime/sk-nas--holyarrs
 ```
 
 ### Replace the Examples First
@@ -275,7 +275,7 @@ Then ask the agent for `status`. Every line of the health check should read `ok`
 | `bash scripts/health-check.sh --root` | 5 LAN pages answer, then the containers, VPN IP, forwarded port, storage mirror and VM. Asks for your DSM password. Exit 0 only when all pass |
 | [Manual testing playbook](manual-testing-playbook/manual-testing-playbook.md) | 8 scenarios in 3 categories: updates, operations and safety. A run is saved under `benchmark/reports/` |
 | [Feature catalog](feature-catalog/feature-catalog.md) | What the skill does today, one entry per feature, each naming the scenario that tries it or the reason none does |
-| Package checks | The skill passes `validate_skill_package.py --strict` and the playbook validator from the Skilled framework, run on a copy of this folder named `sk-holyarrs-nas` |
+| Package checks | The skill passes `validate_skill_package.py --strict` and the playbook validator from the Skilled framework, run on a copy of this folder named `sk-nas-holyarrs` |
 
 ---
 
@@ -303,7 +303,7 @@ Then ask the agent for `status`. Every line of the health check should read `ok`
 └── local/                           your real addresses and history, kept out of git
 ```
 
-`AGENTS.md` is the entry point. `references/system-map.md` loads in every session. `local/history-and-open-items.md` loads before any change, or the template in `references/` when the local file is missing. The `sk-holyarrs-nas` skill sits at this folder's root, so this README is also the skill's README. Spec folders stand in `specs/` at the root of the repository and are not part of the skill.
+`AGENTS.md` is the entry point. `references/system-map.md` loads in every session. `local/history-and-open-items.md` loads before any change, or the template in `references/` when the local file is missing. The `sk-nas-holyarrs` skill sits at this folder's root, so this README is also the skill's README. Spec folders stand in `specs/` at the root of the repository and are not part of the skill.
 
 ---
 
@@ -372,7 +372,7 @@ Test Plex in HolyArrs under Media servers, then scan the library in Plex. The st
 - **[→ Backups and Restore](references/backups-and-restore.md)** - how to back up and restore, and a checklist for your own setup
 - **[→ Troubleshooting](references/troubleshooting.md)** - symptom to fix
 - **[→ History and Open Items](references/history-and-open-items.md)** - the template for your timeline, to-do list and settled decisions
-- **[→ Latest Release Notes](changelog/v1.1.1.0.md)** - v1.1.1.0, any NAS instead of one home
+- **[→ Latest Release Notes](changelog/v1.1.2.0.md)** - v1.1.2.0, a new name
 
 **Checks**
 

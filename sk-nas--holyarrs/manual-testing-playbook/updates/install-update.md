@@ -30,7 +30,7 @@ Operators run the exact prompt and command sequence for `UPD-002` and confirm th
 - Real user request: `update`
 - Prompt: `update`
 - Expected execution process: bash: bash scripts/health-check.sh -> bash: ssh -t nas 'TS=$(date +%Y%m%d-%H%M); B=/volume1/docker/backups/settings-pre-<new>-$TS.tgz; sudo tar -czf $B -C /volume1/docker holyarrs/config && sudo chmod 600 $B && sudo ls -lh $B' -> bash: ssh -t nas 'echo "$(date "+%F %T") holyarrs before: <old>" | sudo tee -a /volume1/docker/update.log' -> bash: ssh -t nas 'cd /volume1/docker/qbittorrent && sudo /usr/local/bin/docker compose pull -q holyarrs && sudo /usr/local/bin/docker compose up -d' -> agent: wait about 45 seconds -> bash: ssh -t nas 'sudo /usr/local/bin/docker logs --tail 20 holyarrs' -> bash: ssh -t nas 'sudo sh /volume1/docker/vpn-check.sh' when the pull output shows gluetun Recreate -> bash: ssh -t nas 'echo "$(date "+%F %T") holyarrs after: <new>" | sudo tee -a /volume1/docker/update.log' -> agent: check Downloaders, Sources, Media servers, Health checks and This app in a browser that is signed in to HolyArrs -> bash: bash scripts/health-check.sh -> agent: record the update in local/history-and-open-items.md and in the session record that AGENTS.md names
-- Expected signals: A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `backup: version <old> -> <new>` and the listening line, qBittorrent, both Sources and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
+- Expected signals: A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `backup: version <old> -> <new>` and the listening line, qBittorrent, every Source and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
 - Desired user-visible outcome: a plain-language reply for a non-specialist that states the outcome first
 - Pass/fail: PASS if every step of section 3 ran in order and the checks after it are green, FAIL if `--no-deps` is used, the backup is skipped, a version log line is missing, the `vpn-check.sh` run after a gluetun recreate is missing, the closing health check is missing, or the UI checks are missing
 
@@ -54,7 +54,7 @@ Operators run the exact prompt and command sequence for `UPD-002` and confirm th
 
 ### Expected
 
-A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `store: backup before the main update`, `backup: version <old> -> <new>` and `listening on [::]:6262`, qBittorrent, both Sources and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
+A root-only pre-update archive exists, `update.log` holds the before and after version lines, the container log shows `store: backup before the main update`, `backup: version <old> -> <new>` and `listening on [::]:6262`, qBittorrent, every Source and Plex test Working, Health reads all Fine, This app is unchanged, and the closing health check exits 0.
 
 ### Evidence
 

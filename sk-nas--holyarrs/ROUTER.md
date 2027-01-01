@@ -1,9 +1,9 @@
 ---
 title: "HolyArrs NAS Router"
-description: "Sibling router for sk-holyarrs-nas: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Sibling router for sk-nas-holyarrs: the intent signals, the resource map and the no-match checklist a reader parses first."
 trigger_phrases:
-  - "sk-holyarrs-nas router"
-  - "sk-holyarrs-nas routing"
+  - "sk-nas-holyarrs router"
+  - "sk-nas-holyarrs routing"
 importance_tier: normal
 contextType: general
 version: 1.1.1.0

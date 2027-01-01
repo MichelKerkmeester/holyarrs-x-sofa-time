@@ -56,11 +56,11 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `set -o pipefail; bash fork/check-skills.sh sk-holyarrs-nas | rg -q '^OK: check-skills'` exits 0: form, root files, catalog, playbook, links and coverage pass the strict checks.
-- [ ] `test "$(find sk-holyarrs-nas/feature-catalog -mindepth 2 -name '*.md' | wc -l | tr -d ' ')" -ge 6 && test "$(find sk-holyarrs-nas/manual-testing-playbook -mindepth 2 -name '*.md' | wc -l | tr -d ' ')" -ge 5` exits 0: catalog and playbook hold one file per feature and scenario.
+- [ ] `set -o pipefail; bash fork/check-skills.sh sk-nas--holyarrs | rg -q '^OK: check-skills'` exits 0: form, root files, catalog, playbook, links and coverage pass the strict checks.
+- [ ] `test "$(find sk-nas--holyarrs/feature-catalog -mindepth 2 -name '*.md' | wc -l | tr -d ' ')" -ge 6 && test "$(find sk-nas--holyarrs/manual-testing-playbook -mindepth 2 -name '*.md' | wc -l | tr -d ' ')" -ge 5` exits 0: catalog and playbook hold one file per feature and scenario.
 - [ ] `bash fork/test-check-skills.sh` exits 0: the checker fails for each missing part and passes a complete skill.
 - [ ] `rg -qF 'fork/check-skills.sh' fork/AGENTS.md && rg -qF 'sk-create-feature-catalog' fork/AGENTS.md && node fork/write-tool-rules.cjs --check` exits 0: the fork rules demand the standards and the tool files are current.
-- [ ] `f="sk-holyarrs-nas/changelog/v$(sed -n 's/^version: *//p' sk-holyarrs-nas/SKILL.md).md" && test -s "$f" && rg -qF 'feature-catalog' sk-holyarrs-nas/changelog && { rg -q '\x{2014}' sk-holyarrs-nas/feature-catalog sk-holyarrs-nas/manual-testing-playbook sk-holyarrs-nas/SKILL.md; test $? -eq 1; }` exits 0: the present version has its entry, the changelog names the catalog and the texts hold no em dash.
+- [ ] `f="sk-nas--holyarrs/changelog/v$(sed -n 's/^version: *//p' sk-nas--holyarrs/SKILL.md).md" && test -s "$f" && rg -qF 'feature-catalog' sk-nas--holyarrs/changelog && { rg -q '\x{2014}' sk-nas--holyarrs/feature-catalog sk-nas--holyarrs/manual-testing-playbook sk-nas--holyarrs/SKILL.md; test $? -eq 1; }` exits 0: the present version has its entry, the changelog names the catalog and the texts hold no em dash.
 <!-- /ANCHOR:completion -->
 
 ---

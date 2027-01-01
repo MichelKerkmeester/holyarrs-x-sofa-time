@@ -4,61 +4,65 @@ One page for what you are watching: the next episode of each show, running downl
 
 Approved on 2026-12-31. The page is not in the app yet.
 
-The pictures follow the light or dark setting of your GitHub. Both versions stand in this folder as JPG.
+The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/).
 
-## The page as a list
+## Full pages
+
+### The page as a list
 
 The show you watched last stands on a picture that runs to the edges. Under it, every show has one line with its next episode, how far you are and one button.
 
-### Desktop
+**Desktop**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-list-desktop-light.jpg"><img src="watch-list-desktop-dark.jpg" width="100%" alt="The page as a list, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-list-desktop-light.jpg"><img src="full-pages/watch-list-desktop-dark.jpg" width="100%" alt="The page as a list, desktop"></picture>
 
-### Phone
+**Phone**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-list-phone-light.jpg"><img src="watch-list-phone-dark.jpg" width="320" alt="The page as a list, phone"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-list-phone-light.jpg"><img src="full-pages/watch-list-phone-dark.jpg" width="320" alt="The page as a list, phone"></picture>
 
-## The page as posters
+### The page as posters
 
 The same shows as posters. One press on the check marks the next episode as watched.
 
-### Desktop
+**Desktop**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-posters-desktop-light.jpg"><img src="watch-posters-desktop-dark.jpg" width="100%" alt="The page as posters, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-posters-desktop-light.jpg"><img src="full-pages/watch-posters-desktop-dark.jpg" width="100%" alt="The page as posters, desktop"></picture>
 
-### Phone
+**Phone**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-posters-phone-light.jpg"><img src="watch-posters-phone-dark.jpg" width="320" alt="The page as posters, phone"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-posters-phone-light.jpg"><img src="full-pages/watch-posters-phone-dark.jpg" width="320" alt="The page as posters, phone"></picture>
 
-## When the episode is on your server
+### When the episode is on your server
 
 Watching leads now, so the main button turns soft green. Download moves to the icons beside it.
 
-### Desktop
+**Desktop**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-on-server-desktop-light.jpg"><img src="watch-on-server-desktop-dark.jpg" width="100%" alt="When the episode is on your server, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-on-server-desktop-light.jpg"><img src="full-pages/watch-on-server-desktop-dark.jpg" width="100%" alt="When the episode is on your server, desktop"></picture>
 
-### Phone
+**Phone**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="watch-on-server-phone-light.jpg"><img src="watch-on-server-phone-dark.jpg" width="320" alt="When the episode is on your server, phone"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-on-server-phone-light.jpg"><img src="full-pages/watch-on-server-phone-dark.jpg" width="320" alt="When the episode is on your server, phone"></picture>
 
-## Every state of a line in the list
+## Details
+
+### Every state of a line in the list
 
 The button says where the next episode is: not there yet, on its way, waiting, stuck or ready to watch.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="show-row-states-desktop-light.jpg"><img src="show-row-states-desktop-dark.jpg" width="100%" alt="Every state of a line in the list, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="details/show-row-states-desktop-light.jpg"><img src="details/show-row-states-desktop-dark.jpg" width="100%" alt="Every state of a line in the list, desktop"></picture>
 
-## Every state of a poster
+### Every state of a poster
 
 The same buttons as in the list. A solid white circle means watched.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="poster-card-states-desktop-light.jpg"><img src="poster-card-states-desktop-dark.jpg" width="100%" alt="Every state of a poster, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="details/poster-card-states-desktop-light.jpg"><img src="details/poster-card-states-desktop-dark.jpg" width="100%" alt="Every state of a poster, desktop"></picture>
 
-## The menu of a running download
+### The menu of a running download
 
 Pause or cancel a download from the list.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="running-download-menu-desktop-light.jpg"><img src="running-download-menu-desktop-dark.jpg" width="100%" alt="The menu of a running download, desktop"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="details/running-download-menu-desktop-light.jpg"><img src="details/running-download-menu-desktop-dark.jpg" width="100%" alt="The menu of a running download, desktop"></picture>
 
 ## Behind the pictures
 

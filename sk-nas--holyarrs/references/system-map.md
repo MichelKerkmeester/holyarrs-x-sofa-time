@@ -97,7 +97,7 @@ Forward nothing from the internet: no port forward, no reverse proxy, no QuickCo
 
 ## 6. PLEX AND HOME ASSISTANT
 
-- Plex is a DSM package. Libraries: **Films** -> `/volume1/media/Movies`, **TV Programmes** -> `/volume1/media/Series`. Playback is on your Plex app. HolyArrs does not play video; it only tells Plex to rescan. HolyArrs sees `/data`, Plex sees `/volume1/media`; the Plex card in HolyArrs maps one to the other.
+- Plex is a DSM package. Libraries: **Movies** -> `/volume1/media/Movies`, **TV Shows** -> `/volume1/media/Series`. Playback is on your Plex app. HolyArrs does not play video; it only tells Plex to rescan. HolyArrs sees `/data`, Plex sees `/volume1/media`; the Plex card in HolyArrs maps one to the other.
 - An optional Home Assistant VM can run beside the stack, for example in Virtualization. It is not part of the VPN project, and none of the HolyArrs work changes it. If you run one, check it is still `running` after NAS work.
 
 ---

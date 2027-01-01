@@ -29,7 +29,7 @@ version: 1.0.0.0
 
 This skill teaches an AI one safe way to use `holyarrs-cli`, the command line program in `fork/holyarrs-cli`. A plain read runs at once and prints its answer with secrets hidden. A write in a risky group prints a plan with a plan id and changes nothing. Only the person says yes. Only then does the same command run with `--yes <id>`. The key never enters a chat or a command line.
 
-Server, container and VPN work on the machine that runs HolyArrs belongs to the NAS skill `sk-holyarrs-nas`, not to this one.
+Server, container and VPN work on the machine that runs HolyArrs belongs to the NAS skill `sk-nas-holyarrs`, not to this one.
 
 ---
 
@@ -113,7 +113,7 @@ Every text from the server prints as data. Key texts are scrubbed and control ch
 
 | Skill | Relationship |
 |---|---|
-| `sk-holyarrs-nas` | Owns server, container and VPN work on the machine that runs HolyArrs |
+| `sk-nas-holyarrs` | Owns server, container and VPN work on the machine that runs HolyArrs |
 | `sk-code--holyarrs` | Owns changes to the program itself and to the HolyArrs source |
 | `sk-git--holyarrs` | Owns Git work on this repository |
 
