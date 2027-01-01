@@ -95,9 +95,9 @@ The probe output, the intent rows, the keyword rows, the resource check output, 
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
 | [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Catalog root that lists every ability |
-| [Build and test reference set](../../references/feature-catalog/routing-references-and-checks.md#build-and-test-reference-set) | Catalog leaf for the build and test references |
-| [Repin and setup reference set](../../references/feature-catalog/routing-references-and-checks.md#repin-and-setup-reference-set) | Catalog leaf for the repin and setup references |
-| [Release move recipe](../../references/feature-catalog/recipes-and-templates.md#release-move-recipe) | Catalog leaf for the release move recipe |
+| [Build and test reference set](../../references/feature-catalog/features--routing-references-and-checks.md#build-and-test-reference-set) | Catalog leaf for the build and test references |
+| [Repin and setup reference set](../../references/feature-catalog/features--routing-references-and-checks.md#repin-and-setup-reference-set) | Catalog leaf for the repin and setup references |
+| [Release move recipe](../../references/feature-catalog/features--recipes-and-templates.md#release-move-recipe) | Catalog leaf for the release move recipe |
 
 ### Implementation And Test Anchors
 

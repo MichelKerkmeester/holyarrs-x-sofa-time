@@ -77,7 +77,7 @@ The four command outputs with their exit codes.
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
 | [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [Intent routing and resource selection](../../references/feature-catalog/routing-references-and-checks.md#intent-routing-and-resource-selection) | Catalog feature this scenario tries |
+| [Intent routing and resource selection](../../references/feature-catalog/features--routing-references-and-checks.md#intent-routing-and-resource-selection) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

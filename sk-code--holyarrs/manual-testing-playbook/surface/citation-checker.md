@@ -74,7 +74,7 @@ Both command outputs with their exit codes and the three list rows.
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
 | [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [Citation and wording checks](../../references/feature-catalog/routing-references-and-checks.md#citation-and-wording-checks) | Catalog feature this scenario tries |
+| [Citation and wording checks](../../references/feature-catalog/features--routing-references-and-checks.md#citation-and-wording-checks) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

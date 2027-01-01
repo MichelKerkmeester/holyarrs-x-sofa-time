@@ -72,7 +72,7 @@ Try it: [HR-003](../../manual-testing-playbook/backend/backend-change-recipes.md
 ### Related
 
 - [Frontend change recipes](#frontend-change-recipes) - The frontend half of the recipe set
-- [Backend reference set](routing-references-and-checks.md#backend-reference-set) - The rules behind the recipe steps
+- [Backend reference set](features--routing-references-and-checks.md#backend-reference-set) - The rules behind the recipe steps
 
 ## Frontend change recipes
 
@@ -117,7 +117,7 @@ Try it: [HR-001](../../manual-testing-playbook/frontend/routing-and-recipes.md) 
 ### Related
 
 - [Backend change recipes](#backend-change-recipes) - The backend half of the recipe set
-- [Frontend reference set](routing-references-and-checks.md#frontend-reference-set) - The rules behind the recipe steps
+- [Frontend reference set](features--routing-references-and-checks.md#frontend-reference-set) - The rules behind the recipe steps
 
 ## Strings recipe
 
@@ -241,7 +241,7 @@ Try it: [HR-007](../../manual-testing-playbook/recipes/held-back-feature.md) pro
 ### Related
 
 - [Release move recipe](#release-move-recipe) - The other single-job recipe at the top level
-- [Backend reference set](routing-references-and-checks.md#backend-reference-set) - The backend rules behind the switch steps
+- [Backend reference set](features--routing-references-and-checks.md#backend-reference-set) - The backend rules behind the switch steps
 
 ## Release move recipe
 
@@ -283,7 +283,7 @@ Try it: [HR-004](../../manual-testing-playbook/build-test-repin/routing.md) prov
 ### Related
 
 - [Held-back feature recipe](#held-back-feature-recipe) - The other single-job recipe at the top level
-- [Repin and setup reference set](routing-references-and-checks.md#repin-and-setup-reference-set) - The references the REPIN intent loads beside this recipe
+- [Repin and setup reference set](features--routing-references-and-checks.md#repin-and-setup-reference-set) - The references the REPIN intent loads beside this recipe
 
 ## Copy-ready templates
 
@@ -327,5 +327,5 @@ Try it: [HR-009](../../manual-testing-playbook/assets/template-coverage.md) prov
 
 ### Related
 
-- [Change checklists](routing-references-and-checks.md#change-checklists) - The tick lists that name the SQL and TypeScript shapes
+- [Change checklists](features--routing-references-and-checks.md#change-checklists) - The tick lists that name the SQL and TypeScript shapes
 - [Backend change recipes](#backend-change-recipes) - The recipes that fill the backend shapes

@@ -74,7 +74,7 @@ The probe output with its exit code and the metadata rows.
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
 | [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [File label regression probe](../../references/feature-catalog/routing-references-and-checks.md#file-label-regression-probe) | Catalog feature this scenario tries |
+| [File label regression probe](../../references/feature-catalog/features--routing-references-and-checks.md#file-label-regression-probe) | Catalog feature this scenario tries |
 
 ### Implementation And Test Anchors
 

@@ -340,7 +340,7 @@ Try it: [HR-004](../../manual-testing-playbook/build-test-repin/routing.md) prov
 ### Related
 
 - [Build and test reference set](#build-and-test-reference-set) - The build and test rules that run after a move
-- [Release move recipe](recipes-and-templates.md#release-move-recipe) - The copy-ready steps for the move itself
+- [Release move recipe](features--recipes-and-templates.md#release-move-recipe) - The copy-ready steps for the move itself
 
 ## Citation and wording checks
 
@@ -430,4 +430,4 @@ Try it: [HR-008](../../manual-testing-playbook/assets/checklist-coverage.md) pro
 ### Related
 
 - [Citation and wording checks](#citation-and-wording-checks) - The checker that guards the wording of the lists
-- [Copy-ready templates](recipes-and-templates.md#copy-ready-templates) - The copy-ready shapes the lists name
+- [Copy-ready templates](features--recipes-and-templates.md#copy-ready-templates) - The copy-ready shapes the lists name

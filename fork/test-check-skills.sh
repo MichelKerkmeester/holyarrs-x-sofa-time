@@ -341,10 +341,10 @@ The skill holds one feature. It greets a user by name with one line.
 
 ### Greet a user by name
 
-See [the greetings category](greetings.md#greet-a-user-by-name) for the detail.
+See [the greetings category](features.md#greet-a-user-by-name) for the detail.
 EOF
 
-  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/references/feature-catalog/greetings.md"
+  sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/references/feature-catalog/features.md"
 ---
 title: "__NAME__: Feature Catalog, Greetings"
 description: "The greeting features of the __NAME__ skill."
@@ -510,7 +510,7 @@ Keep the command transcript and the answer line.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../references/feature-catalog/greetings.md` | Feature-catalog source describing the implementation contract |
+| `../../references/feature-catalog/features.md` | Feature-catalog source describing the implementation contract |
 
 ### Implementation And Test Anchors
 
@@ -526,9 +526,9 @@ Keep the command transcript and the answer line.
 - Group: greetings
 - Playbook ID: ST-001
 - Canonical root source: `manual-testing-playbook.md`
-- Feature file path: `references/feature-catalog/greetings.md`
+- Feature file path: `references/feature-catalog/features.md`
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [greetings.md](../../references/feature-catalog/greetings.md#greet-a-user-by-name)
+- Feature catalog: [features.md](../../references/feature-catalog/features.md#greet-a-user-by-name)
 EOF
 }
 
@@ -619,12 +619,12 @@ rm sk-checktest-noleaf/leaf-manifest.json
 
 rm sk-checktest-nocatalog/references/feature-catalog/feature-catalog.md
 
-edit sk-checktest-noscenario/references/feature-catalog/greetings.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+edit sk-checktest-noscenario/references/feature-catalog/features.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
 
-edit sk-checktest-orphan/references/feature-catalog/greetings.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
-printf '\nNo scenario: the scenario file is being rewritten.\n' >> sk-checktest-orphan/references/feature-catalog/greetings.md
+edit sk-checktest-orphan/references/feature-catalog/features.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+printf '\nNo scenario: the scenario file is being rewritten.\n' >> sk-checktest-orphan/references/feature-catalog/features.md
 
-rm sk-checktest-nofeature/references/feature-catalog/greetings.md
+rm sk-checktest-nofeature/references/feature-catalog/features.md
 rm sk-checktest-notest/manual-testing-playbook/greetings/greet-user.md
 
 printf '%s\n' '- [missing.md](./references/missing.md) - A file that is not there.' >> sk-checktest-deadlink/SKILL.md

@@ -75,7 +75,7 @@ Both probe outputs with their exit codes and the delete check.
 | --- | --- |
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root playbook with the run rules |
 | [../../references/feature-catalog/feature-catalog.md](../../references/feature-catalog/feature-catalog.md) | Root catalog with the feature inventory |
-| [HOLYARRS surface detection](../../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) | Catalog feature this scenario tries |
+| [HOLYARRS surface detection](../../references/feature-catalog/features--routing-references-and-checks.md#holyarrs-surface-detection) | Catalog feature this scenario tries |
 | [workspace-detection.md](./workspace-detection.md) | Companion scenario MU-002 for the positive direction |
 
 ### Implementation And Test Anchors

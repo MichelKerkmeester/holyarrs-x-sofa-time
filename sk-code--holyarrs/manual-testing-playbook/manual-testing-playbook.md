@@ -216,17 +216,17 @@ The catalog root is [../references/feature-catalog/feature-catalog.md](../refere
 
 | Scenario | Scenario file | Catalog leaf |
 | --- | --- | --- |
-| MU-001 | [routing-map.md](surface/routing-map.md) | [Intent routing and resource selection](../references/feature-catalog/routing-references-and-checks.md#intent-routing-and-resource-selection) |
-| MU-002 | [workspace-detection.md](surface/workspace-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) |
-| MU-003 | [empty-folder-detection.md](surface/empty-folder-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/routing-references-and-checks.md#holyarrs-surface-detection) |
-| MU-004 | [file-label-regression.md](surface/file-label-regression.md) | [File label regression probe](../references/feature-catalog/routing-references-and-checks.md#file-label-regression-probe) |
-| MU-005 | [citation-checker.md](surface/citation-checker.md) | [Citation and wording checks](../references/feature-catalog/routing-references-and-checks.md#citation-and-wording-checks) |
-| HR-001 | [routing-and-recipes.md](frontend/routing-and-recipes.md) | [Frontend change recipes](../references/feature-catalog/recipes-and-templates.md#frontend-change-recipes) |
-| HR-002 | [verification-and-phone.md](frontend/verification-and-phone.md) | [Page and browser test recipe](../references/feature-catalog/recipes-and-templates.md#page-and-browser-test-recipe) |
-| HR-003 | [backend-change-recipes.md](backend/backend-change-recipes.md) | [Backend change recipes](../references/feature-catalog/recipes-and-templates.md#backend-change-recipes) |
-| HR-004 | [routing.md](build-test-repin/routing.md) | [Build and test reference set](../references/feature-catalog/routing-references-and-checks.md#build-and-test-reference-set) |
-| HR-005 | [build-and-test.md](build-test-repin/build-and-test.md) | [Strings recipe](../references/feature-catalog/recipes-and-templates.md#strings-recipe) |
-| HR-006 | [repin-conflict-abort.md](build-test-repin/repin-conflict-abort.md) | [Release move recipe](../references/feature-catalog/recipes-and-templates.md#release-move-recipe) |
-| HR-007 | [held-back-feature.md](recipes/held-back-feature.md) | [Held-back feature recipe](../references/feature-catalog/recipes-and-templates.md#held-back-feature-recipe) |
-| HR-008 | [checklist-coverage.md](assets/checklist-coverage.md) | [Change checklists](../references/feature-catalog/routing-references-and-checks.md#change-checklists) |
-| HR-009 | [template-coverage.md](assets/template-coverage.md) | [Copy-ready templates](../references/feature-catalog/recipes-and-templates.md#copy-ready-templates) |
+| MU-001 | [routing-map.md](surface/routing-map.md) | [Intent routing and resource selection](../references/feature-catalog/features--routing-references-and-checks.md#intent-routing-and-resource-selection) |
+| MU-002 | [workspace-detection.md](surface/workspace-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/features--routing-references-and-checks.md#holyarrs-surface-detection) |
+| MU-003 | [empty-folder-detection.md](surface/empty-folder-detection.md) | [HOLYARRS surface detection](../references/feature-catalog/features--routing-references-and-checks.md#holyarrs-surface-detection) |
+| MU-004 | [file-label-regression.md](surface/file-label-regression.md) | [File label regression probe](../references/feature-catalog/features--routing-references-and-checks.md#file-label-regression-probe) |
+| MU-005 | [citation-checker.md](surface/citation-checker.md) | [Citation and wording checks](../references/feature-catalog/features--routing-references-and-checks.md#citation-and-wording-checks) |
+| HR-001 | [routing-and-recipes.md](frontend/routing-and-recipes.md) | [Frontend change recipes](../references/feature-catalog/features--recipes-and-templates.md#frontend-change-recipes) |
+| HR-002 | [verification-and-phone.md](frontend/verification-and-phone.md) | [Page and browser test recipe](../references/feature-catalog/features--recipes-and-templates.md#page-and-browser-test-recipe) |
+| HR-003 | [backend-change-recipes.md](backend/backend-change-recipes.md) | [Backend change recipes](../references/feature-catalog/features--recipes-and-templates.md#backend-change-recipes) |
+| HR-004 | [routing.md](build-test-repin/routing.md) | [Build and test reference set](../references/feature-catalog/features--routing-references-and-checks.md#build-and-test-reference-set) |
+| HR-005 | [build-and-test.md](build-test-repin/build-and-test.md) | [Strings recipe](../references/feature-catalog/features--recipes-and-templates.md#strings-recipe) |
+| HR-006 | [repin-conflict-abort.md](build-test-repin/repin-conflict-abort.md) | [Release move recipe](../references/feature-catalog/features--recipes-and-templates.md#release-move-recipe) |
+| HR-007 | [held-back-feature.md](recipes/held-back-feature.md) | [Held-back feature recipe](../references/feature-catalog/features--recipes-and-templates.md#held-back-feature-recipe) |
+| HR-008 | [checklist-coverage.md](assets/checklist-coverage.md) | [Change checklists](../references/feature-catalog/features--routing-references-and-checks.md#change-checklists) |
+| HR-009 | [template-coverage.md](assets/template-coverage.md) | [Copy-ready templates](../references/feature-catalog/features--recipes-and-templates.md#copy-ready-templates) |
