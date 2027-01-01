@@ -19,6 +19,7 @@ One show in the Watch list, with its next episode, how far you are and one butto
 
 - The list view of the Watch page.
 - The poster view uses the [Poster card](../poster-card/README.md).
+- Its frame, [Frame.svelte](../../../source/watch-page/app/lib/variants/up-next-row/Frame.svelte), is shared with the [Dropped shows](../dropped-shows/README.md).
 
 ## Properties
 

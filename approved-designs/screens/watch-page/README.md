@@ -2,7 +2,7 @@
 
 One page for what you are watching: the next episode of each show, running downloads and the movies on your list.
 
-Approved on 2026-12-31, and its filter on 2027-01-01. The page is not in the app yet.
+Approved on 2026-12-31, its filter and its dropped shows on 2027-01-01. The page is not in the app yet.
 
 The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/).
 
@@ -57,6 +57,18 @@ Shorten the list by where the next episode is, by genre or by one of your lists.
 **Phone**
 
 <picture><source media="(prefers-color-scheme: light)" srcset="details/filter-phone-light.jpg"><img src="details/filter-phone-dark.jpg" width="320" alt="The filter, phone"></picture>
+
+### The shows you dropped
+
+One line under the list names them. It folds open onto rows like those of the list, with where you stopped and one button to bring a show back.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/dropped-shows-desktop-light.jpg"><img src="details/dropped-shows-desktop-dark.jpg" width="100%" alt="The shows you dropped, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/dropped-shows-phone-light.jpg"><img src="details/dropped-shows-phone-dark.jpg" width="320" alt="The shows you dropped, phone"></picture>
 
 ### Every state of a line in the list
 

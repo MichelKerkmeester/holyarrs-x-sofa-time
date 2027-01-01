@@ -33,7 +33,7 @@ The [components](components/README.md) the screens are built from, one folder ea
 - [Tokens](components/tokens/README.md): colours and sizes
 - [Atoms](components/atoms/README.md): buttons and bars
 - [Molecules](components/molecules/README.md): button groups, labels, tabs and switches
-- [Organisms](components/organisms/README.md): menus, the filter, the show row, the poster card and the large card
+- [Organisms](components/organisms/README.md): menus, the filter, the show row, the dropped shows, the poster card, the large card and the panels for downloads and movies
 
 ## What belongs here
 

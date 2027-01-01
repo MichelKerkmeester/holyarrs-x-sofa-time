@@ -385,6 +385,12 @@ export default (run) => {
 		...WATCHED
 	};
 
+	const BUSY = { downloads: [SQUID_DOWNLOAD, { ...SQUID_DOWNLOAD, id: 5002, title_id: 19, title: 'Below Deck', progress: 0.31, episodes: [{ slot_id: 7501, season: 13, episode: 10, label: 'S13 E10', state: 'downloading' }] }, { ...SQUID_DOWNLOAD, id: 5003, title_id: 21, title: 'Home Town', progress: 0.08, episodes: [{ slot_id: 7601, season: 11, episode: 1, label: 'S11 E1', state: 'downloading' }] }] };
+	const DROPPED = [['95396', 'Severance', '2026-12-28', 11, 19, 2, 2], ['119051', 'Wednesday', '2026-12-20', 5, 16, 1, 5], ['70523', 'Dark', '2026-10-04', 10, 26, 1, 10]].map(([tmdb_id, name, on, watched, total, season, episode]) => ({ watched, total, last: { season, episode }, kind: 'show', tmdb_id, ref: '', title_id: null, name, poster: pic(`s${tmdb_id}-p.jpg`), dropped_at: `${on}T12:00:00Z` }));
+
+	// What the page gets when someone dropped three shows, as on the approved pictures of the whole page.
+	const withDropped = (shows = SHOWS) => ({ 'GET /api/v1/my/up-next': upNext(shows, { dropped: 3 }), 'GET /api/v1/my/dropped': { titles: DROPPED } });
+
 	const watchAnswers = (extra = {}) => ({
 		...base,
 		'GET /api/v1/my/up-next': upNext(SHOWS),
@@ -430,7 +436,7 @@ export default (run) => {
 	const pageState = (v) => ({
 		...(v === 'F' ? { full: '[data-testid="watch-hero"]' } : {}),
 		path: `/watch?variant=${v}${v === 'F' ? '&marked' : ''}`,
-		answers: watchAnswers(),
+		answers: watchAnswers(v === 'F' ? withDropped() : {}),
 		steps: async (page, view) => {
 			if (view.phone || v === 'F') {
 				await page.locator('[data-testid="up-next-row"]').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
@@ -558,10 +564,36 @@ export default (run) => {
 			await still(page);
 		} }])),
 		'filter-long': { path: '/watch?variant=F&marked', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, genres: [...s.genres, LONG] }))) }), steps: async (page, view) => { await openFilter(page, view); await still(page); } },
-		'page-busy': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/downloads/view': { downloads: [SQUID_DOWNLOAD, { ...SQUID_DOWNLOAD, id: 5002, title_id: 19, title: 'Below Deck', progress: 0.31, episodes: [{ slot_id: 7501, season: 13, episode: 10, label: 'S13 E10', state: 'downloading' }] }, { ...SQUID_DOWNLOAD, id: 5003, title_id: 21, title: 'Home Town', progress: 0.08, episodes: [{ slot_id: 7601, season: 11, episode: 1, label: 'S11 E1', state: 'downloading' }] }] } }) },
+		'page-busy': { ...pageState('F'), answers: watchAnswers({ ...withDropped(), 'GET /api/v1/downloads/view': BUSY }) },
+		...Object.fromEntries(['dropped', 'dropped-open'].map((name) => [name, {
+			full: '[data-testid="watch-hero"]',
+			path: '/watch?variant=F&marked',
+			answers: watchAnswers(withDropped()),
+			steps: async (page, view) => {
+				const line = page.getByRole('button', { name: /Dropped/ });
+				await line.waitFor();
+				await page.waitForFunction(() => document.querySelectorAll('.pile img').length === 3);
+				if (name !== 'dropped') { await (view.phone ? line.tap() : line.click()); await page.getByRole('button', { name: /^Bring back/ }).first().waitFor(); }
+				await page.waitForTimeout(400);
+				await page.evaluate(() => window.scrollTo(0, 0));
+				await still(page);
+			}
+		}])),
+		'lib-downloading-panel': { ...library['lib-menu'], path: '/variant-library?part=downloading-panel', crop: '[data-lib="downloading-panel"]', answers: watchAnswers({ 'GET /api/v1/downloads/view': BUSY }), steps: async (page) => { await page.locator('[data-testid="watch-downloads-panel"]:visible').waitFor(); await still(page); } },
+		'lib-movies-to-watch': { ...library['lib-menu'], path: '/variant-library?part=movies-to-watch', crop: '[data-lib="movies-to-watch"]', steps: async (page) => { await page.locator('[data-testid^="watch-movies"]:visible').waitFor(); await still(page); } },
+		'lib-dropped-shows': { path: '/variant-library?part=dropped-shows', crop: '[data-lib="dropped-shows"]', answers: watchAnswers(withDropped()), steps: async (page, view) => {
+			const line = page.getByRole('button', { name: /Dropped/ }).last();
+			await line.waitFor();
+			await (view.phone ? line.tap() : line.click());
+			await page.getByRole('button', { name: /^Bring back/ }).first().waitFor();
+			await page.waitForTimeout(400);
+			const rows = await page.evaluate(() => [...document.querySelectorAll('[data-testid="dropped-row"]')].map((n) => n.offsetHeight / 16));
+			console.log('dropped rows in rem', rows.join(' '));
+			await still(page);
+		} },
 		'lib-filter': { path: '/variant-library?part=filter', answers: watchAnswers(), crop: '[data-lib="filter"]', steps: async (page) => { const open = page.getByRole('button', { name: /^Filter/ }).last(); await open.click(); await page.locator('[data-form]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		'part-cell': { path: '/variant-cell', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-testid="poster-cell"]').nth(9).waitFor(); await page.mouse.move(1, 1); await centred(page); } },
 		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
-		'ready-F': { ...pageState('F'), answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } }))) }) }
+		'ready-F': { ...pageState('F'), answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } })))) }
 	};
 };

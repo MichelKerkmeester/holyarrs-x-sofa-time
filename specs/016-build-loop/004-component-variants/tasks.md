@@ -53,6 +53,7 @@ contextType: "general"
 - [x] T018 Draw the show row from the shared parts (`../001-graph/design/variant-up-next-row/variants.json`). Verify: the owner says yes to `page-row` and `part-row`. Yes on 2026-12-31.
 - [x] T019 Draw the poster card from the shared parts (`../001-graph/design/variant-poster-cell/variants.json`). Verify: the owner says yes to `page-posters` and `part-cell`. Yes on 2026-12-31.
 - [x] T020 Draw the filter as a dropdown and a sheet (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `filter-open` and the three `filter-short` pictures. Yes on 2027-01-01.
+- [x] T021 Draw the line of dropped shows and keep the panels Downloading and Movies to watch (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `dropped-open` and to both panels. Yes on 2027-01-01.
 <!-- /ANCHOR:phase-2 -->
 
 ---

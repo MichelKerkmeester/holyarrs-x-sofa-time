@@ -42,9 +42,9 @@ The letters are the forms. A to E are the first five, F is the new design made w
 | Large card of the show you watched last | `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Poster with its next episode | `variant-poster-cell`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Sort, filter and view switch | `variant-watch-filter`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 and 2027-01-01. `/watch/up-next` still has the old filter |
-| What is downloading now | `variant-downloading-panel` | A, B, C, D, E | First draft, waits for its round |
-| Shows you dropped | `variant-dropped-shows` | A, B, C, D, E | First draft, waits for its round |
-| Movies on your Watchlist | `variant-movies-to-watch` | A, B, C, D, E | First draft, waits for its round |
+| What is downloading now | `variant-downloading-panel`, the chosen one stands in `variant-up-next-hero` | A, B, C, D, E | The panel of the Watch page chosen on 2027-01-01 |
+| Shows you dropped | `variant-dropped-shows`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2027-01-01. `/watch/up-next` still has the old section |
+| Movies on your Watchlist | `variant-movies-to-watch`, the chosen one stands in `variant-up-next-hero` | A, B, C, D, E | The panel of the Watch page chosen on 2027-01-01 |
 | Card of a list | `variant-list-card` | A, B, C, D, E | Improved, waits for its round |
 | A title in a list | `variant-list-item` | A, B, C, D, E | First draft, waits for its round |
 | Head of a list | `variant-list-hero` | A, B, C, D, E | First draft, waits for its round |

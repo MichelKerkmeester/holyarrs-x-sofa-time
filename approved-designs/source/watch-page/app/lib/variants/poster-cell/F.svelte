@@ -83,7 +83,7 @@
 </article>
 
 <style>
-	.cell { display: flex; flex-direction: column; gap: .75rem; min-width: 0; content-visibility: auto; }
+	.cell { display: flex; flex-direction: column; gap: .75rem; min-width: 0; content-visibility: auto; contain-intrinsic-block-size: auto 24rem; }
 	.art { position: relative; }
 	.art > a { display: block; }
 	.check { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; }

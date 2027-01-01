@@ -4,7 +4,7 @@
 	// feature 1 plays routes, moves the row under the Last watched sort and
 	// offers Undo in a toast. A rejected mark restores the previous row. The
 	// dots menu drops a show at once with Undo, and a dropped count above 0
-	// links to the Dropped section under the list and the empty states.
+	// puts the line of dropped shows under the list and the empty states.
 	// The header carries the season Download, Check releases, the lists button
 	// and the heart. A phone folds the page into a TV shows section and a
 	// Movies section; wide screens hold the Downloading and Movies to watch
@@ -37,6 +37,8 @@
 	import HeroF from '#lib/variants/up-next-hero/F.svelte';
 	import CellF from '#lib/variants/poster-cell/F.svelte';
 	import RowF from '#lib/variants/up-next-row/F.svelte';
+	import DroppedF from '#lib/variants/dropped-shows/F.svelte';
+	import { loadDropped, type DroppedTitle } from '#lib/mediafiles/dropped.ts';
 	import WatchFilterF, { NO_FILTER, picked, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
 	import {
 		DownloadingPanel,
@@ -125,6 +127,37 @@
 		{ value: 'grid' as WatchView, label: t('watch.viewGrid'), icon: 'grid' as const },
 		{ value: 'list' as WatchView, label: t('watch.viewList'), icon: 'list' as const }
 	]);
+	const withDropped = $derived((answer?.dropped ?? 0) > 0);
+	let droppedTitles = $state<DroppedTitle[]>([]);
+	let droppedFailed = $state(false);
+	async function readDropped() {
+		try {
+			droppedTitles = await loadDropped();
+			droppedFailed = false;
+		} catch {
+			droppedFailed = true;
+		}
+	}
+	// Read again whenever the number changes, so a fresh drop shows its poster at once.
+	$effect(() => {
+		if (withDropped) void readDropped();
+	});
+	// The row leaves at once. A failed save puts it back at its old place.
+	async function runBack(title: DroppedTitle) {
+		const before = droppedTitles;
+		droppedTitles = droppedTitles.filter((d) => d !== title);
+		try {
+			await bringBack(title);
+		} catch {
+			droppedTitles = before;
+			toasts.push(t('watch.dropped.backFailed', { name: title.name }), 'fail');
+			return;
+		}
+		await read();
+		toasts.push(t('watch.dropped.backDone', { name: title.name }), 'ok', {
+			action: { label: t('watch.tick.undo'), run: () => void dropTitle(title, { dropped_at: title.dropped_at, import_run_id: title.import_run_id }).then(read, () => toasts.push(t('watch.dropped.undoFailed', { name: title.name }), 'fail')) }
+		});
+	}
 	// ?filter=now shows the page without the filter, as it stands today. &picks starts with two choices on.
 	const withFilter = $derived(page.url.searchParams.get('filter') !== 'now');
 	let filter = $state<FilterPick>(page.url.searchParams.has('picks') ? { ...NO_FILTER, server: 'not_on_server', genre: 'Drama' } : NO_FILTER);
@@ -541,9 +574,6 @@
 				{:else}
 					<EmptyState icon="watch" title={t('watch.emptyTitle')} text={t('watch.emptyText')} />
 				{/if}
-				{#if (answer.dropped ?? 0) > 0}
-					<p class="dropped-link"><a href={to('/watch/up-next?dropped=1')}>{t('watch.dropped.heading', { n: answer.dropped })}</a></p>
-				{/if}
 			{/if}
 
 			{#if !side && wide}
@@ -560,6 +590,9 @@
 				{/if}
 				<MoviesToWatch layout="panel" oncount={(n) => (movieCount = n)} />
 			</aside>
+		{/if}
+		{#if withDropped && (!foldShows || wide)}
+			<div class="dropped-place"><DroppedF titles={droppedTitles} count={answer?.dropped ?? 0} failed={droppedFailed} onback={runBack} onretry={() => void readDropped()} /></div>
 		{/if}
 	</div>
 
@@ -638,14 +671,11 @@
 	.sk-pic { flex: none; width: 3rem; }
 	.sk-main { flex: 1; min-width: 0; }
 	.sk-cell { display: flex; flex-direction: column; gap: .5rem; }
-	.dropped-link { margin-top: 1rem; }
-	.dropped-link a { color: var(--text-muted); font: var(--t-subhead); }
-	.dropped-link a:hover { color: var(--text); text-decoration: underline; }
 	@media (min-width: 1024px) {
 		/* The side column exists only while a panel shows. Without it the list
 		   takes the full width. */
 		.watch-body.with-side { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--s-4); align-items: start; }
-		.with-side > :is(.head, .watch-main) { grid-column: 1; }
+		.with-side > :is(.head, .watch-main, .dropped-place) { grid-column: 1; }
 		/* The column is as tall as the list, and its last panel takes what is left. */
 		.with-side > .watch-side { grid-column: 2; align-self: stretch; }
 	}

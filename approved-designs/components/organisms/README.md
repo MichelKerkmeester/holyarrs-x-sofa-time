@@ -22,6 +22,24 @@ A button with the choices that make a list of shows shorter, and the choices tha
 
 ![Filter](filter/filter-dark.jpg)
 
+### [Downloading panel](downloading-panel/README.md)
+
+The running downloads of the shows on the page, with a bar for each.
+
+![Downloading panel](downloading-panel/downloading-panel-dark.jpg)
+
+### [Movies to watch](movies-to-watch/README.md)
+
+The first six movies of your Watchlist, each with one button or its state.
+
+![Movies to watch](movies-to-watch/movies-to-watch-dark.jpg)
+
+### [Dropped shows](dropped-shows/README.md)
+
+One line that names the shows you stopped watching, and folds open onto a row for each.
+
+![Dropped shows](dropped-shows/dropped-shows-dark.jpg)
+
 ### [Show row](show-row/README.md)
 
 One show in the Watch list, with its next episode, how far you are and one button.

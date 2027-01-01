@@ -118,6 +118,11 @@
 			"name": "The filter",
 			"idea": "The button opens a list with a search field, as wide as its longest text. On a phone it opens a sheet with groups that fold open. Every choice says how many shows it leaves, and the choices that are on stand under the heading."
 		},
+		"dropped": {
+			"state": "lib-dropped-shows",
+			"name": "The shows you dropped",
+			"idea": "One line under the list names them, here closed and open. It folds open onto the rows of the list, with where you stopped and one wide button to bring a show back."
+		},
 		"cells": {
 			"state": "part-cell",
 			"name": "Every state of a card",

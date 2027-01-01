@@ -16,13 +16,24 @@
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import TitleTabs from '#lib/ui/TitleTabs.svelte';
 	import type { TitleTabItem } from '#lib/ui/title-tabs.ts';
+	import DownloadingPanel from '#lib/mediafiles/DownloadingPanel.svelte';
+	import { loadDropped, type DroppedTitle } from '#lib/mediafiles/dropped.ts';
 	import NextAction from '#lib/mediafiles/NextAction.svelte';
 	import Filter, { NO_FILTER, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
+	import DroppedShows from '#lib/variants/dropped-shows/F.svelte';
+	import MoviesToWatch from '#lib/requests/MoviesToWatch.svelte';
+	import type { DownloadRow } from '#lib/core/types.ts';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	const part = $derived(page.url.searchParams.get('part'));
 	let shows = $state<UpNextShow[]>([]);
-	onMount(async () => (shows = (await api.get<UpNextAnswer>('/my/up-next')).shows));
+	let dropped = $state<DroppedTitle[]>([]);
+	let running = $state<DownloadRow[]>([]);
+	onMount(async () => {
+		dropped = await loadDropped();
+		running = (await api.get<{ downloads: DownloadRow[] }>('/downloads/view')).downloads;
+		shows = (await api.get<UpNextAnswer>('/my/up-next')).shows;
+	});
 	let filter = $state<FilterPick>({ ...NO_FILTER, server: 'not_on_server', genre: 'Drama' });
 	const art = $derived(shows[0]?.backdrop);
 	const as = (state: string): UpNextShow => ({ ...shows[0], next: { ...shows[0].next, state } });
@@ -44,7 +55,7 @@
 	const sizes = ['xl', 'lg', 'md', 'sm'] as const;
 </script>
 
-<div class="sheet" data-lib={shows.length ? part : undefined}>
+<div class="sheet" class:broad={part === 'dropped-shows'} data-lib={shows.length ? part : undefined}>
 	{#if part === 'colours'}
 		<ul class="colours">
 			{#each colours as [name, use, solid, ink, soft, words] (name)}
@@ -108,6 +119,15 @@
 		<div class="actions">{#each ['wanted', 'searching', 'downloading', 'held', 'stalled', 'in_library'] as s (s)}<NextAction show={as(s)} canDownload />{/each}</div>
 	{:else if part === 'filter' && shows.length}
 		<div class="filter"><Filter part="chosen" {shows} bind:filter /><Filter part="button" {shows} bind:filter listNames={{ [shows[2].title_id]: 'Rainy Sundays' }} /></div>
+	{:else if part === 'downloading-panel'}
+		<div class="side"><DownloadingPanel rows={running} {shows} /></div>
+		<div class="over"><DownloadingPanel rows={running} {shows} compact /></div>
+	{:else if part === 'movies-to-watch'}
+		<div class="side"><MoviesToWatch layout="panel" /></div>
+		<div class="over"><MoviesToWatch layout="row" /></div>
+	{:else if part === 'dropped-shows'}
+		<DroppedShows titles={dropped} count={dropped.length} onback={() => {}} />
+		<DroppedShows titles={dropped} count={dropped.length} onback={() => {}} />
 	{:else if part === 'popover'}
 		<div class="row"><Popover label="More" icon="more">{''}</Popover><Popover label="More" icon="more" raised>{''}</Popover><Popover label="Sort" text="Last watched" variant="button">{''}</Popover></div>
 		<div class="open" onfocusoutcapture={(e) => e.stopPropagation()}><Popover label="About" icon="more" open><p class="note">A panel holds anything: words, a form or a list.</p></Popover></div>
@@ -119,6 +139,11 @@
 
 <style>
 	.sheet { display: flex; flex-direction: column; gap: 1.25rem; width: 40rem; max-width: 100%; padding: 1.5rem; }
+	.broad { width: 68rem; }
+	/* The panels have one form beside a list and one on a phone. */
+	.side { display: flex; flex-direction: column; width: 20rem; }
+	@media (max-width: 767px) { .side { display: none; } }
+	@media (min-width: 768px) { .over { display: none; } }
 	.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 	code { width: 2rem; color: var(--text-muted); }
 	.art { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-height: 18rem; padding: 1.5rem; border-radius: var(--r-card); }

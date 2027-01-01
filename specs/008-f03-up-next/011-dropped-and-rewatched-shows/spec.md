@@ -214,6 +214,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - Should the title page also offer Drop show? Yes (shared decision 127). `007/lists-and-favourite-buttons` builds it, so `dropped.ts` is exported from `lib/mediafiles/index.ts`.
 - Should a dropped movie leave "Movies to watch"? Yes (shared decision 127). It stands under Dropped and on its lists.
+- What does a row of a dropped show say? Name, where you stopped, date, episodes watched and total (shared decision 169). So `GET /api/v1/my/dropped` has to answer `watched`, `total` and `last` with season and episode for a show. `plan.md` and `tasks.md` get this before the build. The line stands on `/watch` itself, which replaces the link of REQ-009.
 - When is a show watched again? Decision: the rule in `plan.md`. It needs a finished show at the start and at least one repeated episode, so a skipped episode watched late does not bring a show back.
 - What about a rewatch on Simkl only? Decision: not seen, because Simkl sends no play count.
 - Does a Watched again of a whole show bring it back? Decision: no. All plays carry one time, so the newest is the last episode.

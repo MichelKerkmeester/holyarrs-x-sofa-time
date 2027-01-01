@@ -306,3 +306,9 @@ These win over sections 6 and 7.
     - The dropdown follows its longest text. The owner's words: "should be less wide or base width on max content width of longest text of dropdown". It never goes over 20rem, and it keeps its width while someone searches or picks.
     - The owner asked "What if desktop vh is small like 1280 x 520". With too little room over and under the button, the panel opens beside it and keeps its height.
     - "Watching recently" means the last 30 days. The owner's words: "30 days is fine".
+169. **Dropped shows are one line under the Watch list, which folds open onto the rows of that list.** The owner chose it on 2027-01-01 out of six forms and approved it with the point below where a show stopped.
+    - The owner's words: "1 looks good but make sure we reuse existing components and or make it look more concisstent with existing list". The show row and a dropped show share one frame, so posters, bars and buttons stand in line.
+    - Bring back is as wide as the buttons of the list together, and on a phone as wide as the line. The owner's words: "On mobile makenthose buttons full width (bring back) dont keep white space on right." and for the desktop "design alternative so you dont have thst akward empty space without fucking alignment".
+    - A row says where you stopped, such as "Stopped at S2 E2". The server has to supply three things per dropped show: the episodes watched, the total and the episode watched last. Phase `008-f03-up-next/011-dropped-and-rewatched-shows` builds that. A row leaves out what it does not get.
+    - The line replaces the link on `/watch` to the dropped section. `/watch/up-next` gets the same line when it is drawn again.
+    - The panels Downloading and Movies to watch stay as they stand on the approved page.

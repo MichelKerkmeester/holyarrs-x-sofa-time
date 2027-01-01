@@ -52,4 +52,6 @@ A button with words, with or without an icon.
 
 - [NextAction](../../molecules/next-action/README.md), a molecule
 - [Show row](../../organisms/show-row/README.md), an organism
+- [Movies to watch](../../organisms/movies-to-watch/README.md), an organism
+- [Dropped shows](../../organisms/dropped-shows/README.md), an organism
 - [Large card](../../organisms/watch-hero/README.md), an organism
