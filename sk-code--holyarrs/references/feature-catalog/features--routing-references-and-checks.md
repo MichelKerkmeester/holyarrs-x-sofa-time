@@ -65,7 +65,7 @@ Use this to find which files the skill loads for your request. ROUTER.md is the 
 
 | File | Type | Role |
 |---|---|---|
-| [`ROUTER.md`](../../ROUTER.md) | Document | Intent model, INTENT_SIGNALS, RESOURCE_MAP, INTENT_ORDER and the guarded machine router |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | Intent model, INTENT_SIGNALS, RESOURCE_MAP, INTENT_ORDER and the guarded machine router |
 | [`SKILL.md`](../../SKILL.md) | Document | Contract that every general intent loads through ROOT_RESOURCES |
 | [`graph-metadata.json`](../../graph-metadata.json) | Config | Advisor identity, surface markers and intent signals |
 | [`../manual-testing-playbook/surface/routing-map.md`](../../manual-testing-playbook/surface/routing-map.md) | Playbook | Scenario MU-001 proves the routing map and its guarded pseudocode exist |
@@ -180,15 +180,15 @@ Use this for the backend rules when you change modules, store, migrations, route
 
 | File | Type | Role |
 |---|---|---|
-| [`references/backend-modules-and-borders.md`](../backend-modules-and-borders.md) | Document | Module borders and where a change belongs |
-| [`references/backend-store-sql-and-transactions.md`](../backend-store-sql-and-transactions.md) | Document | Store, SQL and transaction rules |
-| [`references/backend-migrations-and-snapshots.md`](../backend-migrations-and-snapshots.md) | Document | Numbered migrations and snapshot checks |
-| [`references/backend-routes-permissions-scopes.md`](../backend-routes-permissions-scopes.md) | Document | Routes, permissions and scope files |
-| [`references/backend-jobs-and-events.md`](../backend-jobs-and-events.md) | Document | Job kinds, pools and history events |
-| [`references/backend-accounts-and-kids.md`](../backend-accounts-and-kids.md) | Document | Account rules and Kid checks |
-| [`references/backend-outbound.md`](../backend-outbound.md) | Document | Calls to outside services |
-| [`references/backend-tests-and-structure-checks.md`](../backend-tests-and-structure-checks.md) | Document | Backend tests and structure checks |
-| [`ROUTER.md`](../../ROUTER.md) | Document | BACKEND intent row that loads the eight files |
+| [`references/backend-modules-and-borders.md`](../../sk-code-app/references/backend-modules-and-borders.md) | Document | Module borders and where a change belongs |
+| [`references/backend-store-sql-and-transactions.md`](../../sk-code-app/references/backend-store-sql-and-transactions.md) | Document | Store, SQL and transaction rules |
+| [`references/backend-migrations-and-snapshots.md`](../../sk-code-app/references/backend-migrations-and-snapshots.md) | Document | Numbered migrations and snapshot checks |
+| [`references/backend-routes-permissions-scopes.md`](../../sk-code-app/references/backend-routes-permissions-scopes.md) | Document | Routes, permissions and scope files |
+| [`references/backend-jobs-and-events.md`](../../sk-code-app/references/backend-jobs-and-events.md) | Document | Job kinds, pools and history events |
+| [`references/backend-accounts-and-kids.md`](../../sk-code-app/references/backend-accounts-and-kids.md) | Document | Account rules and Kid checks |
+| [`references/backend-outbound.md`](../../sk-code-app/references/backend-outbound.md) | Document | Calls to outside services |
+| [`references/backend-tests-and-structure-checks.md`](../../sk-code-app/references/backend-tests-and-structure-checks.md) | Document | Backend tests and structure checks |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | BACKEND intent row that loads the eight files |
 | [`../manual-testing-playbook/backend/backend-change-recipes.md`](../../manual-testing-playbook/backend/backend-change-recipes.md) | Playbook | Scenario HR-003 proves the eight files exist and the BACKEND intent row names them |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in every reference file and fails on banned words and em dashes |
 
@@ -225,14 +225,14 @@ Use this for the frontend rules when you change Svelte pages, state, routes, mes
 
 | File | Type | Role |
 |---|---|---|
-| [`references/frontend/architecture-and-modules.md`](../frontend/architecture-and-modules.md) | Document | Module folders and borders |
-| [`references/frontend/state-and-runes.md`](../frontend/state-and-runes.md) | Document | State records and runes rules |
-| [`references/frontend/routes-and-guards.md`](../frontend/routes-and-guards.md) | Document | Route pages, route map and guards |
-| [`references/frontend/i18n-and-messages.md`](../frontend/i18n-and-messages.md) | Document | Message files and translation helpers |
-| [`references/frontend/ui-tokens-rtl-a11y.md`](../frontend/ui-tokens-rtl-a11y.md) | Document | Tokens, right-to-left and accessibility |
-| [`references/frontend/testing-and-checks.md`](../frontend/testing-and-checks.md) | Document | Web checks and browser test rules |
-| [`references/frontend/traps-and-release-moves.md`](../frontend/traps-and-release-moves.md) | Document | Traps after a release move |
-| [`ROUTER.md`](../../ROUTER.md) | Document | FRONTEND intent row that loads the seven files |
+| [`references/frontend/architecture-and-modules.md`](../../sk-code-app/references/frontend/architecture-and-modules.md) | Document | Module folders and borders |
+| [`references/frontend/state-and-runes.md`](../../sk-code-app/references/frontend/state-and-runes.md) | Document | State records and runes rules |
+| [`references/frontend/routes-and-guards.md`](../../sk-code-app/references/frontend/routes-and-guards.md) | Document | Route pages, route map and guards |
+| [`references/frontend/i18n-and-messages.md`](../../sk-code-app/references/frontend/i18n-and-messages.md) | Document | Message files and translation helpers |
+| [`references/frontend/ui-tokens-rtl-a11y.md`](../../sk-code-app/references/frontend/ui-tokens-rtl-a11y.md) | Document | Tokens, right-to-left and accessibility |
+| [`references/frontend/testing-and-checks.md`](../../sk-code-app/references/frontend/testing-and-checks.md) | Document | Web checks and browser test rules |
+| [`references/frontend/traps-and-release-moves.md`](../../sk-code-app/references/frontend/traps-and-release-moves.md) | Document | Traps after a release move |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | FRONTEND intent row that loads the seven files |
 | [`../manual-testing-playbook/frontend/routing-and-recipes.md`](../../manual-testing-playbook/frontend/routing-and-recipes.md) | Playbook | Scenario HR-001 proves the seven files exist and the FRONTEND intent row names them |
 | [`../manual-testing-playbook/frontend/verification-and-phone.md`](../../manual-testing-playbook/frontend/verification-and-phone.md) | Playbook | Scenario HR-002 runs the verification path the testing reference describes |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in every reference file and fails on banned words and em dashes |
@@ -267,12 +267,12 @@ Use this for the commands that build, run and test HolyArrs, and for the generat
 
 | File | Type | Role |
 |---|---|---|
-| [`references/build-and-run.md`](../build-and-run.md) | Document | Build and run commands |
-| [`references/testing.md`](../testing.md) | Document | Go tests, web checks and browser tests, with the order rule |
-| [`references/structure-checks.md`](../structure-checks.md) | Document | Structure check rules and the structure tag command |
-| [`references/browser-tests.md`](../browser-tests.md) | Document | Playwright browser test rules and the main config |
-| [`references/generated-files.md`](../generated-files.md) | Document | Each generated file with the command that remakes it |
-| [`ROUTER.md`](../../ROUTER.md) | Document | BUILD_TEST intent row that loads the five files |
+| [`references/build-and-run.md`](../../sk-code-app/references/build-and-run.md) | Document | Build and run commands |
+| [`references/testing.md`](../../sk-code-app/references/testing.md) | Document | Go tests, web checks and browser tests, with the order rule |
+| [`references/structure-checks.md`](../../sk-code-app/references/structure-checks.md) | Document | Structure check rules and the structure tag command |
+| [`references/browser-tests.md`](../../sk-code-app/references/browser-tests.md) | Document | Playwright browser test rules and the main config |
+| [`references/generated-files.md`](../../sk-code-app/references/generated-files.md) | Document | Each generated file with the command that remakes it |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | BUILD_TEST intent row that loads the five files |
 | [`../manual-testing-playbook/build-test-repin/routing.md`](../../manual-testing-playbook/build-test-repin/routing.md) | Playbook | Scenario HR-004 proves the five files exist and the BUILD_TEST intent row names them |
 | [`../manual-testing-playbook/build-test-repin/build-and-test.md`](../../manual-testing-playbook/build-test-repin/build-and-test.md) | Playbook | Scenario HR-005 runs the build and test commands and the word checks |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in every reference file and fails on banned words and em dashes |
@@ -305,10 +305,10 @@ Use this for a release move on the fork and for the private surface setup with i
 
 | File | Type | Role |
 |---|---|---|
-| [`references/repin-and-release-moves.md`](../repin-and-release-moves.md) | Document | What the repin script does, refuses and restores |
-| [`references/backend-repin-and-release-move.md`](../backend-repin-and-release-move.md) | Document | Backend work after a release move |
-| [`references/private-surface-setup.md`](../private-surface-setup.md) | Document | Private local link setup, metadata and checks |
-| [`ROUTER.md`](../../ROUTER.md) | Document | REPIN and PRIVATE_SURFACE intent rows |
+| [`references/repin-and-release-moves.md`](../../sk-code-app/references/repin-and-release-moves.md) | Document | What the repin script does, refuses and restores |
+| [`references/backend-repin-and-release-move.md`](../../sk-code-app/references/backend-repin-and-release-move.md) | Document | Backend work after a release move |
+| [`references/private-surface-setup.md`](../../sk-code-app/references/private-surface-setup.md) | Document | Private local link setup, metadata and checks |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | REPIN and PRIVATE_SURFACE intent rows |
 | `fork/repin.sh` | Code | The release move script the references describe |
 | [`../manual-testing-playbook/build-test-repin/routing.md`](../../manual-testing-playbook/build-test-repin/routing.md) | Playbook | Scenario HR-004 proves the three files exist and the intent rows name them |
 | [`../manual-testing-playbook/build-test-repin/repin-conflict-abort.md`](../../manual-testing-playbook/build-test-repin/repin-conflict-abort.md) | Playbook | Scenario HR-006 proves the conflict abort and the restored state on a disposable clone |
@@ -347,7 +347,7 @@ Use this to check the source tags, topics, banned words and em dashes in the ski
 |---|---|---|
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Code | Citation and wording checker with its self-test |
 | [`SKILL.md`](../../SKILL.md) | Document | Success criteria that require the checker to pass |
-| [`ROUTER.md`](../../ROUTER.md) | Document | FINAL_CHECK intent row that names the checker |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | FINAL_CHECK intent row that names the checker |
 | `app/backend/cmd/holyarrs/words_test.go` | Code | The app word test whose banned list the checker carries |
 | [`../manual-testing-playbook/surface/citation-checker.md`](../../manual-testing-playbook/surface/citation-checker.md) | Playbook | Scenario MU-005 runs the checker and its self-test from the repository root and requires the ok lines and exit 0 from both |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | The --self-test run executes ten fixed pass and fail cases in a temporary folder |
@@ -402,13 +402,13 @@ Covers the status, the clean tree, the conflict abort, the undo, the migration n
 
 | File | Type | Role |
 |---|---|---|
-| [`assets/checklists/backend-change-checklist.md`](../../assets/checklists/backend-change-checklist.md) | Document | Tick list for a backend change |
-| [`assets/checklists/frontend-change-checklist.md`](../../assets/checklists/frontend-change-checklist.md) | Document | Tick list for a frontend change |
-| [`assets/checklists/frontend-verify-checklist.md`](../../assets/checklists/frontend-verify-checklist.md) | Document | Tick list for proving a frontend change |
-| [`assets/checklists/build-test-checklist.md`](../../assets/checklists/build-test-checklist.md) | Document | Tick list for build and test |
-| [`assets/checklists/new-feature-checklist.md`](../../assets/checklists/new-feature-checklist.md) | Document | Tick list for a new feature packet |
-| [`assets/checklists/repin-checklist.md`](../../assets/checklists/repin-checklist.md) | Document | Tick list for a release move |
-| [`ROUTER.md`](../../ROUTER.md) | Document | CHECKLIST intent row that loads the six lists |
+| [`assets/checklists/backend-change-checklist.md`](../../sk-code-app/assets/checklists/backend-change-checklist.md) | Document | Tick list for a backend change |
+| [`assets/checklists/frontend-change-checklist.md`](../../sk-code-app/assets/checklists/frontend-change-checklist.md) | Document | Tick list for a frontend change |
+| [`assets/checklists/frontend-verify-checklist.md`](../../sk-code-app/assets/checklists/frontend-verify-checklist.md) | Document | Tick list for proving a frontend change |
+| [`assets/checklists/build-test-checklist.md`](../../sk-code-app/assets/checklists/build-test-checklist.md) | Document | Tick list for build and test |
+| [`assets/checklists/new-feature-checklist.md`](../../sk-code-app/assets/checklists/new-feature-checklist.md) | Document | Tick list for a new feature packet |
+| [`assets/checklists/repin-checklist.md`](../../sk-code-app/assets/checklists/repin-checklist.md) | Document | Tick list for a release move |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | CHECKLIST intent row that loads the six lists |
 | [`../manual-testing-playbook/assets/checklist-coverage.md`](../../manual-testing-playbook/assets/checklist-coverage.md) | Playbook | Scenario HR-008 proves the six lists and the CHECKLIST intent row |
 | [`../manual-testing-playbook/frontend/verification-and-phone.md`](../../manual-testing-playbook/frontend/verification-and-phone.md) | Playbook | Scenario HR-002 ticks the frontend verify list |
 | [`../manual-testing-playbook/backend/backend-change-recipes.md`](../../manual-testing-playbook/backend/backend-change-recipes.md) | Playbook | Scenario HR-003 ticks the backend change list |

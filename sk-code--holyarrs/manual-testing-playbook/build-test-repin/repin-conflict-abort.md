@@ -48,7 +48,7 @@ The script moves the branch `sofa-time` onto a newer release with `git rebase --
 Run from the repository root unless a step says otherwise. `<tmp>` marks a fresh folder outside the repository. `<path of the repository>` marks the path of this checkout. Replace both before you run a step.
 
 1. Run `SKILLED_ROOT="$PWD" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs .` and require the output `HOLYARRS`.
-2. Run `rg -n 'REPIN' sk-code--holyarrs/ROUTER.md` and require the `REPIN` row in the intent model [SOURCE: sk-code--holyarrs/ROUTER.md:45], its signal row [SOURCE: sk-code--holyarrs/ROUTER.md:93] and its resource map row [SOURCE: sk-code--holyarrs/ROUTER.md:137].
+2. Run `rg -n 'REPIN' sk-code--holyarrs/sk-code-app/ROUTER.md` and require the `REPIN` row in the intent model [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:47], its signal row [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:93] and its resource map row [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:135].
 3. Make the disposable clone and give it a throwaway identity:
 
    ```bash

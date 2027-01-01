@@ -56,7 +56,7 @@ The validator walks the category folders and derives the scenario count from the
 2. The local link `.skilled/skills/local-sk-code--holyarrs` points at `sk-code--holyarrs`.
 3. No scenario edits a file of HolyArrs.
 4. No scenario runs a `--fix` script, a hub guard or a leaf generator in `.skilled`.
-5. The change checks run against the finished skill: the checklists under `sk-code--holyarrs/assets/checklists/` exist and `ROUTER.md` names the intents `CHECKLIST`, `TEMPLATE` and `PLAYBOOK`.
+5. The change checks run against the finished skill: the checklists under `sk-code--holyarrs/sk-code-app/assets/checklists/` exist and `ROUTER.md` names the intents `CHECKLIST`, `TEMPLATE` and `PLAYBOOK`.
 6. HR-006 runs only on a disposable clone with `HOLYARRS_FORK` set to that clone. It never runs on the real fork. Record SKIP with the reason when no clone can be made.
 
 ---

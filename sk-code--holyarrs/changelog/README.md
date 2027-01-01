@@ -15,7 +15,7 @@ version: 0.1.0.0
 
 ## 1. OVERVIEW
 
-Each release gets one file named after its version on the pre-release `0.1.x` line. The `SKILL.md` version equals the newest entry.
+Each release gets one file named after its version. The `SKILL.md` version equals the newest entry.
 
 ---
 
@@ -33,6 +33,10 @@ Each release gets one file named after its version on the pre-release `0.1.x` li
 | [`v0.1.7.0.md`](./v0.1.7.0.md) | The eighth release: six checklists, seven templates and six manual playbook scenarios |
 | [`v0.1.8.0.md`](./v0.1.8.0.md) | The ninth release: the citation and wording checker with its self-test, the final package metadata and the clean final pass |
 | [`v0.1.9.0.md`](./v0.1.9.0.md) | The tenth release: the standard skill form, the recipes under `references/recipes/`, the root metadata files and the parked route for the feature catalog |
+| [`v0.1.10.0.md`](./v0.1.10.0.md) | The eleventh release |
+| [`v0.1.11.0.md`](./v0.1.11.0.md) | The twelfth release |
+| [`v0.1.12.0.md`](./v0.1.12.0.md) | The thirteenth release: a feature catalog you can scan |
+| [`v0.2.0.0.md`](./v0.2.0.0.md) | The fourteenth release: the skill becomes a parent hub with two modes, sk-code-app and sk-code-frontend |
 
 ---
 

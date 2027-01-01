@@ -35,6 +35,9 @@
     "prerequisite_for": []
   },
   "domains": [
+    "sk-code-holyarrs",
+    "mode-registry",
+    "hub-router",
     "holyarrs",
     "holyarrs-fork",
     "app",
@@ -44,7 +47,9 @@
     "frontend",
     "structure-checks",
     "docs-alignment",
-    "citation-checks"
+    "citation-checks",
+    "sk-code-app",
+    "sk-code-frontend"
   ],
   "intent_signals": [
     "HolyArrs fork",
@@ -60,7 +65,9 @@
     "HolyArrs surface detection",
     "HolyArrs",
     "HolyArrs citation check",
-    "HolyArrs final check"
+    "HolyArrs final check",
+    "improve the design of a HolyArrs screen",
+    "HolyArrs screen look review"
   ],
   "derived": {
     "trigger_phrases": [
@@ -71,16 +78,25 @@
       "HolyArrs structure check",
       "holyarrs surface mode",
       "holyarrs citation check",
-      "holyarrs final check"
+      "holyarrs final check",
+      "sk-code-app",
+      "sk-code-frontend",
+      "improve the design of a HolyArrs screen"
     ],
     "key_topics": [
+      "sk-code-holyarrs",
+      "mode-registry",
+      "hub-router",
       "holyarrs",
       "sk-code",
       "fork",
       "go",
       "svelte",
       "structure-checks",
-      "docs-alignment"
+      "docs-alignment",
+      "sk-code-app",
+      "sk-code-frontend",
+      "surfaceBundle"
     ],
     "intent_signals": [
       "implement a HolyArrs backend module change",
@@ -88,21 +104,36 @@
       "add a numbered migration and run the structure checks",
       "repin the fork to a newer HolyArrs release",
       "verify a HolyArrs change and check docs alignment",
-      "run the HolyArrs citation checker before a skill release"
+      "run the HolyArrs citation checker before a skill release",
+      "improve the design of a HolyArrs screen",
+      "review the look of a HolyArrs page"
     ],
     "key_files": [
       "sk-code--holyarrs/SKILL.md",
       "sk-code--holyarrs/ROUTER.md",
       "sk-code--holyarrs/README.md",
       "sk-code--holyarrs/graph-metadata.json",
+      "sk-code--holyarrs/mode-registry.json",
+      "sk-code--holyarrs/hub-router.json",
+      "sk-code--holyarrs/description.json",
       "sk-code--holyarrs/scripts/detect-workspace-surface.cjs",
       "sk-code--holyarrs/scripts/check-file-labels.cjs",
-      "sk-code--holyarrs/scripts/check-citations.cjs"
+      "sk-code--holyarrs/scripts/check-citations.cjs",
+      "sk-code--holyarrs/sk-code-app/SKILL.md",
+      "sk-code--holyarrs/sk-code-app/ROUTER.md",
+      "sk-code--holyarrs/sk-code-app/README.md",
+      "sk-code--holyarrs/sk-code-frontend/SKILL.md",
+      "sk-code--holyarrs/sk-code-frontend/ROUTER.md",
+      "sk-code--holyarrs/sk-code-frontend/README.md"
     ],
     "source_docs": [
       "SKILL.md",
       "README.md",
-      "ROUTER.md"
+      "ROUTER.md",
+      "mode-registry.json",
+      "hub-router.json",
+      "sk-code-app/SKILL.md",
+      "sk-code-frontend/SKILL.md"
     ],
     "entities": [
       {
@@ -115,6 +146,18 @@
         "name": "README",
         "kind": "reference",
         "path": "sk-code--holyarrs/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "sk-code-app",
+        "kind": "packet",
+        "path": "sk-code--holyarrs/sk-code-app/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "sk-code-frontend",
+        "kind": "packet",
+        "path": "sk-code--holyarrs/sk-code-frontend/SKILL.md",
         "source": "derived"
       },
       {
@@ -136,9 +179,17 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "HolyArrs fork evidence for the Go backend, the Svelte frontend, structure checks and docs work, detected as the HOLYARRS specific surface ahead of the SKILLED fallback.",
+    "causal_summary": "HolyArrs fork evidence for the Go backend, the Svelte frontend, structure checks and docs work, detected as the HOLYARRS specific surface ahead of the SKILLED fallback. The hub routes app work to sk-code-app and screen look work to sk-code-frontend through mode-registry.json and hub-router.json.",
     "created_at": "2026-12-30T00:00:00Z",
     "last_updated_at": "2026-12-30T15:01:58Z",
+    "supported_surfaces": [
+      "HOLYARRS"
+    ],
+    "peer_resource_categories": [
+      "references",
+      "assets",
+      "scripts"
+    ],
     "sanitizer_version": "sanitizeSkillLabel:v2"
   }
 }

@@ -7,7 +7,8 @@
 # a skill may hold a double hyphen while its name holds a single one. The standard
 # wants both equal, so each skill is checked in a throwaway copy that carries its
 # name. Nothing in the repository is changed, except with --write: that writes the
-# generated files leaf-manifest.json and leaf-aliases.json again.
+# generated files leaf-manifest.json and leaf-aliases.json again. On a hub, which
+# carries a mode-registry.json, a missing leaf-aliases.json is no error.
 #
 # The seven parts per skill are: skill, root, catalog, playbook, links, docs and
 # changelog. The docs part runs validate_document.py on each markdown file of the
@@ -68,6 +69,9 @@ if [ -n "$write" ]; then
     n=${names[$i]}; mkdir -p "$work/write/$n"; cp -R "$n" "$work/write/$n/$n"
     node "$doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs" --skills-dir "$work/write/$n" --fix >"$work/out/write" 2>&1
     for f in leaf-manifest.json leaf-aliases.json; do
+      if [ "$f" = leaf-aliases.json ] && [ -f "$work/write/$n/$n/mode-registry.json" ] && [ ! -f "$work/write/$n/$n/$f" ]; then
+        continue
+      fi
       [ -f "$work/write/$n/$n/$f" ] || { echo "FAILED: no $f for $n"; tail -20 "$work/out/write"; exit 1; }
       cp "$work/write/$n/$n/$f" "$n/$f"; cp "$n/$f" "$root/${dirs[$i]}/$f"; echo "wrote ${dirs[$i]}/$f"
     done
@@ -77,7 +81,7 @@ fi
 catalog=$doc/sk-create-skill/scripts/validate_catalog_package.py
 [ -f "$catalog" ] || catalog=$doc/sk-create-feature-catalog/scripts/validate_catalog_package.py
 for n in "${names[@]}"; do
-  run "$n" skill python3 "$doc/sk-create-skill/scripts/validate_skill_package.py" "$n" --strict &
+  run "$n" skill python3 "$doc/sk-create-skill/scripts/validate_skill_package.py" "$PWD/$n" --strict &
   if [ -f "$n/references/feature-catalog/feature-catalog.md" ]; then
     run "$n" catalog python3 "$catalog" --repo-root "$PWD" --skills-root "$PWD" --package "$n" --strict &
   else

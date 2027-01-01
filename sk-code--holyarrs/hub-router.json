@@ -1,0 +1,40 @@
+{
+  "skill": "sk-code-holyarrs",
+  "version": "0.2.0.0",
+  "routerPolicy": {
+    "defaultMode": "sk-code-app",
+    "ambiguityDelta": 1,
+    "tieBreak": ["sk-code-app", "sk-code-frontend"],
+    "outcomes": {
+      "single": "routes to one packet: the mode whose vocabulary scores highest",
+      "orderedBundle": "clearly separate intents route to an ordered mode list",
+      "defer": "unclear or contradictory intent asks for disambiguation",
+      "surfaceBundle": "one mode leads and the other follows as read-only evidence when both apply"
+    },
+    "defaultResource": [],
+    "defaultResourceSemantics": "fallback-only"
+  },
+  "routerSignals": {
+    "sk-code-app": {
+      "weight": 4,
+      "classes": ["sk-code-app-aliases", "hub-identity"],
+      "resources": ["sk-code-app/SKILL.md"]
+    },
+    "sk-code-frontend": {
+      "weight": 4,
+      "classes": ["sk-code-frontend-aliases"],
+      "resources": ["sk-code-frontend/SKILL.md"]
+    }
+  },
+  "vocabularyClasses": {
+    "hub-identity": {
+      "keywords": ["sk-code-holyarrs", "mode-registry", "hub-router", "workflowmode", "packetkind", "holyarrs hub", "holyarrs code hub"]
+    },
+    "sk-code-app-aliases": {
+      "keywords": ["holyarrs app", "holyarrs backend", "holyarrs frontend page", "holyarrs migration", "holyarrs structure check", "add a migration", "add a route", "add a page", "new svelte page", "backend module", "structure check", "build and test", "repin", "docs alignment", "migration", "svelte", "backend", "implement", "change the app", "go backend", "route permission", "message file", "add a table", "add a job", "add an event", "add an outbound call", "add a kid check", "add strings", "held back feature", "feature flag", "add a module", "add messages", "add state", "add a ui part", "frontend test", "browser test", "phone audit", "generated file", "private surface", "local link"]
+    },
+    "sk-code-frontend-aliases": {
+      "keywords": ["improve the design of", "improve the look of", "improve this screen", "improve the screen", "improve this page", "redesign the screen", "redesign the page", "look good", "looks good", "look wrong", "looks wrong", "looks off", "visual review", "does this look right", "critique this design", "design review", "review this screen", "look less generic", "looks generic", "generic design signs", "improve the ui", "improve the visual design", "make this look better", "why does this look wrong", "design critique", "visual audit", "review this design", "better and less generic", "spacing and colour", "spacing and color"]
+    }
+  }
+}

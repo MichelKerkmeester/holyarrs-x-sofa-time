@@ -63,13 +63,13 @@ Use these when you add one backend job, such as a table, a route or an event. Ea
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/add-a-table-and-migration.md`](../recipes/add-a-table-and-migration.md) | Document | Steps for a new fork table and its migration |
-| [`references/recipes/add-a-route-and-permission.md`](../recipes/add-a-route-and-permission.md) | Document | Steps for a new route with its permission and scope rows |
-| [`references/recipes/add-a-job-kind.md`](../recipes/add-a-job-kind.md) | Document | Steps for a new job kind with its pool row |
-| [`references/recipes/add-an-event.md`](../recipes/add-an-event.md) | Document | Steps for a new history event with its best-effort write |
-| [`references/recipes/add-an-outbound-call.md`](../recipes/add-an-outbound-call.md) | Document | Steps for a call to an outside service with its breaker |
-| [`references/recipes/add-a-kid-check.md`](../recipes/add-a-kid-check.md) | Document | Steps for a Kid age-rating check |
-| [`ROUTER.md`](../../ROUTER.md) | Document | BACKEND_RECIPE intent row that loads the backend references with the six recipes |
+| [`references/recipes/add-a-table-and-migration.md`](../../sk-code-app/references/recipes/add-a-table-and-migration.md) | Document | Steps for a new fork table and its migration |
+| [`references/recipes/add-a-route-and-permission.md`](../../sk-code-app/references/recipes/add-a-route-and-permission.md) | Document | Steps for a new route with its permission and scope rows |
+| [`references/recipes/add-a-job-kind.md`](../../sk-code-app/references/recipes/add-a-job-kind.md) | Document | Steps for a new job kind with its pool row |
+| [`references/recipes/add-an-event.md`](../../sk-code-app/references/recipes/add-an-event.md) | Document | Steps for a new history event with its best-effort write |
+| [`references/recipes/add-an-outbound-call.md`](../../sk-code-app/references/recipes/add-an-outbound-call.md) | Document | Steps for a call to an outside service with its breaker |
+| [`references/recipes/add-a-kid-check.md`](../../sk-code-app/references/recipes/add-a-kid-check.md) | Document | Steps for a Kid age-rating check |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | BACKEND_RECIPE intent row that loads the backend references with the six recipes |
 | [`../manual-testing-playbook/backend/backend-change-recipes.md`](../../manual-testing-playbook/backend/backend-change-recipes.md) | Playbook | Scenario HR-003 proves the six recipes exist, the BACKEND_RECIPE intent row names them and each recipe names the key term of its job |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in every recipe file and fails on banned words and em dashes |
 
@@ -109,14 +109,14 @@ Use these when you add one frontend job, such as a page, a module or new message
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/frontend/add-a-page.md`](../recipes/frontend/add-a-page.md) | Document | Steps for a new page with its route map and screen owner rows |
-| [`references/recipes/frontend/add-a-module.md`](../recipes/frontend/add-a-module.md) | Document | Steps for a new frontend module and its border |
-| [`references/recipes/frontend/add-messages.md`](../recipes/frontend/add-messages.md) | Document | Steps for new frontend text and its message keys |
-| [`references/recipes/frontend/add-state.md`](../recipes/frontend/add-state.md) | Document | Steps for new frontend state with its factory and cleanup |
-| [`references/recipes/frontend/add-test.md`](../recipes/frontend/add-test.md) | Document | Steps for a Vitest or Playwright test with its project |
-| [`references/recipes/frontend/add-ui-part.md`](../recipes/frontend/add-ui-part.md) | Document | Steps for a shared UI part with typed props |
-| [`references/recipes/frontend/change-token-or-rtl.md`](../recipes/frontend/change-token-or-rtl.md) | Document | Steps for a token or right-to-left style change |
-| [`ROUTER.md`](../../ROUTER.md) | Document | FRONTEND_RECIPE intent row that loads the frontend references with the seven recipes |
+| [`references/recipes/frontend/add-a-page.md`](../../sk-code-app/references/recipes/frontend/add-a-page.md) | Document | Steps for a new page with its route map and screen owner rows |
+| [`references/recipes/frontend/add-a-module.md`](../../sk-code-app/references/recipes/frontend/add-a-module.md) | Document | Steps for a new frontend module and its border |
+| [`references/recipes/frontend/add-messages.md`](../../sk-code-app/references/recipes/frontend/add-messages.md) | Document | Steps for new frontend text and its message keys |
+| [`references/recipes/frontend/add-state.md`](../../sk-code-app/references/recipes/frontend/add-state.md) | Document | Steps for new frontend state with its factory and cleanup |
+| [`references/recipes/frontend/add-test.md`](../../sk-code-app/references/recipes/frontend/add-test.md) | Document | Steps for a Vitest or Playwright test with its project |
+| [`references/recipes/frontend/add-ui-part.md`](../../sk-code-app/references/recipes/frontend/add-ui-part.md) | Document | Steps for a shared UI part with typed props |
+| [`references/recipes/frontend/change-token-or-rtl.md`](../../sk-code-app/references/recipes/frontend/change-token-or-rtl.md) | Document | Steps for a token or right-to-left style change |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | FRONTEND_RECIPE intent row that loads the frontend references with the seven recipes |
 | [`../manual-testing-playbook/frontend/routing-and-recipes.md`](../../manual-testing-playbook/frontend/routing-and-recipes.md) | Playbook | Scenario HR-001 proves the seven recipes exist and the FRONTEND_RECIPE intent row names them |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in every recipe file and fails on banned words and em dashes |
 
@@ -150,9 +150,9 @@ Use this when a page or the server needs a new line of text. The recipe gives co
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/add-strings.md`](../recipes/add-strings.md) | Document | Copy-ready steps for a new visible string |
-| [`ROUTER.md`](../../ROUTER.md) | Document | STRINGS intent row that loads the recipe |
-| [`references/frontend/i18n-and-messages.md`](../frontend/i18n-and-messages.md) | Document | Message file and helper rules behind the steps |
+| [`references/recipes/add-strings.md`](../../sk-code-app/references/recipes/add-strings.md) | Document | Copy-ready steps for a new visible string |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | STRINGS intent row that loads the recipe |
+| [`references/frontend/i18n-and-messages.md`](../../sk-code-app/references/frontend/i18n-and-messages.md) | Document | Message file and helper rules behind the steps |
 | [`../manual-testing-playbook/build-test-repin/build-and-test.md`](../../manual-testing-playbook/build-test-repin/build-and-test.md) | Playbook | Scenario HR-005 routes its second prompt to the STRINGS intent and proves the recipe exists with the intent row that names it |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in the recipe and fails on banned words and em dashes |
 
@@ -182,9 +182,9 @@ Use this when you add a route page and the browser test that guards it. The reci
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/add-a-page-and-test.md`](../recipes/add-a-page-and-test.md) | Document | Copy-ready steps for a new page with its browser test |
-| [`ROUTER.md`](../../ROUTER.md) | Document | PAGE_TEST intent row that loads the recipe |
-| [`references/browser-tests.md`](../browser-tests.md) | Document | Browser test rules behind the steps |
+| [`references/recipes/add-a-page-and-test.md`](../../sk-code-app/references/recipes/add-a-page-and-test.md) | Document | Copy-ready steps for a new page with its browser test |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | PAGE_TEST intent row that loads the recipe |
+| [`references/browser-tests.md`](../../sk-code-app/references/browser-tests.md) | Document | Browser test rules behind the steps |
 | [`../manual-testing-playbook/frontend/routing-and-recipes.md`](../../manual-testing-playbook/frontend/routing-and-recipes.md) | Playbook | Scenario HR-001 proves the recipe exists with the PAGE_TEST intent row |
 | [`../manual-testing-playbook/frontend/verification-and-phone.md`](../../manual-testing-playbook/frontend/verification-and-phone.md) | Playbook | Scenario HR-002 runs the phone audit coverage and the accessibility helpers the recipe describes |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Requires a valid source tag in the recipe and fails on banned words and em dashes |
@@ -218,8 +218,8 @@ Use this when a feature must ship switched off until someone flips its switch. A
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/add-a-held-back-feature.md`](../recipes/add-a-held-back-feature.md) | Document | Copy-ready steps for a feature that ships switched off |
-| [`ROUTER.md`](../../ROUTER.md) | Document | HELD_FEATURE intent row that loads the recipe |
+| [`references/recipes/add-a-held-back-feature.md`](../../sk-code-app/references/recipes/add-a-held-back-feature.md) | Document | Copy-ready steps for a feature that ships switched off |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | HELD_FEATURE intent row that loads the recipe |
 | `app/backend/internal/core/startup/held_features.go` | Code | Switch block and registry list the recipe edits |
 | `app/backend/internal/core/startup/feature.go` | Code | Flags check and the off list the recipe describes |
 | [`../manual-testing-playbook/recipes/held-back-feature.md`](../../manual-testing-playbook/recipes/held-back-feature.md) | Playbook | Scenario HR-007 proves the recipe exists, the HELD_FEATURE intent row names it and it names the switch constant, the flags check and the default-off test |
@@ -261,9 +261,9 @@ Use this when the owner moves the fork to a newer release with fork/repin.sh. Th
 
 | File | Type | Role |
 |---|---|---|
-| [`references/recipes/move-to-a-newer-release.md`](../recipes/move-to-a-newer-release.md) | Document | Copy-ready steps for the owner's release move |
-| [`ROUTER.md`](../../ROUTER.md) | Document | REPIN intent row that loads the recipe with the references |
-| [`references/repin-and-release-moves.md`](../repin-and-release-moves.md) | Document | Script rules behind the steps |
+| [`references/recipes/move-to-a-newer-release.md`](../../sk-code-app/references/recipes/move-to-a-newer-release.md) | Document | Copy-ready steps for the owner's release move |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | REPIN intent row that loads the recipe with the references |
+| [`references/repin-and-release-moves.md`](../../sk-code-app/references/repin-and-release-moves.md) | Document | Script rules behind the steps |
 | `fork/repin.sh` | Code | The release move script the recipe drives |
 | [`../manual-testing-playbook/build-test-repin/routing.md`](../../manual-testing-playbook/build-test-repin/routing.md) | Playbook | Scenario HR-004 proves the recipe exists with the REPIN intent row |
 | [`../manual-testing-playbook/build-test-repin/repin-conflict-abort.md`](../../manual-testing-playbook/build-test-repin/repin-conflict-abort.md) | Playbook | Scenario HR-006 proves the conflict abort, the restored state and the migration check on a disposable clone |
@@ -305,14 +305,14 @@ Use these when you need a starting shape for a file. Each shape is a file a buil
 
 | File | Type | Role |
 |---|---|---|
-| [`assets/templates/route-handler.md`](../../assets/templates/route-handler.md) | Document | Shape for a new Go route with its permission rows |
-| [`assets/templates/store-function.md`](../../assets/templates/store-function.md) | Document | Shape for a store function with its transaction |
-| [`assets/templates/migration.sql`](../../assets/templates/migration.sql) | Code | Shape for one fork migration file |
-| [`assets/templates/module-test.md`](../../assets/templates/module-test.md) | Document | Shape for a Go test beside its module file |
-| [`assets/templates/frontend-route-page.md`](../../assets/templates/frontend-route-page.md) | Document | Shape for a frontend route page |
-| [`assets/templates/frontend-test-plan.md`](../../assets/templates/frontend-test-plan.md) | Document | Shape for a frontend test plan |
-| [`assets/templates/playwright-project-snippet.ts`](../../assets/templates/playwright-project-snippet.ts) | Code | Shape for one Playwright project row |
-| [`ROUTER.md`](../../ROUTER.md) | Document | TEMPLATE intent row that loads the five markdown shapes |
+| [`assets/templates/route-handler.md`](../../sk-code-app/assets/templates/route-handler.md) | Document | Shape for a new Go route with its permission rows |
+| [`assets/templates/store-function.md`](../../sk-code-app/assets/templates/store-function.md) | Document | Shape for a store function with its transaction |
+| [`assets/templates/migration.sql`](../../sk-code-app/assets/templates/migration.sql) | Code | Shape for one fork migration file |
+| [`assets/templates/module-test.md`](../../sk-code-app/assets/templates/module-test.md) | Document | Shape for a Go test beside its module file |
+| [`assets/templates/frontend-route-page.md`](../../sk-code-app/assets/templates/frontend-route-page.md) | Document | Shape for a frontend route page |
+| [`assets/templates/frontend-test-plan.md`](../../sk-code-app/assets/templates/frontend-test-plan.md) | Document | Shape for a frontend test plan |
+| [`assets/templates/playwright-project-snippet.ts`](../../sk-code-app/assets/templates/playwright-project-snippet.ts) | Code | Shape for one Playwright project row |
+| [`ROUTER.md`](../../sk-code-app/ROUTER.md) | Document | TEMPLATE intent row that loads the five markdown shapes |
 | [`../manual-testing-playbook/assets/template-coverage.md`](../../manual-testing-playbook/assets/template-coverage.md) | Playbook | Scenario HR-009 proves all seven shapes exist, the TEMPLATE intent row names the five markdown ones and the checklists name the SQL and TypeScript shapes |
 | [`scripts/check-citations.cjs`](../../scripts/check-citations.cjs) | Test | Fails on banned words and em dashes in the asset docs and on broken source tags |
 

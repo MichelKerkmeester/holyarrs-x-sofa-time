@@ -15,7 +15,7 @@ This scenario proves that the routing map of the skill exists and holds the part
 
 ## 1. OVERVIEW
 
-`ROUTER.md` holds the intent model in prose and one machine-readable projection under the MACHINE ROUTER heading [SOURCE: sk-code--holyarrs/ROUTER.md:66]. The projection names the intent signals [SOURCE: sk-code--holyarrs/ROUTER.md:85], the resource map [SOURCE: sk-code--holyarrs/ROUTER.md:112], the intent order [SOURCE: sk-code--holyarrs/ROUTER.md:211] and the no-match checklist [SOURCE: sk-code--holyarrs/ROUTER.md:213]. The guard keeps every load inside the skill folder [SOURCE: sk-code--holyarrs/ROUTER.md:226]. This scenario proves those parts exist.
+`ROUTER.md` holds the intent model in prose and one machine-readable projection under the MACHINE ROUTER heading [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:66]. The projection names the intent signals [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:85], the resource map [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:110], the intent order [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:191] and the no-match checklist [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:193]. The guard keeps every load inside the skill folder [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:206]. This scenario proves those parts exist.
 
 ---
 
@@ -41,10 +41,10 @@ This scenario proves that the routing map of the skill exists and holds the part
 
 Run from the repository root.
 
-1. Run `rg -q 'discover_markdown_resources' sk-code--holyarrs/ROUTER.md` and require exit 0. The inventory function stands in the pseudocode [SOURCE: sk-code--holyarrs/ROUTER.md:219].
-2. Run `rg -n 'INTENT_SIGNALS|RESOURCE_MAP|INTENT_ORDER|UNKNOWN_FALLBACK_CHECKLIST' sk-code--holyarrs/ROUTER.md` and require one row for each of the four names.
-3. Run `rg -n '^## 3\. MACHINE ROUTER' sk-code--holyarrs/ROUTER.md` and require the machine router heading [SOURCE: sk-code--holyarrs/ROUTER.md:66].
-4. Run `rg -n '_guard_in_skill' sk-code--holyarrs/ROUTER.md` and require the guard that keeps every load inside the skill folder [SOURCE: sk-code--holyarrs/ROUTER.md:226].
+1. Run `rg -q 'discover_markdown_resources' sk-code--holyarrs/sk-code-app/ROUTER.md` and require exit 0. The inventory function stands in the pseudocode [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:199].
+2. Run `rg -n 'INTENT_SIGNALS|RESOURCE_MAP|INTENT_ORDER|UNKNOWN_FALLBACK_CHECKLIST' sk-code--holyarrs/sk-code-app/ROUTER.md` and require one row for each of the four names.
+3. Run `rg -n '^## 3\. MACHINE ROUTER' sk-code--holyarrs/sk-code-app/ROUTER.md` and require the machine router heading [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:66].
+4. Run `rg -n '_guard_in_skill' sk-code--holyarrs/sk-code-app/ROUTER.md` and require the guard that keeps every load inside the skill folder [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:206].
 5. Give the prompt of this scenario to a fresh AI session that starts in the root of the repository with no prior context. The session loads the skill and answers `show me the routing map of the HolyArrs code skill`. Require the answer to name `ROUTER.md` as the routing map, to name the intent model and the machine router projection, and to name at least one intent with the files it loads. The step fails when the answer names no file of the skill or answers without opening `ROUTER.md`. When no fresh AI session can be started here, the scenario verdict is SKIP with the reason `needs a fresh AI session, run by the reviewer`. Run every other step for real and keep its evidence.
 
 ### Expected
@@ -65,7 +65,7 @@ The four command outputs with their exit codes.
 
 1. For a missing name, open `ROUTER.md` and compare the intent model in prose with the machine router projection.
 2. For a missing guard, read the pseudocode under the MACHINE ROUTER heading and check that the load path resolves inside the skill root.
-3. For a non-zero exit, confirm the command ran from the repository root and that the path `sk-code--holyarrs/ROUTER.md` exists.
+3. For a non-zero exit, confirm the command ran from the repository root and that the path `sk-code--holyarrs/sk-code-app/ROUTER.md` exists.
 
 ---
 

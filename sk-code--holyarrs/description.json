@@ -1,0 +1,36 @@
+{
+  "name": "sk-code-holyarrs",
+  "description": "Read-only code hub for the HolyArrs fork. Routes app work to the sk-code-app packet and screen look work to the sk-code-frontend packet. Both are surface modes with read-only evidence. Shared root resources hold the feature catalog and the manual testing playbook.",
+  "version": "0.2.0.0",
+  "importance_tier": "high",
+  "keywords": [
+    "sk-code-holyarrs",
+    "holyarrs",
+    "code-hub",
+    "sk-code",
+    "fork",
+    "sk-code-app",
+    "sk-code-frontend",
+    "go",
+    "svelte",
+    "backend",
+    "frontend",
+    "structure-checks",
+    "docs-alignment",
+    "citation-checks",
+    "surface-packet",
+    "evidence-base",
+    "mode-registry",
+    "hub-router"
+  ],
+  "trigger_examples": [
+    "add a migration to the HolyArrs backend",
+    "add a page to the HolyArrs Svelte frontend",
+    "improve the design of the About page",
+    "run the structure checks on the HolyArrs fork"
+  ],
+  "lastUpdated": "2027-01-01T00:00:00Z",
+  "supported_surfaces": [
+    "HOLYARRS"
+  ]
+}

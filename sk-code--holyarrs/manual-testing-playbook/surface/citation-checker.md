@@ -9,13 +9,13 @@ version: 1.0.0.0
 
 # MU-005 -- The citation checker passes
 
-This scenario proves that the citation and wording checker passes on the skill docs and that its self-test passes. The checker scans the references with the recipes under them, the feature catalog, the assets and the manual playbook docs plus the root docs [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:28], and its self-test runs ten fixed cases in a temporary folder [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:324-325].
+This scenario proves that the citation and wording checker passes on the skill docs and that its self-test passes. The checker scans the references with the recipes under them, the feature catalog, the assets and the manual playbook docs plus the root docs [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:31], and its self-test runs ten fixed cases in a temporary folder [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:331-332].
 
 ---
 
 ## 1. OVERVIEW
 
-The checker reads the source tags, the required topics, the banned words and the em dashes in the skill docs. Every source tag must name a file that exists under the repository root with the cited lines inside it, and a reference or recipe file without a tag fails [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:189]. The self-test builds ten fixed pass and fail cases [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:237] and prints its ok line only when every case behaves as expected [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:344]. This scenario runs both from the repository root.
+The checker reads the source tags, the required topics, the banned words and the em dashes in the skill docs. Every source tag must name a file that exists under the repository root with the cited lines inside it, and a reference or recipe file without a tag fails [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:138-161]. The self-test builds ten fixed pass and fail cases [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:244] and prints its ok line only when every case behaves as expected [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:351]. This scenario runs both from the repository root.
 
 ---
 
@@ -43,7 +43,7 @@ Run from the repository root.
 
 1. Run `node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .` and require a line that starts with `citations: ok` and exit 0.
 2. Run `node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs --self-test` and require a line that starts with `self-test: ok` and exit 0.
-3. Run `rg -n 'const SCAN_DIRS|const REQUIRED_TOPICS|const TAG_REQUIRED_DIRS' sk-code--holyarrs/scripts/check-citations.cjs` and require the three lists the checker reads [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:28] [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:18] [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:32].
+3. Run `rg -n 'const SCAN_DIRS|const REQUIRED_TOPICS|const TAG_REQUIRED_DIRS' sk-code--holyarrs/scripts/check-citations.cjs` and require the three lists the checker reads [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:31] [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:18] [SOURCE: sk-code--holyarrs/scripts/check-citations.cjs:37].
 
 ### Expected
 

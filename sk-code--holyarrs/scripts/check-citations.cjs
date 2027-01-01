@@ -22,17 +22,19 @@ const REQUIRED_TOPICS = [
   'routePackages', 'openapi.json',
 ];
 
-// The recipes live under references/recipes, because the leaf contract admits
-// no top-level recipes root, so the references walk reads them too. The catalog
-// stands in references/feature-catalog/feature-catalog.md and its category files, so the
-// references walk reads it too. The playbook is scanned like the other doc folders.
-const SCAN_DIRS = ['references', 'assets', 'manual-testing-playbook'];
+// The recipes live under sk-code-app/references/recipes, because the leaf
+// contract admits no top-level recipes root, so the references walk reads them
+// too. The catalog stands at the hub root in references/feature-catalog/ and its
+// category files, so that walk reads it too. The playbook stays at the hub root
+// and is scanned like the other doc folders. The sk-code-frontend pinned copy is
+// never scanned.
+const SCAN_DIRS = ['sk-code-app/references', 'sk-code-app/assets', 'manual-testing-playbook', 'references/feature-catalog'];
 const ROOT_DOCS = ['SKILL.md', 'ROUTER.md', 'README.md'];
 // Only these folders must carry a source tag in every markdown file. The
-// recipes under references/recipes are covered by the references prefix.
+// recipes under sk-code-app/references/recipes are covered by the references prefix.
 // The catalog files in references/feature-catalog/ are exempt, like the
 // old feature-catalog/ folder was.
-const TAG_REQUIRED_DIRS = ['references'];
+const TAG_REQUIRED_DIRS = ['sk-code-app/references'];
 
 const EM_DASH = '\u2014';
 const BANNED_RE = new RegExp(
@@ -165,7 +167,7 @@ function runChecks(skillRoot, repoRoot) {
     const rel = relative(full);
     const text = fs.readFileSync(full, 'utf8');
     corpus.push(text);
-    // Catalog files stand in references/ now but never needed a source tag, so they stay exempt.
+    // Catalog files stand in references/ at the hub root but never needed a source tag, so they stay exempt.
     const tagRequired = TAG_REQUIRED_DIRS.some((dir) => rel.startsWith(`${dir}/`))
       && !/^references\/feature-catalog\//.test(rel);
     let fileTags = 0;
@@ -233,7 +235,7 @@ function buildFixture(dir, overrides) {
   writeFixture(skillRoot, 'README.md', options.readme || '# Readme\n');
   writeFixture(
     skillRoot,
-    'references/note.md',
+    'sk-code-app/references/note.md',
     options.note || 'See [SOURCE: app/backend/main.go:1-3].\n',
   );
   return { skillRoot, repoRoot };

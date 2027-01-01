@@ -19,7 +19,7 @@ This scenario proves that a held-back feature prompt routes to the HELD_FEATURE 
 
 ## 1. OVERVIEW
 
-The `HELD_FEATURE` intent fires on held-back feature, feature switch and feature flag prompts and loads `references/recipes/add-a-held-back-feature.md` [SOURCE: sk-code--holyarrs/ROUTER.md:51]. The recipe adds the switch constant to the switch block in `app/backend/internal/core/startup/held_features.go` [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:35], adds the name to the registry list [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:41], and ends with the default-off test [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:74]. This scenario proves the intent row, the recipe file and its key terms.
+The `HELD_FEATURE` intent fires on held-back feature, feature switch and feature flag prompts and loads `references/recipes/add-a-held-back-feature.md` [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:53]. The recipe adds the switch constant to the switch block in `app/backend/internal/core/startup/held_features.go` [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:35], adds the name to the registry list [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:41], and ends with the default-off test [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:74]. This scenario proves the intent row, the recipe file and its key terms.
 
 ---
 
@@ -46,11 +46,11 @@ The `HELD_FEATURE` intent fires on held-back feature, feature switch and feature
 Run from the repository root.
 
 1. Run `SKILLED_ROOT="$PWD" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs .` and require the output `HOLYARRS`.
-2. Run `rg -n 'HELD_FEATURE' sk-code--holyarrs/ROUTER.md` and require the intent row [SOURCE: sk-code--holyarrs/ROUTER.md:51], the signal row [SOURCE: sk-code--holyarrs/ROUTER.md:99] and the resource map row [SOURCE: sk-code--holyarrs/ROUTER.md:173].
-3. Run `test -f sk-code--holyarrs/references/recipes/add-a-held-back-feature.md` and require exit 0.
-4. Run `rg -n 'HOLYARRS_FLAGS' sk-code--holyarrs/references/recipes/add-a-held-back-feature.md` and require the flags check rows.
-5. Run `rg -n 'held_features|RegisterHeldFeatures' sk-code--holyarrs/references/recipes/add-a-held-back-feature.md` and require the switch block row [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:35] and the registry row [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:41].
-6. Run `rg -n 'default-off test' sk-code--holyarrs/references/recipes/add-a-held-back-feature.md` and require the default-off test section [SOURCE: sk-code--holyarrs/references/recipes/add-a-held-back-feature.md:74].
+2. Run `rg -n 'HELD_FEATURE' sk-code--holyarrs/sk-code-app/ROUTER.md` and require the intent row [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:53], the signal row [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:99] and the resource map row [SOURCE: sk-code--holyarrs/sk-code-app/ROUTER.md:171].
+3. Run `test -f sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md` and require exit 0.
+4. Run `rg -n 'HOLYARRS_FLAGS' sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md` and require the flags check rows.
+5. Run `rg -n 'held_features|RegisterHeldFeatures' sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md` and require the switch block row [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:35] and the registry row [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:41].
+6. Run `rg -n 'default-off test' sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md` and require the default-off test section [SOURCE: sk-code--holyarrs/sk-code-app/references/recipes/add-a-held-back-feature.md:74].
 7. Give the prompt of this scenario to a fresh AI session that starts in the root of the repository with no prior context. The session loads the skill and answers `add a held-back feature that ships off by default`. Require the answer to open `references/recipes/add-a-held-back-feature.md` and to name the switch constant, the registry list and the default-off test. The step fails when the answer names no recipe file or adds a switch without its registry name. When no fresh AI session can be started here, the scenario verdict is SKIP with the reason `needs a fresh AI session, run by the reviewer`. Run every other step for real and keep its evidence.
 
 ### Expected

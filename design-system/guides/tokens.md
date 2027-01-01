@@ -66,6 +66,6 @@ Reduced motion works in two places with the same effect. The device setting answ
 2. Run `node design-system/scripts/tokens-export.mjs --apply` to rewrite the export.
 3. Run `node design-system/scripts/tokens-export.mjs --check` and `node design-system/scripts/tokens-export.mjs --diff`. Both write nothing.
 4. Run `node --test design-system/scripts/test_tokens_export.mjs`.
-5. Update this guide when a token rule changes, and update the code skill pointer in `sk-code--holyarrs/references/frontend/ui-tokens-rtl-a11y.md` in the same change.
+5. Update this guide when a token rule changes, and update the code skill pointer in `sk-code--holyarrs/sk-code-app/references/frontend/ui-tokens-rtl-a11y.md` in the same change.
 
 The theme guide stands in [`themes.md`](./themes.md). This guide covers the token side of theme overrides.

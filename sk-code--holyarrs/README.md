@@ -1,18 +1,15 @@
 ---
-title: "sk-code-holyarrs: HolyArrs sk-code surface"
-description: "The read-only sk-code HOLYARRS surface for the HolyArrs fork: what it covers, how routing works, how to verify it and related documents."
+title: "sk-code-holyarrs"
+description: "The read-only HolyArrs code hub: two surface packets for app work and screen look work, with shared root resources."
 trigger_phrases:
   - "sk-code-holyarrs"
-  - "holyarrs sk-code surface"
-  - "holyarrs surface mode"
-version: 0.1.9.0
+  - "holyarrs code hub"
+version: 0.2.0.0
 ---
 
-# sk-code-holyarrs: HolyArrs sk-code surface
+# sk-code-holyarrs
 
-> Read-only rules, recipes and scenarios for HolyArrs fork code work, so a builder changes the Go backend, the Svelte frontend and the docs the way this fork requires.
-
-A read-only `sk-code` surface for the HolyArrs fork. It carries the fork-specific rules that the shared `sk-code` hub does not own and points at shared doctrine for everything generic.
+> Read-only rules, recipes and scenarios for HolyArrs fork code work, routed to one of two surface packets.
 
 ---
 
@@ -24,59 +21,110 @@ A read-only `sk-code` surface for the HolyArrs fork. It carries the fork-specifi
 |---|---|
 | **Use it for** | HolyArrs fork code work on the Go backend, the Svelte frontend, the structure checks and the docs. |
 | **Invoke with** | The `sk-code` hub routes a request here when the HOLYARRS surface detection matches. |
-| **Works on** | The HolyArrs fork at release 1.4.26 and its read-only source. |
+| **Routes to** | Two surface packets through `mode-registry.json` and `hub-router.json`. |
 | **Produces** | The rules, recipes, checklists and scenarios a builder follows, as read-only evidence. |
 
 ### What It Does
 
-`sk-code-holyarrs` is the `sk-code HOLYARRS` surface for this repository. It holds the Go backend, Svelte frontend, structure check and docs rules of the fork. The surface is read-only evidence. `allowed-tools` lists `Read`, `Bash`, `Grep` and `Glob` only. The acting agent makes the change. Start in `SKILL.md`, which points at the router and the references.
+`sk-code-holyarrs` is a read-only `sk-code` hub for the HolyArrs fork. It routes a request to one of two surface packets and holds the shared root resources both packets use. The registry `mode-registry.json` resolves modes. The manifest `leaf-manifest.json` inventories leaves. The hub only routes. The packet it selects does the work.
 
-### What it covers
+### When Both Packets Apply
 
-- The fork layout, with tools in `fork/` and the skills in `sk-*/` at the root, plus the read-only HolyArrs source at release 1.4.26.
-- The Go modules under `app/backend/` and the structure checks under `app/backend/tools/structurecheck/`.
-- The Svelte pages under `app/frontend/` and the English message files under `app/frontend/src/lib/core/i18n/messages/en/`.
-- Detection of HolyArrs work through the two probe scripts.
+When both packets apply, the rules of the project in `sk-code-app` win over the general guidance in `sk-code-frontend`. An agent that loads `sk-code-frontend` for a screen of this app also reads the design rules of `sk-code-app`.
 
-### How routing works
+### sk-code-frontend Is a Pinned Copy
 
-`graph-metadata.json` declares `family: sk-code` and a `surface_detection` block with label `HOLYARRS`, role `specific`, repository path markers, file markers and content markers. The advisor reads `domains` and `intent_signals`. The shared `sk-code` hub reads the `surface_detection` block ahead of its `SKILLED` fallback. `ROUTER.md` holds the machine-readable `INTENT_SIGNALS` and `RESOURCE_MAP`. Each intent maps to a literal list of resource paths. The root control documents `SKILL.md` and `README.md` stand in `ROOT_RESOURCES`, which the root contract exempts from the leaf manifest. `leaf-manifest.config.json` declares the leaf roots. `fork/check-skills.sh --write` generates `leaf-manifest.json` and `leaf-aliases.json` from it. The `FEATURE_CATALOG` intent loads `references/feature-catalog/feature-catalog.md`, the root catalog that lists one entry per feature.
+`sk-code-frontend/` is a pinned copy that another script writes. A hand edit is refused. To renew it, run `bash sk-code--holyarrs/scripts/repin-frontend.sh`. A plain run pins the newest known origin/main of the linked Skilled checkout. A commit can be given. `--force` overwrites a hand edit. To check the copy without writing, run `bash sk-code--holyarrs/scripts/repin-frontend.sh --check`. It compares the copy with the hash recorded in `scripts/frontend-pin.json`, prints the pinned commit and exits 0, or exits 1 when the copy differs.
 
 ---
 
-## 2. VERIFICATION
+## 2. MODES AND PACKETS
 
-### Local checks
+The registry `mode-registry.json` lists two surface packets. Both are read-only evidence bases.
 
-Run these from the repository root. All must pass.
+| Packet | Kind | Use it for | Pointer |
+|---|---|---|---|
+| `sk-code-app/` | surface | All app work: Go backend, Svelte frontend, structure checks, docs, migrations, routes, build and test. The default mode. | [`README.md`](./sk-code-app/README.md) |
+| `sk-code-frontend/` | surface | To improve, redesign or judge the look of an existing screen or page. A pinned copy. | [`README.md`](./sk-code-frontend/README.md) |
+
+---
+
+## 3. NAVIGATION
+
+| File | What it holds | Why it matters |
+|---|---|---|
+| [`mode-registry.json`](./mode-registry.json) | The single source of truth for every mode | Resolve which packet owns a request |
+| [`leaf-manifest.json`](./leaf-manifest.json) | The generated inventory of routed leaves | Find the reference and asset files a mode loads |
+| [`hub-router.json`](./hub-router.json) | The mode vocabulary and routing policy | See how a request scores against each mode |
+| [`SKILL.md`](./SKILL.md) | Hub contract and routing summary | Read the routing rules |
+| [`ROUTER.md`](./ROUTER.md) | Stage-two control document and routing prose | Read the compiled-routing directive |
+| [`description.json`](./description.json) | Hub-doctor metadata | See the hub identity fields |
+| [`graph-metadata.json`](./graph-metadata.json) | Advisor identity and surface detection | See the one graph identity node |
+| [`changelog/`](./changelog/) | Hub release notes | Read the release history |
+| [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md) | The feature catalog | See one entry per feature |
+| [`manual-testing-playbook/manual-testing-playbook.md`](manual-testing-playbook/manual-testing-playbook.md) | Routing and detection scenarios | Run the manual scenarios |
+
+The manifest regenerates when packets change, so read it as a snapshot.
+
+---
+
+## 4. CHANGELOG
+
+Releases live in `changelog/` with one file per release, named `v[version].md`. Every entry opens with the release title and the reason in plain words, then a what-changed list grouped by surface, then a files-changed table.
+
+| Release | Entry |
+|---|---|
+| 0.2.0.0 | [`changelog/v0.2.0.0.md`](./changelog/v0.2.0.0.md) |
+| 0.1.12.0 | [`changelog/v0.1.12.0.md`](./changelog/v0.1.12.0.md) |
+| 0.1.11.0 | [`changelog/v0.1.11.0.md`](./changelog/v0.1.11.0.md) |
+| 0.1.10.0 | [`changelog/v0.1.10.0.md`](./changelog/v0.1.10.0.md) |
+
+The full index stands at [`changelog/README.md`](./changelog/README.md).
+
+---
+
+## 5. SCRIPTS AND COMMANDS
+
+| Script or command | One-line usage | Expected output |
+|---|---|---|
+| `scripts/check-citations.cjs` | `node sk-code--holyarrs/scripts/check-citations.cjs .` | Prints `citations: ok files=74 tags=1594` and exits 0 |
+| `scripts/check-citations.cjs --self-test` | `node sk-code--holyarrs/scripts/check-citations.cjs --self-test` | Prints `self-test: ok (10 cases)` and exits 0 |
+| `scripts/detect-workspace-surface.cjs` | `SKILLED_ROOT="$PWD" node sk-code--holyarrs/scripts/detect-workspace-surface.cjs .` | Prints `HOLYARRS` |
+| `scripts/check-file-labels.cjs` | `SKILLED_ROOT="$PWD" node sk-code--holyarrs/scripts/check-file-labels.cjs .` | Prints one JSON line whose labels hold `HOLYARRS` and whose `missing` list is empty |
+| `scripts/repin-frontend.sh` | `bash sk-code--holyarrs/scripts/repin-frontend.sh` | Renews the pinned `sk-code-frontend/` copy from its source |
+| `scripts/repin-frontend.sh --check` | `bash sk-code--holyarrs/scripts/repin-frontend.sh --check` | Compares the copy with the hash in `scripts/frontend-pin.json`, prints the pinned commit and exits 0, or exits 1 when the copy differs |
+
+---
+
+## 6. VERIFICATION
+
+Run the sk-doc readme validator on this file:
 
 ```bash
-node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs .
-node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs --self-test
-rg -q '^name: sk-code-holyarrs$' sk-code--holyarrs/SKILL.md && rg -q '^version: 0.1.9.0$' sk-code--holyarrs/SKILL.md && rg -q '\(\./ROUTER\.md\)' sk-code--holyarrs/SKILL.md && echo ok
-SKILLED_ROOT="$PWD" node .skilled/skills/local-sk-code--holyarrs/scripts/detect-workspace-surface.cjs .
-SKILLED_ROOT="$PWD" node .skilled/skills/local-sk-code--holyarrs/scripts/check-file-labels.cjs .
+python3 .skilled/skills/sk-doc/scripts/validate_document.py sk-code--holyarrs/README.md --type readme
 ```
 
-Expected results: the checker prints a line that starts with `citations: ok` and exits 0. The self-test prints `self-test: ok (10 cases)`. The contract check prints `ok`. The surface probe prints `HOLYARRS`. The file-label probe prints one JSON line whose labels hold `HOLYARRS` and whose `missing` list is empty.
+Expected: zero issues. The validator enforces the numbered ALL-CAPS OVERVIEW section.
 
-### Design system sync
+Run this check. It passes when it finds no em dashes or semicolons:
 
-A change to a screen or a shared rule updates `design-system/` and this code skill in the same piece of work. Run `node design-system/scripts/check.mjs` from the repository root after the update.
+```bash
+! rg -n '\x{2014}|\x{3B}' sk-code--holyarrs/README.md
+```
 
----
+Run the parent-skill check to prove the whole hub shape:
 
-## 3. RELATED DOCUMENTS
+```bash
+node .skilled/commands/doctor/scripts/parent-skill-check.cjs sk-code--holyarrs
+```
 
-- [`SKILL.md`](./SKILL.md): contract, detection markers and routing map.
-- [`ROUTER.md`](./ROUTER.md): machine-readable intent signals, resource map and router pseudocode.
-- [`graph-metadata.json`](./graph-metadata.json): advisor identity and surface detection.
-- [`leaf-manifest.config.json`](./leaf-manifest.config.json): the declared workflow mode and leaf roots. `leaf-manifest.json` and `leaf-aliases.json` are generated from it.
-- [`file-labels.json`](./file-labels.json): the regression rows the file label probe reads.
-- [`scripts/detect-workspace-surface.cjs`](./scripts/detect-workspace-surface.cjs): the workspace surface probe.
-- [`scripts/check-file-labels.cjs`](./scripts/check-file-labels.cjs): the file label regression probe.
-- [`scripts/check-citations.cjs`](./scripts/check-citations.cjs): the citation and wording checker.
-- [`changelog/README.md`](./changelog/README.md): the release index, oldest entry first.
-- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): the feature catalog, one entry per feature with its source files, its tests and the playbook scenario that tries it.
-- [`manual-testing-playbook/manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md): routing and detection scenarios.
-- [`manual-testing-playbook/z_benchmark/README.md`](./manual-testing-playbook/z_benchmark/README.md): run layout.
+Expected: zero invariant failures and zero warnings.
+
+Run the hub scripts from the repository root:
+
+```bash
+node sk-code--holyarrs/scripts/check-citations.cjs .
+node sk-code--holyarrs/scripts/check-citations.cjs --self-test
+SKILLED_ROOT="$PWD" node sk-code--holyarrs/scripts/detect-workspace-surface.cjs .
+SKILLED_ROOT="$PWD" node sk-code--holyarrs/scripts/check-file-labels.cjs .
+```
