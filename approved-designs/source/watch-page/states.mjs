@@ -627,8 +627,8 @@ export default (run) => {
 			}
 		}])),
 		// The modal in its four other uses, over the Watch page.
-		...Object.fromEntries(['', 'glass-'].flatMap((look) => ['delete', 'question', 'leave', 'form', 'list', 'menu'].map((kind) => [look, kind])).map(([look, kind]) => [`modal-${look}${kind}`, {
-			path: `/watch?marked${look ? '&view=grid&glass' : ''}&modal=${kind}`,
+		...Object.fromEntries(['delete', 'question', 'leave', 'form', 'list', 'menu'].map((kind) => [`modal-${kind}`, {
+			path: `/watch?marked&modal=${kind}`,
 			answers: watchAnswers({ ...withDropped(WIDE), 'POST /api/v1/titles/1/delete': { title_id: 1, name: 'Arrival', scope: 'title', choice: { delete_files: false, never_add: false }, applied: false, held: [], kept: [{ file_id: 1, origin: 'adopted', path: 'a', why: '' }], holding_days: 14, active_downloads: 0 } }),
 			steps: async (page, view) => {
 				if (kind === 'list') await page.getByRole('button', { name: /Dropped \(/ }).first().click({ timeout: 15000 });

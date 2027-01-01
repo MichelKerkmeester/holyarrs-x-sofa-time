@@ -350,7 +350,8 @@ These win over sections 6 and 7.
     - The owner approved the bar on 2027-01-01 with "Perfect", after its border came back "more subtle" and lost a quarter of its strength.
     - The way through Library is a line of separate pills: "Left ine seperate buttons but make visual button element more compact (less top and bot padding) but keep tap area large". The tap areas touch, so there is no dead space between two pills.
     - The owner approved the pills on 2027-01-01 and asked for the screens and the push: "Approbed, update screens and publish all remote".
-    - Still open for the owner: the form of Profile, the phone Settings, and glass on sheets and menus.
+    - Sheets and menus stay solid. The bar and the pills keep their glass. A chosen row has the same field in dark and light: "Looks good".
+    - Still open for the owner: the form of Profile and the phone Settings.
 177. **Every page under Library is redesigned, page by page and component by component.** The owner's words of 2027-01-01: "we need to redesign page by page, watch is at good point but every other page under library needs full redesign similarly component per component".
     - Watch is the measure. Its parts are used again wherever they fit, so the pages read as one app.
     - The order is a proposal: Movies and TV shows first, because they share one page, then Calendar, Music and Lists. One page is open at a time.
@@ -358,3 +359,7 @@ These win over sections 6 and 7.
     - The owner sees one component or topic at a time: "Dont spam so many designs to review in a artifact again", "Less at a time", "Page per page".
     - Watch is locked first: "before we move to new designs we need to lock in watch page and all components we touched and make proper coded components from it for design system". No page under Library starts before that is done.
 178. **The sidebar of the desktop gets a redesign later.** The owner's words of 2027-01-01: "we also want to redesign the desktop sidebar nav at some point redesigned from untitlled and other ds reference base". It starts from Untitled UI and the other design systems in the references. It waits until the Watch page is locked.
+179. **Every yes is locked at once: component, screen, push.** The owner's words of 2027-01-01: "Lock it in, component, screen, push" and "Add to loop, goal state that we do that each time".
+    - With these words the owner approved the whole Watch page.
+    - After each yes the design gets its final names in the code, its component folders and the approved screens are brought up to date, and the result is pushed.
+    - The checks before a push stay. A design without a yes is never shown as approved.

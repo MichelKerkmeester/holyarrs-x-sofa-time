@@ -26,28 +26,3 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 @media (prefers-reduced-transparency: reduce) { .ui-glass::before { background: var(--glass-base); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-
-/* On trial behind ?glass: menus, sheets, windows and the check on a poster. Cards and lists on the page stay solid. */
-:root {
-  --glass-blur: blur(1.25rem) saturate(1.7);
-  --glass-panel: color-mix(in srgb, color-mix(in srgb, var(--on-art) 11%, var(--surface-1-solid, var(--surface-1))) 76%, transparent);
-  --glass-rim:
-    inset 0 1px 0 color-mix(in srgb, var(--on-art) 34%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--on-art) 18%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--on-art) 9%, transparent);
-  --glass-hair: 0 0 0 1px light-dark(color-mix(in srgb, var(--text) 14%, transparent), color-mix(in srgb, var(--shade, #000) 45%, transparent));
-}
-/* The app makes windows solid with the same number of :root, so this asks for one more. */
-:root:root:root:root:root[data-glass-surfaces] :is(.ui-sheet, .ui-pop > .panel) {
-  background-color: var(--glass-panel) !important; background-image: none !important; border-color: transparent;
-  -webkit-backdrop-filter: blur(1.25rem) saturate(1.7) !important; backdrop-filter: var(--glass-blur) !important;
-  box-shadow: var(--glass-rim), var(--glass-hair), var(--shadow-lift);
-}
-/* The page behind a window stays visible enough for the glass to show it. */
-:root:root:root[data-glass-surfaces] .ui-sheet::backdrop { background: rgb(0 0 0 / 45%); -webkit-backdrop-filter: none; backdrop-filter: none; }
-:root[data-glass-surfaces] [data-testid='poster-cell'] .tick:not([aria-pressed='true']) {
-  border-color: transparent; background: color-mix(in srgb, color-mix(in srgb, var(--on-art) 17%, var(--on-art-ink)) 62%, transparent);
-  -webkit-backdrop-filter: blur(.625rem) saturate(1.6); backdrop-filter: blur(.625rem) saturate(1.6); box-shadow: var(--glass-rim), 0 .125rem .5rem var(--on-art-scrim-mid);
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root:root:root:root:root[data-glass-surfaces] :is(.ui-sheet, .ui-pop > .panel) { background-color: var(--surface-1-solid, var(--surface-1)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-}

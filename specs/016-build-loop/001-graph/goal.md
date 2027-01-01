@@ -60,6 +60,7 @@ Frozen choices. Changing one is an amendment.
 | D14 | The mockups go component by component and screen by screen with the owner, one open at a time and no batch in the background (shared decisions 146 and 147). |
 | D15 | A phase that touches a screen writes sizes in rem, except line widths and corners. `node design-system/scripts/px-to-rem.mjs --check` on its files finds nothing (shared decision 153). |
 | D16 | Every page under Library gets a full redesign with the owner: Movies with TV shows, Calendar, Music and Lists. It goes page by page and component by component, with the Watch page as the measure and one page open at a time and one component or topic to judge at a time. Before the first page starts, the Watch page is locked and every component it touched is a coded part of the design system. Nothing goes into the app before the yes of the owner (shared decision 177). |
+| D17 | After each yes of the owner the design is locked at once: final names in the code, its component folders, the approved screens, then a push after the checks. The owner gave this as a standing order, so it takes the place of "does not push" in D5 for approved designs (shared decision 179). |
 <!-- /ANCHOR:directive -->
 
 ---
@@ -97,5 +98,6 @@ and findings belong here.
 | Amendment, 2026-12-30 | The owner wants every skill we make to meet the standards for a skill, a feature catalog and a manual testing playbook (shared decision 143). Three phases, 001/011, 003/007 and 004/007, are added to the loop. |
 | Amendment, 2026-12-30 | The owner chose that the build does not wait at the stops of the features. The table names the real dependencies of each phase, taken from `depends_on` in `phases.json` (shared decision 144). |
 | Amendment, 2027-01-01 | The owner asked for a full redesign of every page under Library and to keep it in the goal of the loop (shared decision 177, D16). |
+| Amendment, 2027-01-01 | The owner wants each approved design locked, added as component and screen, and pushed every time (shared decision 179, D17). |
 | Log after the rebind | The runner digests this whole file. Progress after the rebind goes into `implementation-summary.md`, not into this log. |
 <!-- /ANCHOR:log -->

@@ -17,8 +17,8 @@
 	--ctl-quiet: transparent;
 	/* Fading the entire control also fades its words against the page. */
 	--ctl-disabled: light-dark(var(--text-faint), var(--text-muted));
-	--ctl-selected: light-dark(var(--surface-2), transparent);
-	--ctl-selected-hover: light-dark(var(--surface-3), var(--ctl-track));
+	--ctl-selected: light-dark(var(--surface-2), color-mix(in srgb, var(--text) 8%, transparent));
+	--ctl-selected-hover: light-dark(var(--surface-3), color-mix(in srgb, var(--text) 13%, transparent));
 	/* Solid grey keeps quiet actions consistent across the page, cards and sheets. */
 	--ctl-fill: light-dark(var(--surface-3), color-mix(in srgb, var(--text) 9%, transparent));
 	--ctl-fill-hover: light-dark(color-mix(in srgb, var(--text) 7%, var(--surface-3)), color-mix(in srgb, var(--text) 15%, transparent));

@@ -356,7 +356,6 @@
 	const settingsItems = $derived(settingsOn ? (settingsNow.answer?.items ?? []) : []);
 	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inbox.waiting, unseen: toasts.unseen(), manager }));
 	const settingsReasons = $derived(dotReasons({ settings: settingsItems, decisions: 0, waiting: 0, unseen: 0, manager: true }));
-	$effect(() => { document.documentElement.toggleAttribute('data-glass-surfaces', page.url.searchParams.has('glass')); });
 	const shelves = $derived(allItems.filter(i => i.href.startsWith('/library?kind=')));
 	const listsOn = $derived(shelves.length > 0 && !offPartName(partsNow.answer, '/lists'));
 	const library = $derived([
