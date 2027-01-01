@@ -61,6 +61,11 @@ contextType: "general"
 - [ ] T026 Draw the setting for a default view, and ask whether a phone keeps its own view (`../001-graph/design/variant-up-next-hero/`). Verify: the owner answers both (shared decision 173).
 - [ ] T027 Test frosted glass on every approved design as a concept, in light and dark, with its cost while scrolling (`../001-graph/design/variant-up-next-hero/`). Verify: the owner sees glass beside each approved design and says where it may come (shared decision 174).
 - [ ] T028 Look again at the other approved parts beside the phone screens of both apps: filter and sort, large card, movies, dropped shows and panels (`../001-graph/design/variant-up-next-hero/`). Verify: each has an answer of the owner (shared decision 171).
+- [ ] T029 Draw the phone bar, the way through Library, Profile and the phone Settings (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 176).
+- [ ] T030 Redesign Movies and TV shows, component by component: the head with sort, filter and view, the poster, the row, the filter, selecting, and the empty and loading states (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
+- [ ] T031 Redesign Calendar, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
+- [ ] T032 Redesign Music, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
+- [ ] T033 Redesign Lists and the page of one list, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
 <!-- /ANCHOR:phase-2 -->
 
 ---

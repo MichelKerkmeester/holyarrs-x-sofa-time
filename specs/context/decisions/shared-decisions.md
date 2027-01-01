@@ -343,3 +343,12 @@ These win over sections 6 and 7.
     - The concept shows every approved design with glass beside the approved one. No approved design and no part changes before the owner says yes.
     - The test answers four things: how it looks over pictures and over a plain page, whether the words stay readable in light and dark, what it costs while scrolling on a phone, and what someone sees who asked their system for less transparency.
 175. **One planner writes the orders, and the workers draw.** The owner's words of 2027-01-01: "use mistral 5 flash high as needed properly prompted by a opus low prompter / design planner, 1 opus low max tho, persist it, you act as orchestrator (main one)". One Opus at low effort plans and writes the orders, never two at once. Mistral 5 Flash at high draws and builds. The main session leads, judges and lands.
+176. **The phone gets four tabs and a Search button, in frosted glass.** The owner's words of 2027-01-01: "watch should be part of library imo same for calendar", "Manag should become profile with access to management tpye features, settings etc. but also lists", "for mobile also add dedicated settings page", "for nav go for 8 but make it frosted glass" and "Nav glass bit more transparent and high end / subtle".
+    - The bar holds Home, Explore, Library and Profile, with Search as a round button beside it. Library opens on Watch and also holds Movies, TV shows, Music and Calendar. This takes the place of the tabs in decision 102.
+    - Profile takes the place of Manage. Settings is a page of its own on the phone.
+    - Windows are calm, and their buttons share the full width: "Modal choose calm but buttons full width like. Floating card".
+    - Still open for the owner: the form of the way through Library, the form of Profile, and glass on sheets and menus.
+177. **Every page under Library is redesigned, page by page and component by component.** The owner's words of 2027-01-01: "we need to redesign page by page, watch is at good point but every other page under library needs full redesign similarly component per component".
+    - Watch is the measure. Its parts are used again wherever they fit, so the pages read as one app.
+    - The order is a proposal: Movies and TV shows first, because they share one page, then Calendar, Music and Lists. One page is open at a time.
+    - Nothing is built into the app before the owner said yes to the page (shared decision 132).
