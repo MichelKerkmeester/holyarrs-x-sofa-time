@@ -2,7 +2,7 @@
 name: sk-nas-holyarrs
 description: Operate, update and troubleshoot a Synology NAS running HolyArrs, qBittorrent, Proton VPN and Plex.
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch]
-version: 1.1.3.0
+version: 1.1.4.0
 ---
 
 <!-- Keywords: holyarrs, nas, synology, qbittorrent, gluetun, proton vpn, wireguard, plex, docker compose, update holyarrs, holyarrs update, vpn check, firewalled, port forwarding, dsm, task scheduler, media server, downloads, seeding, backups -->

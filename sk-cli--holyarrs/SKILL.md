@@ -2,7 +2,7 @@
 name: sk-cli-holyarrs
 description: "Use the holyarrs-cli program: reads run at once, writes wait for the person's yes, keys stay hidden."
 allowed-tools: [Read, Bash, Grep, Glob]
-version: 0.2.1.0
+version: 0.2.2.0
 metadata:
   family: sk-util
 ---

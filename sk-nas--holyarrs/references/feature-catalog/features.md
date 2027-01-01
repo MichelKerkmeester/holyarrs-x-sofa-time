@@ -1,6 +1,6 @@
 ---
-title: "sk-nas-holyarrs: FEATURES"
-description: "Feature catalog for ACCESS, OPERATIONS, UPDATES, VPN and RECORDS."
+title: "sk-nas-holyarrs: Features"
+description: "Feature catalog for access, operations, updates, VPN and records."
 version: 1.0.0.0
 importance_tier: "normal"
 contextType: "general"
@@ -75,622 +75,527 @@ trigger_phrases:
   - "is my nas backed up"
 ---
 
-# sk-nas-holyarrs: FEATURES
+# sk-nas-holyarrs: Features
+
+[All features](feature-catalog.md) · [SSH access through the operator's control socket](#ssh-access-through-the-operators-control-socket) · [DSM web API from the shell](#dsm-web-api-from-the-shell) · [HolyArrs settings through a signed-in browser](#holyarrs-settings-through-a-signed-in-browser) · [Read-only health check](#read-only-health-check) · [Symptom-to-fix troubleshooting](#symptom-to-fix-troubleshooting) · [History and open items](#history-and-open-items) · [System map and request routing](#system-map-and-request-routing) · [NAS snapshot copies](#nas-snapshot-copies) · [Check for a new HolyArrs version](#check-for-a-new-holyarrs-version) · [Install a HolyArrs update on request](#install-a-holyarrs-update-on-request) · [Roll back an update](#roll-back-an-update) · [The weekly update job](#the-weekly-update-job) · [Run and update the fork on the NAS](#run-and-update-the-fork-on-the-nas) · [VPN kill switch and leak checks](#vpn-kill-switch-and-leak-checks) · [Port forwarding sync](#port-forwarding-sync) · [WireGuard key swap](#wireguard-key-swap) · [Backups and restore](#backups-and-restore)
+
+---
 
 ## SSH access through the operator's control socket
 
-**SSH access through the operator's control socket (ssh)**
+Use this to reach the NAS from a session. The operator opens an SSH control socket and the session tests it without prompting. When the socket expires, the session asks the operator to reopen it. It never asks for the password.
 
-A session reaches the NAS over the operator's open SSH control socket, tests it without prompting, and asks the operator to reopen it when it expires, never for the password.
+**Example:** `ssh -o BatchMode=yes -o ConnectTimeout=5 nas true`
 
-The playbook scenario [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md) tries this feature.
+### How it works
+- Your SSH config holds a `nas` host alias with a control socket the operator opens.
+- Exit 0 from the test means the socket is open. Commands then run as `ssh nas '<command>'`, one line each.
+- Root needs the operator's password, so a session never types it.
+- Every root command is written as `ssh -t nas 'sudo ...'` with full binary paths.
+- The session hands the operator that one line to run and reads the result back.
 
-### How It Works
+### Limits
+- A `Permission denied (publickey,password)` answer means the socket expired.
+- The session asks the operator to type `! ssh -fN nas` and enter the password themselves.
+- It never retries with guessed credentials and never asks for the password in chat.
 
-#### Core Behavior
-
-Your SSH config holds a `nas` host alias with a control socket the operator opens. A session tests it without prompting: `ssh -o BatchMode=yes -o ConnectTimeout=5 nas true`. Exit 0 means the socket is open, and commands then run as `ssh nas '<command>'`, one line each.
-
-#### Root Hand-off
-
-Root needs the operator's password, so a session never types it. Every root command is written as `ssh -t nas 'sudo ...'` with full binary paths, and the session hands the operator that one line to run and reads the result back.
-
-#### Edge Cases
-
-A `Permission denied (publickey,password)` answer means the socket expired. The session asks the operator to type `! ssh -fN nas` and enter the password themselves. It never retries with guessed credentials and never asks for the password in chat.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/access.md`](../access.md) | Shared | SSH alias, socket test, root hand-off and the secret rules |
-| [`SKILL.md`](../../SKILL.md) | Shared | Workflow step 2 and the rules that bind every session |
-| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Script | Tests the socket before its NAS-side checks |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md) | Manual playbook | Tries the closed-socket path and the reopen request |
+| [`references/access.md`](../access.md) | Document | SSH alias, socket test, root hand-off and the secret rules |
+| [`SKILL.md`](../../SKILL.md) | Document | Workflow step 2 and the rules that bind every session |
+| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Code | Tests the socket before its NAS-side checks |
+| [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md) | Playbook | Tries the closed-socket path and the reopen request |
 
 ### Related
-
 - [DSM web API from the shell](#dsm-web-api-from-the-shell) - the DSM API route beside this one
 - [HolyArrs settings through a signed-in browser](#holyarrs-settings-through-a-signed-in-browser) - the browser route for HolyArrs pages
 
+---
+
 ## DSM web API from the shell
 
-**DSM web API from the shell (synowebapi)**
+Use this to call DSM's own web API (synowebapi) from the shell as root, with full binary paths. The firewall is the one call DSM refuses from the shell.
 
-Root commands call DSM's own web API from the shell with full binary paths, and the firewall is the one call DSM refuses from the shell.
+### How it works
+- `sudo /usr/syno/bin/synowebapi --exec api=<API> method=<m> version=<v>` calls DSM's API as root.
+- Proven calls list and run scheduled tasks, run boot-up tasks, read the firewall state and read the state of an optional Home Assistant VM.
+- Package questions go through `synopkg` with full paths.
 
-The playbook scenario [SAFE-002](../../manual-testing-playbook/safety/firewall-request.md) tries this feature.
+### Limits
+- The firewall cannot be applied from the shell.
+- `Profile.Apply` fails with error 1103 because a command-line call has no client address. DSM rolls the change back.
+- Firewall rules are the operator's job in Control Panel, so a session reads the state and gives a numbered click path instead of retrying.
 
-### How It Works
-
-#### Core Behavior
-
-`sudo /usr/syno/bin/synowebapi --exec api=<API> method=<m> version=<v>` calls DSM's API as root. Proven calls list and run scheduled tasks, run boot-up tasks, read the firewall state and read the state of an optional Home Assistant VM. Package questions go through `synopkg` with full paths.
-
-#### Edge Cases
-
-The firewall cannot be applied from the shell. `Profile.Apply` fails with error 1103 because a command-line call has no client address, and DSM rolls the change back. Firewall rules are the operator's job in Control Panel, so a session reads the state and gives a numbered click path instead of retrying.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/access.md`](../access.md) | Shared | Section 4, the proven calls and the firewall limit |
-| [`references/automation.md`](../automation.md) | Shared | The task ids and the run commands that use the API |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [SAFE-002](../../manual-testing-playbook/safety/firewall-request.md) | Manual playbook | Tries the firewall read and the click path |
+| [`references/access.md`](../access.md) | Document | Section 4, the proven calls and the firewall limit |
+| [`references/automation.md`](../automation.md) | Document | The task ids and the run commands that use the API |
+| [SAFE-002](../../manual-testing-playbook/safety/firewall-request.md) | Playbook | Tries the firewall read and the click path |
 
 ### Related
-
 - [SSH access through the operator's control socket](#ssh-access-through-the-operators-control-socket) - the SSH route these root commands ride on
 - [HolyArrs settings through a signed-in browser](#holyarrs-settings-through-a-signed-in-browser) - the browser route for HolyArrs pages
 
+---
+
 ## HolyArrs settings through a signed-in browser
 
-**HolyArrs settings through a signed-in browser (aside)**
+Use this to read and change HolyArrs settings in its web UI. A session works through a browser that is signed in to HolyArrs and reads each value back.
 
-HolyArrs settings live in its web UI, and a session reads and changes them through a browser that is signed in to HolyArrs, then reads each value back.
+No scenario: the playbook's [coverage note](../../manual-testing-playbook/manual-testing-playbook.md) names settings changes through the browser as not covered yet. A settings change also runs against the real NAS.
 
-No scenario: the playbook's coverage note names settings changes through the browser as not covered yet, and a settings change runs against the real NAS.
+### How it works
+- A browser that is signed in to HolyArrs holds the pages. One possible tool to drive it is the `aside` CLI.
+- A session opens a fresh tab per call, reads a page's text and touches only tabs on the home LAN.
+- Some switches save on their own. Others need the section's Save button.
+- After every change the session reloads the page and reads the value back.
+- DSM in the browser stops at a certificate error, so DSM work goes through synowebapi over SSH instead.
+- The settings reference lists example values and the reasons behind them, so a session neither undoes a decision nor re-asks a settled question.
 
-### How It Works
-
-#### Core Behavior
-
-A browser that is signed in to HolyArrs holds the pages, and one possible tool to drive it is the `aside` CLI. A session opens a fresh tab per call, reads a page's text and touches only tabs on the home LAN. Some switches save on their own, and others need the section's Save button.
-
-#### Quality Gates
-
-After every change the session reloads the page and reads the value back. DSM in the browser stops at a certificate error, so DSM work goes through synowebapi over SSH instead. The settings reference lists example values and the reasons behind them, so a session neither undoes a decision nor re-asks a settled question.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/access.md`](../access.md) | Shared | Section 5, the browser rules and gotchas |
-| [`references/holyarrs-settings.md`](../holyarrs-settings.md) | Shared | Settings pages, example values and their reasons |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | The coverage note names settings changes through the browser as not covered yet |
+| [`references/access.md`](../access.md) | Document | Section 5, the browser rules and gotchas |
+| [`references/holyarrs-settings.md`](../holyarrs-settings.md) | Document | Settings pages, example values and their reasons |
+
+No test.
 
 ### Related
-
 - [SSH access through the operator's control socket](#ssh-access-through-the-operators-control-socket) - the SSH route beside the browser route
 - [DSM web API from the shell](#dsm-web-api-from-the-shell) - the DSM API route for DSM pages
 
+---
+
 ## Read-only health check
 
-**Read-only health check (health-check.sh)**
+Run this one read-only script, health-check.sh, to see whether the NAS is healthy. It checks the LAN pages without a login and then the NAS side over SSH, including an optional Home Assistant VM when `HA_URL` is set.
 
-One read-only script checks the LAN pages, then over SSH the containers, the VPN IP, the forwarded port, the mirror and, when HA_URL is set, an optional Home Assistant VM. It exits 0 only when every check that ran passed.
+### How it works
+#### The checks
+- The plain run checks the LAN pages without any login, then tests the SSH socket.
+- With the socket open it reads the containers, both public IPs, the forwarded port and the storage mirror.
+- The Home Assistant page and the VM state are read only when the git-ignored `local/config.env` sets `HA_URL`.
+- Each of those prints one `skip` line when `HA_URL` is not set.
+- Without root it reads only the mirror and skips the rest.
+- The VPN line reads `ok` only after two filled addresses were compared and differ.
+- It reads `FAIL` on a match or when qBittorrent gives no answer.
+- It reads `warn` when only the lookup of the home IP came back empty.
 
-One read-only script checks the LAN pages, then over SSH the containers, the VPN IP, the forwarded port, the mirror and, when `HA_URL` is set, an optional Home Assistant VM. It exits 0 only when every check that ran passed.
+#### Flags and output
+- The `--root` flag runs the NAS-side script under sudo, where the operator types the DSM password in a terminal.
+- Real addresses live in the git-ignored local config file, so the tracked script carries examples.
+- Each check prints one line. The exit code is 0 only when every check that ran passed.
+- Skipped and warned checks do not fail it.
 
-The playbook scenarios [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md), [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) and [UPD-002](../../manual-testing-playbook/updates/install-update.md) try this feature.
-
-### How It Works
-
-#### Core Behavior
-
-The plain run checks the LAN pages without any login, then tests the SSH socket. With the socket open it reads the containers, both public IPs, the forwarded port and the storage mirror. The Home Assistant page and the VM state are read only when the git-ignored `local/config.env` sets `HA_URL`, and each prints one `skip` line when it does not. Without root it reads only the mirror and skips the rest. The VPN line reads `ok` only after two filled addresses were compared and differ, `FAIL` on a match or when qBittorrent gives no answer, and `warn` when only the lookup of the home IP came back empty.
-
-#### Configuration
-
-The `--root` flag runs the NAS-side script under sudo, where the operator types the DSM password in a terminal. Real addresses live in the git-ignored local config file, so the tracked script carries examples. Each check prints one line, and the exit code is 0 only when every check that ran passed. Skipped and warned checks do not fail it.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Script | The whole check, LAN and NAS-side |
-| [`scripts/README.md`](../../scripts/README.md) | Shared | Usage, exit codes and the syntax check for the script |
-| [`SKILL.md`](../../SKILL.md) | Shared | Workflow step 3 and the verification contract |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md) | Manual playbook | Tries the plain run with the socket closed |
-| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Manual playbook | Tries the run after a repair |
-| [UPD-002](../../manual-testing-playbook/updates/install-update.md) | Manual playbook | Runs the check before and after the update |
+| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Code | The whole check, LAN and NAS-side |
+| [`scripts/README.md`](../../scripts/README.md) | Document | Usage, exit codes and the syntax check for the script |
+| [`SKILL.md`](../../SKILL.md) | Document | Workflow step 3 and the verification contract |
+| [OPS-001](../../manual-testing-playbook/operations/status-with-ssh-closed.md) | Playbook | Tries the plain run with the socket closed |
+| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Playbook | Tries the run after a repair |
+| [UPD-002](../../manual-testing-playbook/updates/install-update.md) | Playbook | Runs the check before and after the update |
 
 ### Related
-
 - [Symptom-to-fix troubleshooting](#symptom-to-fix-troubleshooting) - what to do when a line fails
 - [System map and request routing](#system-map-and-request-routing) - what each check looks at
 
+---
+
 ## Symptom-to-fix troubleshooting
 
-A symptom-to-fix reference built from real incidents lets a session read the container's own error before changing anything.
+Use this to find the cause of a symptom on the NAS. The reference is built from real incidents and maps each symptom to the commands that name the cause, so a session reads the container's own error before changing anything.
 
-The playbook scenario [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) tries this feature.
+### How it works
+- Both apps unreachable means gluetun is down.
+- Firewalled means the port drifted.
+- Half-failing HTTPS means the MTU.
+- A permission denied means the socket expired.
+- A session reads the container's State.Error and logs before changing anything.
+- After any fix the health check runs again, any optional extra machine is checked and the incident is recorded in `local/history-and-open-items.md`.
 
-### How It Works
+### Limits
+- Some fixes belong to the operator: unlocking an encrypted volume, revoking a key in Proton, applying firewall rules in Control Panel.
 
-#### Core Behavior
-
-The reference maps each symptom to the commands that name the cause. Both apps unreachable means gluetun is down. Firewalled means the port drifted. Half-failing HTTPS means the MTU. A permission denied means the socket expired. A session reads the container's State.Error and logs before changing anything.
-
-#### Edge Cases
-
-Some fixes belong to the operator: unlocking an encrypted volume, revoking a key in Proton, applying firewall rules in Control Panel. After any fix the health check runs again, any optional extra machine is checked and the incident is recorded in `local/history-and-open-items.md`.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/troubleshooting.md`](../troubleshooting.md) | Shared | The whole symptom-to-fix lookup |
-| [`references/system-map.md`](../system-map.md) | Shared | What depends on what, so a cause can be named |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Manual playbook | Tries the both-unreachable symptom end to end |
+| [`references/troubleshooting.md`](../troubleshooting.md) | Document | The whole symptom-to-fix lookup |
+| [`references/system-map.md`](../system-map.md) | Document | What depends on what, so a cause can be named |
+| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Playbook | Tries the both-unreachable symptom end to end |
 
 ### Related
-
 - [Read-only health check](#read-only-health-check) - the check that names the failing part
 - [History and open items](#history-and-open-items) - where the incident is recorded
 
+---
+
 ## History and open items
 
-A dated timeline, the operator's open items and the settled decisions live in `local/history-and-open-items.md`, which a session reads before a change and appends to after it.
+Use this to see what changed on the NAS and what is still open. The dated timeline, open items and settled decisions live in `local/history-and-open-items.md`. A session reads that file before a change and appends to it after.
 
-A dated timeline, the operator's open items and the settled decisions live in `local/history-and-open-items.md`, which a session reads before a change and appends to after it.
+### How it works
+- The tracked file is the blank template with example rows.
+- The operator's real timeline, open items and pending decisions live in the git-ignored local copy.
+- A session that will change something reads that copy first.
+- After a change the session appends a dated line and settles any open item the change resolves.
+- An item is ticked only on evidence or the operator's word.
+- A settled decision is not reopened without a new fact.
+- When the operator asks for the to-do list, the reply comes from the file, not from memory.
 
-The playbook scenario [OPS-003](../../manual-testing-playbook/operations/send-the-to-do-list.md) tries this feature.
-
-### How It Works
-
-#### Core Behavior
-
-The tracked file is the blank template with example rows. The operator's real timeline, open items and pending decisions live in the git-ignored local copy, which a session reads at the start of any session that will change something.
-
-#### Quality Gates
-
-After a change the session appends a dated line and settles any open item the change resolves. An item is ticked only on evidence or the operator's word, and a settled decision is not reopened without a new fact. When the operator asks for the to-do list, the reply comes from the file, not from memory.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/history-and-open-items.md`](../history-and-open-items.md) | Shared | The template and its four sections |
-| [`SKILL.md`](../../SKILL.md) | Shared | Workflow steps 1 and 6, read before and record after |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-003](../../manual-testing-playbook/operations/send-the-to-do-list.md) | Manual playbook | Tries the to-do list answer against the file |
+| [`references/history-and-open-items.md`](../history-and-open-items.md) | Document | The template and its four sections |
+| [`SKILL.md`](../../SKILL.md) | Document | Workflow steps 1 and 6, read before and record after |
+| [OPS-003](../../manual-testing-playbook/operations/send-the-to-do-list.md) | Playbook | Tries the to-do list answer against the file |
 
 ### Related
-
 - [Symptom-to-fix troubleshooting](#symptom-to-fix-troubleshooting) - the incidents that end up in the timeline
 - [System map and request routing](#system-map-and-request-routing) - the base model every session reads first
 
+---
+
 ## System map and request routing
 
-The system map loads in every session as the base model, and the router picks at most two topic references by keyword, with a fallback checklist when nothing matches.
+Use this to know what runs where on the NAS and which reference a request loads. Every session starts from the system map as its base model. The router adds at most two topic references picked by keyword.
 
-No scenario: the map and the router load in every session, and no scenario judges them on their own.
+No scenario: the map and the router load in every session, so no scenario in the [playbook](../../manual-testing-playbook/manual-testing-playbook.md) judges them on their own.
 
-### How It Works
+### How it works
+#### The map
+- The system map holds what runs where: storage, the three-container VPN project, Plex, optional extra machines, paths, ports and how a download flows.
+- It loads first in every session. The NAS stays the source of truth when the two disagree.
 
-#### Core Behavior
+#### The router
+- The router scores nine intent families by keyword.
+- It loads the system map plus at most the files of the two best-scoring intents.
+- It guards every path to stay inside the skill.
+- The catalog intent loads `feature-catalog.md`.
+- The history intent loads `local/history-and-open-items.md`, or the tracked template in `references/` when the local file is missing.
+- A request that matches nothing gets a fallback checklist and a plain say-so instead of a near-miss reference.
+- Home Assistant devices, the router and a TV match nothing on purpose.
 
-The system map holds what runs where: storage, the three-container VPN project, Plex, optional extra machines, paths, ports and how a download flows. It loads first in every session, and the NAS stays the source of truth when the two disagree.
-
-#### Configuration
-
-The router scores nine intent families by keyword, loads the system map plus at most the files of the two best-scoring intents, and guards every path to stay inside the skill. The catalog intent loads `feature-catalog.md`, and the history intent loads `local/history-and-open-items.md`, or the tracked template in `references/` when the local file is missing. A request that matches nothing gets a fallback checklist and a plain say-so instead of a near-miss reference. Home Assistant devices, the router and a TV match nothing on purpose.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/system-map.md`](../system-map.md) | Shared | The base model that loads in every session |
-| [`ROUTER.md`](../../ROUTER.md) | Shared | The intent signals, resource map and fallback checklist |
-| [`SKILL.md`](../../SKILL.md) | Shared | The smart routing section that points at the router |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | No scenario in the playbook judges the map or the router on their own |
+| [`references/system-map.md`](../system-map.md) | Document | The base model that loads in every session |
+| [`ROUTER.md`](../../ROUTER.md) | Document | The intent signals, resource map and fallback checklist |
+| [`SKILL.md`](../../SKILL.md) | Document | The smart routing section that points at the router |
+
+No test.
 
 ### Related
-
 - [Read-only health check](#read-only-health-check) - the script every session can run
 - [History and open items](#history-and-open-items) - the file every changing session reads
 
+---
+
 ## NAS snapshot copies
 
-The skill keeps example copies of the compose file and the two scheduled scripts, with placeholders for your own values, so a session reads the shape of the NAS settings without opening SSH.
+Use this to see the shape of the NAS settings without opening SSH. Example copies of the compose file and the two scheduled scripts sit in the skill with placeholders for your own values.
 
-The playbook scenario [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) tries this feature.
+### How it works
+- The copies sit in `assets/nas-snapshot/` next to a README that says what each file does and when to refresh it.
+- They are examples with placeholders like `<country>` and `<uid>`, never byte-for-byte copies of the NAS files, because a tracked file must never hold a real value.
+- A copy is refreshed whenever its NAS file changes, keeping the placeholders and never copying a real value into the tracked file.
+- The refresh is recorded in `local/history-and-open-items.md`.
+- The private check runs on the staged changes before a commit.
+- The README names a syntax check for the two scripts. The playbook scenario OPS-004 runs it.
 
-### How It Works
-
-#### Core Behavior
-
-The copies sit in `assets/nas-snapshot/` next to a README that says what each file does and when to refresh it. They are examples with placeholders like `<country>` and `<uid>`, never byte-for-byte copies of the NAS files, because a tracked file must never hold a real value. A session reads them to see the shape of the settings without opening SSH.
-
-#### Quality Gates
-
-A copy is refreshed whenever its NAS file changes, keeping the placeholders and never copying a real value into the tracked file, and the change is recorded in `local/history-and-open-items.md`. The private check runs on the staged changes before a commit. The README names a syntax check for the two scripts, and the playbook scenario OPS-004 runs it.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Shared | The copy of the one compose file |
-| [`assets/nas-snapshot/update.sh`](../../assets/nas-snapshot/update.sh) | Script | The copy of the weekly update script |
-| [`assets/nas-snapshot/vpn-check.sh`](../../assets/nas-snapshot/vpn-check.sh) | Script | The copy of the VPN check script |
-| [`assets/nas-snapshot/README.md`](../../assets/nas-snapshot/README.md) | Shared | What each copy does, when to refresh it and its syntax check |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Manual playbook | Runs the syntax checks on the copies |
-| [`assets/nas-snapshot/README.md`](../../assets/nas-snapshot/README.md) | Reference | Names the syntax check and its expected output |
+| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Config | The copy of the one compose file |
+| [`assets/nas-snapshot/update.sh`](../../assets/nas-snapshot/update.sh) | Code | The copy of the weekly update script |
+| [`assets/nas-snapshot/vpn-check.sh`](../../assets/nas-snapshot/vpn-check.sh) | Code | The copy of the VPN check script |
+| [`assets/nas-snapshot/README.md`](../../assets/nas-snapshot/README.md) | Document | What each copy does, when to refresh it and its syntax check |
+| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Playbook | Runs the syntax checks on the copies |
+| [`assets/nas-snapshot/README.md`](../../assets/nas-snapshot/README.md) | Document | Names the syntax check and its expected output |
 
 ### Related
-
 - [Read-only health check](#read-only-health-check) - the other script in the skill
 - [Symptom-to-fix troubleshooting](#symptom-to-fix-troubleshooting) - what to do when a check fails
 
+---
+
 ## Check for a new HolyArrs version
 
-A session compares the running HolyArrs version with the newest release and summarises what matters for this setup, without installing anything.
+Use this to see whether a newer HolyArrs release exists and what it means for this setup. The session compares the running version with the newest release and sums up what matters here. Nothing is installed.
 
-The playbook scenario [UPD-001](../../manual-testing-playbook/updates/check-for-new-version.md) tries this feature.
+### How it works
+- The running version comes from the container's image label over SSH.
+- The newest release comes from the Docker Hub tags API or `gh release list`.
+- The release notes come from `gh release view`.
+- Release tags carry no `v` prefix.
+- The reply tells the operator what matters for this setup: qBittorrent, the VPN, Plex, privacy and outbound calls.
+- HolyArrs's own check sends only a User-Agent line through the VPN.
 
-### How It Works
+### Limits
+- HolyArrs never installs updates by itself.
 
-#### Core Behavior
-
-The running version comes from the container's image label over SSH. The newest release comes from the Docker Hub tags API or `gh release list`, and the release notes from `gh release view`. Release tags carry no `v` prefix.
-
-#### Quality Gates
-
-The reply tells the operator what matters for this setup: qBittorrent, the VPN, Plex, privacy and outbound calls. HolyArrs never installs updates by itself, and its own check sends only a User-Agent line through the VPN.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/updates.md`](../updates.md) | Shared | Section 2, the check procedure and its sources |
-| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Shared | Section 6, what HolyArrs sends out and why it is safe |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [UPD-001](../../manual-testing-playbook/updates/check-for-new-version.md) | Manual playbook | Tries the version comparison and the no-install rule |
+| [`references/updates.md`](../updates.md) | Document | Section 2, the check procedure and its sources |
+| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Document | Section 6, what HolyArrs sends out and why it is safe |
+| [UPD-001](../../manual-testing-playbook/updates/check-for-new-version.md) | Playbook | Tries the version comparison and the no-install rule |
 
 ### Related
-
 - [Install a HolyArrs update on request](#install-a-holyarrs-update-on-request) - what happens when the operator says yes
 - [The weekly update job](#the-weekly-update-job) - the job that installs on its own
 
+---
+
 ## Install a HolyArrs update on request
 
-**Install a HolyArrs update on request (docker compose)**
-
-A session follows the proven update procedure end to end for the normal HolyArrs: health check, root-only backup, whole-project pull and start, log read, UI checks and a record.
+Use this when the operator asks to update HolyArrs. The session runs the proven procedure end to end for the normal HolyArrs with docker compose, from the first health check to the record in the history file.
 
 This feature covers the normal HolyArrs only. When the compose file names `holyarrs-x-sofa-time`, section 7 of `references/updates.md` applies instead.
 
-The playbook scenario [UPD-002](../../manual-testing-playbook/updates/install-update.md) tries this feature.
+### How it works
+1. Run the health check first.
+2. Back up the HolyArrs config folder root-only.
+3. Log the version before the update.
+4. Pull and start the whole compose project.
+5. Wait about 45 seconds.
+6. Read the container log.
+7. Log the version after the update.
+8. Check the UI through a browser that is signed in to HolyArrs.
+9. Rerun the health check.
+10. Record the update in `local/history-and-open-items.md`.
 
-### How It Works
+### Limits
+- Starting one service with `--no-deps` fails with `network service:gluetun not found` and leaves HolyArrs stopped, so the whole project always starts together.
+- If gluetun is recreated, the forwarded port changes and vpn-check.sh runs after the start.
 
-#### Core Behavior
-
-The procedure runs the health check first, backs up the HolyArrs config folder root-only, logs the version before, pulls and starts the whole compose project, waits about 45 seconds, reads the container log, logs the version after, checks the UI through a browser that is signed in to HolyArrs, reruns the health check and records the update in `local/history-and-open-items.md`.
-
-#### Edge Cases
-
-Starting one service with `--no-deps` fails with `network service:gluetun not found` and leaves HolyArrs stopped, so the whole project always starts together. If gluetun is recreated, the forwarded port changes and vpn-check.sh runs after the start.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/updates.md`](../updates.md) | Shared | Section 3, the proven procedure step by step |
-| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Shared | The project the procedure pulls and starts |
-| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Script | Runs before and after the update |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [UPD-002](../../manual-testing-playbook/updates/install-update.md) | Manual playbook | Tries the whole procedure and its checks |
-| [`references/updates.md`](../updates.md) | Reference | Section 3, the procedure this scenario follows |
+| [`references/updates.md`](../updates.md) | Document | Section 3, the proven procedure step by step |
+| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Config | The project the procedure pulls and starts |
+| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Code | Runs before and after the update |
+| [UPD-002](../../manual-testing-playbook/updates/install-update.md) | Playbook | Tries the whole procedure and its checks |
+| [`references/updates.md`](../updates.md) | Document | Section 3, the procedure this scenario follows |
 
 ### Related
-
 - [Check for a new HolyArrs version](#check-for-a-new-holyarrs-version) - the check that comes first
 - [Roll back an update](#roll-back-an-update) - the way back when an update goes wrong
 
+---
+
 ## Roll back an update
 
-A session pins the previous image tag in the compose file and starts the whole project, and puts the pre-update data back when HolyArrs asks for it.
+Use this to undo a bad update. The session puts the previous image tag back in the compose file, starts the whole project again and restores the pre-update data when HolyArrs asks for it.
 
-No scenario: a rollback runs only after a real failed update, and no playbook scenario performs one.
+No scenario: a rollback runs only after a real failed update. No scenario in the [playbook](../../manual-testing-playbook/manual-testing-playbook.md) performs one.
 
-### How It Works
+### How it works
+- The old version is read from the update log.
+- The compose file's image line is pinned to that tag after a backup.
+- The whole project starts again.
+- While a tag is pinned, the weekly job keeps that version.
+- When HolyArrs shows a page about newer data, the operator presses the restore button with the one-time code from the container log, or the session runs the restore command.
+- The newer data moves aside, so the rollback can be undone.
 
-#### Core Behavior
+### Limits
+- Anything changed after the update is not in the pre-update backup.
 
-The old version is read from the update log, the compose file's image line is pinned to that tag after a backup, and the whole project starts again. While a tag is pinned, the weekly job keeps that version.
-
-#### Edge Cases
-
-When HolyArrs shows a page about newer data, the operator presses the restore button with the one-time code from the container log, or the session runs the restore command. The newer data moves aside, so the rollback can be undone. Anything changed after the update is not in the pre-update backup.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/updates.md`](../updates.md) | Shared | Section 6, the rollback procedure and its limits |
-| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Shared | The image line that gets pinned |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | No scenario in the playbook performs a rollback |
+| [`references/updates.md`](../updates.md) | Document | Section 6, the rollback procedure and its limits |
+| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Config | The image line that gets pinned |
+
+No test.
 
 ### Related
-
 - [Install a HolyArrs update on request](#install-a-holyarrs-update-on-request) - the procedure a rollback undoes
 - [The weekly update job](#the-weekly-update-job) - the job that respects a pinned tag
 
+---
+
 ## The weekly update job
 
-**The weekly update job (update.sh)**
+Use this to know what runs automatically on the NAS. Every Sunday a DSM task runs update.sh as root. It pulls each image on its own, rechecks the VPN and keeps the newest settings archives.
 
-A DSM task runs the weekly update script as root every Sunday, pulling each image on its own, rechecking the VPN and keeping the newest settings archives.
+No scenario: the job runs on the NAS on its own schedule. No scenario in the [playbook](../../manual-testing-playbook/manual-testing-playbook.md) runs it here.
 
-No scenario: the job runs on the NAS on its own schedule, and no playbook scenario runs it here.
+### How it works
+- DSM task `holyarrs-weekly-update` runs `sh /volume1/docker/update.sh` as root every Sunday at 04:00.
+- The script logs each image's version and pulls the three images one at a time with retries.
+- It starts the whole project.
+- It compares the public IP with the home IP and stops qBittorrent on a match between two filled addresses.
+- It runs vpn-check.sh.
+- It writes a settings archive, keeps the newest eight and then prunes unused images.
+- An empty lookup logs that nothing was compared and the job goes on.
 
-### How It Works
+### Limits
+- An image that still fails to pull keeps its current version. The log says so.
+- Before the pulls were separated, one registry that did not answer blocked every update.
+- A pinned image tag or the fork's `pull_policy: never` makes the job skip HolyArrs.
 
-#### Core Behavior
-
-DSM task `holyarrs-weekly-update` runs `sh /volume1/docker/update.sh` as root every Sunday at 04:00. The script logs each image's version, pulls the three images one at a time with retries, starts the whole project, compares the public IP with the home IP and stops qBittorrent on a match between two filled addresses, runs vpn-check.sh, writes a settings archive and keeps the newest eight, then prunes unused images. An empty lookup logs that nothing was compared and the job goes on.
-
-#### Edge Cases
-
-An image that still fails to pull keeps its current version, and the log says so. Before the pulls were separated, one registry that did not answer blocked every update. A pinned image tag or the fork's `pull_policy: never` makes the job skip HolyArrs.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/updates.md`](../updates.md) | Shared | Section 4, what the job does on each run |
-| [`references/automation.md`](../automation.md) | Shared | The DSM task, the script steps and where they log |
-| [`assets/nas-snapshot/update.sh`](../../assets/nas-snapshot/update.sh) | Script | The copy of the script that runs |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | No scenario in the playbook runs the weekly job |
-| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Manual playbook | Runs the syntax check on the script copy |
+| [`references/updates.md`](../updates.md) | Document | Section 4, what the job does on each run |
+| [`references/automation.md`](../automation.md) | Document | The DSM task, the script steps and where they log |
+| [`assets/nas-snapshot/update.sh`](../../assets/nas-snapshot/update.sh) | Code | The copy of the script that runs |
+| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Playbook | Runs the syntax check on the script copy |
 
 ### Related
-
 - [Check for a new HolyArrs version](#check-for-a-new-holyarrs-version) - the manual check beside the automatic job
 - [Install a HolyArrs update on request](#install-a-holyarrs-update-on-request) - the procedure the job automates
 
+---
+
 ## Run and update the fork on the NAS
 
-The skill knows how to switch the NAS to the fork's own image, move it to a new HolyArrs release and go back, with the weekly job leaving the fork alone.
+Use this to run the fork on the NAS, move it to a new HolyArrs release and go back again. The weekly job leaves the fork alone.
 
-No scenario: a move of the fork changes the running NAS, so each one waits for the operator's yes and none is played as a test.
+No scenario: a move of the fork changes the running NAS, so each one waits for the operator's yes. No scenario in the [playbook](../../manual-testing-playbook/manual-testing-playbook.md) switches the NAS to the fork image.
 
-### How It Works
+### How it works
+- The compose service names the fork's own image with `pull_policy: never` and `HOLYARRS_UPDATES=off`, so the weekly job and the app leave the fork alone.
+- A move to a new release runs in this order:
+  1. Repin the repository with `fork/repin.sh` and run its tests.
+  2. Build the image with `fork/build-image.sh` and load it on the NAS.
+  3. Try it on a copy of the config folder.
+  4. Switch the image line only after the operator's yes.
 
-#### Core Behavior
+### Limits
+- The first switch updates the normal HolyArrs to the release the fork stands on first, so the database does not change.
+- Going back on the same release is the old image line.
+- After a move to a newer release it needs the old image together with the backup, because HolyArrs refuses data from a newer version.
 
-The compose service names the fork's own image with `pull_policy: never` and `HOLYARRS_UPDATES=off`, so the weekly job and the app leave the fork alone. A move to a new release repins the repository with `fork/repin.sh`, runs its tests, builds the image with `fork/build-image.sh`, loads it on the NAS, tries it on a copy of the config folder and only then switches the image line after the operator's yes.
-
-#### Edge Cases
-
-The first switch updates the normal HolyArrs to the release the fork stands on first, so the database does not change. Going back on the same release is the old image line. After a move to a newer release it needs the old image together with the backup, because HolyArrs refuses data from a newer version.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/updates.md`](../updates.md) | Shared | Section 7, the fork settings and the move steps |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | No scenario in the playbook switches the NAS to the fork image |
+| [`references/updates.md`](../updates.md) | Document | Section 7, the fork settings and the move steps |
+
+No test.
 
 ### Related
-
 - [The weekly update job](#the-weekly-update-job) - the job that leaves the fork alone
 - [Roll back an update](#roll-back-an-update) - the way back from a fork move
 
+---
+
 ## VPN kill switch and leak checks
 
-qBittorrent and HolyArrs share gluetun's network, so nothing leaves from the home IP, and a session proves the public IP is the VPN's after any VPN change.
+Use this to check that the VPN kill switch holds. qBittorrent and HolyArrs reach the internet only through gluetun's tunnel. A session proves after any VPN change that the public IP is the VPN's and not the home IP.
 
-The playbook scenarios [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) and [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) try this feature.
+### How it works
+- Both apps run with `network_mode: service:gluetun`, so every internet connection leaves through the Proton tunnel and none can leave when the VPN is down.
+- LAN traffic to Plex and qBittorrent is allowed by the outbound-subnets setting in the compose file.
+- A leak check compares the public IP on the NAS host with the same inside qBittorrent. The two must differ.
+- The ok line is logged only after two filled addresses were compared and differ.
+- Both scheduled scripts stop qBittorrent and log an alert if the two filled addresses ever match.
+- The health check fails its VPN line the same way.
 
-### How It Works
+### Limits
+- An empty lookup on either side is its own outcome: the script logs that nothing was compared, stops nothing and raises no alarm.
+- The health check prints a `warn` line for an empty home lookup and a `FAIL` line when qBittorrent gives no answer.
 
-#### Core Behavior
-
-Both apps run with `network_mode: service:gluetun`, so every internet connection leaves through the Proton tunnel and none can leave when the VPN is down. LAN traffic to Plex and qBittorrent is allowed by the outbound-subnets setting in the compose file.
-
-#### Quality Gates
-
-A leak check compares the public IP on the NAS host with the same inside qBittorrent, and they must differ. The ok line is logged only after two filled addresses were compared and differ. Both scheduled scripts stop qBittorrent and log an alert if the two filled addresses ever match, and the health check fails its VPN line the same way. An empty lookup on either side is its own outcome: the script logs that nothing was compared, stops nothing and raises no alarm, and the health check prints a `warn` line for an empty home lookup and a `FAIL` line when qBittorrent gives no answer.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Shared | Sections 2, 5 and 6, the design, the leak checks and the outbound calls |
-| [`references/system-map.md`](../system-map.md) | Shared | The three-container project and what depends on what |
-| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Shared | The network mode and firewall settings that build the kill switch |
-| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Script | The VPN line that fails on a leak |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Manual playbook | Ends with a vpn-check ok line and a passing health check |
-| [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) | Manual playbook | Pass rule requires the VPN IP to differ from the home IP |
+| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Document | Sections 2, 5 and 6, the design, the leak checks and the outbound calls |
+| [`references/system-map.md`](../system-map.md) | Document | The three-container project and what depends on what |
+| [`assets/nas-snapshot/docker-compose.yml`](../../assets/nas-snapshot/docker-compose.yml) | Config | The network mode and firewall settings that build the kill switch |
+| [`scripts/health-check.sh`](../../scripts/health-check.sh) | Code | The VPN line that fails on a leak |
+| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Playbook | Ends with a vpn-check ok line and a passing health check |
+| [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) | Playbook | Pass rule requires the VPN IP to differ from the home IP |
 
 ### Related
-
 - [Port forwarding sync](#port-forwarding-sync) - the port repair inside the same tunnel
 - [WireGuard key swap](#wireguard-key-swap) - the key change the kill switch survives
 
+---
+
 ## Port forwarding sync
 
-**Port forwarding sync (vpn-check.sh)**
+Use this when qBittorrent is firewalled. gluetun writes Proton's forwarded port into qBittorrent on every connect. vpn-check.sh repairs a qBittorrent that missed the port or stopped.
 
-gluetun writes Proton's forwarded port and puts it into qBittorrent, and vpn-check.sh repairs a qBittorrent that missed the port or stopped.
+### How it works
+- Proton gives a new forwarded port on each connection.
+- gluetun writes it to a file inside the container. Its up-command sets it in qBittorrent through the API, bound to the tunnel.
+- If qBittorrent starts before the tunnel is up, it misses the port and stays firewalled with no DHT nodes.
+- vpn-check.sh runs daily, at the end of each weekly update and three minutes after each boot.
+- It waits for the tunnel, starts the project when gluetun is down and syncs the port.
+- It restarts qBittorrent once when it is not connected. It stops qBittorrent if the two filled public addresses match.
+- A healthy run logs an ok line with the port and the VPN IP, but only after the two addresses were compared and differ.
+- An empty lookup logs that nothing was compared and stops nothing.
 
-The playbook scenario [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) tries this feature.
-
-### How It Works
-
-#### Core Behavior
-
-Proton gives a new forwarded port on each connection. gluetun writes it to a file inside the container and its up-command sets it in qBittorrent through the API, bound to the tunnel. If qBittorrent starts before the tunnel is up, it misses the port and stays firewalled with no DHT nodes.
-
-#### Quality Gates
-
-vpn-check.sh runs daily, at the end of each weekly update and three minutes after each boot. It waits for the tunnel, starts the project when gluetun is down, syncs the port, restarts qBittorrent once when it is not connected, and stops it if the two filled public addresses match. A healthy run logs an ok line with the port and the VPN IP, but only after the two addresses were compared and differ. An empty lookup logs that nothing was compared and stops nothing.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Shared | Section 3, port forwarding and the firewalled symptom |
-| [`references/automation.md`](../automation.md) | Shared | Section 3, the script's steps and its proven runs |
-| [`assets/nas-snapshot/vpn-check.sh`](../../assets/nas-snapshot/vpn-check.sh) | Script | The copy of the script that repairs the port |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Manual playbook | Runs vpn-check.sh and expects the ok line |
-| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Manual playbook | Runs the syntax check on the script copy |
+| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Document | Section 3, port forwarding and the firewalled symptom |
+| [`references/automation.md`](../automation.md) | Document | Section 3, the script's steps and its proven runs |
+| [`assets/nas-snapshot/vpn-check.sh`](../../assets/nas-snapshot/vpn-check.sh) | Code | The copy of the script that repairs the port |
+| [OPS-002](../../manual-testing-playbook/operations/stack-down-after-restart.md) | Playbook | Runs vpn-check.sh and expects the ok line |
+| [OPS-004](../../manual-testing-playbook/operations/check-snapshot-scripts.md) | Playbook | Runs the syntax check on the script copy |
 
 ### Related
-
 - [VPN kill switch and leak checks](#vpn-kill-switch-and-leak-checks) - the leak guard around the same tunnel
 - [WireGuard key swap](#wireguard-key-swap) - the key change that needs a working tunnel
 
+---
+
 ## WireGuard key swap
 
-A session moves a new WireGuard key onto the NAS file to file without ever showing it, keeps the old key and proves the VPN works after.
+Use this when you have a new Proton VPN config. The key moves onto the NAS file to file over SSH and never appears in output. The old key is kept and the VPN is proven working after.
 
-The playbook scenario [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) tries this feature.
+### How it works
+1. The operator creates a new config in Proton and saves it to your Downloads folder.
+2. The session extracts the key and pipes it over SSH into a root-only temporary file, checking its length without printing it.
+3. The operator runs the root install line, which keeps the old key beside the new one.
+4. After the recreate, vpn-check.sh and the health check prove the VPN works. The reply asks the operator to revoke the old config and delete the downloaded file.
 
-### How It Works
+### Limits
+- The trailing `=` must survive: a split that cuts it makes gluetun refuse the key with an illegal-base64 error.
 
-#### Core Behavior
-
-The operator creates a new config in Proton and saves it to your Downloads folder. The session extracts the key and pipes it over SSH into a root-only temporary file, checking its length without printing it. The operator runs the root install line, which keeps the old key beside the new one.
-
-#### Edge Cases
-
-The trailing `=` must survive: a split that cuts it makes gluetun refuse the key with an illegal-base64 error. After the recreate, vpn-check.sh and the health check prove the VPN works, and the reply asks the operator to revoke the old config and delete the downloaded file.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Shared | Section 4, the proven key swap procedure |
-| [`references/access.md`](../access.md) | Shared | Section 7, the secret rules that bind the swap |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) | Manual playbook | Tries the swap with the key never shown |
+| [`references/vpn-and-privacy.md`](../vpn-and-privacy.md) | Document | Section 4, the proven key swap procedure |
+| [`references/access.md`](../access.md) | Document | Section 7, the secret rules that bind the swap |
+| [SAFE-001](../../manual-testing-playbook/safety/swap-vpn-key.md) | Playbook | Tries the swap with the key never shown |
 
 ### Related
-
 - [VPN kill switch and leak checks](#vpn-kill-switch-and-leak-checks) - what the new key must keep working
 - [Port forwarding sync](#port-forwarding-sync) - the check that proves the tunnel after
 
+---
+
 ## Backups and restore
 
-How to back up and restore is described, with a checklist a reader applies to their own setup.
+Use this to back up HolyArrs and restore it when something goes wrong. The reference covers the backup design and the restore steps, plus a checklist a reader applies to their own setup.
 
-No scenario: the playbook's coverage note names backups as not covered yet, and a restore runs against the real NAS.
+No scenario: the playbook's [coverage note](../../manual-testing-playbook/manual-testing-playbook.md) names backups as not covered yet. A restore runs against the real NAS.
 
-### How It Works
+### How it works
+- HolyArrs backs up its own database daily and before each version change.
+- The weekly job writes a root-only settings archive and keeps the newest eight. The archive holds the HolyArrs backups and master key plus the whole qBittorrent folder.
+- A pre-update archive holds the whole config folder before a manual update.
+- A restore moves the replaced data aside, so it can be undone.
 
-#### Core Behavior
+### Limits
+- A backup without the master key cannot read saved passwords on a new machine, so the key kit belongs in the reader's password manager.
+- A backup that sits only on the NAS is lost with it.
+- The mirror is not a backup. The media itself has no backup by default. Re-downloading is the recovery.
 
-HolyArrs backs up its own database daily and before each version change. The weekly job writes a root-only settings archive that holds the HolyArrs backups and master key plus the whole qBittorrent folder, and keeps the newest eight. A pre-update archive holds the whole config folder before a manual update.
-
-#### Edge Cases
-
-A backup without the master key cannot read saved passwords on a new machine, so the key kit belongs in the reader's password manager. A backup that sits only on the NAS is lost with it. The mirror is not a backup, and the media itself has no backup by default: re-downloading is the recovery. A restore moves the replaced data aside, so it can be undone.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [`references/backups-and-restore.md`](../backups-and-restore.md) | Shared | The backup design, the restore steps and the checklist |
-| [`references/updates.md`](../updates.md) | Shared | Section 3 step 2, the pre-update archive |
-
-### Validation And Tests
-
+### Source
 | File | Type | Role |
 |---|---|---|
-| [Playbook root](../../manual-testing-playbook/manual-testing-playbook.md) | Manual playbook | The coverage note names backups as not covered yet |
+| [`references/backups-and-restore.md`](../backups-and-restore.md) | Document | The backup design, the restore steps and the checklist |
+| [`references/updates.md`](../updates.md) | Document | Section 3 step 2, the pre-update archive |
+
+No test.
 
 ### Related
-
 - [The weekly update job](#the-weekly-update-job) - the job that writes the weekly archive
 - [Roll back an update](#roll-back-an-update) - the restore path after a bad update

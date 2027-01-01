@@ -13,157 +13,73 @@ trigger_phrases:
 
 # sk-nas-holyarrs: Feature Catalog
 
-This document is the current feature inventory for the `sk-nas-holyarrs` skill. It lists what the skill does today, read from its own files, and points to one per-feature file per entry. Each per-feature file names its real source files, its real tests and the playbook scenario that tries the feature, or the reason no scenario does.
+## Overview
 
+The sk-nas-holyarrs skill operates a NAS that runs HolyArrs, qBittorrent and Plex, where HolyArrs and qBittorrent reach the internet only through a Proton VPN tunnel. A session uses it to check, change and repair that NAS for its operator.
 
----
-
-## 1. OVERVIEW
-
-Use this catalog as the canonical inventory for the live `sk-nas-holyarrs` feature surface. The numbered sections below group the skill by capability area, so a reader can move from a top-level summary into the per-feature files without losing source or validation context.
-
-The skill's workflow and rules live in [`SKILL.md`](../../SKILL.md), its request router in [`ROUTER.md`](../../ROUTER.md), and its operator guide in [`USER-GUIDE.md`](../../USER-GUIDE.md). The scenarios that try these features live in the [`manual testing playbook`](../../manual-testing-playbook/manual-testing-playbook.md).
-
-
----
-
-## 2. ACCESS
-
-### SSH access through the operator's control socket
-
-A session reaches the NAS over the operator's open SSH control socket, tests it without prompting, and asks the operator to reopen it when it expires, never for the password.
-The `nas` alias and its control socket are the way in. Root commands go to the operator as one `ssh -t nas 'sudo ...'` line, and an expired socket means a reopen request, never a password question.
-
-See [features.md](features.md#ssh-access-through-the-operators-control-socket)
-
-### DSM web API from the shell
-
-Root commands call DSM's own web API from the shell with full binary paths, and the firewall is the one call DSM refuses from the shell.
-Task scheduler, boot tasks, the firewall state and the state of an optional Home Assistant VM are proven synowebapi calls. The firewall apply call fails with error 1103 from the shell, so the skill reads state and hands over a click path.
-
-See [features.md](features.md#dsm-web-api-from-the-shell)
-
-### HolyArrs settings through a signed-in browser
-
-HolyArrs settings live in its web UI, and a session reads and changes them through a browser that is signed in to HolyArrs, then reads each value back.
-A browser that is signed in to HolyArrs holds the pages, and one possible tool to drive it is the `aside` CLI, one fresh tab per call, home-LAN tabs only. Every change is read back after a reload, and the settings reference records example values and their reasons.
-
-See [features.md](features.md#holyarrs-settings-through-a-signed-in-browser)
-
+| Category | Features | Details |
+|---|---|---|
+| [Access](#access) | 3 | [features.md](features.md) |
+| [Updates](#updates) | 5 | [features.md](features.md) |
+| [Vpn](#vpn) | 3 | [features.md](features.md) |
+| [Operations](#operations) | 5 | [features.md](features.md) |
+| [Records](#records) | 1 | [features.md](features.md) |
 
 ---
 
-## 3. UPDATES
+## Access
 
-### Check for a new HolyArrs version
-
-A session compares the running HolyArrs version with the newest release and summarises what matters for this setup, without installing anything.
-The running version comes from the container label, the newest from Docker Hub or `gh`, and the reply flags what touches the VPN, qBittorrent, Plex or privacy. Nothing is installed.
-
-See [features.md](features.md#check-for-a-new-holyarrs-version)
-
-### Install a HolyArrs update on request
-
-A session follows the proven update procedure end to end for the normal HolyArrs: health check, root-only backup, whole-project pull and start, log read, UI checks and a record.
-Backup, whole-project pull and start, log read, UI checks and a record, in that order. `--no-deps` is the known way to break it, so the project always starts together. The procedure covers the normal HolyArrs only, and the record goes to `local/history-and-open-items.md`.
-
-See [features.md](features.md#install-a-holyarrs-update-on-request)
-
-### Roll back an update
-
-A session pins the previous image tag in the compose file and starts the whole project, and puts the pre-update data back when HolyArrs asks for it.
-The old tag is read from the update log, pinned in the compose file after a backup, and the whole project restarts. HolyArrs's own restore puts the pre-update data back, and the newer data moves aside so it can be undone.
-
-See [features.md](features.md#roll-back-an-update)
-
-### The weekly update job
-
-A DSM task runs the weekly update script as root every Sunday, pulling each image on its own, rechecking the VPN and keeping the newest settings archives.
-Every Sunday at 04:00 the script pulls each image on its own with retries, rechecks the VPN, runs vpn-check.sh, writes a settings archive and keeps the newest eight. A failed pull keeps the old version and says so in the log.
-
-See [features.md](features.md#the-weekly-update-job)
-
-### Run and update the fork on the NAS
-
-The skill knows how to switch the NAS to the fork's own image, move it to a new HolyArrs release and go back, with the weekly job leaving the fork alone.
-The fork runs as its own image with `pull_policy: never` and updates switched off, so the weekly job leaves it alone. A release move repins, tests, builds, loads and tries the image on a config copy before the operator says yes.
-
-See [features.md](features.md#run-and-update-the-fork-on-the-nas)
-
+| Feature | What it does |
+|---|---|
+| [SSH access through the operator's control socket](features.md#ssh-access-through-the-operators-control-socket) | Lets a session reach the NAS over the operator's open SSH control socket and ask the operator to reopen it when it expires, never for the password. |
+| [DSM web API from the shell](features.md#dsm-web-api-from-the-shell) | Calls DSM's web API from the shell as root with full binary paths, but the firewall cannot be applied from the shell. |
+| [HolyArrs settings through a signed-in browser](features.md#holyarrs-settings-through-a-signed-in-browser) | Reads and changes HolyArrs settings through a browser that is signed in to HolyArrs, then reads each value back. |
 
 ---
 
-## 4. VPN
+## Updates
 
-### VPN kill switch and leak checks
-
-qBittorrent and HolyArrs share gluetun's network, so nothing leaves from the home IP, and a session proves the public IP is the VPN's after any VPN change.
-Both apps share gluetun's network, so the VPN is the only way out and its absence cuts everything off. Leak checks compare the host IP with the container IP, and both scripts stop qBittorrent on a match between two filled addresses. An empty lookup logs that nothing was compared and stops nothing.
-
-See [features.md](features.md#vpn-kill-switch-and-leak-checks)
-
-### Port forwarding sync
-
-gluetun writes Proton's forwarded port and puts it into qBittorrent, and vpn-check.sh repairs a qBittorrent that missed the port or stopped.
-gluetun writes the forwarded port and sets it in qBittorrent on every connect. vpn-check.sh runs daily, weekly and at boot, and repairs a missed port, a stopped app or a wrong IP on its own.
-
-See [features.md](features.md#port-forwarding-sync)
-
-### WireGuard key swap
-
-A session moves a new WireGuard key onto the NAS file to file without ever showing it, keeps the old key and proves the VPN works after.
-The key moves file to file over SSH with a length check and never appears in output. The old key is kept until the operator revokes the old config, and vpn-check.sh proves the tunnel after.
-
-See [features.md](features.md#wireguard-key-swap)
-
+| Feature | What it does |
+|---|---|
+| [Check for a new HolyArrs version](features.md#check-for-a-new-holyarrs-version) | Compares the running HolyArrs version with the newest release and sums up what matters for this setup, without installing anything. |
+| [Install a HolyArrs update on request](features.md#install-a-holyarrs-update-on-request) | Follows the proven update procedure for the normal HolyArrs end to end, from health check and backup to UI checks and a record. |
+| [Roll back an update](features.md#roll-back-an-update) | Pins the previous image tag in the compose file, starts the whole project and puts the pre-update data back when HolyArrs asks. |
+| [The weekly update job](features.md#the-weekly-update-job) | Runs the weekly update script as root every Sunday, pulling each image on its own, rechecking the VPN and keeping the newest archives. |
+| [Run and update the fork on the NAS](features.md#run-and-update-the-fork-on-the-nas) | Switches the NAS to the fork's own image, moves it to a new HolyArrs release and back, while the weekly job leaves it alone. |
 
 ---
 
-## 5. OPERATIONS
+## Vpn
 
-### Read-only health check
-
-One read-only script checks the LAN pages, then over SSH the containers, the VPN IP, the forwarded port, the mirror and, when `HA_URL` is set, an optional Home Assistant VM. It exits 0 only when every check that ran passed.
-The LAN checks need no login. The NAS-side checks need the open socket, most need root, and the script prints one line per check with an exit code that only fails on checks that ran. The Home Assistant checks run only when `local/config.env` sets `HA_URL` and print one `skip` line each when it does not. The VPN line reads `ok` only after two filled addresses were compared and differ, `warn` when only the lookup of the home IP came back empty, and `FAIL` when qBittorrent gave no answer.
-
-See [features.md](features.md#read-only-health-check)
-
-### Symptom-to-fix troubleshooting
-
-A symptom-to-fix reference built from real incidents lets a session read the container's own error before changing anything.
-Each symptom maps to the command that names the cause, from a stopped gluetun after a DSM restart to a firewalled qBittorrent to an expired socket. Reading the error comes before any fix.
-
-See [features.md](features.md#symptom-to-fix-troubleshooting)
-
-### History and open items
-
-A dated timeline, the operator's open items and the settled decisions live in `local/history-and-open-items.md`, which a session reads before a change and appends to after it.
-The tracked file is the blank template, and the real timeline and open items live in the git-ignored local copy. Sessions read it before a change, append after one, and answer the to-do list from it.
-
-See [features.md](features.md#history-and-open-items)
-
-### System map and request routing
-
-The system map loads in every session as the base model, and the router picks at most two topic references by keyword, with a fallback checklist when nothing matches.
-The map loads first in every session and the router adds at most two references by keyword. No match means a fallback checklist and a plain say-so, never a near-miss load.
-
-See [features.md](features.md#system-map-and-request-routing)
-
-### NAS snapshot copies
-
-The skill keeps example copies of the compose file and the two scheduled scripts, with placeholders for your own values, so a session reads the shape of the NAS settings without opening SSH.
-The copies are examples with placeholders, and the README says when to refresh them and to keep the placeholders. The syntax check for the two scripts runs in the repo and is now a playbook scenario.
-
-See [features.md](features.md#nas-snapshot-copies)
-
+| Feature | What it does |
+|---|---|
+| [VPN kill switch and leak checks](features.md#vpn-kill-switch-and-leak-checks) | Runs HolyArrs and qBittorrent through gluetun's network so nothing leaves from the home IP and proves the public IP is the VPN's after a change. |
+| [Port forwarding sync](features.md#port-forwarding-sync) | Syncs Proton's forwarded port into qBittorrent through gluetun and uses vpn-check.sh to repair a missed port or a stopped app. |
+| [WireGuard key swap](features.md#wireguard-key-swap) | Moves a new WireGuard key onto the NAS file to file without showing it, keeps the old key and proves the VPN works after. |
 
 ---
 
-## 6. RECORDS
+## Operations
 
-### Backups and restore
+| Feature | What it does |
+|---|---|
+| [Read-only health check](features.md#read-only-health-check) | Runs one read-only script over the LAN pages and the SSH side and exits 0 only when every check that ran passed. |
+| [Symptom-to-fix troubleshooting](features.md#symptom-to-fix-troubleshooting) | Turns a symptom on the NAS into the commands that name the cause, so the container's own error is read before anything changes. |
+| [History and open items](features.md#history-and-open-items) | Keeps the dated timeline, open items and settled decisions in the history file, read before a change and appended to after. |
+| [System map and request routing](features.md#system-map-and-request-routing) | Loads the system map in every session and routes a request to at most two topic references by keyword, with a fallback when nothing matches. |
+| [NAS snapshot copies](features.md#nas-snapshot-copies) | Keeps example copies of the compose file and the two scripts with placeholders, so a session sees the NAS settings shape without SSH. |
 
-How to back up and restore is described, with a checklist a reader applies to their own setup.
-HolyArrs backups, the weekly settings archive and the pre-update archive are described with their restore steps. The master key and the key kit decide whether a restore can read saved passwords. A good backup keeps a copy off the NAS, and the checklist in the reference helps the reader check their own setup.
+---
 
-See [features.md](features.md#backups-and-restore)
+## Records
+
+| Feature | What it does |
+|---|---|
+| [Backups and restore](features.md#backups-and-restore) | Describes how to back up and restore, with a checklist a reader applies to their own setup. |
+
+---
+
+## Notes
+
+- The skill's workflow and rules live in [`SKILL.md`](../../SKILL.md), its request router in [`ROUTER.md`](../../ROUTER.md) and its operator guide in [`USER-GUIDE.md`](../../USER-GUIDE.md).
+- The scenarios that try these features live in the [`manual testing playbook`](../../manual-testing-playbook/manual-testing-playbook.md).

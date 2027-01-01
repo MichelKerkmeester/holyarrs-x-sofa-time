@@ -2,7 +2,7 @@
 name: sk-code-holyarrs
 description: "sk-code HOLYARRS surface: HolyArrs fork Go backend, Svelte frontend, structure checks and docs rules."
 allowed-tools: [Read, Bash, Grep, Glob]
-version: 0.1.11.0
+version: 0.1.12.0
 metadata:
   family: sk-code
 ---

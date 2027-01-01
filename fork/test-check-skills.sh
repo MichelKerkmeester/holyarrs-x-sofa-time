@@ -327,21 +327,21 @@ contextType: "general"
 
 # __NAME__: Feature Catalog
 
-Open this catalog when you look for what the __NAME__ skill does today. It lists each feature and links to the category file that holds its detail.
+## Overview
+
+The __NAME__ skill greets a user by name with one line. Use it to check the skill checker.
+
+| Category | Features | Details |
+|---|---|---|
+| [Greetings](#greetings) | 1 | [features.md](features.md) |
 
 ---
 
-## 1. OVERVIEW
+## Greetings
 
-The skill holds one feature. It greets a user by name with one line.
-
----
-
-## 2. GREETINGS
-
-### Greet a user by name
-
-See [the greetings category](features.md#greet-a-user-by-name) for the detail.
+| Feature | What it does |
+|---|---|
+| [Greet a user by name](features.md#greet-a-user-by-name) | Answers with one greeting line that holds the name from the request. |
 EOF
 
   sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/references/feature-catalog/features.md"
@@ -355,28 +355,27 @@ importance_tier: "normal"
 contextType: "general"
 ---
 
-# Greetings
+# __NAME__: Greetings
+
+[All features](feature-catalog.md) · [Greet a user by name](#greet-a-user-by-name)
+
+---
 
 ## Greet a user by name
 
-### Description
+Use this when a request asks for a greeting.
 
-Answers a request with one greeting line that holds the name from the request.
+### How it works
 
-### Current Reality
+- Reads the name after the word greet and answers with one line.
 
-The skill reads the name after the word greet and answers with one line.
+### Source
 
-### Source Files
-
-| File | Layer | Role |
+| File | Type | Role |
 |---|---|---|
-| `SKILL.md` | Handler | Holds the greeting workflow and its rules |
-| `references/greeting-rules.md` | Shared | Holds the two rules the answer follows |
-
-### Validation And Tests
-
-See [greet-user.md](../../manual-testing-playbook/greetings/greet-user.md) for the scenario that tries this feature.
+| `SKILL.md` | Document | Holds the greeting workflow and its rules |
+| `references/greeting-rules.md` | Document | Holds the two rules the answer follows |
+| [greet-user.md](../../manual-testing-playbook/greetings/greet-user.md) | Playbook | Tries the greeting with a made-up name |
 EOF
 
   sed "s/__NAME__/$dir/g" <<'EOF' > "$dir/manual-testing-playbook/manual-testing-playbook.md"
@@ -619,9 +618,11 @@ rm sk-checktest-noleaf/leaf-manifest.json
 
 rm sk-checktest-nocatalog/references/feature-catalog/feature-catalog.md
 
-edit sk-checktest-noscenario/references/feature-catalog/features.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+edit sk-checktest-noscenario/references/feature-catalog/features.md '/^| \[greet-user\.md\]/d'
+printf '\nNo test.\n' >> sk-checktest-noscenario/references/feature-catalog/features.md
 
-edit sk-checktest-orphan/references/feature-catalog/features.md 's|\[greet-user\.md\](../../manual-testing-playbook/greetings/greet-user\.md)|greet-user.md|'
+edit sk-checktest-orphan/references/feature-catalog/features.md '/^| \[greet-user\.md\]/d'
+printf '\nNo test.\n' >> sk-checktest-orphan/references/feature-catalog/features.md
 printf '\nNo scenario: the scenario file is being rewritten.\n' >> sk-checktest-orphan/references/feature-catalog/features.md
 
 rm sk-checktest-nofeature/references/feature-catalog/features.md
@@ -678,7 +679,7 @@ check sk-checktest-ok 0 "OK: check-skills 1 skills"
 check sk-checktest-badname 1 "FAIL sk-checktest-badname name: SKILL.md says 'sk-checktest-other', the folder asks for 'sk-checktest-badname'"
 check sk-checktest-noheader 1 "FAIL sk-checktest-noheader skill" "Missing required sections: RULES" "FAILED: check-skills 2 of 7 checks"
 check sk-checktest-noleaf 1 "FAIL sk-checktest-noleaf root" "leaf-manifest.json" "FAILED: check-skills 1 of 7 checks"
-check sk-checktest-nocatalog 1 "FAIL sk-checktest-nocatalog catalog" "references/feature-catalog/feature-catalog.md is missing" "FAILED: check-skills 2 of 7 checks"
+check sk-checktest-nocatalog 1 "FAIL sk-checktest-nocatalog catalog" "references/feature-catalog/feature-catalog.md is missing" "FAILED: check-skills 3 of 7 checks"
 check sk-checktest-noscenario 1 "FAIL sk-checktest-noscenario links" "names no scenario and no reason" "FAILED: check-skills 1 of 7 checks"
 check sk-checktest-orphan 1 "FAIL sk-checktest-orphan links" "no feature of the catalog names this scenario" "FAILED: check-skills 1 of 7 checks"
 check sk-checktest-nofeature 1 "FAIL sk-checktest-nofeature links" "the catalog holds no feature"

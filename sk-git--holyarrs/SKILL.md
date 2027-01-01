@@ -2,7 +2,7 @@
 name: sk-git-holyarrs
 description: "Git work on the HolyArrs fork in two modes, with checks before work and before a push, and a playbook on stand-in repositories."
 allowed-tools: [Read, Bash, Grep, Glob]
-version: 0.8.1.0
+version: 0.8.2.0
 metadata:
   family: sk-util
 ---
