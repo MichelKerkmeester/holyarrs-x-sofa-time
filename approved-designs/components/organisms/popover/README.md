@@ -44,6 +44,7 @@ A button that opens a panel beside it.
 | `panelClass` | `string` | No | `''` |
 | `room` | `number` | No | `0` |
 | `beside` | `() => HTMLElement \| null \| undefined` | No | none |
+| `sheet` | `Snippet` | No | none |
 
 ## Where it is used
 

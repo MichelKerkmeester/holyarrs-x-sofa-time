@@ -285,7 +285,7 @@ export default (run) => {
 		item(301, 'movie', '900002', null, 1, 0, 1, false, null, { server_state: 'not_on_server', release_date: '2014-11-07' }),
 		item(302, 'movie', '900021', null, 2, 0, 1, false, null, { server_state: 'not_on_server', release_date: '1995-11-22' }),
 		item(303, 'movie', '900015', null, 3, 0, 1, false, null, { server_state: 'not_on_server', release_date: '2001-07-20' }),
-		item(304, 'movie', '900004', 104, 4, 0, 1, false, null, { server_state: 'in_library', release_date: '2016-11-11' }),
+		item(304, 'movie', '900004', 104, 4, 0, 1, false, null, { server_state: 'on_server', release_date: '2016-11-11' }),
 		item(305, 'movie', '900026', 106, 5, 0, 1, false, null, { server_state: 'not_out_yet', in_cinemas: true, release_date: '2026-12-18' }),
 		item(306, 'movie', '900027', 107, 6, 0, 1, false, null, { server_state: 'not_out_yet', release_date: '2027-01-15' })
 	];
@@ -533,7 +533,7 @@ export default (run) => {
 		'page-E': pageState('E'),
 		'page-F': pageState('F'),
 		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked', steps: level('.watch-main .list') },
-		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]').waitFor(); } },
+		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]:visible, [data-testid="menu-sheet"]:visible').waitFor(); } },
 		'page-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked', steps: level('[data-testid="poster-cell"]') },
 		'page-filter': { ...pageState('F'), path: '/watch?variant=F&marked', steps: async (page, view) => { await pickFilters(page, view); await pageState('F').steps(page, view); } },
 		'filter-off': { path: '/watch?variant=F', answers: watchAnswers(), crop: '.watch-body > .head', steps: async (page) => { await page.getByRole('button', { name: /^Filter/ }).waitFor(); } },
@@ -592,6 +592,116 @@ export default (run) => {
 			await still(page);
 		} },
 		'lib-filter': { path: '/variant-library?part=filter', answers: watchAnswers(), crop: '[data-lib="filter"]', steps: async (page) => { const open = page.getByRole('button', { name: /^Filter/ }).last(); await open.click(); await page.locator('[data-form]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
+		// The dots of a poster, of a row and of the large card, each open.
+		...Object.fromEntries([['dots-hero', '', '[data-testid="watch-hero"]'], ['dots-poster', '&view=grid', '[data-testid="poster-cell"]'], ['dots-row', '&row=F', '[data-testid="up-next-row"]'], ['dots-movie', '&view=grid', '[data-testid="movie-cell"]'], ['menu-state', '&row=F', '[data-testid="up-next-row"]:nth-child(2)', /Downloading/], ['menu-sort', '&row=F', '.ui-bar', /^Sort/]].map(([name, query, part, button = /^More/]) => [name, {
+			path: `/watch?variant=F&marked${query}`,
+			answers: watchAnswers({ ...withDropped(), 'PUT /api/v1/my/views': {} }),
+			steps: async (page, view) => {
+				// Movies are posters on a phone alone.
+				if (name === 'dots-movie' && !view.phone) return;
+				const dots = page.locator(part).first().getByRole('button', { name: button }).last();
+				await dots.waitFor();
+				await dots.evaluate((n) => window.scrollBy(0, n.getBoundingClientRect().top - innerHeight / 2));
+				await (view.phone ? dots.tap() : dots.click());
+				await page.waitForTimeout(500);
+				console.log(name, view.name, JSON.stringify(await page.locator('[role="menuitem"]:visible, dialog[open] button').allInnerTexts()));
+				// A tap on an entry closes the sheet and does its work, then the menu opens again for the picture.
+				if (name === 'menu-sort' && view.phone) {
+					await page.getByRole('button', { name: 'Name', exact: true }).tap();
+					await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+					await page.getByRole('button', { name: 'Sort: Name' }).tap();
+					await page.locator('dialog[open] [aria-pressed="true"]', { hasText: 'Name' }).waitFor({ timeout: 4000 });
+				}
+				await page.mouse.move(1, 1);
+			}
+		}])),
+		// Real touches on the sheets of a phone: what closes them, what does not, and that no row takes a drag for a tap.
+		'sheet-drag': {
+			path: '/watch?variant=F&marked&row=F',
+			answers: watchAnswers(),
+			steps: async (page, view) => {
+				if (!view.phone) return;
+				const cdp = await page.context().newCDPSession(page);
+				const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+				// Moves by each [dx, dy] in turn, in small steps with a pause in ms between them, and a rest before letting go.
+				const pull = async (x, y, parts, rest = 0) => {
+					await touch('touchStart', x, y);
+					for (const [dx, dy, pause = 16, steps = 10] of parts) {
+						for (let i = 1; i <= steps; i++) { await touch('touchMove', x + (dx * i) / steps, y + (dy * i) / steps); await page.waitForTimeout(pause); }
+						x += dx; y += dy;
+					}
+					// A flick lets go at once: a finger that rests first has no speed left.
+					if (rest) await page.waitForTimeout(rest);
+					const moved = rest ? await page.evaluate(() => document.querySelector('dialog[open]')?.style.transform ?? '') : '';
+					await touch('touchEnd');
+					await page.waitForTimeout(450);
+					return moved;
+				};
+				const sheet = page.locator('dialog[open]');
+				const is = async (what, open, more = true) => {
+					const now = (await sheet.count()) === 1;
+					const loose = now ? await sheet.evaluate((n) => n.style.transform) : '';
+					if (now !== open || loose || !more) throw new Error(`sheet drag, ${what}: open ${now}, left at "${loose}", rest ${more}`);
+					console.log('drag ok', view.name, what);
+				};
+				const show = async (button) => {
+					if (await sheet.count()) return;
+					await button.evaluate((n) => window.scrollBy(0, n.getBoundingClientRect().top - innerHeight / 2));
+					await button.tap();
+					await page.waitForTimeout(500);
+				};
+				const mid = async (part) => { const b = await part.boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+				const dots = page.locator('[data-testid="up-next-row"]').first().getByRole('button', { name: /^More/ }).last();
+				const filter = page.locator('.watch-body').getByRole('button', { name: /^Filter/ }).first();
+				for (const motion of ['no-preference', 'reduce']) {
+					await page.emulateMedia({ reducedMotion: motion });
+					await show(dots);
+					const url = page.url();
+					const title = await mid(sheet.locator('h2'));
+					const row = await mid(sheet.locator('.row').first());
+					const bar = () => page.evaluate(() => document.querySelector('meta[name=theme-color]').content);
+					const dimmed = await bar();
+					await is(`the status bar darkens (${dimmed})`, true, /^rgb\(/.test(dimmed));
+					await is('opens without a visible button', true, (await sheet.locator('header button').evaluate((n) => n.parentElement.offsetWidth)) === 1);
+					const near = await pull(...title, [[0, 40, 30]], 150);
+					await is(`short slow pull follows (${near}) and springs back`, true, near.includes('px') && near !== 'translateY(0px)');
+					await pull(...title, [[0, -60, 16]]);
+					await is('pull up stays', true);
+					await pull(...row, [[0, 40, 30]], 150);
+					await is('short pull on a row springs back and opens nothing', true, page.url() === url);
+					await pull(...row, [[60, 4, 16]]);
+					await is('sideways on a row does nothing', true, page.url() === url);
+					await pull(...title, [[0, 180, 16], [0, -80, 5, 8]]);
+					await is('flick back up stays', true);
+					await pull(...title, [[0, 70, 5, 5]]);
+					await is('flick on the title closes', false);
+					await is(`the status bar is back (${await bar()})`, false, (await bar()) !== dimmed);
+					await show(dots);
+					await pull(title[0], title[1] - 26, [[0, 200, 16]], 150);
+					await is('long pull on the handle closes', false);
+					await show(dots);
+					await pull(...row, [[0, 200, 16]], 150);
+					await is('long pull on a row closes and opens nothing', false, page.url() === url);
+					await show(filter);
+					const body = sheet.locator('.body');
+					const list = await mid(body);
+					const top = () => body.evaluate((n) => n.scrollTop);
+					await pull(...list, [[0, -150, 16]], 100);
+					const down = await top();
+					await is(`content scrolls up (${down})`, true, down > 30);
+					await pull(...list, [[0, 60, 16]], 100);
+					await is('content scrolls back, the sheet stays', true, (await top()) < down);
+					await body.evaluate((n) => n.scrollTo(0, 0));
+					await pull(...list, [[0, 250, 16]], 150);
+					await is('pull on the content at its top closes', false);
+				}
+				await show(dots);
+				await sheet.locator('.row').first().tap();
+				await page.waitForTimeout(400);
+				await is('a tap still works after the drags', false);
+			}
+		},
+		'part-movie-cell': { path: '/variant-cell?movies', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-movies] [data-testid="movie-cell"]').nth(8).waitFor(); await still(page); } },
 		'part-cell': { path: '/variant-cell', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-testid="poster-cell"]').nth(9).waitFor(); await page.mouse.move(1, 1); await centred(page); } },
 		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
 		'ready-F': { ...pageState('F'), answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } })))) }

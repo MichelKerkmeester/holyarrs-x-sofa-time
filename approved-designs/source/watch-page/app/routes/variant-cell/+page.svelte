@@ -4,16 +4,35 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
 	import Card from '#lib/variants/poster-cell/F.svelte';
+	import Movie from '#lib/variants/poster-cell/Movie.svelte';
+	import { page } from '$app/state';
+	import { resolveListDisplay, type ListDetail, type ListDisplayItem, type ListItem } from '#lib/requests/personal-lists.ts';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	let shows = $state<UpNextShow[]>([]);
-	onMount(async () => (shows = (await api.get<UpNextAnswer>('/my/up-next')).shows));
+	let movies = $state<ListItem[]>([]);
+	let display = $state<Map<number, ListDisplayItem>>(new Map());
+	onMount(async () => {
+		const items = (await api.get<ListDetail>('/my/lists/1')).items.filter((i) => i.kind === 'movie');
+		display = await resolveListDisplay(items, api.get);
+		movies = items;
+		shows = (await api.get<UpNextAnswer>('/my/up-next')).shows;
+	});
+	// One movie per state, with the state laid over the sample.
+	const MOVIE_STATES: [number, Partial<ListItem>, ('download' | 'request')?][] = [[0, {}, 'download'], [1, { sent: 'search' }], [3, {}], [4, {}], [5, {}], [2, {}, 'request'], [1, { sent: 'request' }], [0, { server_state: 'on_server', watched: true }], [2, {}]];
 	const as = (i: number, state: string, more: Partial<UpNextShow> = {}): UpNextShow => ({ ...shows[i], ...more, next: { ...shows[i].next, state } });
 	const noop = () => {};
 </script>
 
 <div class="sheet" data-cards>
-	{#if shows.length > 6}
+	{#if page.url.searchParams.has('movies')}
+		<div class="list" data-movies={shows.length ? '' : undefined}>
+			{#each movies.length > 5 ? MOVIE_STATES : [] as [i, more, action], n (n)}
+				{@const d = display.get(movies[i].id)}
+				<Movie item={{ ...movies[i], ...more }} name={d?.name ?? ''} poster={d?.poster} href="#title" {action} ontick={noop} />
+			{/each}
+		</div>
+	{:else if shows.length > 6}
 		<div class="list">
 			<Card show={as(0, 'wanted')} canDownload ontick={noop} ondrop={noop} />
 			<Card show={as(1, 'searching')} canDownload ontick={noop} ondrop={noop} />

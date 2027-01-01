@@ -24,7 +24,7 @@
 	// The rarer actions share one menu, so the row stays short.
 	const items = $derived<MenuItem[]>([
 		...(manage ? [{ label: t('watch.hero.checkReleases'), icon: 'search' as const, href: to(`/library/${show.title_id}?tab=library`) }] : []),
-		...(props.ondrop ? [{ label: t('watch.drop.action'), icon: 'eyeOff' as const, disabled: props.dropping, testid: 'drop-show', onselect: () => props.ondrop?.(show) }] : [])
+		...(props.ondrop ? [{ label: t('watch.drop.action'), icon: 'eyeOff' as const, destructive: true, disabled: props.dropping, testid: 'drop-show', onselect: () => props.ondrop?.(show) }] : [])
 	]);
 	// The next episode is on the server, so watching it leads and Download steps back.
 	const ready = $derived(f.kind === 'on_server');
@@ -70,7 +70,7 @@
 					/>
 				{/if}
 				{@render props.more?.(show)}
-				{#if items.length}<Menu label={t('watch.drop.menu', { name: show.name })} short={t('watch.drop.more')} variant="icon" {items} width={220} />{/if}
+				{#if items.length}<Menu label={t('watch.drop.menu', { name: show.name })} title={show.name} short={t('watch.drop.more')} variant="icon" {items} width={220} />{/if}
 			</ControlGroup>
 		</div>
 	</div>

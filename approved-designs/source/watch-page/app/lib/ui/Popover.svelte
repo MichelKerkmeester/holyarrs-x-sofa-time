@@ -31,7 +31,8 @@
 		portal = false,
 		panelClass = '',
 		room = 0,
-		beside
+		beside,
+		sheet
 	}: {
 		label: string;
 		/** The one word under the icon in a group with labels. */
@@ -63,6 +64,8 @@
 		room?: number;
 		/** Opens beside this element (a menu row) instead of under the button, top aligned to it. */
 		beside?: () => HTMLElement | null | undefined;
+		/** Takes the place of the panel, as on a phone. It closes by itself and gives the focus back. */
+		sheet?: Snippet;
 	} = $props();
 
 	const id = $props.id();
@@ -81,7 +84,7 @@
 
 	// Outside click and Escape close it; focus moves into the panel on the next tick.
 	$effect(() => {
-		if (!open) return;
+		if (!open || sheet) return;
 		const outside = (e: PointerEvent) => {
 			if (!inside(e.target as Node)) close(false);
 		};
@@ -127,6 +130,7 @@
 		open = !open;
 	}
 	function leave(e: FocusEvent) {
+		if (sheet) return;
 		const to = e.relatedTarget as Node | null;
 		if (to && !inside(to)) close(false);
 	}
@@ -200,7 +204,9 @@
 			{#if variant !== 'icon'}<span>{text ?? label}</span><Icon name="chevronDown" size={16} />{/if}
 		{/if}
 	</button>
-	{#if open}
+	{#if sheet}
+		{@render sheet()}
+	{:else if open}
 		<div
 			bind:this={panel}
 			{id}

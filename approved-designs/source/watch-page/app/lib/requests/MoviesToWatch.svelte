@@ -11,6 +11,7 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Poster from '#lib/ui/Poster.svelte';
+	import Movie from '#lib/variants/poster-cell/Movie.svelte';
 	import {
 		actionFor,
 		fetchList,
@@ -83,6 +84,11 @@
 	function press(item: ListItem, action: 'download' | 'request') {
 		movies = movies.map((m) => (m.id === item.id ? { ...m, sent: action === 'download' ? 'search' : 'request' } : m));
 	}
+
+	// The mockup marks the movie on the page alone, like a press on Download.
+	function tick(item: ListItem) {
+		movies = movies.map((m) => (m.id === item.id ? { ...m, watched: !m.watched } : m));
+	}
 </script>
 
 {#snippet actionButton(item: ListItem, name: string, action: 'download' | 'request')}
@@ -138,21 +144,8 @@
 			{#each shown as item (item.id)}
 				{@const d = display.get(item.id)}
 				{@const name = d?.name ?? ''}
-				{@const rel = item.server_state === 'not_out_yet' ? releaseWords(item) : null}
 				{@const action = actionFor(item, canManage, canAsk)}
-				<div class="cell">
-					<a class="pic" href={d?.href || undefined} tabindex="-1" aria-hidden="true">
-						<Poster src={d?.poster} {name} />
-					</a>
-					<a class="name" href={d?.href || undefined}>{name}</a>
-					{#if dateOf(item)}<p class="sub">{dateOf(item)}</p>{/if}
-					{#if rel}
-						<p class="sub">{rel.word === 'in_cinemas' ? t('watch.movies.inCinemas') : t('watch.movies.notOut')}</p>
-					{:else if !action}
-						<p class="sub">{stateWord(item)}</p>
-					{/if}
-					{#if action}{@render actionButton(item, name, action)}{/if}
-				</div>
+				<div class="cell"><Movie {item} {name} href={d?.href || undefined} poster={d?.poster} {action} onpress={press} ontick={tick} onremove={(m) => { movies = movies.filter((x) => x.id !== m.id); oncount?.(movies.length); }} /></div>
 			{/each}
 		</div>
 	{/if}
@@ -191,21 +184,17 @@
 	.word { color: var(--text-muted); font: var(--t-footnote); white-space: nowrap; }
 	.p-open { margin-block-start: auto; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
 	.p-open:hover { text-decoration: underline; color: var(--text); }
-	/* The phone row scrolls sideways, two posters to a screen, so no word
-	   under a poster is ever cut. */
+	/* The phone row scrolls sideways, two posters to a screen, in line with the posters of the shows above.
+	   A card out of view counts as lower than it is, so it never makes the row too tall. */
 	.row {
+		--cell-tall: 20rem;
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: calc((100% - .625rem) / 2);
+		grid-auto-columns: calc((100% - .75rem) / 2);
 		gap: .75rem;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		padding-bottom: .25rem;
 	}
-	.cell { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; scroll-snap-align: start; }
-	.pic { display: block; width: 100%; }
-	.name { color: var(--text); font: var(--t-footnote); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-	.name:hover { text-decoration: underline; }
-	.sub { color: var(--text-muted); font: var(--t-footnote); }
-	.cell :global(.ui-btn) { margin-top: .125rem; }
+	.cell { display: grid; min-width: 0; scroll-snap-align: start; }
 </style>

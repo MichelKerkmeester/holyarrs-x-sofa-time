@@ -52,6 +52,12 @@ One show as a poster, with the same words, bar and button as the list row.
 
 ![Poster card](poster-card/poster-card-dark.jpg)
 
+### [Movie card](movie-card/README.md)
+
+One movie of your Watchlist as a poster, in the frame of the poster card.
+
+![Movie card](movie-card/movie-card-dark.jpg)
+
 ### [Large card](watch-hero/README.md)
 
 The show you watched last, on a picture that runs to the edges of the page.

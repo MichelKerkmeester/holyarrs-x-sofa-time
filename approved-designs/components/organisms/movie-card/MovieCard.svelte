@@ -1,0 +1,1 @@
+../../../source/watch-page/app/lib/variants/poster-cell/Movie.svelte

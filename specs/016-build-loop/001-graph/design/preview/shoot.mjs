@@ -241,14 +241,17 @@ async function shoot(browser, base, storageState, folder, name, state, view) {
 
 // The picture as the phone shows it: the bar with the clock in the page colour above it and the home bar over its foot.
 async function iphone(ctx, page, shot) {
-	const { bg, ink } = await page.evaluate(() => {
+	const { bg, ink, home } = await page.evaluate(() => {
 		const s = getComputedStyle(document.body);
-		return { bg: s.backgroundColor, ink: s.color };
+		// An open sheet darkens the bar through the colour the page asks for. The phone writes the clock in white on a dark one.
+		const asked = document.querySelector('dialog[open]') && document.querySelector('meta[name=theme-color]')?.content;
+		const dark = asked && /^rgb/.test(asked) && Math.max(...asked.match(/\d+/g).map(Number)) < 140;
+		return { ...(dark ? { bg: asked, ink: '#fff' } : { bg: s.backgroundColor, ink: s.color }), home: s.color };
 	});
 	const { height } = page.viewportSize();
 	const frame = await ctx.newPage();
 	await frame.setViewportSize({ width: 390, height: height + 59 });
-	await frame.setContent(`<meta name="viewport" content="width=device-width"><body style="margin:0;position:relative;background:${bg};color:${ink}"><svg width="390" height="59" style="display:block" fill="currentColor"><text x="52" y="35" font-size="17" font-weight="600" font-family="-apple-system,system-ui" text-anchor="middle">9:41</text><rect x="132" y="11" width="126" height="37" rx="18.5" fill="#000"/><rect x="296" y="30" width="3" height="5" rx="1"/><rect x="301" y="28" width="3" height="7" rx="1"/><rect x="306" y="25" width="3" height="10" rx="1"/><rect x="311" y="22" width="3" height="13" rx="1"/><rect x="323" y="22.5" width="25" height="12.5" rx="4" fill="none" stroke="currentColor"/><rect x="325" y="24.5" width="21" height="8.5" rx="2.5"/></svg><img width="390" height="${height}" style="display:block" src="data:image/png;base64,${shot.toString('base64')}"><i style="position:absolute;bottom:8px;left:125px;width:140px;height:5px;border-radius:5px;background:currentColor"></i></body>`);
+	await frame.setContent(`<meta name="viewport" content="width=device-width"><body style="margin:0;position:relative;background:${bg};color:${ink}"><svg width="390" height="59" style="display:block" fill="currentColor"><text x="52" y="35" font-size="17" font-weight="600" font-family="-apple-system,system-ui" text-anchor="middle">9:41</text><rect x="132" y="11" width="126" height="37" rx="18.5" fill="#000"/><rect x="296" y="30" width="3" height="5" rx="1"/><rect x="301" y="28" width="3" height="7" rx="1"/><rect x="306" y="25" width="3" height="10" rx="1"/><rect x="311" y="22" width="3" height="13" rx="1"/><rect x="323" y="22.5" width="25" height="12.5" rx="4" fill="none" stroke="currentColor"/><rect x="325" y="24.5" width="21" height="8.5" rx="2.5"/></svg><img width="390" height="${height}" style="display:block" src="data:image/png;base64,${shot.toString('base64')}"><i style="position:absolute;bottom:8px;left:125px;width:140px;height:5px;border-radius:5px;background:${home}"></i></body>`);
 	const out = await frame.screenshot({ type: 'png' });
 	await frame.close();
 	return out;

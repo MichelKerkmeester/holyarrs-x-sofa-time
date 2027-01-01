@@ -19,6 +19,7 @@ One show as a poster, with the same words, bar and button as the list row.
 
 - The poster view of the Watch page.
 - The list view uses the [Show row](../show-row/README.md).
+- Its frame, [Frame.svelte](../../../source/watch-page/app/lib/variants/poster-cell/Frame.svelte), is shared with the [Movie card](../movie-card/README.md).
 
 ## The check on the poster
 

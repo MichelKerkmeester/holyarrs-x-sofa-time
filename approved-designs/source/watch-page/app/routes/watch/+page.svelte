@@ -510,7 +510,7 @@
 				</h2>
 				<div class="ui-bar">
 					{#if withFilter}<WatchFilterF part="button" shows={rows} bind:filter {listNames} {wide} onopen={() => void readLists()} />{/if}
-					<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} variant="button" width={200} align="end" items={sortItems}>
+					<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} title={t('watch.sortLabel')} variant="button" width={200} align="end" items={sortItems}>
 						{#snippet trigger()}
 							<span>{sortWord}</span>
 							<Icon name="chevronDown" size={14} />

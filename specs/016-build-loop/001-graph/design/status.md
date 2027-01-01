@@ -40,8 +40,8 @@ The letters are the forms. A to E are the first five, F is the new design made w
 | Panel with your plays of one show | `variant-history-show-panel` | A, B, C, D, E | First draft, waits for its round |
 | Show in the Watch list | `variant-up-next-row`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
 | Large card of the show you watched last | `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
-| Poster with its next episode | `variant-poster-cell`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 |
-| Sort, filter and view switch | `variant-watch-filter`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 and 2027-01-01. `/watch/up-next` still has the old filter |
+| Poster with its next episode | `variant-poster-cell`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31. Movies use the same card since 2027-01-01 |
+| Sort, filter and view switch | `variant-watch-filter`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2026-12-31 and 2027-01-01. The sort and every other menu follow its look, as a sheet on a phone. `/watch/up-next` still has the old filter |
 | What is downloading now | `variant-downloading-panel`, the chosen one stands in `variant-up-next-hero` | A, B, C, D, E | The panel of the Watch page chosen on 2027-01-01 |
 | Shows you dropped | `variant-dropped-shows`, F stands in `variant-up-next-hero` | A, B, C, D, E, F | F chosen on 2027-01-01. `/watch/up-next` still has the old section |
 | Movies on your Watchlist | `variant-movies-to-watch`, the chosen one stands in `variant-up-next-hero` | A, B, C, D, E | The panel of the Watch page chosen on 2027-01-01 |

@@ -79,6 +79,8 @@
 			kind={pillKind(shown)}
 			label={ready ? t('watch.act.watch') : missing && show.next.keep_up_to_date && !searching ? t('watch.state.auto') : label}
 			aria={ready ? t('watch.act.watchAria', { name: show.name, code }) : aria}
+			title={show.name}
+			sub={`${code} · ${label}`}
 			watch={ready}
 			{items}
 			href={ready && watchHref ? watchHref : href}

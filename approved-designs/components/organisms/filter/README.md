@@ -27,7 +27,7 @@ A button with the choices that make a list of shows shorter, and the choices tha
 | --- | --- |
 | Wide | A panel with a search field. It is as wide as its longest text, and never over 20rem |
 | Low | With too little room over and under the button, the panel opens beside it and keeps its height |
-| Phone | A sheet with groups that fold open. A closed group still says what is picked |
+| Phone | A sheet with groups that fold open. A closed group still says what is picked. It closes like the sheet of a [Menu](../menu/README.md) |
 
 ## Properties
 

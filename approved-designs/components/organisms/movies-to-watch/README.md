@@ -25,7 +25,7 @@ The first six movies of your Watchlist, each with one button or its state.
 | Set | Looks like |
 | --- | --- |
 | `layout="panel"` | A card with small posters, as beside the list |
-| `layout="row"` | Two posters side by side, as on a phone |
+| `layout="row"` | Two [Movie cards](../movie-card/README.md) side by side, as on a phone |
 
 ## Properties
 

@@ -123,6 +123,21 @@
 			"name": "The shows you dropped",
 			"idea": "One line under the list names them, here closed and open. It folds open onto the rows of the list, with where you stopped and one wide button to bring a show back."
 		},
+		"actions": {
+			"state": "dots-row",
+			"name": "The menu behind the three dots",
+			"idea": "Check releases, add to a list, favourite, and last in rose what takes the title away. On a phone it is a sheet with the name of the title. You pull it down to close it."
+		},
+		"sort": {
+			"state": "menu-sort",
+			"name": "The sort",
+			"idea": "The round check of the filter marks the choice that is on. On a phone it is a sheet."
+		},
+		"movies": {
+			"state": "part-movie-cell",
+			"name": "Every state of a movie",
+			"idea": "The card of the shows, without episodes and bar. A movie that is not out yet has no check."
+		},
 		"cells": {
 			"state": "part-cell",
 			"name": "Every state of a card",

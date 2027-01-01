@@ -31,6 +31,8 @@ The state of a title as a button, in the colour of that state.
 | `kind` | `StatusKind` | Yes | none |
 | `label` | `string` | No | none |
 | `aria` | `string` | No | none |
+| `title` | `string` | No | none |
+| `sub` | `string` | No | none |
 | `items` | `MenuItem[]` | No | `[]` |
 | `watch` | `boolean` | No | `false` |
 | `href` | `string` | No | none |
