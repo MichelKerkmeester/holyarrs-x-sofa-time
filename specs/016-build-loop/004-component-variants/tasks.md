@@ -67,6 +67,7 @@ contextType: "general"
 - [ ] T031 Redesign Calendar, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
 - [ ] T032 Redesign Music, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
 - [ ] T033 Redesign Lists and the page of one list, component by component (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to each (shared decision 177).
+- [ ] T035 Redesign the sidebar of the desktop from Untitled UI and the other references (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to it (shared decision 178).
 <!-- /ANCHOR:phase-2 -->
 
 ---
