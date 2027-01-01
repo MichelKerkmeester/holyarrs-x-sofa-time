@@ -50,6 +50,9 @@ Frozen choices. Changing one is an amendment.
 | D4 | Components are designed one at a time with the owner, each shown as HolyArrs today, the best form so far and the new design, which starts from Apple TV and the other streaming apps (shared decisions 146 and 147). |
 | D5 | The shared parts are improved first, on the base of Untitled UI and HeroUI with a wider palette, and every design is drawn from them (shared decision 148). |
 | D6 | Every icon is Phosphor Bold, Download looks the same everywhere, and every size is in rem except line widths and corners (shared decisions 149, 151 and 153). |
+| D7 | The Watch list gets more views and keeps the chosen one on the account (shared decisions 172 and 173). Phase `008-f03-up-next/012-more-watch-views` builds it. |
+| D8 | Frosted glass is shown as a concept beside every approved design first. Nothing approved changes before the owner says yes (shared decision 174). |
+| D9 | One Opus at low effort plans and writes the orders, Mistral 5 Flash at high does the work, and the main session leads (shared decision 175). |
 
 <!-- /ANCHOR:directive -->
 

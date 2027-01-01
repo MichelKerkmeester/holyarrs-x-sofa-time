@@ -26,7 +26,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 9 of 11 |
+| **Phase** | 9 of 12 |
 | **Predecessor** | 008-up-next-own-marks |
 | **Successor** | 010-watch-tab-and-movies |
 | **Handoff Criteria** | Ticking the next episode on `/watch` calls the feature 1 mark route, advances the row to S2 E4 style next values, raises the watched count, moves the row to the top under Last watched and offers Undo, a failed mark restores the previous state, and every Verify line in `tasks.md` passes |

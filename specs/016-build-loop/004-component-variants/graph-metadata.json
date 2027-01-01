@@ -51,7 +51,7 @@
     "entities": [],
     "causal_summary": "The 60 proposals show one form per screen",
     "created_at": "2026-12-31T07:10:30.564Z",
-    "last_save_at": "2027-01-01T14:20:09.673Z",
+    "last_save_at": "2027-01-01T15:24:12.883Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -60,12 +60,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:98ba26d27d99273ae9ad868a9c2ed77bfa824e53e097718a00ebea242d733bfb",
+    "source_fingerprint": "sha256:2b313cf47847fca970d0d55f950ed2f7ae3ac4f388dac83d8a0ceb8a7c767f79",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ea4393c495f290d99fded6dfa3c997809e73e4488f28e8670187ce717750ced8",
       "plan.md": "eee2ebe40518a62629ef1ce6f3f3af57aef22d7376f157204b3f5664e06270c6",
-      "tasks.md": "494dfbae903ed502e2a18db844f647dd260994069c248a8c48cbe62d67400110",
+      "tasks.md": "f0856f368eb0ad3918f6409334cd9578370e86e8fd5c53786828764f6da30495",
       "implementation-summary.md": "608d63eb246684cbbc15638c324fff7b185bdb779eef2952f5b756bd16f7da05"
     },
     "last_active_child_id": null,

@@ -24,7 +24,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 10 of 11 |
+| **Phase** | 10 of 12 |
 | **Predecessor** | 009-tick-moves-row |
 | **Successor** | 011-dropped-and-rewatched-shows |
 | **Handoff Criteria** | The Movies to watch panel and section, and the header buttons pass their tests, and every Verify line in `tasks.md` passes |

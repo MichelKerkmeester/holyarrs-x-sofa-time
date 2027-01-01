@@ -172,6 +172,7 @@ The main files per phase. The full list stands in each child.
 | 9 | 009-tick-moves-row/ | A tick on a row, desktop card or header marks the next episode, moves the show on to the following one and to the top, offers Undo, and restores the previous state when a mark fails. | Draft |
 | 10 | 010-watch-tab-and-movies/ | The Watch page shows the movies on the Watchlist, its header has download, check releases, lists and favourite buttons, the phone page has the TV shows and Movies sections, and the Up next search matches list names. The phone tab bar stays as it is. | Draft |
 | 11 | 011-dropped-and-rewatched-shows/ | A person can drop a show and bring it back, and a finished show returns to Up next when it is watched again. | Draft |
+| 12 | 012-more-watch-views/ | A person picks from more views of the Watch list, and the choice comes back after logging out. | Draft |
 
 ### Phase Transition Rules
 
@@ -194,6 +195,7 @@ The main files per phase. The full list stands in each child.
 | 008-up-next-own-marks | 009-tick-moves-row | Up next reads everything the person watched through the one reader of feature 1, so own marks count toward the next episode, totals and last watch date even when watch history is off. | Every Verify line in `tasks.md` of 008-up-next-own-marks passes |
 | 009-tick-moves-row | 010-watch-tab-and-movies | A tick on a row, desktop card or header marks the next episode, moves the show on to the following one and to the top, offers Undo, and restores the previous state when a mark fails. | Every Verify line in `tasks.md` of 009-tick-moves-row passes |
 | 010-watch-tab-and-movies | 011-dropped-and-rewatched-shows | The Watch page shows the movies on the Watchlist, its header has download, check releases, lists and favourite buttons, the phone page has the TV shows and Movies sections, and the Up next search matches list names. The phone tab bar stays as it is. | Every Verify line in `tasks.md` of 010-watch-tab-and-movies passes |
+| 011-dropped-and-rewatched-shows | 012-more-watch-views | The dots menu and the line of dropped shows work, and the owner approved the drawings of the views | The e2e project `watch` passes |
 <!-- /ANCHOR:phase-map -->
 
 ---

@@ -26,7 +26,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 8 of 11 |
+| **Phase** | 8 of 12 |
 | **Predecessor** | 007-download-ask-and-panel |
 | **Successor** | 009-tick-moves-row |
 | **Handoff Criteria** | `GET /api/v1/my/up-next` reads feature 1 own plays and hidden plays before the watch history switch check, own marks set next episode, watched count and last watch date with the switch on or off, and every Verify line in `tasks.md` passes |

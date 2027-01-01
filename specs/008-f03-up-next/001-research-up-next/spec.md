@@ -24,7 +24,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 1 of 11 |
+| **Phase** | 1 of 12 |
 | **Predecessor** | None |
 | **Successor** | None |
 | **Handoff Criteria** | `research/research.md` holds checked findings and an ordered list of build phases |

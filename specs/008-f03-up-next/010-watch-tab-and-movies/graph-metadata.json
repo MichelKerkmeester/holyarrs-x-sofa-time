@@ -42,12 +42,19 @@
       "plan.md",
       "tasks.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/lib/discover/index.ts",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "app/frontend/src/routes/(frame)/nav.ts",
+      "app/frontend/src/routes/+layout.svelte",
+      "app/frontend/src/lib/ui/Icon.svelte"
     ],
     "entities": [],
     "causal_summary": "After phases 002 to 009 the Watch page shows no movie from the Watchlist, and its header cannot download the missing seasons, check releases, or set lists and favourite",
     "created_at": "2026-12-29T20:23:28Z",
-    "last_save_at": "2026-12-30T07:00:50.050Z",
+    "last_save_at": "2027-01-01T15:23:55.295Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -57,12 +64,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6e5e01b8db0475f654418f1588b5fb9eee4aeb37188175aba7a5bdd7b402fc68",
+    "source_fingerprint": "sha256:c81d1fb2617d9b479429f4a439b21c012b503332381892ced163022304e1a981",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4ae0e0727fb2faa8b0c457161ab54b9d704208adff6d252df556cfd2f269eec9",
+      "spec.md": "c05f2b85c8a675f2adfd0aa9bfb04660ee126c075a010316d42eb846b42ee5b9",
       "plan.md": "338a79bbdc8b145c25ebf0c124d7f96ad182daf413e32c3c1132f6156afa5cb0",
-      "tasks.md": "94fdd4c0578b33204182e02ef5e5ce84c527fa801ae3c71a088f98ec3d0e44c6",
+      "tasks.md": "983753fcd147efb514d54829953b0162904e10de975841e5ad973c452a5fda8e",
       "implementation-summary.md": "9deb9b0005473dc470c64a5dc7959cc804b3f1280c6dccb6a132136d80342de6"
     },
     "last_active_child_id": null,

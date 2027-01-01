@@ -46,12 +46,15 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      "specs/context/decisions/shared-decisions.md"
+      "specs/context/decisions/shared-decisions.md",
+      "sk-code--holyarrs/references/backend-store-sql-and-transactions.md",
+      "sk-code--holyarrs/references/backend-modules-and-borders.md",
+      "app/backend/internal/mediaservers/routes.go"
     ],
     "entities": [],
     "causal_summary": "`WatchedBy` returns at once when `WatchHistoryOn` is false (`app/backend/internal/mediaservers/watchedmine.go:30-34`)",
     "created_at": "2026-12-29T18:16:14Z",
-    "last_save_at": "2026-12-30T07:00:50.024Z",
+    "last_save_at": "2027-01-01T15:23:46.741Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -61,12 +64,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:14f8e20d331deb8d97818e7a4edd46f3075b6a89d7c0329fd12e88a9bb687fc3",
+    "source_fingerprint": "sha256:bb59431bbdb2c44bb8e2244bb310ac299f0de187cb41d00a85f8188cd3a2fe50",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fe036e85717d249c04a17b9d78f1f3916bc4006a2ed8e66305d76525c909ebe9",
-      "plan.md": "2ef7b060f9d8ffa0df770c02b6c0525dc920a5807c4c83972b1e12ec880a886b",
-      "tasks.md": "3578664ff7b059e720ae07d4e23ada1d7575d7f41553601c612f71c72573fb68",
+      "spec.md": "57348a983a124c344f556f48725671132028a3c814bd4aaef50e367c19c3909e",
+      "plan.md": "1bf2c807c28a277dcc928b25ce38eccc53f9742d4bcf37c3bfdb9b75d32e9bc7",
+      "tasks.md": "19ca4eb0a389cf0881d658381c53a633ed193f4e3358e0f6c8cd0c15d2129880",
       "implementation-summary.md": "9833c387902ccf0ba3a0ae209f35e9a4ee94d936cb28813fd614376d600b592d"
     },
     "last_active_child_id": null,

@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 4 of 11 |
+| **Phase** | 4 of 12 |
 | **Predecessor** | 003-watch-page-list-view |
 | **Successor** | 005-split-days-setting |
 | **Handoff Criteria** | The Watch page switches between list and poster grid, saves the view pick on the account, passes `watch-grid.spec.ts`, the `watch` project, the phone audit, the design system check and every Verify line in `tasks.md` |

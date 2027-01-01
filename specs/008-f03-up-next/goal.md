@@ -74,6 +74,7 @@ phase and binds as if written here.
 | 009 | `009-tick-moves-row/goal.md` |
 | 010 | `010-watch-tab-and-movies/goal.md` |
 | 011 | `011-dropped-and-rewatched-shows/goal.md` |
+| 012 | `012-more-watch-views/goal.md` |
 
 **Precedence.** Decisions above outrank child detail. Child detail outranks any
 summary of it. Name a conflict rather than resolving it silently.
@@ -92,7 +93,7 @@ string, not these files.
 - [ ] `test "$(rg -c '/api/v1/(my/up-next|my/dropped|settings/up-next)' app/backend/tools/structurecheck/testdata/route-table.txt)" = 6 && (go test -tags structure ./app/backend/tools/structurecheck)` exits 0: the six routes and the code layout are right.
 - [ ] `rg -q '/watch/up-next' app/tests/whole-app/phone-audit.spec.ts && (npm --prefix app/frontend run test:e2e:phone-audit)` exits 0: both pages hold on a phone.
 - [ ] `bash fork/holyarrs-cli/check-release.sh && rg -q "my/up-next" fork/holyarrs-cli/route-places.txt` exits 0: the CLI knows the new routes.
-- [ ] `python3 specs/016-build-loop/001-graph/scripts/verify-phase.py 008/010 && python3 specs/016-build-loop/001-graph/scripts/verify-phase.py 008/011` exits 0: the last two phases verify.
+- [ ] `python3 specs/016-build-loop/001-graph/scripts/verify-phase.py 008/010 && python3 specs/016-build-loop/001-graph/scripts/verify-phase.py 008/011 && python3 specs/016-build-loop/001-graph/scripts/verify-phase.py 008/012` exits 0: the last three phases verify.
 - [ ] `bash fork/check-skills.sh` exits 0: every skill still meets the standards (shared decision 143).
 <!-- /ANCHOR:completion -->
 
@@ -116,4 +117,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Amendment, 2026-12-30 | The owner wants every skill we make to meet the standards for a skill, a feature catalog and a manual testing playbook (shared decision 143). |
+| Amendment, 2027-01-01 | The owner wants more views and a choice that stays after logging out (shared decisions 172 and 173). Phase 012 is new. |
 <!-- /ANCHOR:log -->

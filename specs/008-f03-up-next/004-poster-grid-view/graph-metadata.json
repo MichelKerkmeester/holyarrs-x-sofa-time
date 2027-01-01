@@ -46,12 +46,22 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      "specs/context/decisions/shared-decisions.md"
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "specs/context/decisions/shared-decisions.md",
+      "app/frontend/scripts/precompress.mjs",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/frontend/playwright.config.ts",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/scripts/check.mjs"
     ],
     "entities": [],
     "causal_summary": "After phase 3 the Watch page has one list view and the `watch.view` view name exists without a screen using it",
     "created_at": "2026-12-29T18:16:12Z",
-    "last_save_at": "2026-12-30T07:00:47.284Z",
+    "last_save_at": "2027-01-01T15:23:30.448Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -61,12 +71,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:68e2a2e16fb454d49553af58a66870f342a7324e1f45c2c4fb8efef5236c0065",
+    "source_fingerprint": "sha256:fe7959ee50fffa7562c8c8530aedb191234ecc9685cc9c3b5e6349f1ab39eceb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "22c08e4829ef4eeb894a7dce08d0f172b896c329501808beb59f1f25acd23b49",
-      "plan.md": "d8f47f7629b25c60a8c071ac24fc343ff8cb449cef71ef3096d7031b7f774d7a",
-      "tasks.md": "ecc2602a79f2fdc3479434d119f15448884aec6d1653a10a174d02bea28188cd",
+      "spec.md": "dc5a649f1f47acf9db621a68610e3aa7806ca2d8994380d5f5621b6721b25382",
+      "plan.md": "6bea42ac157ab983807ab56aed16f941f2829408be0796984d3ecb89c9d8c71c",
+      "tasks.md": "7ee7ac98660c16f672155fffe5500a3aa69437095ec5505ead7d6b4b9039301c",
       "implementation-summary.md": "6807eb31960396a64459a4a11623ae558cd13e71023d926d5ae253b33c53b5f0"
     },
     "last_active_child_id": null,

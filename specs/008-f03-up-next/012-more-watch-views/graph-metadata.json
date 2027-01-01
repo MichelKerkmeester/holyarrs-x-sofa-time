@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "packet_id": "008-f03-up-next/012-more-watch-views",
+  "spec_folder": "008-f03-up-next/012-more-watch-views",
+  "parent_id": "008-f03-up-next",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "more watch views",
+      "phase 12 more watch views",
+      "more watch views plan",
+      "more watch views tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "more watch views implementation summary"
+    ],
+    "key_topics": [
+      "watch",
+      "views",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/ui/Icon.svelte"
+    ],
+    "entities": [],
+    "causal_summary": "The Watch page shows a list or posters, and on a phone four to five shows fit on a screen in both",
+    "created_at": "2026-12-30T05:23:09Z",
+    "last_save_at": "2027-01-01T15:24:03.907Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6db9c90f4b7bef57149bc33a7f84a34fe2fcd4c5236b41e50ef09b089c70250d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a04a30017406e15d6bd9da37bf290b3f8590221cc22ff8b60cab351e78344acc",
+      "plan.md": "4ee48148ec1d82adc5a4a871dc6ee32b9a33e59fc9da37675699e17d4e5b18d6",
+      "tasks.md": "d9afaf097e9a24a22af8bb0de93ff147e17ee07006ee1bf6743ad6c66e9f4cba",
+      "implementation-summary.md": "0330ed96b909b656e6b8764bcf91fd0ec4d28033d8b34ad65753c2f1cc7b148b"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

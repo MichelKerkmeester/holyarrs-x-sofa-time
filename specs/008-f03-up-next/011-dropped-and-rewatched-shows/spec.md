@@ -24,9 +24,9 @@ contextType: "general"
 | **Created** | 2026-12-30 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 11 of 11 |
+| **Phase** | 11 of 12 |
 | **Predecessor** | 010-watch-tab-and-movies |
-| **Successor** | None |
+| **Successor** | 012-more-watch-views |
 | **Handoff Criteria** | A dropped show is gone from Up next, comes back by Bring back or by a mark made by hand, a finished show that is watched again returns, and every Verify line in `tasks.md` passes |
 <!-- /ANCHOR:metadata -->
 

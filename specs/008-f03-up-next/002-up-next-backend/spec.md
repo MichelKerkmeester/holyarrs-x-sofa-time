@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 2 of 11 |
+| **Phase** | 2 of 12 |
 | **Predecessor** | 001-research-up-next |
 | **Successor** | 003-watch-page-list-view |
 | **Handoff Criteria** | `GET /api/v1/my/up-next` passes its library, store, handler, permission and Kid tests and every Verify line in `tasks.md` passes |

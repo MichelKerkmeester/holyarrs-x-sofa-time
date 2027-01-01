@@ -46,12 +46,21 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      "fork/repin.sh"
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "fork/repin.sh",
+      "app/backend/internal/accounts/scopes.go",
+      "app/frontend/src/lib/downloads/downloaders.ts",
+      "app/frontend/src/lib/discover/index.ts",
+      "app/frontend/package.json",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/scripts/check.mjs"
     ],
     "entities": [],
     "causal_summary": "The Watch page names the next missing episode but gives no way to start a search for it or ask someone to add it",
     "created_at": "2026-12-29T18:16:14Z",
-    "last_save_at": "2026-12-30T07:00:50.029Z",
+    "last_save_at": "2027-01-01T15:23:42.671Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -61,12 +70,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bf5451e4d44e00483b0f3dacc57c18979308717303bd2ea07a88a30196692422",
+    "source_fingerprint": "sha256:fb567431140a753dc046b0cc7e58ff529357f9d12034339ee11c919a1db6e793",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "41306256b38bbafc597dad69de4e82b5cdb69b4f1523c02a545511bb4f01bc87",
-      "plan.md": "24f0049399234dee5a308cf1c7d39d426df90e791013454626517819994ccecc",
-      "tasks.md": "55858e8aa04c35de2b9057ea76e17179e28bd3f2235d2de38de4b1739f19a1e2",
+      "spec.md": "790641187646bc29b636734a30de0330d100ae11059d66cc41f8da5991820122",
+      "plan.md": "cbcd2b2eb57a9e6fc079946a53c4e6534b13ef9bab26606e5bcd364e68f12cde",
+      "tasks.md": "6d0562b42bf744971ee11d8b73c5e44cedb14441371c78837abc294d10d269e4",
       "implementation-summary.md": "a427619fa673bc8d7a4e15899be28e741e172f15de6ad845c3917fecce3a33de"
     },
     "last_active_child_id": null,

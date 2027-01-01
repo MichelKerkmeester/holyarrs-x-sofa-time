@@ -56,6 +56,11 @@ contextType: "general"
 - [x] T021 Draw the line of dropped shows and keep the panels Downloading and Movies to watch (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `dropped-open` and to both panels. Yes on 2027-01-01.
 - [x] T022 Draw the menus as a dropdown and a sheet, and the movie card on the frame of the poster card (`../001-graph/design/variant-up-next-hero/`). Verify: the state `sheet-drag` passes with real touches, and the owner says yes to the menus, the sheets and the movie card. Yes on 2027-01-01.
 - [x] T023 Draw Mark as watched as a panel and a sheet, with the steps after marking (`../001-graph/design/variant-up-next-hero/`). Verify: the states `mark-twice` and `mark-show` pass, and the owner says yes to `mark` and `mark-seen`. Yes on 2027-01-01.
+- [ ] T024 Draw the chosen views with the corrections of the owner: the bar level with the list on the desktop, and filled buttons on the phone (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `more-compact`, `more-small`, `more-pictures`, `more-shelves` and `switch-menu` (shared decision 172).
+- [ ] T025 Draw the two groups in every view (`../001-graph/design/variant-up-next-hero/`). Verify: the owner says yes to `more-groups` and `more-groups-posters` (shared decision 172).
+- [ ] T026 Draw the setting for a default view, and ask whether a phone keeps its own view (`../001-graph/design/variant-up-next-hero/`). Verify: the owner answers both (shared decision 173).
+- [ ] T027 Test frosted glass on every approved design as a concept, in light and dark, with its cost while scrolling (`../001-graph/design/variant-up-next-hero/`). Verify: the owner sees glass beside each approved design and says where it may come (shared decision 174).
+- [ ] T028 Look again at the other approved parts beside the phone screens of both apps: filter and sort, large card, movies, dropped shows and panels (`../001-graph/design/variant-up-next-hero/`). Verify: each has an answer of the owner (shared decision 171).
 <!-- /ANCHOR:phase-2 -->
 
 ---

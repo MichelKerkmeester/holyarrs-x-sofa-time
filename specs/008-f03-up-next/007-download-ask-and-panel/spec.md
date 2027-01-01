@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 7 of 11 |
+| **Phase** | 7 of 12 |
 | **Predecessor** | 006-watch-page-groups |
 | **Successor** | 008-up-next-own-marks |
 | **Handoff Criteria** | Every Verify line in `tasks.md` passes, the web check, lint, unit tests, build, watch e2e, phone audit, design check and skill contract check exit 0. |

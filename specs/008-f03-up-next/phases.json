@@ -506,5 +506,43 @@
       "node .skilled/skills/local-sk-code--holyarrs/scripts/check-citations.cjs ."
     ],
     "size": "large"
+  },
+  {
+    "slug": "more-watch-views",
+    "title": "More Watch views",
+    "goal": "More views of the Watch list, with the last choice kept on the account.",
+    "files": [
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "app/frontend/src/lib/core/views.svelte.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.ts",
+      "app/frontend/src/lib/mediafiles/watch-view.test.ts",
+      "app/frontend/src/lib/mediafiles/WatchItem.svelte",
+      "app/frontend/src/lib/mediafiles/WatchViews.svelte",
+      "app/frontend/src/lib/mediafiles/ViewMenu.svelte",
+      "app/frontend/src/lib/mediafiles/DropMenu.svelte",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/ui/Icon.svelte",
+      "app/frontend/src/routes/watch/+page.svelte",
+      "app/frontend/src/lib/core/i18n/messages/en/watch.json",
+      "app/tests/upnext/watch-views.spec.ts",
+      "design-system/pages/watch/README.md"
+    ],
+    "tables": [],
+    "routes": [],
+    "screens": [],
+    "depends_on": [
+      "008/watch-page-groups",
+      "008/dropped-and-rewatched-shows",
+      "008/watch-tab-and-movies"
+    ],
+    "tests": [
+      "(go test ./app/backend/internal/accounts -run TestSavedViewsWatch)",
+      "(npm --prefix app/frontend run test)",
+      "(npm --prefix app/frontend run e2e -- --project=watch)",
+      "(npm --prefix app/frontend run test:e2e:phone-audit)",
+      "(node design-system/scripts/check.mjs)"
+    ],
+    "size": "medium"
   }
 ]

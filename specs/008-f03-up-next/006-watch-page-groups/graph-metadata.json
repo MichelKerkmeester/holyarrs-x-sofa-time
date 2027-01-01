@@ -46,12 +46,20 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      "fork/repin.sh"
+      "app/backend/internal/core/parts/table_screens.go",
+      "app/tests/whole-app/phone-audit.spec.ts",
+      "design-system/pages/pages.json",
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "sk-code--holyarrs/references/recipes/frontend/add-state.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "fork/repin.sh",
+      "design-system/scripts/check.mjs",
+      "app/frontend/package.json"
     ],
     "entities": [],
     "causal_summary": "The Watch page lists shows in one flat order, so a person cannot see which shows were watched recently and which were left for a while",
     "created_at": "2026-12-29T18:16:13Z",
-    "last_save_at": "2026-12-30T07:00:47.851Z",
+    "last_save_at": "2027-01-01T15:23:38.823Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -61,12 +69,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:903c047df3137f67a6f73a0b8a48c06dae7a1277ef065e558ae7da3a2892948f",
+    "source_fingerprint": "sha256:228bf1fc5d1d87d616071ffe572a8970616f5740329e4d58a1784f204b08be86",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4fc691017134055756845728e76bc1f79c4f23bfcd1db66fa676285edf642da0",
-      "plan.md": "0e7bebb2d61ce279d2099eadb53563922536f7d6f807c5a5c98025f6d3b30dc1",
-      "tasks.md": "8eb7bbf499e07cb02de136fa82521e9204111db7daaac206f67a189c21018d17",
+      "spec.md": "2d0909962d89eeb38d77a0412ca183f0c1efa2c7e8e72ab35412e15ec97711ae",
+      "plan.md": "22c89c3ad7888aa0736f8afe43c94fda79648761e4cc2917890d7fd6c4256bde",
+      "tasks.md": "c3fd5456afe507fcb358bb97ed8fb82872e7f530ba4593a75c42fd7bb0fa6bbb",
       "implementation-summary.md": "f44f9a3e1155577cba2e4943388ce0f19ed82c1db19f8638cf5c101f32cd3420"
     },
     "last_active_child_id": null,

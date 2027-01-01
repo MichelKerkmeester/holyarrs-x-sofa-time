@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 3 of 11 |
+| **Phase** | 3 of 12 |
 | **Predecessor** | 002-up-next-backend |
 | **Successor** | 004-poster-grid-view |
 | **Handoff Criteria** | The `/watch` list page opens from Your stuff, passes its helper tests and browser tests, is covered by the phone audit, and every Verify line in `tasks.md` passes |

@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-29 |
 | **Branch** | `sofa-time` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 5 of 11 |
+| **Phase** | 5 of 12 |
 | **Predecessor** | 004-poster-grid-view |
 | **Successor** | 006-watch-page-groups |
 | **Handoff Criteria** | Every Verify line in `tasks.md` passes, the mediaservers and accounts Go tests pass, and OpenAPI, route snapshots and API docs match the code. |

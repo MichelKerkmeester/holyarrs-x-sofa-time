@@ -14,7 +14,8 @@
     "008-f03-up-next/008-up-next-own-marks",
     "008-f03-up-next/009-tick-moves-row",
     "008-f03-up-next/010-watch-tab-and-movies",
-    "008-f03-up-next/011-dropped-and-rewatched-shows"
+    "008-f03-up-next/011-dropped-and-rewatched-shows",
+    "008-f03-up-next/012-more-watch-views"
   ],
   "manual": {
     "depends_on": [],
@@ -49,32 +50,38 @@
       "spec.md",
       "goal.md",
       "specs/context/decisions/shared-decisions.md",
-      "001-research-up-next/goal.md",
-      "002-up-next-backend/goal.md",
-      "003-watch-page-list-view/goal.md",
-      "004-poster-grid-view/goal.md",
-      "005-split-days-setting/goal.md",
-      "006-watch-page-groups/goal.md",
-      "007-download-ask-and-panel/goal.md",
-      "008-up-next-own-marks/goal.md",
-      "009-tick-moves-row/goal.md",
-      "010-watch-tab-and-movies/goal.md",
-      "011-dropped-and-rewatched-shows/goal.md"
+      "app/frontend/src/lib/mediafiles/index.ts",
+      "app/frontend/src/lib/core/i18n/messages/en/frame.json",
+      "app/backend/internal/accounts/saved_views.go",
+      "app/backend/internal/accounts/saved_views_test.go",
+      "app/backend/internal/mediaservers/routes.go",
+      "app/backend/internal/accounts/plugin_scopes.json",
+      "app/backend/cmd/holyarrs/openapi.json",
+      "app/backend/tools/structurecheck/testdata/route-table.txt",
+      "sk-code--holyarrs/references/recipes/frontend/add-state.md",
+      "sk-code--holyarrs/references/frontend/testing-and-checks.md",
+      "sk-code--holyarrs/references/recipes/frontend/add-ui-part.md",
+      "sk-code--holyarrs/references/frontend/routes-and-guards.md",
+      "sk-code--holyarrs/references/backend-store-sql-and-transactions.md",
+      "sk-code--holyarrs/references/backend-modules-and-borders.md",
+      "sk-code--holyarrs/references/frontend/state-and-runes.md",
+      "app/frontend/src/lib/requests/index.ts",
+      "app/frontend/src/lib/discover/index.ts"
     ],
     "entities": [],
     "causal_summary": "HolyArrs knows what a person watched, but no page says which episode comes next",
     "created_at": "2026-12-29T17:12:05Z",
-    "last_save_at": "2026-12-30T07:01:30.164Z",
+    "last_save_at": "2027-01-01T15:23:17.421Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:9b9c9623644f14f640161c93464e3468d097c5bbe7e5896825cd6f6a219f91af",
+    "source_fingerprint": "sha256:1dbacbe5011f044e37c653f87c9f67d7ff3120a9f3752cd75ddd0afb3e773711",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e05bd7e8f0c12832a9b2e5c81e05c737633c17c7f99786973f4a326f233cc5ab"
+      "spec.md": "071d2bbe5921e5121f5e29e9b60dab7788a3c58fc8e960570108265e8a646313"
     },
     "last_active_child_id": null,
     "last_active_at": null
