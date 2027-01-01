@@ -1,6 +1,6 @@
 # Dropped shows
 
-One line that names the shows you stopped watching, and folds open onto a row for each.
+The shows you stopped watching, each with a button to bring it back.
 
 ![Dropped shows, dark](dropped-shows-dark.jpg)
 
@@ -13,26 +13,26 @@ One line that names the shows you stopped watching, and folds open onto a row fo
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [DroppedShows.svelte](../../../source/watch-page/app/lib/variants/dropped-shows/F.svelte) |
+| Code | [DroppedShows.svelte](../../../source/watch-page/app/lib/mediafiles/DroppedShows.svelte) |
 
 ## When to use it
 
-- Under the Watch list, when at least one show is dropped.
-- A row has the frame of the [Show row](../show-row/README.md), so bars and buttons of both lists stand in line.
-- A row leaves out the bar or the episode when the server does not send them.
+- The Watch page, when at least one show is dropped.
+- On a desktop set `panel`. It stands beside the list in a [Side panel](../side-panel/README.md) with the last two shows.
+- On a phone it is a card above the list. View opens all of them in a sheet.
 
-## Forms
+## All of them
 
-| Screen | Looks like |
+| What | How |
 | --- | --- |
-| Wide | Where you stopped and the date on one line |
-| Narrow | Where you stopped on its own line above the date |
-| Phone | Bring back fills the line |
+| Order | By month, the newest first |
+| Search | By title or month, from seven shows on |
 
 ## Properties
 
 | Prop | Type | Required | Default |
 | --- | --- | --- | --- |
+| `panel` | `boolean` | No | `false` |
 | `titles` | `Row[]` | Yes | none |
 | `count` | `number` | Yes | none |
 | `failed` | `boolean` | No | `false` |

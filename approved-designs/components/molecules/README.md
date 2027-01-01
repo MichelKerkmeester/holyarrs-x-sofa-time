@@ -28,6 +28,12 @@ The state of one row, such as an episode, with its own words.
 
 ![StatusLabel](status-label/status-label-dark.jpg)
 
+### [FilterChip](filter-chip/README.md)
+
+A small label for a filter that is on, with a cross that takes it off.
+
+![FilterChip](filter-chip/filter-chip-dark.jpg)
+
 ### [TitleTabs](title-tabs/README.md)
 
 The tabs of a title page.

@@ -13,13 +13,13 @@ The Watched button, which asks what you watched and when, and later holds what y
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [MarkAsWatched.svelte](../../../source/watch-page/app/lib/variants/mark-sheet/MarkAs.svelte) |
+| Code | [MarkWatched.svelte](../../../source/watch-page/app/lib/mediafiles/MarkWatched.svelte) |
 
 ## When to use it
 
 - The actions of a show or a movie.
 - A check on a row or a poster marks one episode at once and does not use it.
-- The days to pick stand in [Calendar.svelte](../../../source/watch-page/app/lib/variants/mark-sheet/Calendar.svelte).
+- The days to pick stand in [DayPicker.svelte](../../../source/watch-page/app/lib/ui/DayPicker.svelte).
 
 ## Steps
 

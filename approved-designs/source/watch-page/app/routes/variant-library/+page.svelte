@@ -13,15 +13,16 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import StateButton from '#lib/ui/StateButton.svelte';
 	import StatusLabel from '#lib/ui/StatusLabel.svelte';
+	import FilterChip from '#lib/ui/FilterChip.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import TitleTabs from '#lib/ui/TitleTabs.svelte';
 	import type { TitleTabItem } from '#lib/ui/title-tabs.ts';
 	import DownloadingPanel from '#lib/mediafiles/DownloadingPanel.svelte';
 	import { loadDropped, type DroppedTitle } from '#lib/mediafiles/dropped.ts';
 	import NextAction from '#lib/mediafiles/NextAction.svelte';
-	import MarkAs from '#lib/variants/mark-sheet/MarkAs.svelte';
-	import Filter, { NO_FILTER, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
-	import DroppedShows from '#lib/variants/dropped-shows/F.svelte';
+	import MarkAs from '#lib/mediafiles/MarkWatched.svelte';
+	import Filter, { NO_FILTER, type FilterPick } from '#lib/mediafiles/WatchFilter.svelte';
+	import DroppedShows from '#lib/mediafiles/DroppedShows.svelte';
 	import MoviesToWatch from '#lib/requests/MoviesToWatch.svelte';
 	import type { DownloadRow } from '#lib/core/types.ts';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
@@ -114,6 +115,8 @@
 		<div class="row"><StatusPill kind="in_library" label="On server" /><StatusPill kind="downloading" label="Downloading" /><StatusPill kind="requested" label="Waiting" /><StatusPill kind="coming_soon" label="Not out yet" /><StatusPill kind="failed" label="Failed" /><StatusPill kind="turned_down" label="Turned down" /></div>
 	{:else if part === 'status-label'}
 		<div class="row"><StatusLabel tone="have">Have</StatusLabel><StatusLabel tone="downloading">Downloading</StatusLabel><StatusLabel tone="part">Missing</StatusLabel><StatusLabel tone="future">Not out yet</StatusLabel><StatusLabel tone="failed">Failed</StatusLabel></div>
+	{:else if part === 'filter-chip'}
+		<div class="row">{#each ['Not on server', 'Watched', 'Drama', 'Rainy Sundays'] as label (label)}<FilterChip {label} onremove={() => {}} />{/each}</div>
 	{:else if part === 'title-tabs'}
 		<TitleTabs {tabs} value="overview" onchange={() => {}} />
 	{:else if part === 'next-action' && shows.length}
@@ -129,7 +132,7 @@
 		<div class="side"><MoviesToWatch layout="panel" /></div>
 		<div class="over"><MoviesToWatch layout="row" /></div>
 	{:else if part === 'dropped-shows'}
-		<DroppedShows titles={dropped} count={dropped.length} onback={() => {}} />
+		<div class="side"><DroppedShows panel titles={dropped} count={dropped.length} onback={() => {}} /></div>
 		<DroppedShows titles={dropped} count={dropped.length} onback={() => {}} />
 	{:else if part === 'popover'}
 		<div class="row"><Popover label="More" icon="more">{''}</Popover><Popover label="More" icon="more" raised>{''}</Popover><Popover label="Sort" text="Last watched" variant="button">{''}</Popover></div>

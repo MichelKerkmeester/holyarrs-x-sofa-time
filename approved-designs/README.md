@@ -6,7 +6,7 @@ These are the concepts for new screens and components of this fork, chosen by it
 
 | Screen | Approved | State |
 | --- | --- | --- |
-| [Watch page](screens/watch-page/README.md) | 2026-12-31 | Concept, not built |
+| [Watch page](screens/watch-page/README.md) | 2026-12-31, newest parts 2027-01-01 | Concept, not built |
 
 ### Watch page, the whole page
 
@@ -30,10 +30,10 @@ These are the concepts for new screens and components of this fork, chosen by it
 
 The [components](components/README.md) the screens are built from, one folder each with a picture, its forms and its settings:
 
-- [Tokens](components/tokens/README.md): colours and sizes
+- [Tokens](components/tokens/README.md): colours, sizes and glass
 - [Atoms](components/atoms/README.md): buttons and bars
-- [Molecules](components/molecules/README.md): button groups, labels, tabs and switches
-- [Organisms](components/organisms/README.md): menus, the filter, the show row, the dropped shows, the poster card, the movie card, the large card and the panels for downloads and movies
+- [Molecules](components/molecules/README.md): button groups, labels, filter chips, tabs and switches
+- [Organisms](components/organisms/README.md): menus, the filter, the show row, the dropped shows, the poster card, the movie card, the large card, the side panels, windows, the View menu, the phone bar and the Library pills
 
 ## What belongs here
 

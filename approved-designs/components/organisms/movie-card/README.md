@@ -13,7 +13,7 @@ One movie of your Watchlist as a poster, in the frame of the poster card.
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [MovieCard.svelte](../../../source/watch-page/app/lib/variants/poster-cell/Movie.svelte) |
+| Code | [MovieCell.svelte](../../../source/watch-page/app/lib/mediafiles/MovieCell.svelte) |
 
 ## When to use it
 

@@ -13,13 +13,13 @@ One show as a poster, with the same words, bar and button as the list row.
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [PosterCard.svelte](../../../source/watch-page/app/lib/variants/poster-cell/F.svelte) |
+| Code | [PosterCell.svelte](../../../source/watch-page/app/lib/mediafiles/PosterCell.svelte) |
 
 ## When to use it
 
 - The poster view of the Watch page.
 - The list view uses the [Show row](../show-row/README.md).
-- Its frame, [Frame.svelte](../../../source/watch-page/app/lib/variants/poster-cell/Frame.svelte), is shared with the [Movie card](../movie-card/README.md).
+- Its frame, [PosterCard.svelte](../../../source/watch-page/app/lib/mediafiles/PosterCard.svelte), is shared with the [Movie card](../movie-card/README.md).
 
 ## The check on the poster
 
@@ -40,5 +40,3 @@ One show as a poster, with the same words, bar and button as the list row.
 | `ontick` | `(show: UpNextShow, episodes: PlayEpisode[]) => void` | No | none |
 | `ondrop` | `(show: UpNextShow) => void` | No | none |
 | `dropping` | `boolean` | No | `false` |
-| `watchHref` | `string` | No | none |
-| `onact` | `(show: UpNextShow, act: RowAct) => void` | No | none |

@@ -150,13 +150,13 @@
 	.wrap .thumb { display: none; }
 	.wrap button { flex: 1 0 auto; max-width: 100%; }
 	.wrap button[aria-checked='true'] { background: var(--ctl-thumb); box-shadow: 0 1px .125rem rgb(0 0 0 / 10%); }
-	button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+	button[aria-disabled='true'] { color: var(--ctl-disabled); cursor: default; }
 	button[aria-checked='true'] { color: var(--ctl-ink); }
 	/* Unpicked segments lighten under the mouse, like the other tab bars. */
 	@media (hover: hover) { button:not([aria-checked='true'], [aria-disabled='true']):hover { color: var(--ctl-ink); } }
 	button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	/* A fit bar may scroll sideways, which cuts off anything outside it: its ring is drawn inside the segment. */
-	.fit button:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
+	.fit button:focus-visible { box-shadow: inset 0 0 0 2px var(--control-edge); }
 	/* Only the picked segment takes focus in a wrapping bar: it shows the ring over its own fill. */
 	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px .125rem rgb(0 0 0 / 12%); }
 	/* Icons alone: round fields of the height of the button beside them. */

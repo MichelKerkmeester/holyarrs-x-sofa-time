@@ -3,8 +3,7 @@
 	// The tick on a row, card or the header marks the next episode through the
 	// feature 1 plays routes, moves the row under the Last watched sort and
 	// offers Undo in a toast. A rejected mark restores the previous row. The
-	// dots menu drops a show at once with Undo, and a dropped count above 0
-	// puts the line of dropped shows under the list and the empty states.
+	// dots menu drops a show at once with Undo.
 	// The header carries the season Download, Check releases, the lists button
 	// and the heart. A phone folds the page into a TV shows section and a
 	// Movies section; wide screens hold the Downloading and Movies to watch
@@ -19,32 +18,29 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
-	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import { api, message } from '#lib/core/api.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
+	import { views } from '#lib/core/views.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { searchBody, UpNextHeroActions } from '#lib/discover/index.ts';
 	import { MoviesToWatch, fetchList, fetchLists, listNamesByTitle, type ListItem } from '#lib/requests/index.ts';
 	import type { DownloadRow } from '#lib/core/types.ts';
-	import HeroA from '#lib/variants/up-next-hero/A.svelte';
-	import HeroB from '#lib/variants/up-next-hero/B.svelte';
-	import HeroC from '#lib/variants/up-next-hero/C.svelte';
-	import HeroD from '#lib/variants/up-next-hero/D.svelte';
-	import HeroE from '#lib/variants/up-next-hero/E.svelte';
-	import HeroF from '#lib/variants/up-next-hero/F.svelte';
-	import CellF from '#lib/variants/poster-cell/F.svelte';
-	import RowF from '#lib/variants/up-next-row/F.svelte';
-	import DroppedF from '#lib/variants/dropped-shows/F.svelte';
+	import ModalSamples from '#lib/variants/modals/Samples.svelte';
 	import { loadDropped, type DroppedTitle } from '#lib/mediafiles/dropped.ts';
-	import WatchFilterF, { NO_FILTER, picked, type FilterPick } from '#lib/variants/watch-filter/F.svelte';
 	import {
 		DownloadingPanel,
+		DroppedShows,
 		PosterCell,
 		UpNextHero,
 		UpNextRow,
+		ViewSwitch,
+		WatchFilter,
+		WatchItem,
+		WatchPhoneBar,
+		WatchViews,
 		addPlay,
 		bringBack,
 		canTickUpNext,
@@ -66,7 +62,13 @@
 		unmarkAll,
 		watchCode,
 		nextKind,
+		EXTRA,
+		isExtra,
+		NO_FILTER,
+		picked,
 		type DropTarget,
+		type ExtraView,
+		type FilterPick,
 		type PlayEpisode,
 		type PlayTarget,
 		type TickSnapshot,
@@ -106,50 +108,67 @@
 	// Title ids with a drop in flight; their menus stay disabled.
 	let dropping = $state<ReadonlySet<number>>(new Set());
 	const canDownload = $derived(session.can('manage_library') && !session.kid);
-	// The hero form picked with ?variant=A to F; the present hero without it.
-	const heroForms: Record<string, typeof UpNextHero> = { A: HeroA, B: HeroB, C: HeroC, D: HeroD, E: HeroE, F: HeroF };
-	const HeroForm = $derived(heroForms[page.url.searchParams.get('variant') ?? ''] ?? UpNextHero);
-	// Form F fills the page to its edges, carries the page title and stands on the phone too.
-	const cinema = $derived(HeroForm === HeroF);
-	// The chosen list row leads. ?row=now shows the row of the released app.
 	// The pictures show the large card right after a press on Watched, so the set icon can be judged.
 	const marked = $derived(page.url.searchParams.has('marked'));
-	// The chosen poster card leads. ?cell=now shows the card of the released app.
-	const newCell = $derived(page.url.searchParams.get('cell') !== 'now');
-	const CellForm = $derived(newCell ? CellF : PosterCell);
-	const RowForm = $derived(page.url.searchParams.get('row') === 'now' ? UpNextRow : RowF);
 	const sortWord = $derived(sort.startsWith('last') ? t('watch.sortLast') : t('watch.sortName'));
 	const sortItems = $derived<MenuItem[]>([
 		{ label: t('watch.sortLast'), checked: sort === 'last' || sort === 'last-asc', onselect: () => pickSort('last') },
 		{ label: t('watch.sortName'), checked: sort === 'name' || sort === 'name-desc', onselect: () => pickSort('name') }
 	]);
-	const viewOptions = $derived([
-		{ value: 'grid' as WatchView, label: t('watch.viewGrid'), icon: 'grid' as const },
-		{ value: 'list' as WatchView, label: t('watch.viewList'), icon: 'list' as const }
-	]);
-	const withDropped = $derived((answer?.dropped ?? 0) > 0);
+	// A view beside the list and the posters. ?more= opens one for the pictures.
+	let extra = $state<ExtraView | null>(isExtra(page.url.searchParams.get('more')) ? (page.url.searchParams.get('more') as ExtraView) : null);
+	const switchViews: (ExtraView | 'list' | 'grid')[] = ['list', 'grid', ...EXTRA];
+	// Shelves is a phone view. A wide screen shows the posters instead, so the
+	// address, a pick and a change of width all land here.
+	function landExtra(v: ExtraView | 'list' | 'grid' | null) {
+		if (v === 'shelves' && wide) {
+			extra = null;
+			view = 'grid';
+			return;
+		}
+		extra = isExtra(v) ? v : null;
+		if (v === 'list' || v === 'grid') pickView(v);
+	}
+	function pickAny(v: ExtraView | 'list' | 'grid') {
+		landExtra(v);
+		// An extra view is saved on the account too, so the page opens on it next time, on every device.
+		if (isExtra(v)) views.set('watch.view', v);
+	}
+	const droppedCount = $derived(answer?.dropped ?? 0);
+	let droppedRead = 0;
 	let droppedTitles = $state<DroppedTitle[]>([]);
 	let droppedFailed = $state(false);
 	async function readDropped() {
+		const token = ++droppedRead;
+		droppedFailed = false;
 		try {
-			droppedTitles = await loadDropped();
-			droppedFailed = false;
+			const titles = await loadDropped();
+			if (token === droppedRead) droppedTitles = titles;
 		} catch {
-			droppedFailed = true;
+			if (token === droppedRead) droppedFailed = true;
 		}
 	}
 	// Read again whenever the number changes, so a fresh drop shows its poster at once.
 	$effect(() => {
-		if (withDropped) void readDropped();
+		if (droppedCount) void readDropped();
+		else {
+			droppedRead++;
+			droppedTitles = [];
+		}
 	});
 	// The row leaves at once. A failed save puts it back at its old place.
 	async function runBack(title: DroppedTitle) {
-		const before = droppedTitles;
+		const index = droppedTitles.indexOf(title);
+		if (index < 0) return;
+		droppedRead++;
 		droppedTitles = droppedTitles.filter((d) => d !== title);
 		try {
 			await bringBack(title);
 		} catch {
-			droppedTitles = before;
+			// A refresh from another action may already have restored this title.
+			if (!droppedTitles.some((row) => row.kind === title.kind && (row.tmdb_id || row.ref) === (title.tmdb_id || title.ref))) {
+				droppedTitles.splice(index, 0, title);
+			}
 			toasts.push(t('watch.dropped.backFailed', { name: title.name }), 'fail');
 			return;
 		}
@@ -158,14 +177,17 @@
 			action: { label: t('watch.tick.undo'), run: () => void dropTitle(title, { dropped_at: title.dropped_at, import_run_id: title.import_run_id }).then(read, () => toasts.push(t('watch.dropped.undoFailed', { name: title.name }), 'fail')) }
 		});
 	}
-	// ?filter=now shows the page without the filter, as it stands today. &picks starts with two choices on.
-	const withFilter = $derived(page.url.searchParams.get('filter') !== 'now');
+	// &picks starts with two choices on.
 	let filter = $state<FilterPick>(page.url.searchParams.has('picks') ? { ...NO_FILTER, server: 'not_on_server', genre: 'Drama' } : NO_FILTER);
 	let listNames = $state<Record<string, string>>({});
 	let listsRead = false;
 	const filtering = $derived(picked(filter) > 0);
 	const shown = $derived(filtering ? filterShows(rows, { ...filter, listNames } as Parameters<typeof filterShows>[1]) : rows);
 	const split = $derived(splitWatch(shown, days));
+	// Every view stands in the two groups.
+	const parts = $derived([{ key: 'recent', name: t('watch.groups.recent'), shows: split.recent }, { key: 'away', name: t('watch.groups.away'), shows: split.away }].filter((p) => p.shows.length > 0));
+	// The side column holds the dropped shows; without that column they are a card above the list.
+	const dropSide = $derived(side && droppedCount > 0 && rows.length > 0);
 	const hero = $derived(rows.find((r) => r.title_id === heroId) ?? null);
 	const panelRows = $derived(inProgressDownloads(downloadRows, rows.map((r) => r.title_id)));
 	// The seasons of the header show that are already downloading; the season
@@ -173,7 +195,7 @@
 	const heroSeasons = $derived(
 		hero ? inProgressDownloads(downloadRows, [hero.title_id]).map((d) => d.episodes?.[0]?.season ?? 0).filter((n) => n > 0) : []
 	);
-	const hasSide = $derived(panelRows.length > 0 || movieCount > 0);
+	const hasSide = $derived(panelRows.length > 0 || movieCount > 0 || dropSide);
 
 	// Choosing the current sort again turns the order round; the pick saves to the account.
 	function pickSort(base: 'last' | 'name') {
@@ -202,6 +224,18 @@
 		view = v;
 		saveView(v);
 	}
+
+	// How Watch opens, kept on the account with the other picks, so a phone and a computer open alike.
+	const openPick = $derived.by(() => {
+		const v = views.get('watch.open');
+		return typeof v === 'string' && v ? v : 'last';
+	});
+	const currentName = $derived(extra ?? view);
+	const openTail = $derived<MenuItem[]>([
+		{ kind: 'heading', label: t('watch.pref.whenOpens') },
+		{ label: t('watch.pref.lastUsed'), checked: openPick === 'last', onselect: () => views.set('watch.open', 'last') },
+		{ label: t('watch.pref.alwaysShow', { view: t(`watch.views.${currentName}`) }), checked: openPick === currentName, onselect: () => views.set('watch.open', currentName) }
+	]);
 
 	// The fresh answer replaces every row it holds; a row with a mark in flight
 	// keeps its optimistic data, and a row the answer no longer holds drops out.
@@ -271,10 +305,20 @@
 
 	onMount(() => {
 		sort = startSort(page.url.searchParams.get('sort'));
-		view = startView(page.url.searchParams.get('view'), readView());
+		// The address leads, then the fixed opening view, then the last pick.
+		const open = views.get('watch.open');
+		const last = views.get('watch.view');
+		const start = typeof open === 'string' && open !== 'last' ? open : last;
+		view = startView(page.url.searchParams.get('view'), start === 'grid' || start === 'list' ? start : readView());
+		if (!extra && !page.url.searchParams.has('view') && typeof start === 'string' && isExtra(start)) extra = start;
 		const mq = window.matchMedia('(min-width: 768px)');
 		wide = mq.matches;
-		const onWidth = () => (wide = mq.matches);
+		// A wide screen never stands on shelves, not even from the address.
+		landExtra(extra);
+		const onWidth = () => {
+			wide = mq.matches;
+			landExtra(extra);
+		};
 		mq.addEventListener('change', onWidth);
 		const mqSide = window.matchMedia('(min-width: 1024px)');
 		side = mqSide.matches;
@@ -426,24 +470,13 @@
 	}
 </script>
 
-<div class="top" class:cinema={cinema && !!hero} data-on={cinema && hero ? 'art' : undefined}>
-<PageHeader title={t('watch.title')}>
-	{#snippet actions()}
-		{#if !wide}
-			<IconButton
-				icon={view === 'list' ? 'grid' : 'list'}
-				label={view === 'list' ? t('watch.viewGridAria') : t('watch.viewListAria')}
-				variant="tinted"
-				onclick={() => pickView(view === 'list' ? 'grid' : 'list')}
-			/>
-		{/if}
-	{/snippet}
-</PageHeader>
-	{#if answer && (wide || cinema) && hero}
+<div class="top" class:cinema={!!hero} data-on={hero ? 'art' : undefined}>
+<PageHeader title={t('watch.title')} />
+	{#if answer && hero}
 		<div class="hero-wrap">
-			<HeroForm show={hero} pending={marked || pending.has(hero.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(hero.title_id)}>
+			<UpNextHero show={hero} pending={marked || pending.has(hero.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(hero.title_id)}>
 				{#snippet actions(s)}
-					<UpNextHeroActions show={s} part="actions" downloadingSeasons={heroSeasons} releases={!cinema} lead={!cinema || nextKind(s.next.state) !== 'on_server'}>
+					<UpNextHeroActions show={s} part="actions" downloadingSeasons={heroSeasons} releases={false} lead={nextKind(s.next.state) !== 'on_server'}>
 						{#snippet fallback()}
 							{#if canDownload && nextKind(s.next.state) === 'missing'}
 								<Button
@@ -461,7 +494,7 @@
 				{#snippet more(s)}
 					<UpNextHeroActions show={s} part="more" downloadingSeasons={heroSeasons} />
 				{/snippet}
-			</HeroForm>
+			</UpNextHero>
 		</div>
 	{/if}
 </div>
@@ -500,30 +533,41 @@
 		</div>
 	{/if}
 
+	{#if page.url.searchParams.get('modal')}<ModalSamples kind={page.url.searchParams.get('modal') ?? ''} />{/if}
+	{#snippet dropped()}
+		<DroppedShows panel={dropSide} titles={droppedTitles} count={droppedCount} failed={droppedFailed} onback={runBack} onretry={() => void readDropped()} />
+	{/snippet}
 	<div class="watch-body" class:with-side={side && hasSide}>
 		<!-- The heading has a row of its own, so the panels beside the list start level with the list. -->
 		{#if (!foldShows || wide) && rows.length > 0}
 			<div class="head">
-				<h2 class="up-next">
-					<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}{#if filtering}<span class="n" aria-live="polite">{t(wide ? 'watch.filter.shown' : 'watch.filter.shownShort', { n: shown.length, total: rows.length })}</span>{:else if wide || !withFilter}<span class="n">{tn('watch.shows', rows.length)}</span>{/if}</a>
-					{#if !wide && !filtering}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
-				</h2>
-				<div class="ui-bar">
-					{#if withFilter}<WatchFilterF part="button" shows={rows} bind:filter {listNames} {wide} onopen={() => void readLists()} />{/if}
-					<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} title={t('watch.sortLabel')} variant="button" width={200} align="end" items={sortItems}>
-						{#snippet trigger()}
-							<span>{sortWord}</span>
-							<Icon name="chevronDown" size={14} />
-						{/snippet}
-					</Menu>
-					{#if wide}
-						<div><SegmentedControl label={t('watch.viewLabel')} options={viewOptions} icons look="bright" bind:value={view} onchange={pickView} /></div>
-					{/if}
+				<div class="heading">
+					<h2 class="up-next">
+						<a class="up-link" href={to('/watch/up-next')}>{t('watch.upNext')}{#if filtering}<span class="n" aria-live="polite">{t(wide ? 'watch.filter.shown' : 'watch.filter.shownShort', { n: shown.length, total: rows.length })}</span>{:else if wide}<span class="n">{tn('watch.shows', rows.length)}</span>{/if}</a>
+						{#if !wide && !filtering}<a class="view-all" href={to('/watch/up-next')}>{t('watch.viewAll', { n: rows.length })}</a>{/if}
+					</h2>
 				</div>
-				{#if withFilter && filtering}<div class="chosen-line"><WatchFilterF part="chosen" shows={rows} bind:filter {listNames} /></div>{/if}
+				{#if !wide}
+					<WatchPhoneBar view={extra ?? view} options={switchViews} tail={openTail} {sortWord} {sortItems} shows={rows} bind:filter {listNames} onpick={pickAny} onopenFilter={() => void readLists()} />
+				{:else}
+					<div class="ui-bar">
+						<WatchFilter part="button" shows={rows} bind:filter {listNames} {wide} onopen={() => void readLists()} />
+						<Menu label={`${t('watch.sortLabel')}: ${sortWord}`} title={t('watch.sortLabel')} variant="button" width={200} align="end" items={sortItems}>
+							{#snippet trigger()}
+								<span>{sortWord}</span>
+								<Icon name="chevronDown" size={14} />
+							{/snippet}
+						</Menu>
+						<div><ViewSwitch view={extra ?? view} options={switchViews} {wide} onpick={pickAny} tail={openTail} /></div>
+					</div>
+				{/if}
+				{#if filtering}<div class="chosen-line"><WatchFilter part="chosen" shows={rows} bind:filter {listNames} /></div>{/if}
 			</div>
 		{/if}
 		<div class="watch-main">
+			{#if droppedCount && !dropSide && (!foldShows || wide)}
+				{@render dropped()}
+			{/if}
 			{#if !foldShows || wide}
 				{#if rows.length > 0}
 					{#if !answer.enabled}
@@ -531,41 +575,31 @@
 					{/if}
 					{#if shown.length === 0}
 						<EmptyState icon="sliders" title={t('watch.filter.none')} />
-					{:else if view === 'grid'}
-						{#if wide}
-							{#if split.recent.length > 0}
-								<section class="group" data-testid="watch-group-recent">
-									<h3 class="group-head">{t('watch.groups.recent')}<span class="n">{tn('watch.shows', split.recent.length)}</span></h3>
-									<div class="grid" class:cards={newCell}>
-										{#each split.recent as show (show.title_id)}
-											<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
-										{/each}
-									</div>
-								</section>
-							{/if}
-							{#if split.away.length > 0}
-								<section class="group" data-testid="watch-group-away">
-									<h3 class="group-head">{t('watch.groups.away')}<span class="n">{tn('watch.shows', split.away.length)}</span></h3>
-									<div class="grid" class:cards={newCell}>
-										{#each split.away as show (show.title_id)}
-											<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
-										{/each}
-									</div>
-								</section>
-							{/if}
-						{:else}
-							<div class="grid" class:cards={newCell}>
-								{#each shown as show (show.title_id)}
-									<CellForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
-								{/each}
-							</div>
-						{/if}
 					{:else}
-						<div class="list">
-							{#each shown as show (show.title_id)}
-								<RowForm {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
-							{/each}
-						</div>
+						{#each parts as part (part.key)}
+							<section class="group">
+								<div class="group-head">
+									<h3>{part.name}{#if wide}<span class="n">{tn('watch.shows', part.shows.length)}</span>{/if}</h3>
+								</div>
+								{#if extra}
+									<WatchViews kind={extra} shows={part.shows}>
+										{#snippet item(show)}
+											{#if extra === 'shelves'}
+												<PosterCell {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+											{:else}
+												<WatchItem kind={extra!} {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />
+											{/if}
+										{/snippet}
+									</WatchViews>
+								{:else}
+									<div class={view === 'grid' ? 'grid cards' : 'list'}>
+										{#each part.shows as show (show.title_id)}
+											{#if view === 'grid'}<PosterCell {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />{:else}<UpNextRow {show} {canDownload} searching={pressed.has(show.next.item_id)} ondownload={download} pending={pending.has(show.title_id)} ontick={runTick} ondrop={runDrop} dropping={dropping.has(show.title_id)} />{/if}
+										{/each}
+									</div>
+								{/if}
+							</section>
+						{/each}
 					{/if}
 				{:else if !answer.enabled}
 					<EmptyState icon="watch" title={t('watch.watchHistoryOffTitle')} text={t('watch.watchHistoryOffText')} />
@@ -584,15 +618,14 @@
 		{#if side}
 			<!-- The aside stays mounted while empty, so the movies part can
 			     report its count; it shows once a panel has rows. -->
-			<aside class="watch-side" class:hidden={!hasSide} class:low={view === 'grid' && wide && rows.length > 0}>
+			<aside class="watch-side" class:hidden={!hasSide} class:low={shown.length > 0}>
 				{#if panelRows.length > 0}
 					<DownloadingPanel rows={panelRows} shows={rows} />
 				{/if}
-				<MoviesToWatch layout="panel" oncount={(n) => (movieCount = n)} />
+				{#if dropSide}{@render dropped()}{/if}
+				<!-- Two movies fewer beside the dropped shows, so the column never runs past the list. -->
+				<MoviesToWatch layout="panel" limit={dropSide ? 4 : 6} oncount={(n) => (movieCount = n)} />
 			</aside>
-		{/if}
-		{#if withDropped && (!foldShows || wide)}
-			<div class="dropped-place"><DroppedF titles={droppedTitles} count={answer?.dropped ?? 0} failed={droppedFailed} onback={runBack} onretry={() => void readDropped()} /></div>
 		{/if}
 	</div>
 
@@ -620,8 +653,9 @@
 	.cinema .hero-wrap { margin: 0; }
 	.cinema :global(.ui-head) { position: absolute; z-index: 1; inset: var(--s-6) var(--gutter) auto; margin: 0; color: var(--on-art); }
 	@media (max-width: 767px) {
-		.cinema { margin-block-start: calc(var(--s-4) * -1); }
-		.cinema :global(.ui-head) { inset-block-start: var(--s-4); }
+		.cinema { margin-block-start: 0; }
+		.cinema :global(.ui-head) { inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+		.cinema :global(.hero) { padding-block-start: calc(5rem + env(safe-area-inset-top)); }
 	}
 	/* The running downloads stand in the middle between the large card and the first heading. On a dark
 	   page that card has no visible edge, so the space inside its foot counts as well. */
@@ -639,16 +673,20 @@
 	.watch-main { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side { min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
 	.watch-side.hidden { display: none; }
-	/* Posters stand under the heading of their group. An empty line of that height lets the panels start level with the posters. */
-	.watch-side.low::before { content: '\200b'; font: var(--t-title3); }
+	/* Align panels with the first card below a group heading. */
+	.watch-side.low::before { content: '\200b'; font: var(--t-title3); margin-block-end: calc(var(--s-3) - var(--s-5)); }
 	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+	.heading { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+	@media (max-width: 767px) { .heading { width: 100%; justify-content: space-between; column-gap: .625rem; } }
 	.up-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.section-title, .up-next { line-height: 1.2; }
 	.chosen-line { flex: 1 0 100%; margin-block-start: .25rem; }
 	.up-link { color: var(--text); text-decoration: none; }
 	.up-link:hover { text-decoration: underline; }
-	.n { margin-inline-start: .625rem; color: var(--text-muted); font: var(--t-body); font-weight: 400; }
-	.view-all { color: var(--text-muted); font: var(--t-subhead); font-weight: 400; }
+	.n { margin-inline-start: .625rem; color: var(--text-muted); font: var(--t-callout); font-weight: 500; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+	.view-all { position: relative; color: var(--text-muted); font: var(--t-callout); font-weight: 600; letter-spacing: normal; text-decoration: none; }
+	.view-all::after { content: ''; position: absolute; inset: -.75rem -.25rem; }
+	.view-all:hover { color: var(--text); text-decoration: underline; }
 	.off-note {
 		display: flex;
 		align-items: center;
@@ -661,11 +699,12 @@
 	}
 	.off-note :global(.icon) { flex: none; }
 	/* With the space of a row this makes the same 16px above and below as beside it. */
-	.list { container-type: inline-size; padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); overflow: hidden; }
+	.list { container-type: inline-size; padding-block: .25rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-1); box-shadow: var(--shadow-rest); overflow: hidden; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.125rem 1rem; }
 	.grid.cards { row-gap: 2rem; }
-	.group + .group { margin-top: var(--s-3); }
-	.group-head { display: flex; align-items: baseline; font: var(--t-title3); letter-spacing: var(--t-title3-track, normal); margin-bottom: var(--s-5); }
+	.group:not(:first-child) { margin-block-start: var(--s-3); }
+	.group-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: var(--s-3); }
+	.group-head h3 { margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); }
 	.sk-row { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; }
 	.sk-row + .sk-row { border-top: 1px solid var(--line); }
 	.sk-pic { flex: none; width: 3rem; }
@@ -675,7 +714,7 @@
 		/* The side column exists only while a panel shows. Without it the list
 		   takes the full width. */
 		.watch-body.with-side { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--s-4); align-items: start; }
-		.with-side > :is(.head, .watch-main, .dropped-place) { grid-column: 1; }
+		.with-side > :is(.head, .watch-main) { grid-column: 1; }
 		/* The column is as tall as the list, and its last panel takes what is left. */
 		.with-side > .watch-side { grid-column: 2; align-self: stretch; }
 	}

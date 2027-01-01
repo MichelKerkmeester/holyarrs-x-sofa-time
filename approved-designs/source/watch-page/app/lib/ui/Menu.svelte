@@ -150,7 +150,7 @@
 						tabindex="-1"
 						onclick={() => pick(item, close)}
 					>
-						{#if choice}<span class="mark" aria-hidden="true">{#if item.checked}<Icon name="check" size={12} />{/if}</span>{/if}{#if item.icon || !choice}<span class="ic">{#if item.icon}<Icon name={item.icon} size={18} />{/if}</span>{/if}<span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}{#if item.switch !== undefined}<span class="sw" class:on={item.switch} aria-hidden="true"><i></i></span>{/if}
+						{#if choice}<span class="mark" class:plain={item.switch !== undefined} aria-hidden="true">{#if item.checked}<Icon name="check" size={12} />{/if}</span>{/if}{#if item.icon || !choice || item.switch !== undefined}<span class="ic">{#if item.icon}<Icon name={item.icon} size={18} />{/if}</span>{/if}<span class="grow">{item.label}{#if item.sub}<small class="sub">{item.sub}</small>{/if}</span>{#if item.hint}<kbd>{item.hint}</kbd>{/if}{#if item.switch !== undefined}<span class="sw" class:on={item.switch} aria-hidden="true"><i></i></span>{/if}
 					</button>
 				{/if}
 			{/each}
@@ -165,23 +165,27 @@
 	:global(.panel.meta) .ic { width: 1.25rem; }
 	:global(.panel.meta) .ic :global(svg) { width: 1.25rem; height: 1.25rem; }
 	:global(.panel.meta) .item { gap: .75rem; min-height: 2.5rem; }
-	.sw { flex: none; position: relative; width: 2.5rem; height: 1.5rem; margin-inline-start: .25rem; border-radius: var(--r-pill); background: var(--surface-3); transition: background var(--dur-fast) var(--ease-out); }
+	.sw { flex: none; position: relative; width: 2.5rem; height: 1.5rem; margin-inline-start: .25rem; border-radius: var(--r-pill); background: var(--control-edge); transition: background var(--dur-fast) var(--ease-out); }
 	.sw i { position: absolute; inset-block-start: .1875rem; inset-inline-start: .1875rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; transition: inset-inline-start var(--dur-fast) var(--ease-out); box-shadow: 0 1px .125rem rgb(0 0 0 / .3); }
-	.sw.on { background: var(--ok, #3ccf7a); }
+	.sw.on { background: var(--ok-fill); }
 	.sw.on i { inset-inline-start: 1.1875rem; }
 	.ui-menu { display: flex; flex-direction: column; outline: none; }
 	/* One inset (the panel's own padding) for rows, headings and dividers, so text, highlight and lines share one edge. */
 	.item { display: flex; align-items: center; gap: .625rem; width: 100%; min-height: 2.25rem; padding-inline: .625rem; border-radius: var(--r-btn); color: var(--text); font: 500 .875rem/1.25 var(--font-ui); text-align: start; }
 	.item:hover, .item:focus-visible { background: var(--ctl-track); outline: none; box-shadow: none; }
-	.item:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 40%, transparent); }
-	.item[aria-checked='true'] { font-weight: 600; }
-	.item[aria-disabled='true'] { opacity: var(--disabled-opacity); cursor: not-allowed; }
+	.item:focus-visible { box-shadow: inset 0 0 0 2px var(--control-edge); }
+	/* A checked row reads heavier; a switch row keeps its own weight. */
+	.item[aria-checked='true']:not(:has(.sw)) { font-weight: 600; background: var(--ctl-selected); }
+	@media (hover: hover) { .item[aria-checked='true']:not(:has(.sw)):hover { background: var(--ctl-selected-hover); } }
+	.item[aria-disabled='true'] { color: var(--ctl-disabled); cursor: not-allowed; }
 	.danger { color: var(--fail-text); }
 	.danger:hover, .danger:focus-visible { background: var(--fail-soft); }
 	.ic { width: 1.125rem; display: grid; place-items: center; color: var(--text-muted); flex: none; }
 	.ic :global(svg) { width: 1.125rem; height: 1.125rem; }
-	.mark { display: grid; flex: none; place-items: center; width: 1.125rem; height: 1.125rem; border: 1px solid var(--line-strong); border-radius: 50%; }
+	.mark { display: grid; flex: none; place-items: center; width: 1.125rem; height: 1.125rem; border: 1px solid var(--control-edge); border-radius: 50%; }
 	.item[aria-checked='true'] .mark { border-color: var(--ctl-bright); background: var(--ctl-bright); color: var(--ctl-bright-ink); }
+	/* A switch row keeps the column of the checks, but draws no circle of its own. */
+	.item .mark.plain { border-color: transparent; background: none; }
 	.danger .ic { color: inherit; }
 	/* Long labels wrap onto a second line instead of being cut. */
 	.grow { flex: 1; min-width: 0; padding-block: .25rem; overflow-wrap: break-word; }

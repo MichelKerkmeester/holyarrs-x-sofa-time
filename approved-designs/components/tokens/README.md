@@ -15,3 +15,9 @@ Seven colours, and each one has a single meaning.
 The sizes and surfaces every control reads.
 
 ![Control sizes](controls/controls-dark.jpg)
+
+### [Glass](glass/README.md)
+
+Frosted glass: a thin fill that lets soft colour through, with a soft line of light around it.
+
+![Glass](glass/glass-phone-dark.jpg)

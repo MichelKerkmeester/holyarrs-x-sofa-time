@@ -13,13 +13,13 @@ One show in the Watch list, with its next episode, how far you are and one butto
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [ShowRow.svelte](../../../source/watch-page/app/lib/variants/up-next-row/F.svelte) |
+| Code | [UpNextRow.svelte](../../../source/watch-page/app/lib/mediafiles/UpNextRow.svelte) |
 
 ## When to use it
 
 - The list view of the Watch page.
 - The poster view uses the [Poster card](../poster-card/README.md).
-- Its frame, [Frame.svelte](../../../source/watch-page/app/lib/variants/up-next-row/Frame.svelte), is shared with the [Dropped shows](../dropped-shows/README.md).
+- Its frame, [TitleRow.svelte](../../../source/watch-page/app/lib/mediafiles/TitleRow.svelte), is shared with the [Dropped shows](../dropped-shows/README.md).
 
 ## Properties
 
@@ -33,5 +33,3 @@ One show in the Watch list, with its next episode, how far you are and one butto
 | `ontick` | `(show: UpNextShow, episodes: PlayEpisode[]) => void` | No | none |
 | `ondrop` | `(show: UpNextShow) => void` | No | none |
 | `dropping` | `boolean` | No | `false` |
-| `watchHref` | `string` | No | none |
-| `onact` | `(show: UpNextShow, act: RowAct) => void` | No | none |

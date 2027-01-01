@@ -348,7 +348,9 @@ These win over sections 6 and 7.
     - Profile takes the place of Manage. Settings is a page of its own on the phone.
     - Windows are calm, and their buttons share the full width: "Modal choose calm but buttons full width like. Floating card".
     - The owner approved the bar on 2027-01-01 with "Perfect", after its border came back "more subtle" and lost a quarter of its strength.
-    - Still open for the owner: the form of the way through Library, the form of Profile, and glass on sheets and menus.
+    - The way through Library is a line of separate pills: "Left ine seperate buttons but make visual button element more compact (less top and bot padding) but keep tap area large". The tap areas touch, so there is no dead space between two pills.
+    - The owner approved the pills on 2027-01-01 and asked for the screens and the push: "Approbed, update screens and publish all remote".
+    - Still open for the owner: the form of Profile, the phone Settings, and glass on sheets and menus.
 177. **Every page under Library is redesigned, page by page and component by component.** The owner's words of 2027-01-01: "we need to redesign page by page, watch is at good point but every other page under library needs full redesign similarly component per component".
     - Watch is the measure. Its parts are used again wherever they fit, so the pages read as one app.
     - The order is a proposal: Movies and TV shows first, because they share one page, then Calendar, Music and Lists. One page is open at a time.

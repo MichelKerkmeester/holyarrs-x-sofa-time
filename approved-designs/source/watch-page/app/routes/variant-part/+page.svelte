@@ -1,26 +1,14 @@
 <script lang="ts">
-	// The variant part page: one form of the Up next hero alone, picked with
-	// ?v=now or ?v=A to ?v=F. The box holds the hero once, then the states that
-	// matter, each with a small label. The show comes from GET /api/v1/my/up-next,
-	// which the states file answers with the same data the Watch page uses.
-	import { page } from '$app/state';
+	// The part page: the Up next hero alone. The box holds the hero once, then
+	// the states that matter, each with a small label. The show comes from GET
+	// /api/v1/my/up-next, which the states file answers with the same data the
+	// Watch page uses.
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
-	import { to } from '#lib/core/paths.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import UpNextHero from '#lib/mediafiles/UpNextHero.svelte';
-	import A from '#lib/variants/up-next-hero/A.svelte';
-	import B from '#lib/variants/up-next-hero/B.svelte';
-	import C from '#lib/variants/up-next-hero/C.svelte';
-	import D from '#lib/variants/up-next-hero/D.svelte';
-	import E from '#lib/variants/up-next-hero/E.svelte';
-	import F from '#lib/variants/up-next-hero/F.svelte';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
-
-	const v = $derived(page.url.searchParams.get('v') ?? 'now');
-	const forms: Record<string, typeof UpNextHero> = { now: UpNextHero, A, B, C, D, E, F };
-	const Form = $derived(forms[v] ?? UpNextHero);
 
 	let show = $state<UpNextShow | null>(null);
 	let loading = $state(true);
@@ -49,44 +37,43 @@
 	const noop = () => {};
 </script>
 
-{#snippet heroActions(s: UpNextShow)}
+{#snippet heroActions()}
 	<Button size="sm" variant="primary" icon="download" onclick={noop}>{t('watch.action.download')}</Button>
-	{#if v !== 'F'}<Button size="sm" variant="secondary" href={to(`/library/${s.title_id}?tab=library`)}>{t('watch.hero.checkReleases')}</Button>{/if}
 {/snippet}
 
-<div class="page" class:wide={v === 'F'}>
+<div class="page wide">
 	{#if loading}
 		<p class="loading">{t('watch.variant.state.busy')}</p>
 	{:else if !show}
 		<p class="loading">{t('watch.emptyTitle')}</p>
 	{:else}
 		<div class="box" data-part>
-			<Form {show} ontick={noop} ondrop={noop} actions={heroActions} />
+			<UpNextHero {show} ontick={noop} ondrop={noop} actions={heroActions} />
 		</div>
 
 		<div class="states">
 			{#if noBackdrop}
 				<div class="state">
 					<p class="label">{t('watch.variant.hero.noBackdrop')}</p>
-					<Form show={noBackdrop} ontick={noop} ondrop={noop} actions={heroActions} />
+					<UpNextHero show={noBackdrop} ontick={noop} ondrop={noop} actions={heroActions} />
 				</div>
 			{/if}
 			{#if again}
 				<div class="state">
 					<p class="label">{t('watch.variant.state.again')}</p>
-					<Form show={again} ontick={noop} ondrop={noop} actions={heroActions} />
+					<UpNextHero show={again} ontick={noop} ondrop={noop} actions={heroActions} />
 				</div>
 			{/if}
 			{#if getting}
 				<div class="state">
 					<p class="label">{t('watch.state.downloading')}</p>
-					<Form show={getting} ontick={noop} ondrop={noop} actions={heroActions} />
+					<UpNextHero show={getting} ontick={noop} ondrop={noop} actions={heroActions} />
 				</div>
 			{/if}
 			{#if longName}
 				<div class="state">
 					<p class="label">{t('watch.variant.state.longName')}</p>
-					<Form show={longName} ontick={noop} ondrop={noop} actions={heroActions} />
+					<UpNextHero show={longName} ontick={noop} ondrop={noop} actions={heroActions} />
 				</div>
 			{/if}
 		</div>

@@ -232,13 +232,12 @@
 <style>
 	.ui-pop { position: relative; display: inline-flex; }
 	.trigger { display: inline-flex; align-items: center; gap: var(--ctl-gap, var(--ctl-md-gap)); color: var(--ctl-ink); }
-	.trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.icon { width: var(--ctl-h, var(--ctl-md)); height: var(--ctl-h, var(--ctl-md)); justify-content: center; border: 1px solid transparent; border-radius: 50%; background: var(--ctl-quiet); color: var(--ctl-ink-soft); -webkit-backdrop-filter: var(--ctl-blur); backdrop-filter: var(--ctl-blur); }
 	.icon:hover, .icon[aria-expanded='true'] { background: var(--ctl-track); color: var(--ctl-ink); }
-	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding: 0 .75rem 0 var(--ctl-pad, var(--ctl-md-pad)); border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, var(--ctl-md-type)); letter-spacing: -0.01em; }
+	.button { flex: none; white-space: nowrap; min-height: var(--ctl-h, var(--ctl-md)); padding-block: 0; padding-inline: var(--ctl-pad, var(--ctl-md-pad)) .75rem; border: 1px solid var(--ctl-line); border-radius: var(--r-ctl); background: var(--ctl-fill); box-shadow: var(--ctl-drop); font: var(--t-headline); font-size: var(--ctl-type, var(--ctl-md-type)); letter-spacing: -0.01em; }
 	.button > :global(svg:last-child) { color: var(--ctl-ink-soft); }
 	.button:hover, .button[aria-expanded='true'] { background: var(--ctl-fill-hover); }
-	.button.sm { position: relative; min-height: var(--ctl-h, var(--ctl-sm)); padding: 0 .625rem 0 var(--ctl-pad, var(--ctl-sm-pad)); font-size: var(--ctl-type, var(--ctl-sm-type)); }
+	.button.sm { position: relative; min-height: var(--ctl-h, var(--ctl-sm)); padding-block: 0; padding-inline: var(--ctl-pad, var(--ctl-sm-pad)) .625rem; font-size: var(--ctl-type, var(--ctl-sm-type)); }
 	.button.soft { justify-content: center; border-color: transparent; background: var(--tone-soft); box-shadow: none; color: var(--tone-text); }
 	.button.soft > :global(svg:last-child) { color: inherit; }
 	.button.soft:hover, .button.soft[aria-expanded='true'] { background: var(--tone-soft-hover); }
@@ -251,7 +250,7 @@
 		padding: var(--menu-pad); border-radius: var(--menu-r); color: var(--text); border: 1px solid var(--line);
 		/* Solid even when a theme's surfaces are see-through: the surface sits on the page colour. */
 		background: linear-gradient(var(--surface-1), var(--surface-1)), var(--bg, Canvas);
-		box-shadow: 0 1rem 2.5rem -.5rem rgb(0 0 0 / .28), 0 .25rem .75rem -.125rem rgb(0 0 0 / .14);
+		box-shadow: var(--shadow-lift);
 	}
 	.panel:focus { outline: none; }
 	/* The popover attribute is added at run time, so the selector is global. */
@@ -259,6 +258,9 @@
 	:global(html[data-tint]) .panel { background: color-mix(in srgb, var(--tint-bg, #1d1d22) 86%, #fff); color: #fff; }
 	.icon.raised { position: relative; width: var(--ctl-sm); height: var(--ctl-sm); background: var(--ctl-fill); border-color: var(--ctl-line); box-shadow: var(--ctl-drop); color: var(--ctl-ink); }
 	.icon.raised:hover, .icon.raised[aria-expanded='true'] { background: var(--ctl-fill-hover); }
+	/* A small one answers a little past its edge, up to the middle of the space beside it. */
+	.icon.raised::before, .button.sm::after { content: ''; position: absolute; inset: -.25rem; border-radius: inherit; }
 	@media (max-width: 767px) { .button.sm { min-height: 2.25rem; } }
 	@media (pointer: coarse) { .button.sm::after { content: ''; position: absolute; inset: -.3125rem 0; } .icon.raised { width: 2.25rem; height: 2.25rem; } .icon.raised::before { content: ''; position: absolute; inset: -.3125rem; } .icon:not(.raised) { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); } .button:not(.sm) { min-height: 2.75rem; } }
+	.trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 </style>

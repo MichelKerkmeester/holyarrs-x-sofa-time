@@ -32,4 +32,5 @@ The first six movies of your Watchlist, each with one button or its state.
 | Prop | Type | Required | Default |
 | --- | --- | --- | --- |
 | `layout` | `'panel' \| 'row'` | Yes | none |
+| `limit` | `number` | No | `6` |
 | `oncount` | `(n: number) => void` | No | none |

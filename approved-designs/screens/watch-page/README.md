@@ -2,15 +2,15 @@
 
 One page for what you are watching: the next episode of each show, running downloads and the movies on your list.
 
-Approved on 2026-12-31, its filter, dropped shows, menus, movie card and Mark as watched on 2027-01-01. The page is not in the app yet.
+Approved in parts between 2026-12-31 and 2027-01-01. The page is not in the app yet.
 
-The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/).
+The pictures follow the light or dark setting of your GitHub. Both versions stand here as JPG: whole pages in [full-pages](full-pages/), single parts in [details](details/). Phone pictures are 402 by 874.
 
 ## Full pages
 
 ### The page as a list
 
-The show you watched last stands on a picture that runs to the edges. Under it, every show has one line with its next episode, how far you are and one button.
+The show you watched last stands on a picture that runs to the edges. Under it, every show has one line with its next episode, how far you are and one button. What you watch now stands above what you left for a while.
 
 **Desktop**
 
@@ -44,7 +44,73 @@ Watching leads now, so the main button turns soft green. Download moves to the i
 
 <picture><source media="(prefers-color-scheme: light)" srcset="full-pages/watch-on-server-phone-light.jpg"><img src="full-pages/watch-on-server-phone-dark.jpg" width="320" alt="When the episode is on your server, phone"></picture>
 
+### The compact view
+
+Small rows, so more shows fit on a screen.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-compact-desktop-light.jpg"><img src="full-pages/view-compact-desktop-dark.jpg" width="100%" alt="The compact view, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-compact-phone-light.jpg"><img src="full-pages/view-compact-phone-dark.jpg" width="320" alt="The compact view, phone"></picture>
+
+### The view with small posters
+
+Posters without words, for a long list.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-small-posters-desktop-light.jpg"><img src="full-pages/view-small-posters-desktop-dark.jpg" width="100%" alt="The view with small posters, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-small-posters-phone-light.jpg"><img src="full-pages/view-small-posters-phone-dark.jpg" width="320" alt="The view with small posters, phone"></picture>
+
+### The view with pictures
+
+A wide picture of each show with its next episode.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-pictures-desktop-light.jpg"><img src="full-pages/view-pictures-desktop-dark.jpg" width="100%" alt="The view with pictures, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-pictures-phone-light.jpg"><img src="full-pages/view-pictures-phone-dark.jpg" width="320" alt="The view with pictures, phone"></picture>
+
+### Shelves on a phone
+
+Posters in rows that scroll sideways. This view is for a phone only.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="full-pages/view-shelves-phone-light.jpg"><img src="full-pages/view-shelves-phone-dark.jpg" width="320" alt="Shelves on a phone, phone"></picture>
+
 ## Details
+
+### The bar on the phone
+
+Frosted glass with Home, Explore, Library and Profile, and Search as a round button beside it.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/phone-bar-phone-light.jpg"><img src="details/phone-bar-phone-dark.jpg" width="320" alt="The bar on the phone, phone"></picture>
+
+### The way through Library on the phone
+
+Pills for Watch, Movies, TV shows, Music, Calendar and Lists. The tap area is larger than the pill and fills the space between two of them.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/library-pills-phone-light.jpg"><img src="details/library-pills-phone-dark.jpg" width="320" alt="The way through Library on the phone, phone"></picture>
+
+### The View menu
+
+Every view in one menu. Below it you choose what Watch opens with.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/view-menu-desktop-light.jpg"><img src="details/view-menu-desktop-dark.jpg" width="100%" alt="The View menu, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/view-menu-phone-light.jpg"><img src="details/view-menu-phone-dark.jpg" width="320" alt="The View menu, phone"></picture>
 
 ### The filter
 
@@ -108,7 +174,7 @@ Once a movie or a whole show is marked, the same button opens what you can still
 
 ### The shows you dropped
 
-One line under the list names them. It folds open onto rows like those of the list, with where you stopped and one button to bring a show back.
+On a desktop they stand in a panel beside the list, on a phone in a card above it. Both open all of them, by month and with a search field.
 
 **Desktop**
 
@@ -117,6 +183,30 @@ One line under the list names them. It folds open onto rows like those of the li
 **Phone**
 
 <picture><source media="(prefers-color-scheme: light)" srcset="details/dropped-shows-phone-light.jpg"><img src="details/dropped-shows-phone-dark.jpg" width="320" alt="The shows you dropped, phone"></picture>
+
+### A window that asks
+
+A small window in the middle with the question as its title. The buttons share the full width.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/window-question-desktop-light.jpg"><img src="details/window-question-desktop-dark.jpg" width="100%" alt="A window that asks, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/window-question-phone-light.jpg"><img src="details/window-question-phone-dark.jpg" width="320" alt="A window that asks, phone"></picture>
+
+### A window with a form
+
+The same window with fields. On a phone it is a sheet.
+
+**Desktop**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/window-form-desktop-light.jpg"><img src="details/window-form-desktop-dark.jpg" width="100%" alt="A window with a form, desktop"></picture>
+
+**Phone**
+
+<picture><source media="(prefers-color-scheme: light)" srcset="details/window-form-phone-light.jpg"><img src="details/window-form-phone-dark.jpg" width="320" alt="A window with a form, phone"></picture>
 
 ### Every state of a line in the list
 

@@ -1,11 +1,11 @@
-// The states of the Up next hero variants.
+// The states of the Watch page and its parts.
 // One source for every picture: SHOWS and the answers come from the watch tab
 // and movies mockup, so the titles, counts and dates agree across the pictures.
 // Posters and backdrops are the demo server's own pictures, addressed without
 // a scheme so the Poster part draws them over plain http. The tool fixes the
 // clock at noon UTC.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 // The show's own logo, as a real Library has it.
 const LOGO = `data:image/png;base64,${readFileSync(new URL('./logo.png', import.meta.url)).toString('base64')}`;
@@ -391,6 +391,9 @@ export default (run) => {
 	// What the page gets when someone dropped three shows, as on the approved pictures of the whole page.
 	const withDropped = (shows = SHOWS) => ({ 'GET /api/v1/my/up-next': upNext(shows, { dropped: 3 }), 'GET /api/v1/my/dropped': { titles: DROPPED } });
 
+	// The same shows with a wide picture each, as the metadata of a real library has it.
+	const WIDE = SHOWS.map((s) => ({ ...s, backdrop: s.backdrop ?? wide(s.poster.split('/').pop().replace('-p.jpg', /93405|83867/.test(s.poster) ? '-b.jpg' : '-b0.jpg')) }));
+
 	const watchAnswers = (extra = {}) => ({
 		...base,
 		'GET /api/v1/my/up-next': upNext(SHOWS),
@@ -411,46 +414,22 @@ export default (run) => {
 		...extra
 	});
 
-	// Scroll one part into the middle of the picture and park the mouse.
-	const showPart = (sel) => async (page) => {
-		await page.locator(sel).first().waitFor({ state: 'visible', timeout: 15000 });
-		await page.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'center' }), sel);
-		await page.mouse.move(1, 1);
-	};
-
-	// The part states: one variant alone on the variant-part page, cropped to
-	// the data-part box. The page fetches /my/up-next, answered above.
-	const partState = (v) => ({
-		path: `/variant-part?v=${v}`,
-		answers: watchAnswers(),
-		crop: '[data-part]',
+	// The page states: the real Watch page, scrolled to the top so the hero
+	// is well in view.
+	const pageState = () => ({
+		full: '[data-testid="watch-hero"]',
+		path: '/watch?marked',
+		answers: watchAnswers(withDropped()),
 		steps: async (page) => {
-			await page.locator('[data-part]').waitFor({ state: 'visible', timeout: 15000 });
+			await page.locator('[data-testid="up-next-row"]').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+			await page.evaluate(() => window.scrollTo(0, 0));
 			await page.mouse.move(1, 1);
-		}
-	});
-
-	// The page states: the real Watch page with the variant in its place,
-	// scrolled so the hero is well in view. The hero only renders on a wide
-	// screen, so a phone picture shows the top of the page instead.
-	const pageState = (v) => ({
-		...(v === 'F' ? { full: '[data-testid="watch-hero"]' } : {}),
-		path: `/watch?variant=${v}${v === 'F' ? '&marked' : ''}`,
-		answers: watchAnswers(v === 'F' ? withDropped() : {}),
-		steps: async (page, view) => {
-			if (view.phone || v === 'F') {
-				await page.locator('[data-testid="up-next-row"]').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-				await page.evaluate(() => window.scrollTo(0, 0));
-				await page.mouse.move(1, 1);
-				return;
-			}
-			await showPart('[data-testid="watch-hero"]')(page);
 		}
 	});
 
 	// The panels beside the list start and end level with it, or the picture run stops.
 	const level = (part) => async (page, view) => {
-		await pageState('F').steps(page, view);
+		await pageState().steps(page, view);
 		if (view.phone) return;
 		const off = await page.evaluate((q) => {
 			const box = (n) => n.getBoundingClientRect();
@@ -460,6 +439,39 @@ export default (run) => {
 		}, part);
 		if (off.some((n) => Math.abs(n) > 1)) throw new Error(`panels are off by ${off.join(' and ')}`);
 	};
+
+	// The last icon of the bar ends at the right edge of the list or the posters under it.
+	const barEdge = async (page, view, name) => {
+		if (view.phone) return;
+		const [end, under] = await page.evaluate(() => {
+			const svg = [...document.querySelectorAll('.head > .ui-bar svg')].at(-1)?.getBoundingClientRect();
+			const box = document.querySelector('.watch-main .list, .watch-main .grid, .watch-main .sheet, .watch-main .v-small, .watch-main .v-pictures')?.getBoundingClientRect();
+			return [svg?.right ?? null, box?.right ?? null];
+		});
+		console.log(name, view.name, 'bar right edge', end, 'content right edge', under);
+		if (end === null || under === null || Math.abs(end - under) > 1) throw new Error(`the bar ends at ${end} but the content under it at ${under}`);
+	};
+
+	// A phone form of the bar: the head scrolled near the top, and on a phone a
+	// second picture at 360px, where the bar must still fit on one line.
+	const barState = (name, extra) => ({
+		path: `/watch?marked${extra}`,
+		answers: watchAnswers(withDropped(WIDE)),
+		steps: async (page, view) => {
+			await page.locator('.watch-body > .head').waitFor({ state: 'visible', timeout: 15000 });
+			await page.evaluate(() => { document.querySelector('.watch-body > .head').scrollIntoView({ block: 'start' }); scrollBy(0, -160); });
+			await page.waitForTimeout(300);
+			await page.mouse.move(1, 1);
+			if (!view.phone) return;
+			await page.setViewportSize({ width: 360, height: 785 });
+			await page.waitForTimeout(300);
+			const cut = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+			if (cut > 0) throw new Error(`the page is ${cut} wider than the screen at 360px`);
+			writeFileSync(new URL(`../v1-${name}-360-${view.mode}.png`, import.meta.url), await page.screenshot({ type: 'png' }));
+			await page.setViewportSize({ width: 390, height: 785 });
+			await page.waitForTimeout(200);
+		}
+	});
 
 	// Opens the filter, with its line near the top of the picture.
 	const openFilter = async (page, view) => {
@@ -513,34 +525,38 @@ export default (run) => {
 	};
 
 	// Each approved part alone, for the picture in its folder of the design system.
-	const LIBRARY = ['colours', 'controls', 'button', 'icon-button', 'action-button', 'state-button', 'progress-bar', 'control-group', 'segmented-control', 'status-pill', 'status-label', 'title-tabs', 'next-action', 'popover', 'menu'];
+	const LIBRARY = ['colours', 'controls', 'button', 'icon-button', 'action-button', 'state-button', 'progress-bar', 'control-group', 'segmented-control', 'status-pill', 'status-label', 'filter-chip', 'title-tabs', 'next-action', 'popover', 'menu'];
 	const library = Object.fromEntries(LIBRARY.map((part) => [`lib-${part}`, { path: `/variant-library?part=${part}`, answers: watchAnswers(), crop: `[data-lib="${part}"]`, steps: async (page) => { await page.locator(`[data-lib="${part}"]`).waitFor(); await page.evaluate(() => document.activeElement?.blur()); await page.mouse.move(1, 1); } }]));
+
+	// The kept-view forms: the picks ride on the session answer, and every save is answered with {}.
+	const meWithViews = (views) => async ({ real }) => ({ ...(await real()), views });
+	const prefAnswers = (views, extra = {}) => watchAnswers({ ...extra, 'GET /api/v1/auth/me': meWithViews(views), 'PUT /api/v1/my/views': {} });
+
+	// Opens the View menu and leaves it open, the way the switch-menu state starts.
+	const openViewMenu = async (page, view) => {
+		const open = page.getByRole('button', { name: /^View:/ });
+		await open.waitFor();
+		await page.evaluate(() => { document.querySelector('.watch-body .head').scrollIntoView({ block: 'start' }); scrollBy(0, -160); });
+		await (view.phone ? open.tap() : open.click());
+		await page.locator('[role="menu"]:visible, [data-testid="menu-sheet"]:visible').waitFor();
+		await page.waitForTimeout(400);
+		await page.mouse.move(1, 1);
+	};
+
 
 	return {
 		...library,
-		parts: { path: '/variant-parts', answers: watchAnswers(), crop: '[data-parts]', steps: async (page) => { await page.locator('[role="menu"]').nth(1).waitFor(); await page.locator('[data-hover]').hover(); } },
-		'part-now': partState('now'),
-		'part-A': partState('A'),
-		'part-B': partState('B'),
-		'part-C': partState('C'),
-		'part-D': partState('D'),
-		'part-E': partState('E'),
-		'part-F': partState('F'),
-		'page-A': pageState('A'),
-		'page-B': pageState('B'),
-		'page-C': pageState('C'),
-		'page-D': pageState('D'),
-		'page-E': pageState('E'),
-		'page-F': pageState('F'),
-		'page-row': { ...pageState('F'), path: '/watch?variant=F&row=F&marked', steps: level('.watch-main .list') },
+		'part-F': { path: '/variant-part', answers: watchAnswers(), crop: '[data-part]', steps: async (page) => { await page.locator('[data-part]').waitFor({ state: 'visible', timeout: 15000 }); await page.mouse.move(1, 1); } },
+		'page-F': pageState(),
+		'page-row': { ...pageState(), path: '/watch?marked', steps: level('.watch-main .list') },
 		'menu-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.getByRole('button', { name: 'Below Deck S13 E10: Downloading' }).first().click(); await page.locator('[role="menu"]:visible, [data-testid="menu-sheet"]:visible').waitFor(); } },
-		'page-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked', steps: level('[data-testid="poster-cell"]') },
-		'page-filter': { ...pageState('F'), path: '/watch?variant=F&marked', steps: async (page, view) => { await pickFilters(page, view); await pageState('F').steps(page, view); } },
-		'filter-off': { path: '/watch?variant=F', answers: watchAnswers(), crop: '.watch-body > .head', steps: async (page) => { await page.getByRole('button', { name: /^Filter/ }).waitFor(); } },
-		'filter-open': { path: '/watch?variant=F&marked', answers: watchAnswers(), steps: async (page, view) => { await pickFilters(page, view, true); } },
-		'filter-posters': { ...pageState('F'), path: '/watch?variant=F&view=grid&marked&picks', steps: level('[data-testid="poster-cell"]') },
-		'filter-empty': { ...pageState('F'), path: '/watch?variant=F&marked&picks', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s) => ({ ...s, genres: ['Comedy'] }))) }), steps: async (page) => { await page.getByText('No shows match.').first().waitFor(); await page.evaluate(() => document.querySelector('.watch-body .head').scrollIntoView({ block: 'center' })); await still(page); } },
-		'filter-search': { path: '/watch?variant=F&marked', answers: watchAnswers(), steps: async (page, view) => {
+		'page-posters': { ...pageState(), path: '/watch?view=grid&marked', steps: level('.watch-main .grid') },
+		'page-filter': { ...pageState(), path: '/watch?marked', steps: async (page, view) => { await pickFilters(page, view); await pageState().steps(page, view); } },
+		'filter-off': { path: '/watch', answers: watchAnswers(), crop: '.watch-body > .head', steps: async (page) => { await page.getByRole('button', { name: /^Filter/ }).waitFor(); } },
+		'filter-open': { path: '/watch?marked', answers: watchAnswers(), steps: async (page, view) => { await pickFilters(page, view, true); } },
+		'filter-posters': { ...pageState(), path: '/watch?view=grid&marked&picks', steps: level('[data-testid="poster-cell"]') },
+		'filter-empty': { ...pageState(), path: '/watch?marked&picks', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s) => ({ ...s, genres: ['Comedy'] }))) }), steps: async (page) => { await page.getByText('No shows match.').first().waitFor(); await page.evaluate(() => document.querySelector('.watch-body .head').scrollIntoView({ block: 'center' })); await still(page); } },
+		'filter-search': { path: '/watch?marked', answers: watchAnswers(), steps: async (page, view) => {
 			const box = await openFilter(page, view);
 			if (view.phone) return still(page);
 			const before = await box.evaluate((n) => n.offsetWidth);
@@ -549,7 +565,7 @@ export default (run) => {
 			if ((await box.evaluate((n) => n.offsetWidth)) !== before) throw new Error('the filter panel changed its width');
 			await still(page);
 		} },
-		...Object.fromEntries([['top', 90], ['middle', 250], ['bottom', 440]].map(([name, y]) => [`filter-short-${name}`, { path: '/watch?variant=F&marked&picks', answers: watchAnswers(), steps: async (page, view) => {
+		...Object.fromEntries([['top', 90], ['middle', 250], ['bottom', 440]].map(([name, y]) => [`filter-short-${name}`, { path: '/watch?marked&picks', answers: watchAnswers(), steps: async (page, view) => {
 			if (view.phone) return;
 			await page.setViewportSize({ width: 1280, height: 520 });
 			const open = page.getByRole('button', { name: /^Filter/ });
@@ -563,16 +579,16 @@ export default (run) => {
 			if ((await box.evaluate((n) => n.querySelector('.list').offsetHeight)) < 200) throw new Error('the list of choices is too low');
 			await still(page);
 		} }])),
-		'filter-long': { path: '/watch?variant=F&marked', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, genres: [...s.genres, LONG] }))) }), steps: async (page, view) => { await openFilter(page, view); await still(page); } },
-		'page-busy': { ...pageState('F'), answers: watchAnswers({ ...withDropped(), 'GET /api/v1/downloads/view': BUSY }) },
+		'filter-long': { path: '/watch?marked', answers: watchAnswers({ 'GET /api/v1/my/up-next': upNext(SHOWS.map((s, i) => (i ? s : { ...s, genres: [...s.genres, LONG] }))) }), steps: async (page, view) => { await openFilter(page, view); await still(page); } },
+		'page-busy': { ...pageState(), answers: watchAnswers({ ...withDropped(), 'GET /api/v1/downloads/view': BUSY }) },
 		...Object.fromEntries(['dropped', 'dropped-open'].map((name) => [name, {
 			full: '[data-testid="watch-hero"]',
-			path: '/watch?variant=F&marked',
+			path: '/watch?marked',
 			answers: watchAnswers(withDropped()),
 			steps: async (page, view) => {
 				const line = page.getByRole('button', { name: /Dropped/ });
 				await line.waitFor();
-				await page.waitForFunction(() => document.querySelectorAll('.pile img').length === 3);
+				await page.waitForFunction(() => document.querySelectorAll('[data-testid="dropped-section"] img').length >= 2);
 				if (name !== 'dropped') { await (view.phone ? line.tap() : line.click()); await page.getByRole('button', { name: /^Bring back/ }).first().waitFor(); }
 				await page.waitForTimeout(400);
 				await page.evaluate(() => window.scrollTo(0, 0));
@@ -581,6 +597,77 @@ export default (run) => {
 		}])),
 		'lib-downloading-panel': { ...library['lib-menu'], path: '/variant-library?part=downloading-panel', crop: '[data-lib="downloading-panel"]', answers: watchAnswers({ 'GET /api/v1/downloads/view': BUSY }), steps: async (page) => { await page.locator('[data-testid="watch-downloads-panel"]:visible').waitFor(); await still(page); } },
 		'lib-movies-to-watch': { ...library['lib-menu'], path: '/variant-library?part=movies-to-watch', crop: '[data-lib="movies-to-watch"]', steps: async (page) => { await page.locator('[data-testid^="watch-movies"]:visible').waitFor(); await still(page); } },
+		// The dropped shows, closed, open, with forty of them, and after bringing one back.
+		...Object.fromEntries([['drop-1', 1], ['drop-1-open', 1], ['drop-1-many', 1, 40], ['drop-back', 1], ['drop-side', 1], ['drop-side-posters', 1], ['drop-side-back', 1]].map(([name, form, many = 3]) => [name, {
+			path: `/watch?marked${/posters/.test(name) ? '&view=grid' : ''}`,
+			answers: watchAnswers({
+				...withDropped(WIDE), 'DELETE /api/v1/my/dropped/show/95396': {},
+				...(many > 3 ? { 'GET /api/v1/my/up-next': upNext(WIDE, { dropped: many }), 'GET /api/v1/my/dropped': { titles: Array.from({ length: many }, (_, i) => ({ ...DROPPED[i % 3], tmdb_id: String(900000 + i), dropped_at: new Date(Date.UTC(2026, 11 - Math.floor(i / 5), 28 - (i % 5) * 3)).toISOString() })) } } : {})
+			}),
+			steps: async (page, view) => {
+				const line = page.getByRole('button', { name: /Dropped \(/ }).first();
+				await line.waitFor({ timeout: 15000 });
+				await page.waitForFunction(() => document.querySelectorAll('[data-testid="dropped-section"] img').length >= 2);
+				await page.evaluate(() => { document.querySelector('.watch-body').scrollIntoView({ block: 'start' }); scrollBy(0, -150); });
+				if (/open|many|back/.test(name)) {
+					const near = name === 'drop-side-back' && !view.phone;
+					if (!near) await (view.phone ? line.tap() : line.click());
+					const back = page.locator(near ? '[data-testid="dropped-panel"]' : '[data-testid="dropped-row"]').getByRole('button', { name: /^Bring back/ }).first();
+					await back.waitFor({ timeout: 8000 });
+					await page.waitForTimeout(500);
+					if (/back/.test(name)) { await (view.phone ? back.tap() : back.click()); const undo = page.getByRole('button', { name: 'Undo' }); await undo.waitFor({ timeout: 8000 }); await page.waitForTimeout(400);
+						const b = await undo.boundingBox();
+						const on = await undo.evaluate((n) => { const r = n.getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return n === e || n.contains(e); });
+						console.log('undo', view.name, JSON.stringify(b), on);
+						if (!on) throw new Error('something covers Undo, or it stands outside the screen');
+					}
+				}
+				await page.waitForTimeout(200);
+				await page.mouse.move(1, 1);
+			}
+		}])),
+		// The modal in its four other uses, over the Watch page.
+		...Object.fromEntries(['', 'glass-'].flatMap((look) => ['delete', 'question', 'leave', 'form', 'list', 'menu'].map((kind) => [look, kind])).map(([look, kind]) => [`modal-${look}${kind}`, {
+			path: `/watch?marked${look ? '&view=grid&glass' : ''}&modal=${kind}`,
+			answers: watchAnswers({ ...withDropped(WIDE), 'POST /api/v1/titles/1/delete': { title_id: 1, name: 'Arrival', scope: 'title', choice: { delete_files: false, never_add: false }, applied: false, held: [], kept: [{ file_id: 1, origin: 'adopted', path: 'a', why: '' }], holding_days: 14, active_downloads: 0 } }),
+			steps: async (page, view) => {
+				if (kind === 'list') await page.getByRole('button', { name: /Dropped \(/ }).first().click({ timeout: 15000 });
+				if (kind === 'menu') {
+					await page.evaluate(() => { document.querySelector('.watch-body').scrollIntoView({ block: 'start' }); scrollBy(0, -150); });
+					await page.getByRole('button', { name: /^View: / }).first().click({ timeout: 15000 });
+					if (!view.phone) return page.waitForTimeout(500);
+				}
+				await page.locator('dialog[open]').waitFor({ timeout: 15000 });
+				await page.waitForTimeout(900);
+				const cut = await page.evaluate(() => { const d = document.querySelector('dialog[open]'); return { high: Math.round(d.offsetHeight), wide: d.scrollWidth > d.clientWidth + 1, buttons: [...d.querySelectorAll('footer button')].map((b) => `${Math.round(b.offsetWidth)}x${Math.round(b.offsetHeight)}`) }; });
+				console.log('modal', kind, view.name, JSON.stringify(cut));
+				await still(page);
+			}
+		}])),
+		// The phone bar over the posters, and over the large card.
+		...Object.fromEntries(['posters', 'card'].map((n) => [`nav-${n}`, {
+			path: '/watch?marked&view=grid',
+			answers: watchAnswers(withDropped(WIDE)),
+			steps: async (page, view) => {
+				await page.locator('[data-testid="poster-cell"]').first().waitFor({ timeout: 15000 });
+				if (n === 'posters') await page.evaluate(() => { document.querySelector('[data-testid="poster-cell"]').scrollIntoView({ block: 'start' }); scrollBy(0, 120); });
+				await page.waitForTimeout(700);
+				if (view.phone) console.log('nav', n, view.name, JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.tabbar .tab')].map((t) => { const b = t.getBoundingClientRect(); return `${t.getAttribute('title')} ${Math.round(b.width)}x${Math.round(b.height)}${t.scrollWidth > t.clientWidth + 1 ? ' cut' : ''}`; }))));
+				await still(page);
+			}
+		}])),
+		// The places behind the phone bar.
+		...Object.fromEntries(Object.entries({ 'library-1': '/watch?marked&view=grid', movies: '/library?kind=movie', shows: '/library?kind=show', calendar: '/calendar', 'profile-1': '/profile', 'profile-2': '/profile?profile=2', settings: '/settings', lists: '/lists', search: '/search?owned=1' }).map(([name, path]) => [`place-${name}`, {
+			path, ...(/profile|settings/.test(name) ? { full: 'main' } : {}),
+			answers: watchAnswers(withDropped(WIDE)),
+			steps: async (page, view) => {
+				await page.locator('main :is(a, button):visible').first().waitFor({ timeout: 15000 });
+				await page.waitForTimeout(1500);
+				if (view.phone && /library|movies/.test(name)) console.log('pills', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.places a')].map((n) => { const b = n.getBoundingClientRect(), p = n.firstElementChild.getBoundingClientRect(); return `${n.textContent.trim()} tap ${Math.round(b.left)}-${Math.round(b.right)}x${Math.round(b.height)} seen ${Math.round(p.width)}x${Math.round(p.height)}`; }))));
+				if (view.phone) console.log('place', name, view.name, JSON.stringify(await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, high: document.documentElement.scrollHeight }))));
+				await still(page);
+			}
+		}])),
 		'lib-dropped-shows': { path: '/variant-library?part=dropped-shows', crop: '[data-lib="dropped-shows"]', answers: watchAnswers(withDropped()), steps: async (page, view) => {
 			const line = page.getByRole('button', { name: /Dropped/ }).last();
 			await line.waitFor();
@@ -594,8 +681,8 @@ export default (run) => {
 		'lib-mark-as-watched': { path: '/variant-library?part=mark-as-watched', answers: watchAnswers(), crop: '[data-lib="mark-as-watched"]', steps: async (page) => { await page.getByRole('button', { name: 'Mark as watched' }).click(); await page.locator('[data-mark]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		'lib-filter': { path: '/variant-library?part=filter', answers: watchAnswers(), crop: '[data-lib="filter"]', steps: async (page) => { const open = page.getByRole('button', { name: /^Filter/ }).last(); await open.click(); await page.locator('[data-form]:visible').waitFor(); await page.waitForTimeout(300); await still(page); } },
 		// The dots of a poster, of a row and of the large card, each open.
-		...Object.fromEntries([['dots-hero', '', '[data-testid="watch-hero"]'], ['dots-poster', '&view=grid', '[data-testid="poster-cell"]'], ['dots-row', '&row=F', '[data-testid="up-next-row"]'], ['dots-movie', '&view=grid', '[data-testid="movie-cell"]'], ['menu-state', '&row=F', '[data-testid="up-next-row"]:nth-child(2)', /Downloading/], ['menu-sort', '&row=F', '.ui-bar', /^Sort/]].map(([name, query, part, button = /^More/]) => [name, {
-			path: `/watch?variant=F&marked${query}`,
+		...Object.fromEntries([['dots-hero', '', '[data-testid="watch-hero"]'], ['dots-poster', '&view=grid', '[data-testid="poster-cell"]'], ['dots-row', '', '[data-testid="up-next-row"]'], ['dots-compact', '&more=compact', '[data-testid="extra-compact"]'], ['dots-movie', '&view=grid', '[data-testid="movie-cell"]'], ['menu-state', '', '[data-testid="up-next-row"]:nth-child(2)', /Downloading/], ['menu-sort', '', '.watch-body > .head', /^Sort/]].map(([name, query, part, button = /^More/]) => [name, {
+			path: `/watch?marked${query}`,
 			answers: watchAnswers({ ...withDropped(), 'PUT /api/v1/my/views': {} }),
 			steps: async (page, view) => {
 				// Movies are posters on a phone alone.
@@ -617,8 +704,8 @@ export default (run) => {
 			}
 		}])),
 		// The Watched button of the large card: the two questions, and for a movie what follows after saving.
-		...Object.fromEntries([['mark'], ['mark-film', '&film'], ['mark-season', '', /^Season 2/], ['mark-day', '', /^Pick a date/], ['mark-seen', '&film'], ['mark-change', '&film', /^Change date/], ['mark-gone', '&film', /^Not watched/], ['mark-again', '&film', /^Watched again/], ['mark-twice', '&film', /^Watched again/], ['mark-show', '', /^Whole show/]].map(([name, query = '', press]) => [name, {
-			path: `/watch?variant=F${query}`,
+		...Object.fromEntries([['mark'], ['mark-film', '?film'], ['mark-season', '', /^Season 2/], ['mark-day', '', /^Pick a date/], ['mark-seen', '?film'], ['mark-change', '?film', /^Change date/], ['mark-gone', '?film', /^Not watched/], ['mark-again', '?film', /^Watched again/], ['mark-twice', '?film', /^Watched again/], ['mark-show', '', /^Whole show/]].map(([name, query = '', press]) => [name, {
+			path: `/watch${query}`,
 			answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, season: 2, episode: 4, tmdb_season: 2, tmdb_episode: 4, name: "Here's Looking at You", air_date: '2022-07-12T01:00:00Z' }, left: 42, watched: 13 })))),
 			steps: async (page, view) => {
 				const button = page.locator('[data-testid="watch-hero"]').getByRole('button', { name: 'Mark as watched' });
@@ -665,7 +752,7 @@ export default (run) => {
 		}])),
 		// Real touches on the sheets of a phone: what closes them, what does not, and that no row takes a drag for a tap.
 		'sheet-drag': {
-			path: '/watch?variant=F&marked&row=F',
+			path: '/watch?marked',
 			answers: watchAnswers(),
 			steps: async (page, view) => {
 				if (!view.phone) return;
@@ -751,9 +838,109 @@ export default (run) => {
 				await is('a tap still works after the drags', false);
 			}
 		},
+		// The proposals for more views: each view on the whole page, the way to switch, and the groups.
+		...Object.fromEntries([...['compact', 'small', 'pictures', 'shelves'].map((v) => [`more-${v}`, `&more=${v}`])].map(([name, query]) => [name, {
+			...pageState(),
+			path: `/watch?marked${query}`,
+			answers: watchAnswers(withDropped(WIDE)),
+			steps: async (page, view) => {
+				await page.getByRole('button', { name: /^View:/ }).waitFor();
+				await pageState().steps(page, view);
+				await barEdge(page, view, name);
+				const cut = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+				console.log(name, view.name, 'list top', await page.evaluate(() => Math.round(document.querySelector('.watch-body').getBoundingClientRect().top + scrollY)));
+				if (cut > 0) throw new Error(`the page is ${cut} wider than the screen`);
+			}
+		}])),
+		'switch-menu': {
+			path: '/watch?marked',
+			answers: watchAnswers({ ...withDropped(WIDE), 'PUT /api/v1/my/views': {} }),
+			steps: async (page, view) => {
+				const open = page.getByRole('button', { name: /^View:/ });
+				await open.waitFor();
+				await page.evaluate(() => { document.querySelector('.watch-body .head').scrollIntoView({ block: 'start' }); scrollBy(0, -160); });
+				await barEdge(page, view, 'switch-menu');
+				const go = (part) => (view.phone ? part.tap() : part.click());
+				const pick = (name) => page.locator('[role="menuitemradio"]:visible, [role="radio"]:visible, dialog[open] .row').filter({ hasText: name });
+				await go(open);
+				// Every view opens from the switch, and the page is back on the list for the picture.
+				for (const [name, test] of [['Compact', 'extra-compact'], ['List', 'up-next-row']]) {
+					await go(pick(new RegExp(`^\\s*${name}\\s*$`)));
+					await page.locator(`[data-testid="${test}"]`).first().waitFor();
+					await page.waitForTimeout(350);
+					await go(page.getByRole('button', { name: /^View:/ }));
+				}
+				await page.waitForTimeout(400);
+				await page.mouse.move(1, 1);
+			}
+		},
+		// The bar above the list, with and without a filter.
+		'bar-b': barState('bar-b', ''),
+		'bar-b-picks': barState('bar-b-picks', '&picks'),
+		// Every button of the page answers a tap anywhere within 44px around its middle. Only a neighbour may cut that short.
+		...Object.fromEntries(['', '&view=grid', '&more=compact', '&more=small', '&more=pictures', '&picks'].map((q, i) => [`tap-size-${i}`, {
+			path: `/watch?marked${q}`,
+			answers: watchAnswers(withDropped(WIDE)),
+			steps: async (page, view) => {
+				await page.locator('.group').first().waitFor({ timeout: 15000 });
+				if (!view.phone || view.mode === 'dark') return;
+				const small = await page.evaluate(async () => {
+					const out = new Map();
+					for (const b of document.querySelectorAll('.content button, .content [role="button"], main button')) {
+						b.scrollIntoView({ block: 'center' });
+						const r = b.getBoundingClientRect();
+						if (!r.width || b.closest('[inert]')) continue;
+						const x = r.x + r.width / 2, y = r.y + r.height / 2;
+						const miss = [[0, -21], [0, 21], [-21, 0], [21, 0]].filter(([dx, dy]) => { const e = document.elementFromPoint(x + dx, y + dy); return !(e && (b === e || b.contains(e) || (e.closest('button') && e.closest('button') !== b))); });
+						if (miss.length) out.set(`${b.className} ${(b.getAttribute('aria-label') ?? b.textContent).trim().slice(0, 30)}`, `${Math.round(r.width)}x${Math.round(r.height)} ${JSON.stringify(miss)}`);
+					}
+					return [...out].slice(0, 12);
+				});
+				console.log('tap', q || 'list', small.length, JSON.stringify(small));
+			}
+		}])),
+		'chip-tap': {
+			...barState('chip-tap', '&picks'),
+			steps: async (page, view) => {
+				const chips = page.locator('.ui-filter-chip');
+				await chips.first().waitFor({ timeout: 15000 });
+				await page.evaluate(() => { document.querySelector('.watch-body > .head').scrollIntoView({ block: 'start' }); scrollBy(0, -160); });
+				const before = await chips.count();
+				const box = await chips.first().boundingBox();
+				const out = view.phone ? 9 : 3;
+				if (view.phone) await page.touchscreen.tap(box.x + box.width / 2, box.y - out);
+				else await page.mouse.click(box.x + box.width / 2, box.y - out);
+				await page.waitForTimeout(300);
+				const after = await chips.count();
+				console.log('chip', view.name, `${box.width}x${box.height}`, `tap ${out}px above it: ${before} to ${after}`);
+				if (after !== before - 1) throw new Error('a tap just outside the chip did nothing');
+			}
+		},
+		// The kept-view forms: the opening rows in the View menu, the Settings page, and the question after a pick.
+		'pref-a': {
+			path: '/watch?marked',
+			answers: prefAnswers({ 'watch.view': 'compact', 'watch.open': 'last' }, withDropped(WIDE)),
+			steps: openViewMenu
+		},
+		'pref-a-fixed': {
+			path: '/watch?marked',
+			answers: prefAnswers({ 'watch.view': 'compact', 'watch.open': 'grid' }, withDropped(WIDE)),
+			steps: openViewMenu
+		},
+		'pref-signin': {
+			...pageState(),
+			path: '/watch?marked',
+			answers: prefAnswers({ 'watch.view': 'small' }, withDropped(WIDE)),
+			steps: async (page) => {
+				await page.locator('[data-testid="extra-small"]').first().waitFor({ timeout: 15000 });
+				await page.evaluate(() => { document.querySelector('.watch-body .head')?.scrollIntoView({ block: 'start' }); scrollBy(0, -160); });
+				await page.waitForTimeout(300);
+				await page.mouse.move(1, 1);
+			}
+		},
 		'part-movie-cell': { path: '/variant-cell?movies', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-movies] [data-testid="movie-cell"]').nth(8).waitFor(); await still(page); } },
 		'part-cell': { path: '/variant-cell', answers: watchAnswers(), crop: '[data-cards]', steps: async (page) => { await page.locator('[data-testid="poster-cell"]').nth(9).waitFor(); await page.mouse.move(1, 1); await centred(page); } },
 		'part-row': { path: '/variant-row', answers: watchAnswers(), crop: '[data-rows]', steps: async (page) => { await page.locator('[data-testid="up-next-row"]').nth(9).waitFor(); await page.mouse.move(1, 1); } },
-		'ready-F': { ...pageState('F'), answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } })))) }
+		'ready-F': { ...pageState(), answers: watchAnswers(withDropped(SHOWS.map((s, i) => (i ? s : { ...s, next: { ...s.next, state: 'in_library' } })))) }
 	};
 };

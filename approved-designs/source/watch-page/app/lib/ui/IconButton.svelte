@@ -42,6 +42,8 @@
 <style>
 	.ui-ibtn { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--ctl-h, var(--d)); height: var(--ctl-h, var(--d)); padding: 0; border-radius: 50%; border: 1px solid transparent; color: var(--ctl-ink-soft); background: transparent; cursor: pointer; }
 	.sm { --d: var(--ctl-sm); }
+	/* A small one answers a little past its edge, up to the middle of the space beside it. */
+	.sm::before { content: ''; position: absolute; inset: -.25rem; border-radius: inherit; }
 	.md { --d: var(--ctl-md); }
 	.lg { --d: var(--ctl-lg); }
 	.plain:hover { background: var(--ctl-track); color: var(--ctl-ink); }
@@ -78,6 +80,6 @@
 		.ui-ibtn:not(.sm) { width: max(var(--tap), var(--ctl-h, 0px)); height: max(var(--tap), var(--ctl-h, 0px)); }
 		/* A small one keeps its size in a row, only its touch area grows. */
 		.sm { --d: 2.25rem; }
-		.sm::before { content: ''; position: absolute; inset: -.3125rem; }
+		.sm::before { inset: -.3125rem; }
 	}
 </style>

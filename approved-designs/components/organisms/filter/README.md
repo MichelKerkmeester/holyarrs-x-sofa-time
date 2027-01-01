@@ -13,7 +13,7 @@ A button with the choices that make a list of shows shorter, and the choices tha
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [Filter.svelte](../../../source/watch-page/app/lib/variants/watch-filter/F.svelte) |
+| Code | [WatchFilter.svelte](../../../source/watch-page/app/lib/mediafiles/WatchFilter.svelte) |
 
 ## When to use it
 
@@ -39,3 +39,5 @@ A button with the choices that make a list of shows shorter, and the choices tha
 | `listNames` | `Record<string, string>` | No | `{}` |
 | `wide` | `boolean` | No | `true` |
 | `onopen` | `() => void` | No | none |
+| `open` | `boolean` | No | `$bindable(false)` |
+| `button` | `boolean` | No | `true` |

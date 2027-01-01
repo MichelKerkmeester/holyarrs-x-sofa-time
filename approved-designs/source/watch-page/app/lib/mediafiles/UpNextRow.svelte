@@ -1,19 +1,13 @@
 <script lang="ts">
-	// One show in the Up next list: poster, name, next episode, progress, the
-	// server word or the Download action, the tick for the next episode and the
-	// dots menu with Drop show at the row end. A show watched again reads
-	// Watching again under its code. The row writes nothing itself; the page
-	// saves and answers.
+	// One show in the Up next list. The row writes nothing itself: the page saves and answers.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import Button from '#lib/ui/Button.svelte';
-	import Poster from '#lib/ui/Poster.svelte';
-	import ProgressBar from '#lib/ui/ProgressBar.svelte';
-	import StatusPill from '#lib/ui/StatusPill.svelte';
-	import DropMenu from './DropMenu.svelte';
-	import PlayTick from './PlayTick.svelte';
-	import type { PlayEpisode, PlayTarget } from './plays.ts';
-	import { leftAfterNext, nextKind, pillKind, progressPercent, rawEpisode, stateKey, watchCode, type UpNextShow } from './watch-view.ts';
+	import TitleRow from './TitleRow.svelte';
+	import DropMenu from '#lib/mediafiles/DropMenu.svelte';
+	import NextAction from '#lib/mediafiles/NextAction.svelte';
+	import PlayTick from '#lib/mediafiles/PlayTick.svelte';
+	import type { PlayEpisode, PlayTarget } from '#lib/mediafiles/plays.ts';
+	import { rawEpisode, watchCode, type UpNextShow } from '#lib/mediafiles/watch-view.ts';
 
 	let {
 		show,
@@ -35,58 +29,19 @@
 		dropping?: boolean;
 	} = $props();
 
-	// Busy while this row's own search call runs; searching means a queued search waits for the next read.
-	let busy = $state(false);
 	const href = $derived(to(`/library/${show.title_id}`));
 	const code = $derived(watchCode(show));
-	const left = $derived(leftAfterNext(show));
-	const count = $derived(t('watch.progress', { watched: show.watched, total: show.total }));
-	const missing = $derived(nextKind(show.next.state) === 'missing');
-	const download = $derived(missing && canDownload);
-	// A missing kept episode without the right to download reads as kept.
-	const word = $derived(download ? '' : missing && show.next.keep_up_to_date && !canDownload ? t('watch.state.kept') : t(stateKey(show.next.state)));
 	const target = $derived<PlayTarget>({ kind: 'show', tmdb_id: show.tmdb_id, ref: show.ref });
 	const raw = $derived(rawEpisode(show.next));
-
-	async function press() {
-		if (busy || searching) return;
-		busy = true;
-		try {
-			await ondownload?.(show);
-		} finally {
-			busy = false;
-		}
-	}
 </script>
 
-<article class="row" data-testid="up-next-row">
-	<a class="pic" {href} tabindex="-1" aria-hidden="true">
-		<Poster src={show.poster} name={show.name} />
-	</a>
-	<div class="main">
-		<a class="name" {href}>{show.name}</a>
-		<p class="code">{code}{#if left > 0}<span class="left">{' '}{t('watch.left', { n: left })}</span>{/if}</p>
+<TitleRow name={show.name} {href} poster={show.poster} watched={show.watched} total={show.total} testid="up-next-row">
+	{#snippet words()}
+		<p><b>{code}</b>{#if show.next.name}{' '}<span>{show.next.name}</span>{/if}</p>
 		{#if show.again}<p class="again">{t('watch.again')}</p>{/if}
-	</div>
-	<div class="progress">
-		<span class="count">{count}</span>
-		<ProgressBar value={progressPercent(show.watched, show.total)} label={count} size="sm" tone="neutral" />
-	</div>
-	<div class="end">
-		{#if download}
-			<Button
-				size="sm"
-				variant="primary"
-				{busy}
-				aria-disabled={searching || undefined}
-				aria-label={t('watch.action.downloadAria', { name: show.name, code })}
-				onclick={press}
-			>
-				{searching ? t('watch.state.searching') : t('watch.action.download')}
-			</Button>
-		{:else}
-			<StatusPill kind={pillKind(show.next.state)} label={word} />
-		{/if}
+	{/snippet}
+	{#snippet lead()}<NextAction {show} {canDownload} {searching} {ondownload} />{/snippet}
+	{#snippet end()}
 		{#if ontick}
 			<PlayTick
 				kind="show"
@@ -104,54 +59,9 @@
 		{#if ondrop}
 			<DropMenu raised name={show.name} busy={dropping} ondrop={() => ondrop(show)} />
 		{/if}
-	</div>
-</article>
+	{/snippet}
+</TitleRow>
 
 <style>
-	.row {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto auto;
-		grid-template-areas: 'pic main progress end';
-		align-items: center;
-		gap: .25rem 1rem;
-		padding: .75rem 1rem;
-		content-visibility: auto;
-	}
-	/* One card holds the list, so a row draws the divider above itself. */
-	.row + .row { border-top: 1px solid var(--line); }
-	.pic { grid-area: pic; display: block; width: 3rem; }
-	.main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
-	/* The name's tap area reaches 44px on a phone without moving the lines apart. */
-	.name {
-		display: inline-block;
-		align-self: flex-start;
-		max-width: 100%;
-		padding-block: .75rem;
-		margin-block: -.75rem;
-		color: var(--text);
-		font: var(--t-headline);
-		font-weight: 600;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.name:hover { text-decoration: underline; }
-	.code { color: var(--text-muted); font: var(--t-subhead); }
-	.again { color: var(--text-muted); font: var(--t-footnote); }
-	.progress { grid-area: progress; display: flex; align-items: center; gap: .75rem; width: 13.5rem; }
-	/* A fixed width, so every bar in the list starts at the same place. */
-	.count { min-width: 5.25rem; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.progress :global(.ui-progress) { flex: 1; min-width: 0; }
-	.end { grid-area: end; min-width: 12.5rem; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
-	/* Below 768 px the row stacks the word or button and the tick under the bar. */
-	@media (max-width: 767px) {
-		.row {
-			grid-template-columns: auto minmax(0, 1fr);
-			grid-template-areas: 'pic main' 'pic progress' 'pic end';
-			align-items: start;
-			gap: .375rem .75rem;
-		}
-		.progress { width: auto; }
-		.end { min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
-	}
+	p.again { font: var(--t-footnote); }
 </style>

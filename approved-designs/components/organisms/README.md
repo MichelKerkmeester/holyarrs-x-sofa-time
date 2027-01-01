@@ -42,9 +42,45 @@ The first six movies of your Watchlist, each with one button or its state.
 
 ### [Dropped shows](dropped-shows/README.md)
 
-One line that names the shows you stopped watching, and folds open onto a row for each.
+The shows you stopped watching, each with a button to bring it back.
 
 ![Dropped shows](dropped-shows/dropped-shows-dark.jpg)
+
+### [Side panel](side-panel/README.md)
+
+The card beside a list, with a heading, a count, rows and a link at the foot.
+
+![Side panel](side-panel/side-panel-dark.jpg)
+
+### [Window](window/README.md)
+
+A window for a question, a form or a list.
+
+![Window](window/window-dark.jpg)
+
+### [View menu](view-switch/README.md)
+
+One button that holds every view of a list.
+
+![View menu](view-switch/view-switch-dark.jpg)
+
+### [Show in the other views](watch-item/README.md)
+
+One show in the compact, small poster, picture or shelf view.
+
+![Show in the other views](watch-item/watch-item-dark.jpg)
+
+### [Phone bar](phone-bar/README.md)
+
+The bar at the foot of the phone, in frosted glass, with Search as a round button beside it.
+
+![Phone bar](phone-bar/phone-bar-phone-dark.jpg)
+
+### [Library pills](library-pills/README.md)
+
+The way through Library on the phone: Watch, Movies, TV shows, Music, Calendar and Lists.
+
+![Library pills](library-pills/library-pills-phone-dark.jpg)
 
 ### [Show row](show-row/README.md)
 

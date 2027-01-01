@@ -13,7 +13,7 @@ The show you watched last, on a picture that runs to the edges of the page.
 | Fact | Value |
 | --- | --- |
 | Layer | Organism |
-| Code | [LargeCard.svelte](../../../source/watch-page/app/lib/variants/up-next-hero/F.svelte) |
+| Code | [UpNextHero.svelte](../../../source/watch-page/app/lib/mediafiles/UpNextHero.svelte) |
 
 ## When to use it
 
@@ -22,4 +22,12 @@ The show you watched last, on a picture that runs to the edges of the page.
 
 ## Properties
 
-The props stand in [types.ts](../../../source/watch-page/app/lib/variants/up-next-hero/types.ts).
+| Prop | Type | Required | Default |
+| --- | --- | --- | --- |
+| `show` | `UpNextShow` | Yes | none |
+| `actions` | `Snippet<[UpNextShow]>` | No | none |
+| `more` | `Snippet<[UpNextShow]>` | No | none |
+| `pending` | `boolean` | No | `false` |
+| `ontick` | `(show: UpNextShow, episodes: PlayEpisode[]) => void` | No | none |
+| `ondrop` | `(show: UpNextShow) => void` | No | none |
+| `dropping` | `boolean` | No | `false` |

@@ -1,1 +1,1 @@
-../../../source/watch-page/app/lib/variants/dropped-shows/F.svelte
+../../../source/watch-page/app/lib/mediafiles/DroppedShows.svelte

@@ -10,8 +10,9 @@
 	import { api } from '#lib/core/api.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Poster from '#lib/ui/Poster.svelte';
-	import Movie from '#lib/variants/poster-cell/Movie.svelte';
+	import SidePanel from '#lib/ui/SidePanel.svelte';
+	import SidePanelRow from '#lib/ui/SidePanelRow.svelte';
+	import Movie from '#lib/mediafiles/MovieCell.svelte';
 	import {
 		actionFor,
 		fetchList,
@@ -23,7 +24,7 @@
 	} from './personal-lists.ts';
 	import { releaseDate, releaseWords, watchMovies, type DroppedKey } from './watch-movies.ts';
 
-	let { layout, oncount }: { layout: 'panel' | 'row'; oncount?: (n: number) => void } = $props();
+	let { layout, limit = 6, oncount }: { layout: 'panel' | 'row'; /** The most movies it shows; the count words name them all. */ limit?: number; oncount?: (n: number) => void } = $props();
 
 	let ready = $state(false);
 	let listId = $state(0);
@@ -31,8 +32,7 @@
 	let display = $state<Map<number, ListDisplayItem>>(new Map());
 	const canManage = $derived(session.can('manage_library') && !session.kid);
 	const canAsk = $derived(session.can('ask'));
-	// The panel and the row show the first six; the count words name them all.
-	const shown = $derived(movies.slice(0, 6));
+	const shown = $derived(movies.slice(0, limit));
 
 	onMount(() => {
 		void read();
@@ -69,6 +69,12 @@
 
 	// The date comes from the item itself, so no metadata read runs per movie.
 	const dateOf = (item: ListItem) => releaseDate(item, appLocale('en-GB'));
+
+	// The grey lines of a movie: its date, and why it cannot be had yet.
+	function linesOf(item: ListItem): string[] {
+		const rel = item.server_state === 'not_out_yet' ? releaseWords(item) : null;
+		return [dateOf(item), rel && t(rel.word === 'in_cinemas' ? 'watch.movies.inCinemas' : 'watch.movies.notOut'), rel?.bySelf && t('watch.movies.bySelf')].filter((x): x is string => !!x);
+	}
 
 	// The word at the row end when no button stands there.
 	function stateWord(item: ListItem): string {
@@ -110,35 +116,18 @@
 
 {#if ready && movies.length > 0}
 	{#if layout === 'panel'}
-		<aside class="panel" aria-label={t('watch.movies.title')} data-testid="watch-movies-panel">
-			<div class="p-head">
-				<h2 class="p-title">{t('watch.movies.title')}</h2>
-				<span class="n">{t('watch.movies.count', { n: movies.length })}</span>
-			</div>
+		<SidePanel title={t('watch.movies.title')} note={t('watch.movies.count', { n: movies.length })} more={t('watch.movies.seeAll', { n: movies.length })} href={to(`/lists/${listId}`)} grow testid="watch-movies-panel">
 			{#each shown as item (item.id)}
 				{@const d = display.get(item.id)}
 				{@const name = d?.name ?? ''}
-				{@const rel = item.server_state === 'not_out_yet' ? releaseWords(item) : null}
 				{@const action = actionFor(item, canManage, canAsk)}
-				<div class="p-row">
-					<a class="p-pic" href={d?.href || undefined} tabindex="-1" aria-hidden="true">
-						<Poster src={d?.poster} {name} />
-					</a>
-					<div class="p-main">
-						<a class="p-name" href={d?.href || undefined}>{name}</a>
-						{#if dateOf(item)}<p class="p-sub">{dateOf(item)}</p>{/if}
-						{#if rel}
-							<p class="p-sub">{rel.word === 'in_cinemas' ? t('watch.movies.inCinemas') : t('watch.movies.notOut')}</p>
-							{#if rel.bySelf}<p class="p-sub">{t('watch.movies.bySelf')}</p>{/if}
-						{/if}
-					</div>
-					<div class="p-end">
+				<SidePanelRow {name} poster={d?.poster} href={d?.href || undefined} lines={linesOf(item)}>
+					{#snippet end()}
 						{#if action}{@render actionButton(item, name, action)}{:else}<span class="word">{stateWord(item)}</span>{/if}
-					</div>
-				</div>
+					{/snippet}
+				</SidePanelRow>
 			{/each}
-			<a class="p-open" href={to(`/lists/${listId}`)}>{t('watch.movies.seeAll', { n: movies.length })}</a>
-		</aside>
+		</SidePanel>
 	{:else}
 		<div class="row" data-testid="watch-movies-row">
 			{#each shown as item (item.id)}
@@ -152,38 +141,7 @@
 {/if}
 
 <style>
-	/* In a taller column the panel grows with it: the movies share the room up to a limit, the link stays at the foot. */
-	.panel {
-		flex: 1 0 auto;
-		display: flex;
-		flex-direction: column;
-		gap: .75rem;
-		padding: 1rem;
-		border: 1px solid var(--line);
-		border-radius: var(--r-card);
-		background: var(--surface-1);
-	}
-	.p-head { display: flex; align-items: baseline; gap: .5rem; }
-	.p-title { font: var(--t-headline); font-weight: 600; }
-	.n { color: var(--text-muted); font: var(--t-footnote); }
-	.p-row { flex: 1 0 auto; max-height: 7rem; display: flex; gap: .75rem; align-items: flex-start; }
-	.p-pic { flex: none; width: 2.75rem; }
-	.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
-	.p-name {
-		color: var(--text);
-		font: var(--t-subhead);
-		font-weight: 600;
-		text-decoration: none;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.p-name:hover { text-decoration: underline; }
-	.p-sub { color: var(--text-muted); font: var(--t-footnote); }
-	.p-end { flex: none; display: flex; align-items: center; }
 	.word { color: var(--text-muted); font: var(--t-footnote); white-space: nowrap; }
-	.p-open { margin-block-start: auto; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-decoration: none; }
-	.p-open:hover { text-decoration: underline; color: var(--text); }
 	/* The phone row scrolls sideways, two posters to a screen, in line with the posters of the shows above.
 	   A card out of view counts as lower than it is, so it never makes the row too tall. */
 	.row {

@@ -1,8 +1,0 @@
-/* The colours of the released app, so its parts beside the new ones keep their own look. */
-[data-released] {
-	--surface-1: light-dark(#ffffff, #161618); --surface-2: light-dark(#f2f2f4, #1e1e21); --surface-3: light-dark(#e9e9ec, #2a2a2e);
-	--accent: light-dark(#e5352b, #ff453a); --accent-soft: light-dark(rgb(229 53 43 / 10%), rgb(255 69 58 / 16%)); --accent-fill: #d42d24; --accent-fill-hover: #c42a21;
-	--ok-fill: #1f7a35; --info: light-dark(#0071e3, #409cff); --wait: light-dark(#b25000, #ffb340);
-	--ok: light-dark(#248a3d, #2d8449); --ok-text: light-dark(#1a6e2e, #55b074);
-	--fail: light-dark(#d70015, #ff6961); --fail-text: light-dark(#b3000f, #ff6961);
-}

@@ -3,8 +3,8 @@
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
-	import Card from '#lib/variants/poster-cell/F.svelte';
-	import Movie from '#lib/variants/poster-cell/Movie.svelte';
+	import Card from '#lib/mediafiles/PosterCell.svelte';
+	import Movie from '#lib/mediafiles/MovieCell.svelte';
 	import { page } from '$app/state';
 	import { resolveListDisplay, type ListDetail, type ListDisplayItem, type ListItem } from '#lib/requests/personal-lists.ts';
 	import type { UpNextAnswer, UpNextShow } from '#lib/mediafiles/watch-view.ts';
