@@ -352,3 +352,4 @@ These win over sections 6 and 7.
     - Watch is the measure. Its parts are used again wherever they fit, so the pages read as one app.
     - The order is a proposal: Movies and TV shows first, because they share one page, then Calendar, Music and Lists. One page is open at a time.
     - Nothing is built into the app before the owner said yes to the page (shared decision 132).
+    - The owner sees one component or topic at a time: "Dont spam so many designs to review in a artifact again", "Less at a time", "Page per page".
