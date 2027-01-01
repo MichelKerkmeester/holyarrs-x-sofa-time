@@ -347,6 +347,7 @@ These win over sections 6 and 7.
     - The bar holds Home, Explore, Library and Profile, with Search as a round button beside it. Library opens on Watch and also holds Movies, TV shows, Music and Calendar. This takes the place of the tabs in decision 102.
     - Profile takes the place of Manage. Settings is a page of its own on the phone.
     - Windows are calm, and their buttons share the full width: "Modal choose calm but buttons full width like. Floating card".
+    - The owner approved the bar on 2027-01-01 with "Perfect", after its border came back "more subtle" and lost a quarter of its strength.
     - Still open for the owner: the form of the way through Library, the form of Profile, and glass on sheets and menus.
 177. **Every page under Library is redesigned, page by page and component by component.** The owner's words of 2027-01-01: "we need to redesign page by page, watch is at good point but every other page under library needs full redesign similarly component per component".
     - Watch is the measure. Its parts are used again wherever they fit, so the pages read as one app.
