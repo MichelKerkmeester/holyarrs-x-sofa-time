@@ -59,7 +59,7 @@ Frozen choices. Changing one is an amendment.
 | D13 | While workers run, the lead checks every 15 minutes, also when no worker reports. A stopped worker is started again in its clone. A new session sets this check-in first (shared decision 145). |
 | D14 | The mockups go component by component and screen by screen with the owner, one open at a time and no batch in the background (shared decisions 146 and 147). |
 | D15 | A phase that touches a screen writes sizes in rem, except line widths and corners. `node design-system/scripts/px-to-rem.mjs --check` on its files finds nothing (shared decision 153). |
-| D16 | Every page under Library gets a full redesign with the owner: Movies with TV shows, Calendar, Music and Lists. It goes page by page and component by component, with the Watch page as the measure and one page open at a time. Nothing goes into the app before the yes of the owner (shared decision 177). |
+| D16 | Every page under Library gets a full redesign with the owner: Movies with TV shows, Calendar, Music and Lists. It goes page by page and component by component, with the Watch page as the measure and one page open at a time and one component or topic to judge at a time. Before the first page starts, the Watch page is locked and every component it touched is a coded part of the design system. Nothing goes into the app before the yes of the owner (shared decision 177). |
 <!-- /ANCHOR:directive -->
 
 ---

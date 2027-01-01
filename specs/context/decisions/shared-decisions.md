@@ -353,3 +353,4 @@ These win over sections 6 and 7.
     - The order is a proposal: Movies and TV shows first, because they share one page, then Calendar, Music and Lists. One page is open at a time.
     - Nothing is built into the app before the owner said yes to the page (shared decision 132).
     - The owner sees one component or topic at a time: "Dont spam so many designs to review in a artifact again", "Less at a time", "Page per page".
+    - Watch is locked first: "before we move to new designs we need to lock in watch page and all components we touched and make proper coded components from it for design system". No page under Library starts before that is done.
